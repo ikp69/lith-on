@@ -64,9 +64,9 @@ export default function AboutPage() {
         visual={
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
-              <Image src="/images/factory/noida-facility-bench-photo.jpg" alt="Lith-On home and commercial battery units on display" fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover object-[70%_50%]" />
+              <Image src="/images/factory/factory-floor-cabinets.webp" alt="Row of Lith-On outdoor battery cabinets on the factory floor" fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover" />
             </div>
-            <figcaption className="mt-2 text-small text-ink-3">Lith-On home and commercial battery units</figcaption>
+            <figcaption className="mt-2 text-small text-ink-3">Lith-On outdoor battery cabinets on the factory floor</figcaption>
           </figure>
         }
       />

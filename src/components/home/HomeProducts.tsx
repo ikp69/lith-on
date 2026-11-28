@@ -54,7 +54,7 @@ const PRODUCTS: RailProduct[] = [
     axisLabel: "215",
     power: "110 kW",
     format: "Modular weatherproof container",
-    image: { src: "/images/products/catalogue/lt215.webp", width: 845, height: 1413, alt: "LT215 all-in-one energy storage cabinet with ventilation grille" },
+    image: { src: "/images/products/catalogue/lt215.webp", width: 947, height: 1600, alt: "LT215 all-in-one energy storage cabinet with ventilation grille" },
   },
   {
     slug: "magna-ci",

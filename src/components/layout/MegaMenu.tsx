@@ -220,10 +220,10 @@ export function MegaPanelContent({ item }: { item: NavItem }) {
           feature={
             <PhotoFeature
               href="/capabilities"
-              src="/images/factory/noida-facility-bench-photo.jpg"
-              width={1165}
-              height={525}
-              alt="Lith-On home and commercial battery units at the Noida facility"
+              src="/images/factory/factory-cabinet-row.webp"
+              width={960}
+              height={720}
+              alt="Row of Lith-On outdoor battery cabinets on the factory floor"
               title="Made in Noida"
               note="Assembled and tested at our Sector 136 plant"
             />

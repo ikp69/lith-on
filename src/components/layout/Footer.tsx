@@ -6,7 +6,9 @@ import { FraudAdvisory } from "./FraudAdvisory";
 
 /**
  * G4 Footer (audit §4). Compact, three bands on one white canvas:
- * 1. Identity + direct contact beside a four-column directory.
+ * 1. Identity + direct contact beside a four-column directory. Columns are
+ *    balanced (6/6/6/7 links) and the identity block stretches to the same
+ *    height, contact pinned to the bottom, so the band reads as one block.
  * 2. Offices and certifications, then the legal row with the fraud warning.
  * 3. The cityscape illustration as the page's ground line; its white sky
  *    blends into the canvas, so the content reads as standing above it.
@@ -33,6 +35,7 @@ const COLUMNS = [
       { label: "Services and commissioning", href: "/services" },
       { label: "Grid services", href: "/grid-services" },
       { label: "Financing", href: "/financing" },
+      { label: "Case studies", href: "/case-studies" },
     ],
   },
   {
@@ -43,6 +46,7 @@ const COLUMNS = [
       { label: "Insights", href: "/blog" },
       { label: "FAQs", href: "/faqs" },
       { label: "Warranty and support", href: "/warranty-and-support" },
+      { label: "Certifications", href: "/certifications" },
     ],
   },
   {
@@ -50,9 +54,7 @@ const COLUMNS = [
     links: [
       { label: "About", href: "/about" },
       { label: "Manufacturing", href: "/capabilities" },
-      { label: "Case studies", href: "/case-studies" },
       { label: "Why Lith-On", href: "/why-lith-on" },
-      { label: "Certifications", href: "/certifications" },
       { label: "Sustainability", href: "/sustainability" },
       { label: "Distributors", href: "/distributor" },
       { label: "Careers", href: "/careers" },
@@ -89,7 +91,7 @@ export function Footer() {
       {/* Band 1: identity and contact | directory */}
       <div className={`${band} border-t`}>
         <div className={`${frame} grid lg:grid-cols-12`}>
-          <div className="border-line border-b p-5 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:p-6 lg:col-span-4 lg:block lg:border-r lg:border-b-0 lg:p-8">
+          <div className="border-line border-b p-5 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:p-6 lg:col-span-4 lg:flex lg:flex-col lg:justify-between lg:border-r lg:border-b-0 lg:p-8">
             <div>
               <Link href="/" aria-label="Lith-On Bharat Energy home" className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue">
                 <Image src="/images/logo/logo-dark.png" alt="" width={532} height={133} className="h-8 w-auto" />
@@ -97,7 +99,7 @@ export function Footer() {
               <p className="mt-4 max-w-[32ch] text-small text-ink-2">Battery energy storage, engineered and manufactured in Noida.</p>
             </div>
 
-            <div className="mt-6 sm:mt-0 lg:mt-6">
+            <div className="mt-6 sm:mt-0 lg:mt-10">
               <p className="text-small text-ink-3">Talk to an engineer</p>
               <ul className="mt-1 flex flex-wrap gap-x-5 sm:flex-col sm:gap-x-0">
                 <li>
@@ -177,12 +179,15 @@ export function Footer() {
         </dl>
       </div>
 
-      {/* Legal row */}
+      {/* Legal row: same 4/4/4 grid and rules as the offices band above, so
+          every column line runs straight through the lower footer. */}
       <div className={band}>
-        <div className={`${frame} flex flex-col gap-1 py-3 pr-5 pl-5 text-small sm:pr-6 sm:pl-6 text-ink-3 lg:pr-8 lg:pl-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6 lg:px-8`}>
-          <p className="pt-2 lg:py-2">© {new Date().getFullYear()} Lith-On Bharat Energy Private Limited</p>
-          <AskAI className="-ml-1 py-1 lg:ml-0 lg:py-0" />
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-0 lg:justify-end">
+        <div className={`${frame} grid gap-px bg-line text-small text-ink-3 sm:grid-cols-2 lg:grid-cols-12`}>
+          <p className="flex items-center bg-canvas px-5 py-4 sm:px-6 lg:col-span-4 lg:pl-8">© {new Date().getFullYear()} Lith-On Bharat Energy Private Limited</p>
+          <div className="flex items-center bg-canvas px-5 py-2 sm:px-6 lg:col-span-4">
+            <AskAI className="-ml-1 lg:ml-0" />
+          </div>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-0 bg-canvas px-5 py-2 sm:col-span-2 sm:px-6 lg:col-span-4">
             <li>
               <Link href="/privacy-policy" className={`inline-flex min-h-11 items-center hover:text-ink ${focusCls}`}>
                 Privacy policy

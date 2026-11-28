@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 const FAMILY = [
   { src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, name: "Lith-On-50", cap: "48 kWh", height: "clamp(170px, 17vw, 250px)" },
   { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, name: "Magna-C&I 260", cap: "260 kWh", height: "clamp(190px, 19.5vw, 285px)" },
-  { src: "/images/products/catalogue/lt215.webp", w: 845, h: 1413, name: "LT215", cap: "215 kWh", height: "clamp(210px, 22vw, 320px)" },
+  { src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, name: "LT215", cap: "215 kWh", height: "clamp(210px, 22vw, 320px)" },
   { src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(120px, 12.5vw, 180px)" },
 ];
 

@@ -6,7 +6,7 @@ import { HOME_PRODUCTS } from "@/data/home-products";
 
 /**
  * /products "Home & small business" subsection: the catalogue's residential
- * and small-commercial range. Photo cards (catalogue lifestyle photography),
+ * and small-commercial range. Photo cards (studio product shots on a light ground),
  * one headline figure, three specs, an enquiry link. Storage first, then
  * inverters by rating.
  */
@@ -24,7 +24,7 @@ export function HomeRange() {
           {HOME_PRODUCTS.map((p) => (
             <li key={p.id} className="flex flex-col">
               <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
-                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 90vw" quality={75} className="object-cover" />
+                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 90vw" quality={75} className="object-contain p-6 mix-blend-multiply" />
               </div>
               <p className="mt-4 text-small text-ink-3">{p.kind}</p>
               <p className="tabular mt-1 flex items-baseline gap-1.5 text-stat-l leading-none text-ink">

@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
  */
 const LINEUP = [
   { slug: "lithon-50", name: "Lith-On-50", capacity: "48 kWh", src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, height: "62%", grow: "flex-1" },
-  { slug: "lt215", name: "LT215", capacity: "215 kWh", src: "/images/products/catalogue/lt215.webp", w: 845, h: 1413, height: "84%", grow: "flex-1" },
+  { slug: "lt215", name: "LT215", capacity: "215 kWh", src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, height: "84%", grow: "flex-1" },
   { slug: "magna-ci", name: "Magna-C&I", capacity: "260 kWh", src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, height: "86%", grow: "flex-1" },
   { slug: "max-20hc", name: "Max-20HC-5000", capacity: "5 MWh", src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, height: "74%", grow: "flex-[2.2]" },
 ];

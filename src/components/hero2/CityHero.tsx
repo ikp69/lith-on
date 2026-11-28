@@ -490,6 +490,7 @@ function CinematicStage() {
                 src={CITY_OVERVIEW.src}
                 alt={CITY_OVERVIEW.alt}
                 fill
+                loading="eager"
                 fetchPriority="high"
                 sizes="200vw"
                 className="object-cover"

@@ -1,7 +1,9 @@
 /**
  * Home & small business range, from the Lith-On BESS products catalogue
  * (data-sources/Lith-On Catalogue, pages 8–21). Figures copied from the
- * catalogue spec tables; photos cropped from the catalogue product pages.
+ * catalogue spec tables. Product photos: studio shots supplied in
+ * data-sources/Product Images (Nov 2026); inverter-to-rating mapping matched
+ * by appearance against the catalogue pages, confirmed by owner.
  * Shown on /products#home-small-business. See CLAIMS_REVIEW item 16.
  */
 
@@ -29,7 +31,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Expansion", value: "Up to 16 modules in parallel" },
     ],
     image: "/images/products/home/wall-5kwh.webp",
-    alt: "Lith-On wall-mount battery with display in a living room",
+    alt: "Lith-On white wall-mount battery with round display and side handle",
   },
   {
     id: "stackable",
@@ -43,7 +45,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Protection", value: "IP65, floor installation" },
     ],
     image: "/images/products/home/stackable.webp",
-    alt: "Lith-On stackable battery tower of five modules in a living room",
+    alt: "Lith-On stackable battery: control unit with display on two battery modules",
   },
   {
     id: "lithium-1kwh",
@@ -57,7 +59,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Use", value: "Works with existing home inverters" },
     ],
     image: "/images/products/home/lithium-1kwh.webp",
-    alt: "Lith-On lithium battery unit beside a bed",
+    alt: "Lith-On 12.8 V 100 Ah lithium battery with black case and carry handle",
   },
   {
     /* Catalogue p.28 (src/data/deck-content: prod-erickshaw). Availability under owner review (docs/OWNER_REVIEW.md R11). */
@@ -72,7 +74,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Weight", value: "About 50% lighter and 40% smaller than lead-AGM" },
     ],
     image: "/images/products/home/erickshaw-battery.webp",
-    alt: "Two Lith-On e-rickshaw battery packs, one upright and one flat",
+    alt: "Lith-On e-rickshaw battery pack in a grey steel case with two handles",
   },
   {
     id: "inverter-600va",
@@ -86,7 +88,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Solar input", value: "Up to 660 Wp" },
     ],
     image: "/images/products/home/inverter-600va.webp",
-    alt: "Lith-On wall-mounted inverter with round display",
+    alt: "Lith-On 600 VA wall-mounted inverter with round display",
   },
   {
     id: "inverter-1kva",
@@ -100,7 +102,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Solar input", value: "Up to 660 Wp" },
     ],
     image: "/images/products/home/inverter-1kva.webp",
-    alt: "Lith-On floor-standing inverter with round display in a bedroom",
+    alt: "Lith-On 1 kVA inverter with round display and ventilated side panel",
   },
   {
     id: "inverter-2kva",
@@ -114,7 +116,7 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Solar input", value: "Up to 1,500 Wp" },
     ],
     image: "/images/products/home/inverter-2kva.webp",
-    alt: "Lith-On wall-mounted inverter with digital display",
+    alt: "Lith-On 2 kVA wall-mounted inverter with round display",
   },
   {
     id: "inverter-3kva",
@@ -128,6 +130,6 @@ export const HOME_PRODUCTS: HomeProduct[] = [
       { label: "Solar input", value: "Up to 2,000 Wp" },
     ],
     image: "/images/products/home/inverter-3kva.webp",
-    alt: "Lith-On inverter with round display beside a wood-panelled wall",
+    alt: "Lith-On 3 kVA inverter with round display and status lights",
   },
 ];
