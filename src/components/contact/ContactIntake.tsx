@@ -1,10 +1,11 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { errorMessage, Field } from "@/components/contact/FormField";
+import { QuickCallback } from "@/components/contact/QuickCallback";
 import { Button } from "@/components/system/Button";
+import { VoltyPose } from "@/components/volty/VoltyPose";
 import { PRODUCTS_DATA } from "@/data/products";
 import {
   ASSESSMENT_STEPS,
@@ -238,6 +239,7 @@ export function ContactIntake({ intro, contacts }: { intro: ReactNode; contacts:
     <div className="grid gap-x-6 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
       <div className="lg:col-span-5">
         {intro}
+        <QuickCallback />
         <fieldset className="mt-10">
           <legend className="mb-3 text-small font-[500] text-ink-3">How can we help?</legend>
           <div className="border-b border-line">
@@ -266,10 +268,10 @@ export function ContactIntake({ intro, contacts }: { intro: ReactNode; contacts:
 
       {/* Form */}
       <div ref={formTop} className="scroll-mt-28 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:pl-6">
-        <div className="rounded-media border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)] sm:p-10 lg:sticky lg:top-28">
+        <div className="rounded-media border border-line bg-canvas p-6 shadow-card sm:p-10 lg:sticky lg:top-28">
           {status.kind === "sent" ? (
             <div role="status" className="py-6">
-              <CheckCircle2 className="h-10 w-10 text-lithon-blue" aria-hidden="true" />
+              <VoltyPose pose="thumbs-up" displayHeight={160} className="-mt-2 h-32 sm:h-40" />
               <h2 className="mt-5 text-heading-2 text-ink">Thank you, {current.name}</h2>
               <p className="mt-3 text-body text-ink-2">
                 Your {INTENT_LABEL[intent].toLowerCase()} has reached our team in Noida. We will reply to {current.email}.

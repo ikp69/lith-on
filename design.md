@@ -64,7 +64,7 @@ Lith-On's brand colours are precision accents, **not** full-page flood fills.
 | **Lith-On Blue** | `#0B3388` | **Secondary Brand Accent**: Technical highlights, selected links, engineering icons, certification badges, and subtle brand reinforcement. Establishes trust and engineering credibility. |
 
 ### Colour Usage Rules
-1. **Never** use `#0B3388` or dark blue as the full-page or default section background.
+1. **Never** use `#0B3388` or dark blue as the full-page or default section background. **Exception (owner decision, 29 Nov 2026):** one blue section per page is allowed for standards and certification content, with the plus-mark pattern (§11). It counts as the page's one strong ground and is never a closing section.
 2. **Never** create a website where every section is blue.
 3. Avoid alternating large red and blue backgrounds simply to display brand colours.
 4. Keep at least 85% of page surfaces white or light neutral.
@@ -84,13 +84,13 @@ The site is built upon a light-first, natural architectural neutral system:
 | Role | Token / Hex | Semantic Purpose |
 | :--- | :--- | :--- |
 | **Pure White** | `#FFFFFF` | Primary canvas for heroes, main articles, and alternating content sections. |
-| **Off-White (Warm)** | `#FAFAF8` | Secondary section background, creating soft architectural contrast without heavy divider lines. |
+| **Second ground** (`canvas-warm`) | `#EEF0F3` | Secondary section background: a cool off-white 6% under white, so the alternation reads on every screen (was `#FAFAF8`, which was indistinguishable from white; changed 29 Nov 2026). The token keeps its old name. |
 | **Light Neutral Grey** | `#F3F4F6` | Subtle contrast surface for technical comparison panels, specification tables, and input fields. |
 | **Pale Blue-Grey Surface** | `#F0F4F8` | Optional light accent surface for engineering telemetry cards and badge containers. |
 | **Subtle Border Neutral** | `#E5E7EB` / `#E2E8F0` | Delicate 1px structural dividing lines for cards, tables, and navigation boundaries. |
 | **Primary Text (Charcoal)** | `#111827` (Slate 900) | High-contrast, near-black tone for all headings, body copy, and data values. |
 | **Secondary Text (Neutral)** | `#4B5563` (Gray 600) | Calm, readable neutral tone for supporting descriptions, subtitles, and captions. |
-| **Muted Metadata** | `#6B7280` (Gray 500) | Low-emphasis labels, timestamps, and breadcrumbs. |
+| **Muted Metadata** (`ink-3`) | `#646B78` | Low-emphasis labels, timestamps, and breadcrumbs. Darkened from `#6B7280` on 29 Nov 2026 so it holds 4.5:1 on `surface` and `canvas-warm`. |
 | **Stage Dark** (`stage-dark`) | `#0E1116` | The single permitted dark photographic band per page (§11). Never a CTA background. |
 | **Strong Line** (`line-strong`) | `#D1D5DB` | Secondary-button outlines and emphasised dividers. |
 
@@ -123,7 +123,7 @@ Sizes scale fluidly between 375px and 1440px with `clamp()`.
 - **The two-tone headline (second line in Lith-On Blue, weight 500) is used at most once per page**, for that page's main statement.
 - Body text is never smaller than 16px; captions never smaller than 13px.
 - **Case rule:** labels, tags, table heads, captions, nav links and buttons are sentence case with normal tracking. Uppercase only for acronyms (BESS, IEC, CAQM GRAP), model codes and the registered company name.
-- Muted text is never lighter than `ink-3` (#6B7280) on light surfaces (4.5:1).
+- Muted text is never lighter than `ink-3` (#646B78) on light surfaces (4.5:1).
 
 ---
 
@@ -198,7 +198,7 @@ One `Button` component (`src/components/system/Button.tsx`) with three variants,
 ## 11. Surfaces, Cards & Dark Sections
 
 ### Surfaces
-`canvas` #FFFFFF · `canvas-warm` #FAFAF8 · `surface` #F3F4F6 (spec tables, inputs, behind product cut-outs) · `line` #E5E7EB hairlines.
+`canvas` #FFFFFF · `canvas-warm` #EEF0F3 (the second section ground) · `surface` #F3F4F6 (spec tables, inputs, behind product cut-outs) · `line` #E5E7EB hairlines.
 
 ### Cards are the exception, not the default
 Use a card only when the information genuinely benefits from being grouped (a product in a catalogue, a selectable option, a form). Prefer, in this order: open layouts with hairline separators, asymmetric editorial splits, full-width photography, large typography, horizontal rails, interactive diagrams. Product photography is shown without containers wherever possible.
@@ -210,6 +210,31 @@ When a card is used: `radius-control` or `radius-media`, a 1px `line` border **o
 - Used for visual contrast and storytelling: a full-bleed photograph, a dramatic statistic, a defence or extreme-environment story.
 - **Never for closing calls to action**, and never simply as a replacement for the old blue banners.
 - Text on it uses white and `#C9CED6`; the red accent stays `#F74530` (it has more contrast on dark).
+
+### Strong grounds (owner decision, 29 Nov 2026)
+- A page body carries **at most one strong ground**: `stage-dark`, `ink` (#111827) or Lith-On blue (#0B3388, standards and certification content only). An image hero's photograph does not count.
+- Placed mid-page or later, never directly under the hero, never as the closing section, and it holds the section's strongest content (a statistic band, a defence story, the standards).
+- Text on it uses `on-dark` and `on-dark-2`; buttons use `tone="dark"`.
+- Red ink (#C2301E) is never a section ground. It may appear only as a thin accent band carrying one short statement.
+
+### Pattern grounds (owner decision, 29 Nov 2026)
+Repeating SVG patterns drawn from Lith-On's engineering world, in `src/app/globals.css`. Apply `ground-pattern` plus one `pattern-*` class to a section; add `pattern-on-dark` on a dark or blue ground and `pattern-fade` to clear the pattern behind the heading. Previewed at `/design-system#Patterns`.
+
+| Class | Pattern | Use for |
+| :--- | :--- | :--- |
+| `pattern-grid` | Engineering grid | Spec tables, compare tables, calculators, tools |
+| `pattern-dots` | Dot grid | Quiet statement sections, the dark defence band |
+| `pattern-plus` | Plus marks | Standards and certification |
+| `pattern-hex` | Cell honeycomb | Cells, IceBattery, pack engineering |
+| `pattern-wave` | AC waveform | Power quality, the under-10 ms cutover |
+| `pattern-circuit` | Busbar lines | Solar, grid services, EMS flows |
+| `pattern-cells` | Cell rows | Manufacturing, process, parts |
+| `pattern-hatch` | Diagonal hatch | Fraud and safety notices only |
+
+Rules:
+- **One patterned section per page** (a fraud notice plate counts as the page's one).
+- The tile is a colourless mask; its colour comes from a token. Strength is tokenised: `--pattern-opacity-light` 0.07, `--pattern-opacity-dark` 0.14, 0.05 on a notice plate with running text.
+- Never animated, never behind photographs, maps or interactive diagrams, never on the hero or the closing section.
 
 ### Closing sections
 Each page ends with one of three light, editorial `ClosingCTA` variants: **Statement** (large type + action), **Split** (image + action), **Inline** (one line + action). Rotate variants across pages.
@@ -240,6 +265,10 @@ Motion is a design language of its own and is used **intentionally, not maximall
 ### Budget
 - On any page: **at most two sophisticated scroll experiences** (pinned story or scroll-driven rail), a few interactive components, subtle entrances elsewhere, and **some sections completely static**.
 - At most one entrance reveal per section. Nothing animates continuously (no pulsing, floating or looping), except a diagram the visitor is actively interacting with.
+- **Approved exceptions** (owner decisions, recorded so audits do not flag them):
+  - **Footer cityscape drift** (29 Nov 2026): the footer's line-art cityscape drifts slowly right to left, continuously, on every page (`.animate-cityscape`, one loop every 90 s). It stays still under `prefers-reduced-motion: reduce`.
+  - **Homepage hero district markers** (29 Nov 2026): the red markers on the city map pulse continuously (a blink plus two rippling rings, staggered across the city), so they read as clickable. Still under `prefers-reduced-motion: reduce`.
+  - **VOLTY mascot** (29 Nov 2026): VOLTY's slide-in entrance, his 2 s waving loop beside page tips, and his 5 s idle loop inside the open panel are allowed to move continuously while visible. He is the one character on the site; see §18. Still poses under `prefers-reduced-motion: reduce`.
 
 ### The nine patterns (the only ones allowed)
 | # | Pattern | Library |
@@ -278,7 +307,7 @@ Durations `fast` 250ms, `standard` 500ms, `relaxed` 800ms, `deliberate` 1200ms; 
 
 ## 15. Explicit Anti-Patterns (What NOT to Do)
 
-1. **NO Default Dark-Blue Theme**: Do not build the website with dark-blue (`#0B132B`) as the universal page background.
+1. **NO Default Dark-Blue Theme**: Do not build the website with dark-blue (`#0B132B`) as the universal page background. One blue standards section per page is the only exception (§3, §11).
 2. **NO Wall-to-Wall Blue**: Do not create pages where every section has a solid blue background.
 3. **NO Red/Blue Striping**: Do not alternate whole-section red and whole-section blue backgrounds.
 4. **NO Neon Gradients**: Avoid cybernetic gradients (e.g., cyan-to-purple or electric neon lines).
@@ -315,3 +344,34 @@ Built once in `src/components/system/` and previewed at `/design-system` (intern
 
 Every section uses one composition, and **no page uses the same composition twice in a row**:
 Statement · Split asymmetric (5/7) · Full-bleed image · Bento · Scroll story · Horizontal rail · Stat band · Editorial list (hairline rows) · Spec table · Interactive diagram.
+
+## 18. Mascot: VOLTY
+
+VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026). He is a deliberate break from §1's "no gimmicks": a single, friendly character who points visitors to their next step. He never replaces product photography or technical facts.
+
+**Sources.** Character sheet and masters: `data-sources/VOLTY/` (`VOLTY-web-assets/README.md` lists every pose). Web copies: `public/images/volty/`. Use only these files; never redraw him or alter his suit, colours or logo.
+
+**Global companion** (`src/components/volty/VoltyCompanion.tsx`, mounted in the root layout):
+- A floating dock, bottom-right on every page: VOLTY's round launcher with the WhatsApp button stacked above it. Mobile bottom bars lift the whole dock (`html[data-quote-bar]`).
+- First page of a session (640 px and up): he slides in (plays once) beside a speech bubble, then shrinks into the launcher after 11 s. On phones he waves instead.
+- Every later page: he waves beside a one-line, page-specific tip, once per page type per session. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
+- The launcher opens a non-modal panel with his idle loop, page-specific next steps, WhatsApp and call. This panel is the slot for the future chatbot. Visitors can silence the pop-up tips (remembered).
+- Anything on the site can summon him with `summonVolty()` (`volty-events.ts`).
+
+**Poses on pages** (`VoltyPose`):
+| Pose | Where |
+| :--- | :--- |
+| Sitting | Perched on the top edge of the product photo frame on product pages (desktop) |
+| Pointing left / right | Beside a result or form, pointing at it (calculator results card) |
+| Thumbs up | Form success states (contact, distributor) |
+| Thinking | FAQ hero |
+| Shrug | 404 page, FAQ search with no results |
+| Waving | Page tips; still fallback for reduced motion |
+
+**Rules.**
+- At most one VOLTY pose per screen besides the global companion; never more than two on a page.
+- He sits beside or on the edge of real photographs, never inside them as if part of the scene, and never on a fabricated product. Product imagery stays genuine (§12).
+- Decorative by default (`alt=""`); the text next to him carries the meaning.
+- No poses on legal pages (privacy, terms) or inside data tables, specification sheets or diagrams; only the docked companion appears there.
+- Sound effects, when added, play only after a visitor's click or tap.
+

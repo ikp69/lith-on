@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 
 /**
- * G5 floating WhatsApp button (audit §4). Neutral ink, no pulse. Appears after
- * the visitor scrolls past roughly one screen (clear of every hero and its
- * primary action) and hides while the footer is on screen. Fades over 250 ms;
- * hidden state is inert so it never takes focus.
+ * G5 WhatsApp button (audit §4). Neutral ink, no pulse. Lives in the floating
+ * dock above the VOLTY launcher (VoltyCompanion.tsx), which positions it and
+ * lifts the whole dock above mobile bottom bars. Appears after the visitor
+ * scrolls past roughly one screen and hides while the footer is on screen or
+ * while VOLTY is greeting. Hidden state is inert so it never takes focus.
  */
 
-const WHATSAPP_URL = `https://wa.me/917000013009?text=${encodeURIComponent(
+export const WHATSAPP_URL = `https://wa.me/917000013009?text=${encodeURIComponent(
   "Hello Lith-On Bharat Energy team, I would like to inquire about your BESS and lithium battery systems for my facility."
 )}`;
 
@@ -21,7 +22,7 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
-export function WhatsAppButton() {
+export function WhatsAppButton({ suppressed = false }: { suppressed?: boolean }) {
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -40,12 +41,12 @@ export function WhatsAppButton() {
     };
   }, []);
 
-  const shown = pastHero && !footerVisible;
+  const shown = pastHero && !footerVisible && !suppressed;
 
   return (
     <div
       inert={!shown}
-      className={`fixed right-4 bottom-4 z-30 transition-[opacity,transform] duration-[250ms] ease-out motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
+      className={`transition-[opacity,transform] duration-[250ms] ease-out motion-reduce:transition-none ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >
@@ -54,10 +55,10 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Lith-On on WhatsApp (opens in a new tab)"
-        className="flex h-12 items-center gap-2 rounded-full bg-ink px-3.5 text-white shadow-[0_8px_24px_-8px_rgb(15_23_42/0.45)] transition-colors hover:bg-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue sm:px-4"
+        title="WhatsApp"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-float transition-[background-color,transform] duration-[250ms] ease-out hover:scale-105 hover:bg-ink-2 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
       >
         <WhatsAppGlyph className="h-5 w-5" />
-        <span className="hidden text-small font-[500] sm:inline">WhatsApp</span>
       </a>
     </div>
   );

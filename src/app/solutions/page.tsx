@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
+import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -147,6 +148,7 @@ const CHAPTERS: StoryChapter[] = [
 export default function SolutionsPage() {
   return (
     <div className="bg-canvas">
+      <MobileQuoteBar title="Size a system for your site" subtitle="Our engineers in Noida" label="Request sizing" href="/contact?type=assessment" />
       {/* SOL-01 Hero */}
       <PageHero
         variant="image"
@@ -178,7 +180,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* SOL-02b: the solar-plus-storage cycle, as the deck presents it */}
-      <section id="solar-cycle" aria-labelledby="solar-cycle-title" className="pb-20 scroll-mt-24 lg:pb-32">
+      <section id="solar-cycle" aria-labelledby="solar-cycle-title" className="section scroll-mt-24 bg-canvas-warm ground-pattern pattern-circuit pattern-fade">
         <div className="container-site">
           <SectionIntro title={<span id="solar-cycle-title">The solar-plus-storage cycle</span>} lead="How solar shifting runs through a day, in three steps." split className="mb-8 lg:mb-10" />
           <SlideFigure
@@ -193,7 +195,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* DG vs BESS comparison (catalogue) */}
-      <div className="pb-20 lg:pb-32">
+      <div className="section">
         <CompareSection data={DG_VS_BESS} />
       </div>
 
@@ -208,7 +210,7 @@ export default function SolutionsPage() {
                 width={708}
                 height={1113}
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className="h-[80%] w-auto object-contain drop-shadow-[0_18px_18px_rgb(15_23_42/0.12)]"
+                className="h-[80%] w-auto object-contain drop-shadow-product"
               />
             </div>
           </div>

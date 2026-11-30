@@ -1,24 +1,14 @@
 import type { DataTable, SourceRef } from "@/data/deck-content/types";
-import { DECKS } from "@/data/deck-content/types";
 import { cn } from "@/lib/utils";
-
-/** "Source: Housing Society presentation, p.10" for the figcaption. */
-export const sourceLine = (sources: readonly SourceRef[]): string => {
-  const first = sources[0];
-  if (!first) {
-    return "";
-  }
-  return `Source: ${DECKS[first.deck].title}, p.${first.pages.join(", ")}`;
-};
 
 /**
  * A plain, ruled data table for deck content (src/data/deck-content). The
  * first column reads as the row label; numeric cells use tabular figures.
- * The last row is emphasised when `totalRow` is set.
+ * The last row is emphasised when `totalRow` is set. `sources` is internal
+ * provenance only and is never rendered (owner decision 29 Nov 2026).
  */
 export function DeckTable({
   table,
-  sources,
   totalRow = false,
   className,
 }: {
@@ -61,7 +51,6 @@ export function DeckTable({
           </tbody>
         </table>
       </div>
-      {sources && sources.length > 0 && <figcaption className="mt-3 text-small text-ink-3">{sourceLine(sources)}</figcaption>}
     </figure>
   );
 }

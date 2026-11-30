@@ -132,7 +132,7 @@ export default function CertificationsPage() {
       </section>
 
       {/* CRT-03 */}
-      <section aria-labelledby="documents-title" className="section bg-canvas-warm">
+      <section aria-labelledby="documents-title" className="section bg-canvas-warm ground-pattern pattern-plus pattern-fade">
         <div className="container-site">
           <SectionIntro
             title={<span id="documents-title">Testing and documentation</span>}

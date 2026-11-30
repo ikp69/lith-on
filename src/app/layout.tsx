@@ -6,7 +6,7 @@ import { MOTION_BOOT_SCRIPT } from "@/components/motion/motion-env";
 import { Header } from "@/components/layout/Header";
 import { NavigationFeedback } from "@/components/layout/NavigationFeedback";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { VoltyCompanion } from "@/components/volty/VoltyCompanion";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -123,7 +123,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <WhatsAppButton />
+        <VoltyCompanion />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SitesSplit } from "@/components/company/SitesSplit";
 import { Reveal } from "@/components/motion/Reveal";
 import { DeliverySteps } from "@/components/services/DeliverySteps";
@@ -87,8 +88,11 @@ export default function CapabilitiesPage() {
         secondary={{ label: "See the process", href: "#process" }}
         visual={
           <figure>
-            <PhotoNeeded subject="Cabinet assembly on the Noida plant floor" size="2400 × 1600 px, landscape" ratio="3/2" />
-            <figcaption className="mt-2 text-small text-ink-3">Cabinet assembly, Noida</figcaption>
+            {/* Genuine photo of finished cabinets; its location is not documented, so the caption does not name the plant. An assembly-line photo is still wanted for the process steps below. */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
+              <Image src="/images/factory/factory-cabinet-row.webp" alt="Four finished Lith-On outdoor battery cabinets standing in a row on a factory floor" fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover" />
+            </div>
+            <figcaption className="mt-2 text-small text-ink-3">Finished cabinets on the factory floor</figcaption>
           </figure>
         }
       />
@@ -102,7 +106,7 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* CAP-03 */}
-      <section id="process" aria-labelledby="process-title" className="section scroll-mt-24 bg-canvas-warm">
+      <section id="process" aria-labelledby="process-title" className="section scroll-mt-24 bg-canvas-warm ground-pattern pattern-cells pattern-fade">
         <div className="container-site">
           <HorizontalRail
             label="Six-step assembly process"

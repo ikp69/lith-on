@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { ScrollTrigger } from "@/animations/gsap-register";
+import { gsap, ScrollTrigger } from "@/animations/gsap-register";
+import { isDesktop, prefersReducedMotion } from "@/components/motion/motion-env";
 import { cn } from "@/lib/utils";
 
 export interface StoryChapter {
@@ -108,6 +109,27 @@ export function ScrollStory({
     };
   }, [chapters.length]);
 
+  // Chapter progress line (desktop, motion allowed): a hairline beside the
+  // chapters fills top to bottom as the visitor reads. scaleY only (design.md §13).
+  const chaptersRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const col = chaptersRef.current;
+    const fill = progressRef.current;
+    if (!(col && fill) || prefersReducedMotion() || !isDesktop()) {
+      return;
+    }
+    const tween = gsap.fromTo(
+      fill,
+      { scaleY: 0 },
+      { scaleY: 1, ease: "none", scrollTrigger: { trigger: col, start: "top 55%", end: "bottom 55%", scrub: true } }
+    );
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
+
   const lifted = layout.track > layout.introH && layout.introH > 0;
   const fade = "motion-safe:transition-opacity motion-safe:duration-[800ms] motion-safe:ease-out";
 
@@ -149,7 +171,7 @@ export function ScrollStory({
       {/* Desktop media (sticky) */}
       <div className={cn("hidden lg:block lg:col-span-6", mediaSide === "right" && "lg:order-2")}>
         <div
-          className={cn("sticky top-(--story-top) max-h-[calc(100vh-var(--story-top)-1.5rem)] w-full overflow-hidden rounded-media", hasVisuals ? "bg-canvas shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)]" : "bg-surface")}
+          className={cn("sticky top-(--story-top) max-h-[calc(100vh-var(--story-top)-1.5rem)] w-full overflow-hidden rounded-media", hasVisuals ? "bg-canvas shadow-card" : "bg-surface")}
           style={{ aspectRatio: mediaAspect }}
         >
           {chapters.map((c, i) => (
@@ -182,7 +204,10 @@ export function ScrollStory({
       </div>
 
       {/* Chapters */}
-      <div className="lg:col-span-6">
+      <div ref={chaptersRef} className="relative lg:col-span-6 lg:pl-10">
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-px bg-line lg:block motion-reduce:lg:hidden">
+          <span ref={progressRef} className="block h-full w-full origin-top scale-y-0 bg-lithon-blue" />
+        </span>
         {chapters.map((c, i) => (
           <article
             key={c.id}
@@ -194,7 +219,7 @@ export function ScrollStory({
           >
             {/* Phone image: each chapter has its own */}
             {c.visual && (
-              <div data-active="true" className="group relative mb-6 overflow-hidden rounded-media bg-canvas shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)] lg:hidden">
+              <div data-active="true" className="group relative mb-6 overflow-hidden rounded-media bg-canvas shadow-card lg:hidden">
                 {c.visual}
               </div>
             )}
@@ -206,6 +231,7 @@ export function ScrollStory({
                 )}
               </div>
             )}
+            {/* Chapter counter (restored, owner decision 29 Nov 2026) */}
             <p className="text-label text-ink-3 tabular">
               {String(i + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
             </p>

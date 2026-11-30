@@ -121,7 +121,7 @@ export function CatalogueDownload({ label = "Download the catalogue", className 
       </button>
       <Dialog.Portal>
         <Dialog.Overlay className="mobile-sheet-overlay fixed inset-0 z-[80] bg-ink/40 backdrop-blur-[2px]" />
-        <Dialog.Content className="modal-pop fixed top-1/2 left-1/2 z-[90] max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-[480px] overflow-y-auto rounded-media bg-canvas p-6 shadow-[0_24px_64px_-24px_rgba(17,24,39,0.35)] sm:p-8">
+        <Dialog.Content className="modal-pop fixed top-1/2 left-1/2 z-[90] max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-[480px] overflow-y-auto rounded-media bg-canvas p-6 shadow-dialog sm:p-8">
           <Dialog.Close
             className="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue"
             aria-label="Close"

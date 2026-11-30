@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Calculator } from "@/components/calculator/Calculator";
-import { Button } from "@/components/system/Button";
+import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
 
 export const metadata: Metadata = {
@@ -28,22 +28,19 @@ export default function CalculatorPage() {
       />
 
       {/* CAL-02–04 */}
-      <section aria-label="Calculator" className="section">
+      <section aria-label="Calculator" className="section ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
           <Calculator />
         </div>
       </section>
 
-      <section aria-label="Documented results" className="pb-20 lg:pb-28">
-        <div className="container-site">
-          <div className="flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-body text-ink-2">See what real sites achieved, from a university microgrid to a 500-flat housing society.</p>
-            <Button href="/case-studies" variant="tertiary">
-              Case studies
-            </Button>
-          </div>
-        </div>
-      </section>
+      <ClosingCTA
+        variant="inline"
+        title={["See what real sites achieved"]}
+        lead="From a university microgrid to a 500-flat housing society, with the financial model for each."
+        primary={{ label: "Request a site model", href: "/contact?type=assessment&from=calculator" }}
+        secondary={{ label: "Read the case studies", href: "/case-studies" }}
+      />
     </div>
   );
 }

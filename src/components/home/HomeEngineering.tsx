@@ -36,7 +36,7 @@ function Figure({ value, unit, caption, dark }: { value: string; unit?: string; 
 
 export function HomeEngineering() {
   return (
-    <section aria-labelledby="home-engineering-title" className="section bg-canvas-warm">
+    <section aria-labelledby="home-engineering-title" className="section bg-canvas-warm ground-pattern pattern-hex pattern-fade">
       <div className="container-site">
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
           <SectionIntro
@@ -65,8 +65,8 @@ export function HomeEngineering() {
               <ul className="mt-4 grid gap-1.5 text-small text-on-dark-2 sm:hidden">
                 <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-0.5 w-4 bg-lithon-red" />Sunlight in</li>
                 <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-px w-4 bg-on-dark-2" />Sunlight reflected</li>
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-0.5 w-4 bg-[#8FB0FF]" />Heat radiated at 8–13 µm</li>
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-[3px] border-2 border-[#8FB0FF]" />Ceramic coating, 300–400 µm</li>
+                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-0.5 w-4 bg-diagram-on-dark" />Heat radiated at 8–13 µm</li>
+                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-[3px] border-2 border-diagram-on-dark" />Ceramic coating, 300–400 µm</li>
               </ul>
               <dl className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-small sm:grid-cols-2">
                 <div>

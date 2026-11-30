@@ -1,0 +1,213 @@
+/* Hallmark · v2.0.0 · checked form: Stageshow scene inside the locked design.md system, see src/components/technology/REHEARSAL.md · surface: absolute · nav: none, a faux product window · footer: none, a faux product window */
+/* EmsConsole scene (Stageshow). Kit tokens (--ss-*) style the product UI;
+   the Lith-On red marks the one over-limit moment (design.md §3: red for
+   critical data points). Window framing follows the chart-scrub gold. */
+
+.ems .ss-stage {
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+/* One window, inset at the top and running off the bottom */
+.ems-win {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  width: 584px;
+  translate: -50% 0;
+}
+
+.ems .ss-stage[data-layout="compact"] .ems-win {
+  top: 16px;
+  width: 326px;
+}
+
+.ems-body {
+  display: grid;
+  align-content: start;
+  min-height: 430px;
+  padding: 24px 32px 60px;
+  background: var(--ss-surface);
+}
+
+.ems .ss-stage[data-layout="compact"] .ems-body {
+  min-height: 340px;
+  padding: 16px 20px 40px;
+}
+
+/* Mode on the left, battery on the right; stacked in compact */
+.ems-head {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.ems .ss-stage[data-layout="compact"] .ems-head {
+  grid-template-columns: 1fr 128px;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.ems .ss-stage[data-layout="compact"] .ems-mode,
+.ems .ss-stage[data-layout="compact"] .ems-soc__value {
+  font-size: 17px;
+}
+
+.ems-field {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.ems-muted {
+  color: var(--ss-text);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.ems-strong {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The mode is the subject of beat 3: it takes the accent when it changes */
+.ems-mode {
+  color: var(--ss-text-strong);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  transition: color 0.4s ease;
+}
+
+.ems-mode[data-on] {
+  color: var(--ss-accent);
+}
+
+.ems-battery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -4px;
+}
+
+.ems-range {
+  padding-right: 4px;
+}
+
+.ems-soc__value {
+  color: var(--ss-text-strong);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.ems-meter {
+  margin-top: 8px;
+}
+
+/* Compact drops the meter by layout, not by unmounting, so nothing pops out when the stage picks its design */
+.ems .ss-stage[data-layout="compact"] .ems-meter {
+  display: none;
+}
+
+.ems-plot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+
+.ems .ss-stage[data-layout="compact"] .ems-plot-head {
+  margin: 12px 0 8px;
+}
+
+.ems-plot {
+  position: relative;
+}
+
+/* Contract demand: a dashed hairline across the plot, label above its right end */
+.ems-contract {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed var(--ss-text-faint);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.6s;
+}
+
+.ems-contract[data-in] {
+  opacity: 1;
+}
+
+.ems-contract__label {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  color: var(--ss-text);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* The peak over the line: one red dot, gone once the battery takes it */
+.ems-peak {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border: 2px solid var(--ss-surface);
+  border-radius: 50%;
+  background: var(--color-lithon-red);
+  scale: 0.4;
+  opacity: 0;
+  transition: opacity 0.3s ease, scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ems-peak[data-on] {
+  scale: 1;
+  opacity: 1;
+}
+
+/* Payoff annotation, under the held line, left-aligned at the plot edge */
+.ems-note {
+  color: var(--ss-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  /* Opacity only: text that lands at the end of a transform hops a fraction of a pixel */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ems-note[data-in] {
+  opacity: 1;
+}
+
+.ems-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--ss-text-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ems-contract,
+  .ems-peak,
+  .ems-note,
+  .ems-mode {
+    transition: none;
+  }
+}

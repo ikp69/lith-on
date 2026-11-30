@@ -1,3 +1,6 @@
+/* Hallmark · v2.0.0 · checked form: existing system locked by design.md v3.0, Floor and sloplint only (docs/REDESIGN_PLAN.md) · surface: absolute · nav: sticky white header with mega-menus, design.md section 9 · footer: grouped link mast mirroring the nav groups, design.md section 9 */
+/* Hallmark · waive 7b · surface: absolute, canvas and on-dark tokens resolve to #FFFFFF · design.md section 4 mandates a pure white Lith-On canvas behind the product cut-outs */
+/* Hallmark · waive texture budget 0.08 page-wide · pattern grounds are scoped to one section per page (0.07 on light, 0.14 on dark grounds), never animated, design.md section 11 (approved 29 Nov 2026) */
 @import "tailwindcss";
 
 @layer base {
@@ -22,6 +25,9 @@
     --input: #E4E7EC;
     --ring: #F74530;
     --radius: 0.875rem;
+    /* Pattern grounds (design.md §11): light grounds stay a whisper under text. */
+    --pattern-opacity-light: 0.07;
+    --pattern-opacity-dark: 0.14;
   }
 
   /* Default focus ring for anything without its own: Lith-On Blue on light
@@ -31,7 +37,7 @@
     outline-offset: 2px;
   }
   .bg-lithon-blue :focus-visible {
-    outline-color: #FFFFFF;
+    outline-color: var(--color-on-dark);
   }
 }
 
@@ -111,16 +117,41 @@
   --text-stat-l--font-weight: 300;
 
   --color-canvas: #FFFFFF;
-  --color-canvas-warm: #FAFAF8;
+  /* Second section ground: cool off-white, 6% under white so the alternation reads (approved 29 Nov 2026). Name kept for its 56 call sites. */
+  --color-canvas-warm: #EEF0F3;
   --color-surface: #F3F4F6;
   --color-ink: #111827;
   --color-ink-2: #4B5563;
-  --color-ink-3: #6B7280;
+  /* Muted text, darkened from #6B7280 so it holds 4.5:1 on surface and canvas-warm (29 Nov 2026). */
+  --color-ink-3: #646B78;
   --color-line: #E5E7EB;
   --color-line-strong: #D1D5DB;
   --color-stage-dark: #0E1116;
   --color-on-dark: #FFFFFF;
   --color-on-dark-2: #C9CED6;
+  /* Diagram accent on the dark engineering band only (HomeEngineering). */
+  --color-diagram-on-dark: #8FB0FF;
+  /* Pressed state of the primary button, one step past red-ink-hover. */
+  --color-lithon-red-ink-active: #8A2112;
+
+  /* Elevation (design.md §11: a border or a soft shadow, never both). */
+  --shadow-hairline: 0 1px 3px rgb(15 23 42 / 0.12);
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px -12px rgb(17 24 39 / 0.12);
+  --shadow-card-raised: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 32px -12px rgb(15 23 42 / 0.12);
+  --shadow-control: 0 6px 20px rgb(17 24 39 / 0.1);
+  --shadow-marker: 0 6px 20px rgb(17 24 39 / 0.16);
+  --shadow-panel: 0 12px 40px rgb(17 24 39 / 0.12);
+  --shadow-popover: 0 24px 60px rgb(17 24 39 / 0.16);
+  --shadow-dialog: 0 24px 64px -24px rgb(17 24 39 / 0.35);
+  --shadow-figure: 0 24px 60px -20px rgb(15 23 42 / 0.35);
+  --shadow-header: 0 10px 30px -18px rgb(15 23 42 / 0.22);
+  --shadow-menu: 0 24px 48px -24px rgb(15 23 42 / 0.18);
+  --shadow-float: 0 8px 24px -8px rgb(15 23 42 / 0.45);
+  --shadow-icon: 0 1px 2px rgb(17 24 39 / 0.06);
+  --shadow-ring-canvas: 0 0 0 6px var(--color-canvas);
+  --drop-shadow-product: 0 18px 18px rgb(15 23 42 / 0.12);
+  --drop-shadow-product-soft: 0 14px 14px rgb(15 23 42 / 0.12);
+  --drop-shadow-product-lift: 0 18px 24px rgb(15 23 42 / 0.1);
 
   --radius-media: 20px;
   --radius-control: 12px;
@@ -178,6 +209,91 @@
   font-feature-settings: "tnum" 1;
 }
 
+/* ── Pattern grounds (design.md §11, approved 29 Nov 2026) ─────────────────
+   One patterned section per page. The tile is a colourless SVG used as a
+   mask, so its colour always comes from a token. Never animated; the layer
+   ignores the pointer and sits behind the section's content. */
+@layer components {
+  .ground-pattern {
+    position: relative;
+    isolation: isolate;
+    --pattern-colour: var(--color-ink);
+    --pattern-opacity: var(--pattern-opacity-light);
+  }
+  .ground-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pattern-colour);
+    opacity: var(--pattern-opacity);
+    -webkit-mask-image: var(--pattern);
+    mask-image: var(--pattern);
+    -webkit-mask-size: var(--pattern-size);
+    mask-size: var(--pattern-size);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
+  /* Dark grounds: stage-dark, ink, blue, red ink. */
+  .ground-pattern.pattern-on-dark {
+    --pattern-colour: var(--color-on-dark);
+    --pattern-opacity: var(--pattern-opacity-dark);
+  }
+  /* Clears the pattern behind the heading block at the top left. */
+  .ground-pattern.pattern-fade::before {
+    -webkit-mask-image: var(--pattern), radial-gradient(ellipse 60% 55% at 18% 22%, transparent 35%, black 85%);
+    mask-image: var(--pattern), radial-gradient(ellipse 60% 55% at 18% 22%, transparent 35%, black 85%);
+    -webkit-mask-size: var(--pattern-size), 100% 100%;
+    mask-size: var(--pattern-size), 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  /* Engineering grid: spec tables, tools, cutaways. */
+  .pattern-grid {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 .5H.5V32' fill='none' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 32px 32px;
+  }
+  /* Dot grid: statements and quiet sections. */
+  .pattern-dots {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.3'/%3E%3C/svg%3E");
+    --pattern-size: 24px 24px;
+  }
+  /* Plus marks: standards and certification. */
+  .pattern-plus {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 19v10M19 24h10' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 48px 48px;
+  }
+  /* Cell honeycomb: cells, IceBattery, pack engineering. */
+  .pattern-hex {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49'%3E%3Cpath d='M14 32.5L0 24.4V8.1L14 0l14 8.1v16.3zM14 32.5V49' fill='none' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 35px 61.25px;
+  }
+  /* AC waveform: power quality, switchover. */
+  .pattern-wave {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12C6 2 18 2 24 12s18 10 24 0' fill='none' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 72px 36px;
+  }
+  /* Busbar lines: grid services, solar and EMS flows. */
+  .pattern-circuit {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 16h24v32h40M40 0v16h24M8 64V48' fill='none' stroke='black'/%3E%3Ccircle cx='24' cy='16' r='2'/%3E%3Ccircle cx='40' cy='16' r='2'/%3E%3Ccircle cx='24' cy='48' r='2'/%3E%3C/svg%3E");
+    --pattern-size: 64px 64px;
+  }
+  /* Cell rows: manufacturing, parts. */
+  .pattern-cells {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='30'%3E%3Crect x='4' y='4' width='10' height='22' rx='2' fill='none' stroke='black'/%3E%3Cpath d='M7 4V2.5h4V4' fill='none' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 18px 30px;
+  }
+  /* Diagonal hatch: warnings and notices only. */
+  .pattern-hatch {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M-3 3l6-6M0 12L12 0M9 15l6-6' fill='none' stroke='black'/%3E%3C/svg%3E");
+    --pattern-size: 12px 12px;
+  }
+}
+
 /* Lenis smooth scroll (see src/components/motion/SmoothScroll.tsx) */
 html.lenis,
 html.lenis body {
@@ -224,8 +340,9 @@ html.lenis body {
 .home-hero__scenes {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  /* Masks read alpha only; any opaque token works as the solid stop. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, var(--color-ink) 22%);
+  mask-image: linear-gradient(to bottom, transparent 0%, var(--color-ink) 22%);
 }
 .home-hero__shelter {
   position: absolute;
@@ -250,9 +367,9 @@ html.lenis body {
   /* The scene dissolves into the canvas on the left, so the copy sits on
      clean space; it is fully present from just right of the shelter's post. */
   .home-hero__scenes {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 30%, #000 52%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 30%, var(--color-ink) 52%), linear-gradient(to bottom, transparent 0%, var(--color-ink) 22%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0%, transparent 30%, #000 52%), linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 30%, var(--color-ink) 52%), linear-gradient(to bottom, transparent 0%, var(--color-ink) 22%);
     mask-composite: intersect;
   }
   .home-hero__content {
@@ -349,137 +466,15 @@ b {
   font-weight: 600;
 }
 
-/* Floating frosted capsule navbar */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(228, 231, 236, 0.85);
-  box-shadow: 0 4px 20px -2px rgba(16, 24, 40, 0.05);
-}
-
-/* Floating translucent panel */
-.glass-panel-light {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 30px -5px rgba(16, 24, 40, 0.08);
-}
-
-/* Standardized Architectural Card */
-.card-architectural {
-  background: #FFFFFF;
-  border: 1px solid #E4E7EC;
-  border-radius: 0.875rem; /* ~14px */
-  box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.03), 0 1px 2px -1px rgba(16, 24, 40, 0.03);
-  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-architectural:hover {
-  border-color: #D0D5DD;
-  box-shadow: 0 10px 25px -5px rgba(16, 24, 40, 0.06), 0 8px 10px -6px rgba(16, 24, 40, 0.03);
-  transform: translateY(-2px);
-}
-
-/* Shared Button Design System Tokens */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--color-lithon-red-ink);
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.8125rem; /* 13px */
-
-
-  padding: 0.75rem 1.75rem;
-  min-height: 44px;
-  border-radius: 9999px;
-  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
-  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
-}
-.btn-primary:hover {
-  background-color: var(--color-lithon-red-ink-hover);
-  box-shadow: 0 4px 12px rgba(247, 69, 48, 0.25);
-  transform: translateY(-1px);
-}
-.btn-primary:focus-visible {
-  outline: 2px solid var(--color-lithon-red-ink);
-  outline-offset: 2px;
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #0B3388;
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.8125rem;
-
-
-  padding: 0.75rem 1.75rem;
-  min-height: 44px;
-  border-radius: 9999px;
-  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
-  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
-}
-.btn-secondary:hover {
-  background-color: #082666;
-  box-shadow: 0 4px 12px rgba(11, 51, 136, 0.25);
-  transform: translateY(-1px);
-}
-.btn-secondary:focus-visible {
-  outline: 2px solid #0B3388;
-  outline-offset: 2px;
-}
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #FFFFFF;
-  border: 1px solid #D0D5DD;
-  color: #344054;
-  font-weight: 600;
-  font-size: 0.8125rem;
-
-
-  padding: 0.75rem 1.75rem;
-  min-height: 44px;
-  border-radius: 9999px;
-  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
-}
-.btn-outline:hover {
-  background-color: #F9FAFB;
-  border-color: #98A2B3;
-  color: #101828;
-}
-.btn-outline:focus-visible {
-  outline: 2px solid var(--color-lithon-blue);
-  outline-offset: 2px;
-}
-
-/* Subtle architectural grid pattern */
-.bg-architectural-grid {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(16, 24, 40, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 24, 40, 0.02) 1px, transparent 1px);
-}
-
 @keyframes flowDash {
   to {
     stroke-dashoffset: -28;
   }
 }
 
+/* Four cycles then rest (design.md §13: nothing animates continuously). -28 is two dash periods (7 + 7), so the last frame matches the first. */
 .animate-flow-dash {
-  animation: flowDash 1.2s linear infinite;
+  animation: flowDash 1.2s linear 4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -488,7 +483,7 @@ b {
   }
 }
 
-/* Continuous moving text ribbon (marquee) */
+/* Horizontal drift, used by the footer cityscape */
 @keyframes tickerScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -498,25 +493,9 @@ b {
   }
 }
 
-.animate-ticker {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: tickerScroll 38s linear infinite;
-}
-
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
-    animation: none;
-    transform: none;
-  }
-}
-
-/* Footer cityscape: slow right-to-left drift, reuses tickerScroll */
+/* Footer cityscape: slow, continuous right-to-left drift, reuses tickerScroll.
+   Approved exception to "nothing animates continuously" (design.md §13,
+   owner decision 29 Nov 2026). Reduced motion holds it still (below). */
 .animate-cityscape {
   display: flex;
   width: max-content;
@@ -528,16 +507,6 @@ b {
   .animate-cityscape {
     animation: none;
     transform: none;
-  }
-}
-
-/* Slide progress indicator */
-@keyframes progressFill {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
   }
 }
 
@@ -588,19 +557,29 @@ b {
 
 /* Navigation feedback (src/components/layout/NavigationFeedback.tsx): top bar, dimmed link, progress cursor. */
 .nav-progress { view-transition-name: nav-progress; }
-.nav-progress-bar { transform: scaleX(0); opacity: 0; }
-.nav-progress[data-phase="loading"] .nav-progress-bar { opacity: 1; animation: nav-progress-grow 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
-.nav-progress[data-phase="done"] .nav-progress-bar { transform: scaleX(1); opacity: 0; transition: transform 200ms ease-out, opacity 250ms ease-out 150ms; }
+/* At rest the bar has zero width (scaleX(0)), so nothing depends on a script to stay hidden. */
+.nav-progress-bar { transform: scaleX(0); }
+.nav-progress[data-phase="loading"] .nav-progress-bar { animation: nav-progress-grow 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
+.nav-progress[data-phase="done"] .nav-progress-bar { animation: nav-progress-finish 400ms ease-out forwards; }
 @keyframes nav-progress-grow {
   0% { transform: scaleX(0.08); }
   10% { transform: scaleX(0.3); }
   100% { transform: scaleX(0.9); }
 }
+@keyframes nav-progress-finish {
+  0% { transform: scaleX(0.9); opacity: 1; }
+  50% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+/* Mobile bottom bars (MobileQuoteBar.tsx, CompareTray): lift the floating dock (WhatsApp + VOLTY, VoltyCompanion.tsx) above them while they show. */
+@media (width < 1024px) {
+  html[data-quote-bar] [data-float-dock] { transform: translateY(-76px); }
+}
 a[data-nav-pending] { opacity: 0.6; transition: opacity 150ms ease-out; }
 html[data-nav-pending], html[data-nav-pending] * { cursor: progress !important; }
 @media (prefers-reduced-motion: reduce) {
   .nav-progress[data-phase="loading"] .nav-progress-bar { animation: none; transform: scaleX(0.6); }
-  .nav-progress[data-phase="done"] .nav-progress-bar { transition: none; }
+  .nav-progress[data-phase="done"] .nav-progress-bar { animation: none; transform: scaleX(0); }
 }
 
 /* Homepage hero (formerly the /hero-2 prototype): pinned city stage (src/components/hero2/CityHero.tsx) */
@@ -647,6 +626,8 @@ html[data-nav-pending], html[data-nav-pending] * { cursor: progress !important; 
 /* Live dot on each district marker: the dot breathes and two rings ripple out
    from it, so the markers read as clickable. --wave-delay staggers the markers
    so the pulse travels across the city instead of firing all at once. */
+/* Pulses continuously so the markers read as clickable: approved exception
+   in design.md §13 (owner decision 29 Nov 2026). Still under reduced motion. */
 .city-marker__dot {
   position: relative;
   animation: marker-blink 2.4s ease-in-out var(--wave-delay, 0s) infinite;

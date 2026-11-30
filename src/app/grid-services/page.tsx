@@ -143,7 +143,7 @@ export default function GridServicesPage() {
       </section>
 
       {/* Deployments */}
-      <section aria-labelledby="deployments-title" className="section-tight bg-canvas-warm">
+      <section aria-labelledby="deployments-title" className="section-tight bg-canvas-warm ground-pattern pattern-circuit pattern-fade">
         <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <Reveal>
@@ -189,8 +189,9 @@ export default function GridServicesPage() {
 
       {/* GRD-03 */}
       <ClosingCTA
-        variant="inline"
-        title={["Planning a utility-scale project?"]}
+        variant="split"
+        image={{ needed: "A Lith-On container system at a utility or substation site, landscape (current installation photos are portrait)", size: "2000 × 1500 px" }}
+        title={["Planning a utility‑scale project?"]}
         lead="Share the site, the service you need and the grid connection, and our engineers will size a system."
         primary={{ label: "Discuss a utility project", href: "/contact?type=assessment" }}
         secondary={{ label: "Certifications", href: "/certifications" }}

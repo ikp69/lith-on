@@ -80,6 +80,45 @@ export function HorizontalRail({
   const [pinned, setPinned] = useState(false);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  // "03 / 08" counter: the item nearest the current progress, and the item count.
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) {
+      return;
+    }
+    const items = () => [...track.querySelectorAll<HTMLElement>("[data-rail-item]")];
+    setCount(items().length);
+    // Arrow keys move focus to the same position in the previous or next item.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") {
+        return;
+      }
+      const list = items();
+      const from = (e.target as HTMLElement).closest<HTMLElement>("[data-rail-item]");
+      const at = from ? list.indexOf(from) : -1;
+      const next = list[at + (e.key === "ArrowRight" ? 1 : -1)];
+      const target = next?.querySelector<HTMLElement>("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])");
+      if (at < 0 || !target) {
+        return;
+      }
+      e.preventDefault();
+      target.focus({ preventScroll: Boolean(tweenRef.current) });
+      if (!tweenRef.current) {
+        next.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest", inline: "start" });
+      }
+    };
+    track.addEventListener("keydown", onKey);
+    return () => track.removeEventListener("keydown", onKey);
+  }, []);
+
+  const report = useCallback((progress: number, trackEnd: number) => {
+    const n = trackRef.current?.querySelectorAll("[data-rail-item]").length ?? 0;
+    setCurrent(n > 1 ? Math.round(Math.min(1, progress / trackEnd) * (n - 1)) : 0);
+    onProgressRef.current?.(progress, trackEnd);
+  }, []);
 
   useEffect(() => {
     onProgressRef.current = onProgress;
@@ -123,14 +162,14 @@ export function HorizontalRail({
         scrub: getLenis() ? true : 0.6,
         invalidateOnRefresh: true,
       },
-      onUpdate: () => onProgressRef.current?.(tween.progress(), trackEnd),
+      onUpdate: () => report(tween.progress(), trackEnd),
     });
     tween.to(track, { x: () => -distance(), ease: "none", duration: 1 });
     if (tail > 0) {
       tween.to({}, { duration: tail });
     }
     tweenRef.current = tween;
-    onProgressRef.current?.(tween.progress(), trackEnd);
+    report(tween.progress(), trackEnd);
 
     // Keyboard: bring focused items into view by scrolling the page.
     const onFocus = (e: FocusEvent) => {
@@ -153,7 +192,7 @@ export function HorizontalRail({
       setPinned(false);
       ScrollTrigger.refresh();
     };
-  }, [scrollDriven, tailRatio]);
+  }, [scrollDriven, tailRatio, report]);
 
   // External seek: pinned mode scrolls the page within the pin range; native
   // mode scrolls the viewport (snap is paused while dragging).
@@ -196,8 +235,8 @@ export function HorizontalRail({
     setAtStart(vp.scrollLeft < 8);
     setAtEnd(vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 8);
     const max = vp.scrollWidth - vp.clientWidth;
-    onProgressRef.current?.(max < 1 ? 0 : Math.min(1, Math.max(0, vp.scrollLeft / max)), 1);
-  }, []);
+    report(max < 1 ? 0 : Math.min(1, Math.max(0, vp.scrollLeft / max)), 1);
+  }, [report]);
 
   useEffect(() => {
     updateEdges();
@@ -240,14 +279,23 @@ export function HorizontalRail({
         </div>
       </div>
       {footer}
-      {!pinned && (
-        <div className="mt-6 hidden items-center justify-end gap-2 lg:flex">
+      {count > 1 && (pinned || !(atStart && atEnd)) && (
+        <div className="mt-6 flex items-center justify-end gap-2">
+          <p className="tabular mr-auto text-small text-ink-3 lg:mr-4">
+            <span className="sr-only">Item </span>
+            <span className="text-ink">{String(current + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true"> / </span>
+            <span className="sr-only"> of </span>
+            {String(count).padStart(2, "0")}
+          </p>
+          {!pinned && (
+          <>
           <button
             type="button"
             onClick={() => page(-1)}
             disabled={atStart}
             aria-label={`Previous in ${label}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            className="hidden h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:flex text-ink transition-colors hover:border-ink disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -256,10 +304,12 @@ export function HorizontalRail({
             onClick={() => page(1)}
             disabled={atEnd}
             aria-label={`Next in ${label}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            className="hidden h-11 w-11 items-center justify-center rounded-full border border-line-strong lg:flex text-ink transition-colors hover:border-ink disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
+          </>
+          )}
         </div>
       )}
     </section>

@@ -5,6 +5,7 @@ import { CatalogueDownload } from "@/components/resources/CatalogueDownload";
 import { Reveal } from "@/components/motion/Reveal";
 import { DatasheetLibrary } from "@/components/resources/DatasheetLibrary";
 import { Button } from "@/components/system/Button";
+import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { SectionIntro } from "@/components/system/SectionIntro";
 
 export const metadata: Metadata = {
@@ -22,7 +23,6 @@ export const metadata: Metadata = {
  * (CatalogueDownload, owner 20 Nov 2026); datasheets are sent on request.
  */
 
-const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm";
 
 export default function ResourcesPage() {
   return (
@@ -62,7 +62,7 @@ export default function ResourcesPage() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal distance={40}>
-              <div className="relative mx-auto aspect-[1000/1361] w-full max-w-[380px] -rotate-2 overflow-hidden rounded-control shadow-[0_24px_60px_-20px_rgb(15_23_42/0.35)] motion-reduce:rotate-0">
+              <div className="relative mx-auto aspect-[1000/1361] w-full max-w-[380px] -rotate-2 overflow-hidden rounded-control shadow-figure motion-reduce:rotate-0">
                 <Image src="/images/resources/catalogue-cover.webp" alt="Cover of the Lith-On battery energy storage products catalogue" fill priority sizes="380px" className="object-cover" />
               </div>
             </Reveal>
@@ -71,7 +71,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* RES-03 */}
-      <section id="datasheets" aria-labelledby="datasheets-title" className="section scroll-mt-24">
+      <section id="datasheets" aria-labelledby="datasheets-title" className="section scroll-mt-24 ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
           <SectionIntro
             title={<span id="datasheets-title">Datasheets</span>}
@@ -84,21 +84,13 @@ export default function ResourcesPage() {
       </section>
 
       {/* RES-05 */}
-      <section aria-label="More help" className="pb-20 lg:pb-28">
-        <div className="container-site">
-          <p className="border-t border-line pt-8 text-lead text-ink-2">
-            Looking for an answer rather than a document?{" "}
-            <Link href="/faqs" className={link}>
-              Read the FAQs
-            </Link>{" "}
-            or{" "}
-            <Link href="/contact" className={link}>
-              ask our engineers
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+      <ClosingCTA
+        variant="inline"
+        title={["Looking for an answer rather than a document?"]}
+        lead="Our engineers answer sizing and specification questions directly."
+        primary={{ label: "Ask our engineers", href: "/contact" }}
+        secondary={{ label: "Read the FAQs", href: "/faqs" }}
+      />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Immediate feedback when an internal link is clicked (20 Nov 2026: clicks
@@ -45,19 +45,20 @@ export function NavigationFeedback() {
   const link = useRef<HTMLAnchorElement | null>(null);
   const timers = useRef<number[]>([]);
 
-  const clearTimers = () => {
+  // Both touch only refs and the document, so they are stable for the life of the component.
+  const clearTimers = useCallback(() => {
     for (const t of timers.current) {
       window.clearTimeout(t);
     }
     timers.current = [];
-  };
+  }, []);
 
-  const settle = () => {
+  const settle = useCallback(() => {
     clearTimers();
     link.current?.removeAttribute("data-nav-pending");
     link.current = null;
     document.documentElement.removeAttribute("data-nav-pending");
-  };
+  }, [clearTimers]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -83,10 +84,11 @@ export function NavigationFeedback() {
       document.removeEventListener("click", onClick, true);
       settle();
     };
-  }, []);
+  }, [settle]);
 
   // Route changed: finish the bar, then hide it.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every pathname change by design
+  // Runs on every pathname change; pathname is read only as the trigger.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger, not a value read inside
   useEffect(() => {
     if (!link.current) {
       return;
@@ -95,7 +97,7 @@ export function NavigationFeedback() {
     setPhase("done");
     const t = window.setTimeout(() => setPhase("idle"), FADE_MS);
     return () => window.clearTimeout(t);
-  }, [pathname]);
+  }, [pathname, settle]);
 
   return (
     <div aria-hidden="true" className="nav-progress pointer-events-none fixed inset-x-0 top-0 z-[120] h-[3px]" data-phase={phase}>

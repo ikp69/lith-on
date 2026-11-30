@@ -7,7 +7,8 @@ import { ActiveOnView } from "@/components/motion/ActiveOnView";
  * ActiveOnView group: lines draw in, the storage response follows the
  * baseline, and the server, no-JS and reduced-motion output is the final
  * state. Utility integration keeps a slow data flow running between the
- * system and the control room (paused under reduced motion).
+ * system and the control room for four cycles, then rests (design.md §13;
+ * off under reduced motion).
  * One idea per diagram, ink with a single blue or red accent. Decorative:
  * each tile's heading and text carry the meaning.
  */

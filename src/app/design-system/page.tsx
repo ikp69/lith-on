@@ -7,13 +7,24 @@ import {
   Button,
   ClosingCTA,
   HorizontalRail,
+  HotspotFigure,
   MediaFrame,
   PageHero,
+  PhotoNeeded,
+  ProofLedger,
   RailItem,
   ScrollStory,
   SectionIntro,
+  SpecSheet,
   StatBand,
 } from "@/components/system";
+import { EmsConsole } from "@/components/technology/EmsConsole";
+import { PRODUCTS_DATA } from "@/data/products";
+import { GroundsPreview } from "./GroundsPreview";
+import { PatternGrounds } from "./PatternGrounds";
+
+// Preview data comes from the product record, never typed in here.
+const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "magna-ci") ?? PRODUCTS_DATA[0];
 
 /**
  * Internal component showcase for Phase 1 review (design.md §16).
@@ -39,12 +50,12 @@ const TYPE = [
 
 const SWATCHES = [
   ["canvas", "#FFFFFF", "bg-canvas"],
-  ["canvas-warm", "#FAFAF8", "bg-canvas-warm"],
+  ["canvas-warm", "#EEF0F3", "bg-canvas-warm"],
   ["surface", "#F3F4F6", "bg-surface"],
   ["line", "#E5E7EB", "bg-line"],
   ["ink", "#111827", "bg-ink"],
   ["ink-2", "#4B5563", "bg-ink-2"],
-  ["ink-3", "#6B7280", "bg-ink-3"],
+  ["ink-3", "#646B78", "bg-ink-3"],
   ["red ink", "#C2301E", "bg-lithon-red-ink"],
   ["red", "#F74530", "bg-lithon-red"],
   ["blue", "#0B3388", "bg-lithon-blue"],
@@ -80,7 +91,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion"].map((s) => (
+            {["Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -88,6 +99,14 @@ export default function DesignSystemPage() {
           </nav>
         }
       />
+
+      <Block id="Grounds" title="Section grounds" note="Approved 29 Nov 2026. canvas-warm is now #EEF0F3 (cool, 6% under white) and ink-3 is #646B78 so muted text holds 4.5:1 on it. One strong ground (stage-dark, ink or blue) per page body, never right under the hero and never the closing section.">
+        <GroundsPreview />
+      </Block>
+
+      <Block id="Patterns" title="Pattern grounds" note="Approved 29 Nov 2026. One patterned section per page, via the ground-pattern and pattern-* classes in globals.css (pattern-on-dark on dark grounds, pattern-fade to clear the heading). Never animated, never behind photographs, maps or diagrams.">
+        <PatternGrounds />
+      </Block>
 
       <Block id="Type" title="Typography" note="Manrope only. Sizes are fluid between 375px and 1440px. Monospace is reserved for model codes inside spec tables.">
         <div className="container-site pb-16">
@@ -315,6 +334,81 @@ export default function DesignSystemPage() {
               { id: "story-solar", title: "Store midday solar", body: "Shift rooftop solar surplus into expensive evening tariff hours.", image: { src: "/images/industries/campus-sector.webp", alt: "Campus with BESS", illustrative: true } },
             ]}
           />
+        </div>
+      </Block>
+
+      <Block id="Hotspots" title="HotspotFigure" note="A genuine product photo with numbered markers; the notes carry the content. Hover, focus or press a marker to highlight its note. Markers scale in once (M7). Copy here comes from the Magna-C&I product record.">
+        <div className="container-site pb-20">
+          <HotspotFigure
+            cutout
+            image={{ src: MAGNA.image ?? "", alt: "Magna-C&I 260 kWh outdoor cabinet, front and right side", width: 709, height: 1044 }}
+            caption="Magna-C&I 260 kWh (LO-MC-260)"
+            points={[
+              { id: "cooling", x: 10, y: 29, title: "Cooling", text: MAGNA.coolingMethod },
+              { id: "enclosure", x: 19, y: 46, title: "Enclosure", text: MAGNA.enclosureRating },
+              { id: "control", x: 42, y: 41, title: "Cutover", text: MAGNA.switchoverTime },
+              { id: "thermal", x: 89, y: 42, title: "Thermal shield", text: MAGNA.thermalTech },
+            ]}
+          />
+        </div>
+      </Block>
+
+      <Block id="Ledger" title="ProofLedger" note="Case-study results as an editorial ledger: one hairline row per site, the headline figure large, supporting figures beside it. No cards.">
+        <div className="container-site pb-20">
+          <ProofLedger
+            activeId="residential-society-500"
+            entries={[
+              {
+                id: "invertis-university",
+                name: "Invertis University",
+                place: "Bareilly, Uttar Pradesh",
+                href: "/case-studies/invertis-university",
+                stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year saved", label: "Campus microgrid with solar" },
+                metrics: [
+                  ["Before", "₹4.14 Cr a year on diesel generators"],
+                  ["After", "₹1.88 Cr a year with storage and solar"],
+                ],
+              },
+              {
+                id: "residential-society-500",
+                name: "500-flat housing society",
+                place: "Gurugram, Delhi-NCR",
+                href: "/case-studies/residential-society-500",
+                stat: { value: 4.76, decimals: 2, prefix: "₹", unit: "Cr a year saved", label: "Diesel replaced across 14 towers" },
+                metrics: [
+                  ["System", "7 MWh / 2.4 MW, three hours of full-demand backup"],
+                  ["Payback", "About 1.6 years on the incremental cost over diesel"],
+                ],
+              },
+            ]}
+          />
+        </div>
+      </Block>
+
+      <Block id="Specs" title="SpecSheet" note="Grouped specification table from 768px, stacked definition lists on phones, and a sticky model switcher of plain links. Live on every product page.">
+        <div className="container-site pb-20">
+          <SpecSheet
+            headingId="ds-specs"
+            heading="Specifications"
+            productName={MAGNA.name}
+            groups={[
+              { title: "Electrical", rows: [["Capacity", MAGNA.capacity], ["Power", MAGNA.powerRating], ["AC voltage", MAGNA.acVoltage]] },
+              { title: "Mechanical", rows: [["Enclosure", MAGNA.enclosureRating], ["Dimensions", MAGNA.dimensions]] },
+            ]}
+          />
+        </div>
+      </Block>
+
+      <Block id="Ems" title="EmsConsole (Stageshow)" note="Illustrative EMS screen, played once when it scrolls into view: the afternoon load crosses contract demand, the mode switches to peak shaving and the battery holds grid import at the line. Reduced motion shows the final frame.">
+        <div className="container-site pb-20">
+          <EmsConsole className="max-w-[760px]" />
+        </div>
+      </Block>
+
+      <Block id="Placeholders" title="PhotoNeeded: photo and screenshot" note="Visible reminders for material still owed. Screenshot slots mark where real EMS, SCADA or BMS screens belong; none exist yet (owner decision 29 Nov 2026).">
+        <div className="container-site grid gap-6 pb-20 md:grid-cols-2">
+          <PhotoNeeded subject="Noida assembly line, wide shot" size="2400 × 1500 px, landscape" ratio="16/10" />
+          <PhotoNeeded kind="screenshot" subject="Cloud SCADA, rack view with an active alarm" size="2400 × 1500 px, landscape, PNG" ratio="16/10" />
         </div>
       </Block>
 

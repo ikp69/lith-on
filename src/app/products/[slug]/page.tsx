@@ -8,11 +8,16 @@ import { getDeckBlock } from "@/data/deck-content";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductAssistantDrawer } from "@/components/products/ProductAssistantDrawer";
+import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductJsonLd } from "@/components/seo/ProductJsonLd";
 import { Button } from "@/components/system/Button";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
+import { HotspotFigure } from "@/components/system/HotspotFigure";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { VoltyPose } from "@/components/volty/VoltyPose";
+import { type SpecGroup, SpecSheet } from "@/components/system/SpecSheet";
+import { hotspotsFor } from "@/data/product-hotspots";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
 
 interface Props {
@@ -57,8 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function SpecGroups(product: ProductDetail) {
-  return [
+function SpecGroups(product: ProductDetail): SpecGroup[] {
+  const all: SpecGroup[] = [
     {
       title: "Electrical",
       rows: [
@@ -98,11 +103,12 @@ function SpecGroups(product: ProductDetail) {
     {
       title: "Standards and warranty",
       rows: [
-        ["Standards", product.certifications.join(" · ")],
+        ["Standards", product.certifications.join(", ")],
         ["Warranty", product.warranty],
       ],
     },
-  ]
+  ];
+  return all
     .map((g) => ({ ...g, rows: g.rows.filter(([, v]) => known(v)) }))
     .filter((g) => g.rows.length > 0);
 }
@@ -120,11 +126,13 @@ export default async function ProductDetailPage({ params }: Props) {
   const hiddenRows = [product.acVoltage, product.efficiency, product.switchoverTime, product.cycleLife, product.thermalTech].some((v) => !known(v));
   const datasheet = product.documents.find((d) => d.type === "datasheet");
   const quoteHref = `/contact?type=assessment&product=${product.slug}`;
+  const hotspots = hotspotsFor(product);
   const related = [...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category === product.category), ...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category !== product.category)].slice(0, 6);
 
   return (
     <div className="bg-canvas">
       <ProductJsonLd product={product} />
+      <MobileQuoteBar watchId="pdp-actions" title={product.name} subtitle={main} href={quoteHref} />
 
       {/* PDP-01/02 Buying hero with breadcrumb */}
       <section className="pt-8 pb-16 lg:pt-10 lg:pb-24">
@@ -170,7 +178,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 </dl>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div id="pdp-actions" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button href={quoteHref} arrow>
                   Request a quote
                 </Button>
@@ -181,7 +189,11 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
 
             <div className="order-first lg:order-none lg:col-span-6">
-              <Reveal distance={32}>
+              <Reveal distance={32} className="relative">
+                {/* VOLTY perched on the photo frame's top edge (seat line ~62% down the pose); illustration, not product imagery */}
+                {product.image && (
+                  <VoltyPose pose="sitting" displayHeight={150} className="absolute top-0 right-[8%] z-10 hidden h-[150px] -translate-y-[62%] lg:block" />
+                )}
                 <div className="relative isolate flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media bg-surface">
                   {product.image ? (
                     <Image
@@ -237,6 +249,20 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
+      {/* PDP Closer look: the real photo annotated (Phase 1 signature). Only products whose markers were placed on their own photo. */}
+      {hotspots && (
+        <section aria-labelledby="pdp-closer" className="section-tight">
+          <div className="container-site">
+            <SectionIntro
+              title={<span id="pdp-closer">A closer look</span>}
+              lead="Select a number to see what that part of the system does."
+              className="mb-8 lg:mb-12"
+            />
+            <HotspotFigure cutout image={hotspots.image} points={hotspots.points} caption={`${product.name} (${product.modelCode})`} />
+          </div>
+        </section>
+      )}
+
       {/* PDP-03 Configuration */}
       {product.standardConfigurations.length > 0 && (
         <section aria-labelledby="pdp-config" className="section-tight">
@@ -271,37 +297,22 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {/* PDP-05 Datasheet */}
-      <section id="specifications" aria-labelledby="pdp-specs" className="section-tight scroll-mt-24">
+      <section id="specifications" aria-labelledby="pdp-specs" className="section-tight scroll-mt-24 bg-surface ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
-            <h2 id="pdp-specs" className="text-heading-1 text-ink">
-              Specifications
-            </h2>
-            <Button href={datasheet?.downloadUrl ?? quoteHref} variant="tertiary">
-              {datasheet ? "Get the datasheet" : "Ask for the datasheet"}
-            </Button>
-          </div>
-          <table className="w-full border-collapse text-left">
-            <caption className="sr-only">Specifications for {product.name}</caption>
-            {groups.map((g, gi) => (
-              <tbody key={g.title}>
-                <tr>
-                  <th scope="colgroup" colSpan={2} className={`${gi === 0 ? "pt-0" : "pt-10"} pb-2 text-small font-[500] text-ink-3`}>
-                    {g.title}
-                  </th>
-                </tr>
-                {g.rows.map(([label, value]) => (
-                  <tr key={label} className="border-t border-line align-top">
-                    <th scope="row" className="w-[38%] py-3.5 pr-6 text-small font-[500] text-ink md:w-[30%]">
-                      {label}
-                    </th>
-                    <td className="tabular py-3.5 text-small text-ink-2">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-          {hiddenRows && <p className="mt-6 text-small text-ink-3">Other specifications are available on request.</p>}
+          <SpecSheet
+            headingId="pdp-specs"
+            heading="Specifications"
+            productName={product.name}
+            groups={groups}
+            models={PRODUCTS_DATA.map((p) => ({ slug: p.slug, name: p.name }))}
+            currentSlug={product.slug}
+            action={
+              <Button href={datasheet?.downloadUrl ?? quoteHref} variant="tertiary">
+                {datasheet ? "Get the datasheet" : "Ask for the datasheet"}
+              </Button>
+            }
+            footnote={hiddenRows ? "Other specifications are available on request." : undefined}
+          />
         </div>
       </section>
 

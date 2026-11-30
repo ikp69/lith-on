@@ -200,7 +200,7 @@ export default function FinancingPage() {
       </section>
 
       {/* FIN-03 */}
-      <section id="estimate" aria-labelledby="estimate-title" className="section scroll-mt-24">
+      <section id="estimate" aria-labelledby="estimate-title" className="section scroll-mt-24 bg-canvas-warm ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
           <SectionIntro title={<span id="estimate-title">Estimate rent or EMI</span>} lead="Choose rent or EMI, then move the sliders to see the monthly payment and what you pay upfront." split className="mb-10 lg:mb-12" />
           <FinanceEstimator />
@@ -208,7 +208,7 @@ export default function FinancingPage() {
       </section>
 
       {/* FIN-04 */}
-      <section aria-labelledby="steps-title" className="section-tight bg-canvas-warm">
+      <section aria-labelledby="steps-title" className="section-tight">
         <div className="container-site">
           <SectionIntro title={<span id="steps-title">From audit to commissioning</span>} className="mb-10 lg:mb-14" />
           <DeliverySteps steps={STEPS} />

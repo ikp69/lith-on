@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import Link from "next/link";
 import { type HeroSector, IndustriesHero } from "@/components/industries/IndustriesHero";
@@ -230,6 +231,7 @@ function ProductLink({ slug }: { slug: string }) {
 export default function IndustriesPage() {
   return (
     <div className="bg-canvas">
+      <MobileQuoteBar title="Not sure which system fits?" subtitle="We recommend one for your site" label="Request sizing" href="/contact?type=assessment" />
       {/* IND-01 */}
       <IndustriesHero sectors={SECTORS.map(({ id, name, image, alt, illustrative }) => ({ id, name, image, alt, illustrative }))} />
 
@@ -242,7 +244,13 @@ export default function IndustriesPage() {
                 <Reveal>
                   <div className="relative aspect-[16/10] overflow-hidden rounded-media bg-surface">
                     {typeof s.image === "string" ? (
-                      <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" quality={70} className="object-cover" />
+                      <>
+                        <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" quality={70} className="object-cover" />
+                        {/* design.md §8: rendered environments always carry this label, here as in the hero */}
+                        {s.illustrative && (
+                          <span className="absolute right-3 bottom-3 rounded-full bg-stage-dark/70 px-2.5 py-1 text-[12px] font-[500] text-on-dark">Illustrative scene</span>
+                        )}
+                      </>
                     ) : (
                       <PhotoNeeded fill subject={s.image.needed} size={s.image.size} />
                     )}
@@ -251,6 +259,7 @@ export default function IndustriesPage() {
                 <figcaption className="mt-2 text-small text-ink-3">{s.caption}</figcaption>
               </figure>
               <div className={cn("lg:col-span-5", i % 2 === 0 ? "lg:col-start-8 lg:pl-6" : "lg:order-1 lg:pr-6")}>
+                {/* Chapter counter (restored, owner decision 29 Nov 2026) */}
                 <p className="tabular text-small text-ink-3">
                   {String(i + 1).padStart(2, "0")} / {String(SECTORS.length).padStart(2, "0")}
                 </p>
@@ -304,7 +313,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* IND-04 Defence band (the page's stage-dark use) */}
-      <section id="defence" aria-labelledby="defence-title" className="scroll-mt-24 bg-stage-dark text-on-dark">
+      <section id="defence" aria-labelledby="defence-title" className="scroll-mt-24 bg-stage-dark text-on-dark ground-pattern pattern-dots pattern-on-dark">
         <div className="container-site grid gap-10 py-20 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-28">
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-media">
@@ -343,11 +352,12 @@ export default function IndustriesPage() {
 
       {/* IND-05 Closing */}
       <ClosingCTA
-        variant="inline"
+        variant="split"
         title={["Not sure which system fits your site?"]}
         lead="Tell us how you use power and our engineers will recommend a system."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
         secondary={{ label: "Browse products", href: "/products" }}
+        image={{ src: "/images/factory/factory-floor-cabinets.webp", alt: "Four finished Lith-On outdoor battery cabinets of different sizes lined up on the factory floor" }}
       />
     </div>
   );

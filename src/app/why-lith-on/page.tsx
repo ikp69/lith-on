@@ -75,11 +75,11 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
     body: "Factory-trained field engineers and cloud SCADA monitoring look after every system once it is running.",
     aside: (
       <Evidence
-        value="4–8 h"
-        label="On-site response in Delhi-NCR"
+        value="24/7"
+        label="Cloud SCADA monitoring"
         points={[
           "Cloud SCADA with 24/7 predictive anomaly detection, cell-level state-of-health tracking and automated alarms.",
-          "On-site engineer within 4 to 8 hours of a critical alert in Delhi-NCR, 24 hours in Tier-1 cities and 48 hours pan-India.",
+          "Factory-trained field engineers for on-site service across India, with spare parts direct from our Noida plant.",
         ]}
         link={{ href: "/warranty-and-support", label: "Warranty and support" }}
       />
@@ -203,7 +203,7 @@ export default function WhyLithOnPage() {
       {/* WHY-03b: the deck's summary slide, as presented to customers */}
       <section id="at-a-glance" aria-labelledby="glance-title" className="section scroll-mt-24">
         <div className="container-site">
-          <SectionIntro title={<span id="glance-title">At a glance</span>} lead="The six points we lead with in every customer presentation." split className="mb-8 lg:mb-10" />
+          <SectionIntro title={<span id="glance-title">At a glance</span>} lead="The six points we lead with." split className="mb-8 lg:mb-10" />
           <SlideFigure
             src="/images/deck/what-makes-lithon-best.webp"
             width={2800}
@@ -216,27 +216,28 @@ export default function WhyLithOnPage() {
       </section>
 
       {/* WHY-04 */}
-      <section id="certifications" aria-labelledby="trifecta-title" className="section scroll-mt-24 bg-canvas-warm">
+      <section id="certifications" aria-labelledby="trifecta-title" className="section scroll-mt-24 bg-lithon-blue text-on-dark ground-pattern pattern-plus pattern-on-dark">
         <div className="container-site">
           <SectionIntro
             title={<span id="trifecta-title">The certification trifecta</span>}
             lead="Functional safety, grid communication and Indian battery safety, held together."
             split
+            tone="dark"
             className="mb-8 lg:mb-12"
           />
           <dl className="grid gap-x-6 lg:grid-cols-3">
             {STANDARDS.map((s) => (
-              <div key={s.code} className="border-t border-ink py-6">
+              <div key={s.code} className="border-t border-white/40 py-6">
                 <dt>
-                  <span className="tabular block text-display-l text-lithon-blue">{s.code}</span>
-                  <span className="mt-4 block text-body font-[500] text-ink">{s.title}</span>
+                  <span className="tabular block text-display-l text-on-dark">{s.code}</span>
+                  <span className="mt-4 block text-body font-[500] text-on-dark">{s.title}</span>
                 </dt>
-                <dd className="mt-1 text-small text-ink-2">{s.text}</dd>
+                <dd className="mt-1 text-small text-on-dark-2">{s.text}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-6">
-            <Button href="/certifications" variant="tertiary">
+            <Button href="/certifications" variant="tertiary" tone="dark">
               Certifications
             </Button>
           </div>
@@ -274,16 +275,13 @@ export default function WhyLithOnPage() {
       </section>
 
       {/* WHY-06 */}
+      {/* Inline, so the Company pages end differently: About statement, Why inline, Capabilities split */}
       <ClosingCTA
-        variant="statement"
-        title={["Work with an Indian", "storage manufacturer"]}
+        variant="inline"
+        title={["Work with an Indian storage manufacturer"]}
         lead="Tell us about your site. Our engineers will size a system and explain how it would run."
         primary={{ label: "Request technical sizing", href: "/contact?type=assessment" }}
-        links={[
-          { label: "Products", href: "/products", description: "From 48 kWh to 5 MWh" },
-          { label: "Case studies", href: "/case-studies", description: "Documented results" },
-          { label: "Technology", href: "/technology", description: "How a system works" },
-        ]}
+        secondary={{ label: "See the case studies", href: "/case-studies" }}
       />
     </div>
   );

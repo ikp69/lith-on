@@ -32,7 +32,7 @@ export function DatasheetLibrary() {
               onClick={() => setCategory(cat)}
               className={cn(
                 "min-h-11 whitespace-nowrap rounded-full px-4 text-small font-[500] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue",
-                category === cat ? "bg-white text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)]" : "text-ink-2 hover:text-ink"
+                category === cat ? "bg-white text-ink shadow-hairline" : "text-ink-2 hover:text-ink"
               )}
             >
               {cat}

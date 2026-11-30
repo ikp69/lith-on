@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { DeliverySteps } from "@/components/services/DeliverySteps";
-import { ResponseZones } from "@/components/services/ResponseZones";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
@@ -10,14 +9,14 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 export const metadata: Metadata = {
   title: "Services | Survey, Installation, Commissioning, Monitoring | Lith-On",
   description:
-    "End-to-end battery storage delivery: energy audit, sizing, installation, approvals, commissioning and 24/7 monitoring, with 4–8 hour response in Delhi-NCR.",
+    "End-to-end battery storage delivery: energy audit, sizing, installation, approvals, commissioning, 24/7 cloud monitoring and field service across India.",
 };
 
 /**
  * /services (audit §6.14). Editorial hero with an installation photo (SRV-01)
  * → five-step delivery stepper (SRV-02, no week numbers: none is sourced) and
  * site readiness → support after commissioning (SRV-03; the three support
- * plans are withheld, CLAIMS_REVIEW item 6) → response zones (SRV-04) →
+ * plans are withheld, CLAIMS_REVIEW item 6) → field service, no response times (SRV-04) →
  * inline closing (SRV-05). Sources: content/capabilities.md (EPC steps),
  * content/warranty-and-support.md (monitoring, SLAs, site readiness, spares).
  */
@@ -47,10 +46,10 @@ const MONITORING = [
   { title: "Your dashboard", text: "State of charge, energy savings and diesel displaced on web and mobile." },
 ];
 
-const ZONES = [
-  { zone: "Delhi-NCR", time: "4–8 hours", text: "Field engineer on site after a critical alert." },
-  { zone: "Tier-1 cities", time: "24 hours", text: "Technician on site." },
-  { zone: "Pan-India", time: "48 hours", text: "On-site dispatch, backed by 24/7 remote diagnostics." },
+const FIELD_SERVICE = [
+  { title: "Field engineers", text: "Factory-trained field engineers carry out on-site service across India." },
+  { title: "Spare parts", text: "Replacement modules, BMS boards and contactors ship from our Noida plant." },
+  { title: "Support hours", text: "Monday to Saturday, 9:00 am to 7:00 pm IST. Emergency remote diagnostics 24/7." },
 ];
 
 export default function ServicesPage() {
@@ -138,33 +137,25 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* SRV-04 */}
-      <section id="coverage" aria-labelledby="coverage-title" className="section scroll-mt-24 bg-canvas-warm">
-        <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-6">
-            <ResponseZones />
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <h2 id="coverage-title" className="text-heading-1 text-ink">
-              Field response
-            </h2>
-            <dl className="mt-8 border-t border-line">
-              {ZONES.map((z) => (
-                <div key={z.zone} className="grid grid-cols-[1fr_auto] gap-x-6 border-b border-line py-5">
-                  <dt className="text-body font-[500] text-ink">{z.zone}</dt>
-                  <dd className="tabular text-heading-3 text-ink">{z.time}</dd>
-                  <dd className="col-span-2 mt-1 text-small text-ink-2">{z.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-6 text-small text-ink-2">
-              Replacement modules, BMS boards and contactors ship from our Noida plant. Support line: Monday to Saturday, 9:00 am to 7:00 pm IST; emergency remote diagnostics 24/7.
-            </p>
-          </div>
+      {/* SRV-04: field service without response-time commitments (owner decision 29 Nov 2026, docs/REDESIGN_PLAN.md decision 4) */}
+      <section id="coverage" aria-labelledby="coverage-title" className="section-tight scroll-mt-24 bg-canvas-warm ground-pattern pattern-dots pattern-fade">
+        <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-6">
+          <h2 id="coverage-title" className="text-heading-1 text-ink lg:col-span-5">
+            Field service
+          </h2>
+          <dl className="border-t border-line lg:col-span-6 lg:col-start-7">
+            {FIELD_SERVICE.map((f) => (
+              <div key={f.title} className="border-b border-line py-5">
+                <dt className="text-body font-[500] text-ink">{f.title}</dt>
+                <dd className="mt-1 text-small text-ink-2">{f.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* SRV-05 */}
+      {/* Inline: Solutions (the group overview) ends with the Statement closing */}
       <ClosingCTA
         variant="inline"
         title={["Plan your project with our engineers"]}

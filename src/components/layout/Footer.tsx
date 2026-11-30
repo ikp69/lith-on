@@ -174,7 +174,13 @@ export function Footer() {
           ))}
           <div className="bg-canvas p-5 sm:col-span-2 sm:p-6 lg:col-span-4">
             <dt className="text-label text-ink-3">Standards</dt>
-            <dd className="tabular mt-1 text-small text-ink-2">IEC 61508 · IEC 61850 · BIS</dd>
+            <dd className="mt-1">
+              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-small text-ink-2">
+                <li>IEC 61508</li>
+                <li className="border-l border-line pl-4">IEC 61850</li>
+                <li className="border-l border-line pl-4">BIS</li>
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>
@@ -205,7 +211,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Band 3: cityscape ground line, drifting right to left forever.
+      {/* Band 3: cityscape ground line, drifting right to left forever
+          (approved exception in design.md §13, 29 Nov 2026).
           The panorama's ends don't match, so every second copy is mirrored:
           A | mirror(A) | A | mirror(A) joins seamlessly, and the track loops
           by moving exactly half its width. Fixed heights keep the line art

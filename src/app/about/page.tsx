@@ -152,23 +152,23 @@ export default function AboutPage() {
       </section>
 
       {/* ABT-08 */}
-      <section id="certifications" aria-labelledby="standards-title" className="section scroll-mt-24">
+      <section id="certifications" aria-labelledby="standards-title" className="section scroll-mt-24 bg-lithon-blue text-on-dark ground-pattern pattern-plus pattern-on-dark">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
-            <h2 id="standards-title" className="text-heading-1 text-ink">
+            <h2 id="standards-title" className="text-heading-1 text-on-dark">
               Standards
             </h2>
             <div className="mt-6">
-              <Button href="/certifications" variant="tertiary">
+              <Button href="/certifications" variant="tertiary" tone="dark">
                 Certifications
               </Button>
             </div>
           </div>
-          <dl className="border-t border-line lg:col-span-8">
+          <dl className="border-t border-white/25 lg:col-span-8">
             {STANDARDS.map((s) => (
-              <div key={s.code} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="tabular text-heading-3 text-ink">{s.code}</dt>
-                <dd className="text-body text-ink-2">{s.text}</dd>
+              <div key={s.code} className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <dt className="tabular text-heading-3 text-on-dark">{s.code}</dt>
+                <dd className="text-body text-on-dark-2">{s.text}</dd>
               </div>
             ))}
           </dl>

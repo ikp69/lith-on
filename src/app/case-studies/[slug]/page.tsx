@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,8 +29,8 @@ interface CaseDetail {
   place: string;
   lead: string;
   hero: { kind: "image"; src: string; alt: string } | { kind: "needed"; subject: string; size: string } | { kind: "none" };
-  /** The proposal slide behind the figures, shown as-is with a full-size link. */
-  slide?: { src: string; width: number; height: number; alt: string; caption: string; source: string };
+  /** The cost model behind the figures, shown as-is with a full-size link (source is internal, never rendered). */
+  slide?: { src: string; width: number; height: number; alt: string; caption: string; source?: string };
   stats: StatData[];
   economics: React.ComponentProps<typeof BeforeAfter>;
   facts: { label: string; value: string }[];
@@ -76,8 +77,8 @@ const CASES: CaseDetail[] = [
       src: "/images/deck/housing-cost-analysis.webp",
       width: 2400,
       height: 1350,
-      alt: "Proposal slide: a 7,000 kWh, 2,400 kW system at 90% depth of discharge and 95% efficiency. Diesel against storage: capital cost ₹1.8 Cr against ₹8.3 Cr, annual operating cost ₹6.5 Cr against ₹1.7 Cr. Incremental capital ₹7.84 Cr, annual savings ₹4.76 Cr, simple payback about 1.6 years, about 204% return over 5 years and 508% over 10.",
-      caption: "The cost and payback model from the society proposal",
+      alt: "Cost model: a 7,000 kWh, 2,400 kW system at 90% depth of discharge and 95% efficiency. Diesel against storage: capital cost ₹1.8 Cr against ₹8.3 Cr, annual operating cost ₹6.5 Cr against ₹1.7 Cr. Incremental capital ₹7.84 Cr, annual savings ₹4.76 Cr, simple payback about 1.6 years, about 204% return over 5 years and 508% over 10.",
+      caption: "The cost and payback model for the society",
       source: "BESS in Housing Society Presentation, slide 10",
     },
     stats: [
@@ -112,8 +113,8 @@ const CASES: CaseDetail[] = [
       src: "/images/deck/ev-solar-bess-cost-analysis.webp",
       width: 2400,
       height: 1350,
-      alt: "Proposal slide: 75 kWp of solar with 450 kWh of storage. Annual saving ₹20.26 lakh, payback 4 years with storage only and 3.9 years with solar, 10-year return 140% and 153%.",
-      caption: "The solar-plus-storage cost model from the EV charging proposal",
+      alt: "Cost model: 75 kWp of solar with 450 kWh of storage. Annual saving ₹20.26 lakh, payback 4 years with storage only and 3.9 years with solar, 10-year return 140% and 153%.",
+      caption: "The solar-plus-storage cost model for the charging hub",
       source: "Hyundai Lith-On presentation, slide 11",
     },
     stats: [
@@ -175,6 +176,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <div className="bg-canvas">
+      <MobileQuoteBar title="Get a model like this one" subtitle={c.short} label="Request a model" href="/contact?type=assessment" />
       {/* CSD-01 */}
       <PageHero
         variant="editorial"
@@ -249,7 +251,7 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       {/* CSD-03 */}
-      <section aria-labelledby="facts-title" className="section-tight">
+      <section aria-labelledby="facts-title" className="section-tight bg-canvas-warm ground-pattern pattern-grid pattern-fade">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
           <h2 id="facts-title" className="text-heading-1 text-ink lg:col-span-4">
             The project

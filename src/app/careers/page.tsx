@@ -1,4 +1,4 @@
-import { ShieldAlert } from "lucide-react";
+import { ArrowRight, ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
@@ -69,7 +69,7 @@ export default function CareersPage() {
       {/* CAR-02 */}
       <section aria-labelledby="fraud-title" className="pb-4">
         <div className="container-site">
-          <div className="flex flex-col gap-4 rounded-media border border-line-strong p-6 sm:flex-row sm:gap-6 sm:p-8">
+          <div className="ground-pattern pattern-hatch flex flex-col gap-4 overflow-hidden rounded-media border border-line-strong p-6 [--pattern-opacity:0.05] sm:flex-row sm:gap-6 sm:p-8">
             <ShieldAlert className="h-6 w-6 shrink-0 text-lithon-red-ink" aria-hidden="true" />
             <div>
               <h2 id="fraud-title" className="text-heading-3 text-ink">
@@ -108,9 +108,11 @@ export default function CareersPage() {
                       <span className="text-heading-3 text-ink transition-colors group-hover:text-lithon-blue sm:col-span-5">{r.title}</span>
                       <span className="text-body text-ink-2 sm:col-span-3">{r.team}</span>
                       <span className="text-body text-ink-2 sm:col-span-3">{r.location}</span>
-                      <span aria-hidden="true" className="hidden text-right text-lithon-blue transition-transform group-hover:translate-x-1 motion-reduce:transition-none sm:col-span-1 sm:block">
-                        →
-                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        strokeWidth={1.75}
+                        className="hidden size-5 justify-self-end text-lithon-blue transition-transform group-hover:translate-x-1 motion-reduce:transition-none sm:col-span-1 sm:block"
+                      />
                     </a>
                   </li>
                 ))}

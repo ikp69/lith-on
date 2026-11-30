@@ -101,7 +101,7 @@ function ProductMedia({ product }: { product: RailProduct }) {
         sizes="(min-width: 1024px) 420px, 80vw"
         quality={75}
         className={cn(
-          "object-contain drop-shadow-[0_18px_24px_rgb(15_23_42/0.10)]",
+          "object-contain drop-shadow-product-lift",
           product.image.width > product.image.height ? "h-auto w-[84%]" : "h-[80%] w-auto"
         )}
       />
@@ -309,21 +309,22 @@ function CapacityAxis({ progress, trackEnd, seekRef }: { progress: number; track
             style={{ left: `${POSITIONS[idx]}%` }}
           />
         ))}
-        {/* marker + handle */}
+        {/* marker + handle: a full-width track translated by markerAt% of its own (= the axis) width, so the move is a transform */}
         <span
           className={cn(
-            "absolute top-6 h-6 w-0.5 -translate-x-1/2 rounded-full bg-lithon-blue motion-reduce:transition-none",
-            drag === null && "transition-[left] duration-200 ease-out"
+            "pointer-events-none absolute inset-x-0 top-0 h-full motion-reduce:transition-none",
+            drag === null && "transition-transform duration-200 ease-out"
           )}
-          style={{ left: `${markerAt}%` }}
-        />
-        <span
-          className={cn(
-            "absolute top-9 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-lithon-blue ring-1 ring-lithon-blue duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none",
-            drag === null ? "transition-[left,scale]" : "scale-125 transition-[scale]"
-          )}
-          style={{ left: `${markerAt}%` }}
-        />
+          style={{ transform: `translateX(${markerAt}%)` }}
+        >
+          <span className="absolute top-6 left-0 h-6 w-0.5 -translate-x-1/2 rounded-full bg-lithon-blue" />
+          <span
+            className={cn(
+              "absolute top-9 left-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-lithon-blue ring-1 ring-lithon-blue transition-[scale] duration-200 ease-out group-hover:scale-110 motion-reduce:transition-none",
+              drag !== null && "scale-125"
+            )}
+          />
+        </span>
         {/* tick labels */}
         {TICKS.map((t, idx) => (
           <span

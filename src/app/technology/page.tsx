@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { CompareSection } from "@/components/system/CompareTable";
 import { PageHero } from "@/components/system/PageHero";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { ScrollStory, type StoryChapter } from "@/components/system/ScrollStory";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { SlideFigure } from "@/components/system/SlideFigure";
 import { StatBand } from "@/components/system/Stat";
 import { CutoverCompare } from "@/components/technology/CutoverCompare";
+import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeDiagram } from "@/components/technology/ModeDiagram";
 import { ThermalStep } from "@/components/technology/ThermalStep";
 import { LEAD_ACID_VS_LITHIUM } from "@/data/comparisons";
@@ -165,6 +167,17 @@ export default function TechnologyPage() {
           <div id="flow" className="scroll-mt-28">
             <ModeDiagram />
           </div>
+          {/* The EMS at a peak: an illustrative screen now, the real capture beside it once supplied (owner decision 29 Nov 2026) */}
+          <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-6">
+            <EmsConsole className="lg:col-span-7" />
+            <PhotoNeeded
+              kind="screenshot"
+              subject="EMS controller screen with peak shaving active: tariff band, load, battery state of charge and grid import over one day"
+              size="2400 × 1350 px, landscape, PNG"
+              ratio="16/10"
+              className="lg:col-span-5"
+            />
+          </div>
           <div className="mt-12 grid gap-6 border-t border-line pt-8 lg:grid-cols-12">
             <h3 className="text-heading-3 text-ink lg:col-span-4">The EMS can also run</h3>
             <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-8">
@@ -180,10 +193,11 @@ export default function TechnologyPage() {
       </section>
 
       {/* TEC-06 LFP */}
-      <section id="lifepo4" aria-labelledby="lfp-title" className="section scroll-mt-24">
+      <section id="lifepo4" aria-labelledby="lfp-title" className="section scroll-mt-24 bg-ink text-on-dark ground-pattern pattern-hex pattern-on-dark">
         <div className="container-site">
-          <SectionIntro title={<span id="lfp-title">LFP cells</span>} lead="Lithium iron phosphate: thermally stable, free of cobalt and nickel, and non-combustible under puncture testing." split />
+          <SectionIntro title={<span id="lfp-title">LFP cells</span>} lead="Lithium iron phosphate: thermally stable, free of cobalt and nickel, and non-combustible under puncture testing." split tone="dark" />
           <StatBand
+            tone="dark"
             stats={[
               { value: 6000, prefix: ">", unit: "cycles", label: "At 88–90% depth of discharge", note: "15–20 year design life" },
               { value: 90, unit: "%", label: "Depth of discharge supported" },
@@ -194,7 +208,7 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      <div className="pb-20 lg:pb-28">
+      <div className="section">
         <CompareSection data={LEAD_ACID_VS_LITHIUM} />
       </div>
 

@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@stageshow-kit": ["./vendor/stageshow-kit/index.ts"]
     }
   },
   "include": [

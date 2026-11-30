@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { startTransition, useState, ViewTransition } from "react";
 import { ProductCard } from "@/components/products/ProductCard";
+import { COMPARE_MAX, CompareToggle, CompareTray } from "@/components/products/ProductCompare";
 import { PRODUCTS_DATA } from "@/data/products";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +16,16 @@ type Category = (typeof CATEGORIES)[number];
  * PRD-02 catalogue: a segmented category filter over the product cards, with
  * a "See inside" tile (PRD-03 merged). Filtering animates with React View
  * Transitions (cards morph to their new positions); none under reduced motion.
+ * Compare (29 Nov 2026): a checkbox under each card picks up to three
+ * products for a side-by-side view (ProductCompare.tsx). Picks survive
+ * filtering.
  */
 export function ProductCatalog() {
   const [category, setCategory] = useState<Category>("All");
   const products = category === "All" ? PRODUCTS_DATA : PRODUCTS_DATA.filter((p) => p.category === category);
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (slug: string, on: boolean) => setPicked((cur) => (on ? (cur.includes(slug) || cur.length >= COMPARE_MAX ? cur : [...cur, slug]) : cur.filter((s) => s !== slug)));
+  const pickedProducts = picked.map((slug) => PRODUCTS_DATA.find((p) => p.slug === slug)).filter((p) => p !== undefined);
   const count = (c: Category) => (c === "All" ? PRODUCTS_DATA.length : PRODUCTS_DATA.filter((p) => p.category === c).length);
 
   return (
@@ -34,7 +41,7 @@ export function ProductCatalog() {
               onClick={() => startTransition(() => setCategory(cat))}
               className={cn(
                 "min-h-11 whitespace-nowrap rounded-full px-4 text-small font-[500] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue",
-                category === cat ? "bg-white text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)]" : "text-ink-2 hover:text-ink"
+                category === cat ? "bg-white text-ink shadow-hairline" : "text-ink-2 hover:text-ink"
               )}
             >
               {cat === "All" ? "All" : cat}
@@ -51,8 +58,14 @@ export function ProductCatalog() {
       <ul className="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
         {products.map((product) => (
           <ViewTransition key={product.id} name={`product-card-${product.slug}`}>
-            <li>
+            <li className="flex flex-col">
               <ProductCard product={product} />
+              <CompareToggle
+                product={product}
+                checked={picked.includes(product.slug)}
+                disabled={picked.length >= COMPARE_MAX}
+                onChange={(on) => toggle(product.slug, on)}
+              />
             </li>
           </ViewTransition>
         ))}
@@ -82,6 +95,8 @@ export function ProductCatalog() {
           </li>
         </ViewTransition>
       </ul>
+
+      <CompareTray items={pickedProducts} onRemove={(slug) => toggle(slug, false)} onClear={() => setPicked([])} />
     </>
   );
 }

@@ -45,9 +45,9 @@ export function ThermalVisual() {
         Sunlight reflected
       </text>
       {/* cabinet with coating */}
-      <rect x="196" y="112" width="150" height="160" rx="6" className="fill-white/[0.04] stroke-[#8FB0FF]" strokeWidth="5" />
+      <rect x="196" y="112" width="150" height="160" rx="6" className="fill-white/[0.04] stroke-diagram-on-dark" strokeWidth="5" />
       <rect x="203" y="119" width="136" height="146" rx="3" className="fill-none stroke-on-dark-2/40" strokeWidth="1" />
-      <line x1="346" y1="150" x2="392" y2="150" className="stroke-[#8FB0FF]/60" strokeWidth="1" />
+      <line x1="346" y1="150" x2="392" y2="150" className="stroke-diagram-on-dark/60" strokeWidth="1" />
       <text x="398" y="146" className="fill-on-dark-2 text-[13px] max-sm:hidden">
         <tspan x="398">Ceramic</tspan>
         <tspan x="398" dy="16">coating</tspan>
@@ -55,7 +55,7 @@ export function ThermalVisual() {
       </text>
       {/* radiated heat */}
       {[232, 271, 310].map((x, i) => (
-        <path key={x} d={wave(x)} pathLength={1} className={`fill-none stroke-[#8FB0FF] ${draw}`} strokeWidth="2" strokeLinecap="round" style={delay(400 + i * 140)} />
+        <path key={x} d={wave(x)} pathLength={1} className={`fill-none stroke-diagram-on-dark ${draw}`} strokeWidth="2" strokeLinecap="round" style={delay(400 + i * 140)} />
       ))}
       <text x="271" y="22" textAnchor="middle" className={`fill-on-dark-2 text-[13px] max-sm:hidden ${fade}`} style={delay(1000)}>
         Heat radiated at 8–13 µm

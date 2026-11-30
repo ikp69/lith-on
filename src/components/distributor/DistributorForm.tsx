@@ -1,9 +1,9 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { errorMessage, Field } from "@/components/contact/FormField";
 import { Button } from "@/components/system/Button";
+import { VoltyPose } from "@/components/volty/VoltyPose";
 import { DISTRIBUTOR_FIELDS, initialValues, validateFields } from "@/lib/contact";
 
 /**
@@ -78,7 +78,7 @@ export function DistributorForm() {
   if (status.kind === "sent") {
     return (
       <div role="status" className="py-6">
-        <CheckCircle2 className="h-10 w-10 text-lithon-blue" aria-hidden="true" />
+        <VoltyPose pose="thumbs-up" displayHeight={160} className="-mt-2 h-32 sm:h-40" />
         <h2 className="mt-5 text-heading-2 text-ink">Thank you, {values.name}</h2>
         <p className="mt-3 text-body text-ink-2">Your application has reached our channel team in Noida. We will reply to {values.email}.</p>
         <div className="mt-8">

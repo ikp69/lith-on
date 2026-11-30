@@ -11,8 +11,9 @@ const control =
   "block w-full min-h-12 rounded-control border border-line-strong bg-canvas px-4 py-3 text-body text-ink placeholder:text-ink-3 transition-colors hover:border-ink-3 " +
   "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-lithon-blue aria-[invalid=true]:border-lithon-red-ink";
 
-export function Field({ field, value, error, onChange }: { field: FieldDef; value: string; error?: string; onChange: (name: string, value: string) => void }) {
-  const id = `f-${field.name}`;
+/** `idPrefix` keeps ids unique when two forms share a page (e.g. the contact page's quick callback). */
+export function Field({ field, value, error, onChange, idPrefix = "f" }: { field: FieldDef; value: string; error?: string; onChange: (name: string, value: string) => void; idPrefix?: string }) {
+  const id = `${idPrefix}-${field.name}`;
   const describedBy = [field.hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const common = {
     id,

@@ -2,7 +2,8 @@
 
 import { ChevronDown, Search, X } from "lucide-react";
 import Link from "next/link";
-import { useDeferredValue, useId, useState } from "react";
+import { useDeferredValue, useEffect, useId, useState } from "react";
+import { VoltyPose } from "@/components/volty/VoltyPose";
 import { ALL_FAQS, FAQ_GROUPS } from "@/data/faqs";
 
 /**
@@ -10,6 +11,8 @@ import { ALL_FAQS, FAQ_GROUPS } from "@/data/faqs";
  * sticky list on the left on desktop (anchor links); questions are hairline
  * accordion rows grouped under category headings (native <details>, so all
  * answers are in the HTML without JavaScript). Searching filters every group.
+ * Phase 3: phones get the categories as a swipeable row; a link to one answer
+ * (`/faqs#<question-id>`) opens that answer and scrolls to it.
  */
 
 function matches(q: string, text: string) {
@@ -25,11 +28,28 @@ export function FaqBrowser() {
   const groups = FAQ_GROUPS.map((g) => ({ ...g, faqs: q ? g.faqs.filter((f) => matches(q, f.question) || matches(q, f.answer)) : g.faqs })).filter((g) => g.faqs.length > 0);
   const count = groups.reduce((n, g) => n + g.faqs.length, 0);
 
+  // Deep links: open the <details> a hash points at (on load and on hash change).
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      if (el instanceof HTMLDetailsElement) {
+        el.open = true;
+        el.scrollIntoView({ block: "start" });
+        el.querySelector("summary")?.focus({ preventScroll: true });
+      }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
   return (
     <>
       {/* FAQ-01: utility hero with search as the main element */}
       <section className="border-b border-line bg-canvas-warm">
-        <div className="container-site pt-10 pb-12 lg:pt-16 lg:pb-16">
+        <div className="container-site relative pt-10 pb-12 lg:pt-16 lg:pb-16">
+          <VoltyPose pose="thinking" displayHeight={300} priority className="absolute right-6 bottom-0 hidden h-[260px] lg:block xl:right-16 xl:h-[300px]" />
           <div className="max-w-3xl">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-small text-ink-3">
@@ -92,7 +112,7 @@ export function FaqBrowser() {
             <ul className="sticky top-28 border-t border-line">
               {groups.map((g) => (
                 <li key={g.id} className="border-b border-line">
-                  <a href={`#faq-${g.id}`} className="flex items-baseline justify-between gap-3 py-3 text-small text-ink-2 transition-colors hover:text-lithon-blue">
+                  <a href={`#faq-${g.id}`} className="flex items-baseline justify-between gap-3 py-3 text-small text-ink-2 transition-colors hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue">
                     <span>{g.title}</span>
                     <span className="tabular text-ink-3">{g.faqs.length}</span>
                   </a>
@@ -101,17 +121,39 @@ export function FaqBrowser() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-8 lg:col-start-5">
+          {/* min-w-0: the swipeable category row must not widen the grid track past the screen */}
+          <div className="min-w-0 lg:col-span-8 lg:col-start-5">
+            {/* Phones and tablets: the categories as one swipeable row of anchor links */}
+            {groups.length > 1 && (
+              <nav aria-label="FAQ categories" className="-mx-4 mb-10 px-4 sm:-mx-6 sm:px-6 lg:hidden">
+                <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  {groups.map((g) => (
+                    <li key={g.id} className="shrink-0">
+                      <a
+                        href={`#faq-${g.id}`}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-small whitespace-nowrap text-ink-2 hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+                      >
+                        {g.title}
+                        <span className="tabular text-ink-3">{g.faqs.length}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
             {groups.length === 0 && (
-              <div className="border-t border-line pt-8">
-                <p className="text-lead text-ink">No answers match that search.</p>
-                <p className="mt-2 text-body text-ink-2">
-                  Try another word, or{" "}
-                  <Link href="/contact" className="text-lithon-blue underline-offset-4 hover:underline">
-                    ask our engineers directly
-                  </Link>
-                  .
-                </p>
+              <div className="flex items-end gap-6 border-t border-line pt-8">
+                <VoltyPose pose="shrug" displayHeight={128} className="h-28 shrink-0 sm:h-32" />
+                <div>
+                  <p className="text-lead text-ink">No answers match that search.</p>
+                  <p className="mt-2 text-body text-ink-2">
+                    Try another word, or{" "}
+                    <Link href="/contact" className="text-lithon-blue underline-offset-4 hover:underline">
+                      ask our engineers directly
+                    </Link>
+                    .
+                  </p>
+                </div>
               </div>
             )}
             {groups.map((g) => (

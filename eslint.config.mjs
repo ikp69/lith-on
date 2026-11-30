@@ -17,6 +17,12 @@ const eslintConfig = defineConfig([
   ]),
   ...nextVitals,
   ...nextTs,
+  {
+    // A leading underscore marks a parameter that is unused on purpose (e.g. the saveLead() stub in /api/contact).
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
+    },
+  },
 ]);
 
 export default eslintConfig;

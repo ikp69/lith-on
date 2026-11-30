@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -44,6 +45,13 @@ interface ProductHeroProps extends BaseHeroProps {
 interface ImageHeroProps extends BaseHeroProps {
   variant: "image";
   image: { src: string; alt: string; illustrative?: boolean };
+  /** What and where the photograph is, e.g. "LT215 at a Noida commercial site". Shown small, bottom right. */
+  caption?: ReactNode;
+  /**
+   * The page's one memorable element (docs/REDESIGN_PLAN.md): a key figure or
+   * short fact, set on the right of the headline from 1024px. Keep it to one item.
+   */
+  signature?: ReactNode;
 }
 
 interface EditorialHeroProps extends BaseHeroProps {
@@ -174,8 +182,8 @@ export function PageHero(props: PageHeroProps) {
         <MediaFrame src={props.image.src} alt={props.image.alt} fill rounded={false} priority parallax illustrative={props.image.illustrative} className="absolute inset-0" sizes="100vw" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/5" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent" />
-        <div className="container-site relative flex min-h-[min(80vh,760px)] flex-col justify-end pt-32 pb-14 lg:pb-20">
-          <div className="max-w-3xl">
+        <div className="container-site relative grid min-h-[min(80vh,760px)] grid-cols-1 content-end gap-10 pt-32 pb-14 lg:grid-cols-12 lg:gap-6 lg:pb-20">
+          <div className="max-w-3xl lg:col-span-8">
             <Breadcrumb items={breadcrumb} tone="dark" />
             <Headline title={title} emphasisLine={emphasisLine} display={display} tone="dark" />
             {lead && (
@@ -185,7 +193,15 @@ export function PageHero(props: PageHeroProps) {
             )}
             <Actions primary={primary} secondary={secondary} tone="dark" />
           </div>
+          {props.signature && (
+            <Reveal delay={0.35} className="self-end border-t border-white/25 pt-5 text-on-dark lg:col-span-3 lg:col-start-10">
+              {props.signature}
+            </Reveal>
+          )}
         </div>
+        {props.caption && !props.image.illustrative && (
+          <p className="absolute right-4 bottom-4 z-10 max-w-[40ch] text-right text-[12px] text-on-dark-2 sm:right-6">{props.caption}</p>
+        )}
       </section>
     );
   }
@@ -212,7 +228,7 @@ export function PageHero(props: PageHeroProps) {
                     <Link href={item.href} className="group flex items-baseline gap-4 py-4 text-body text-ink transition-colors hover:text-lithon-blue">
                       <span className="tabular text-small text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex-1">{item.label}</span>
-                      <span aria-hidden="true" className="translate-x-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+                      <ArrowDown aria-hidden="true" strokeWidth={1.75} className="size-4 self-center transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" />
                     </Link>
                   </li>
                 ))}

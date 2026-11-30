@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { useId, useState } from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Deployments across India (deck content: cs-deployment-map). The outline is
@@ -9,6 +13,10 @@ import Image from "next/image";
  *   x = 27.381 × lon − 1767.12,  y = −1568.64 × ln(tan(45° + lat / 2)) + 1139.91
  * Sites: Corporate Deck p.10 and the installation slide shared by the sales
  * decks; clients from LITHON_DATA_VAULT.md §4D.
+ *
+ * Linked (docs/REDESIGN_PLAN.md Phase 1): pins are buttons described by their
+ * row; hovering or focusing a pin highlights its row. The
+ * numbered list carries all the content, so the map reads without it.
  */
 
 const VIEW = { x: 91, y: 37, w: 818, h: 926 };
@@ -52,33 +60,50 @@ const SITES: Site[] = [
     place: "Lucknow, Uttar Pradesh",
     lat: 26.85,
     lon: 80.95,
-    nudge: { x: 1.2, y: -1 },
+    nudge: { x: 0.6, y: 2.2 },
     clients: [
       { name: "NTPC", what: "Installations at NTPC sites" },
       { name: "Fuel retail", what: "Station power stabilisation" },
     ],
   },
-  { place: "Kanpur, Uttar Pradesh", lat: 26.45, lon: 80.33, nudge: { x: -1.4, y: 1.2 }, clients: [{ name: "RSPL", what: "Battery storage installation" }] },
+  { place: "Kanpur, Uttar Pradesh", lat: 26.45, lon: 80.33, nudge: { x: -2.4, y: 1 }, clients: [{ name: "RSPL", what: "Battery storage installation" }] },
   { place: "Shravasti, Uttar Pradesh", lat: 27.51, lon: 82.05, clients: [{ name: "NTPC", what: "Installation at NTPC Shravasti" }] },
   { place: "Patna, Bihar", lat: 25.59, lon: 85.14, clients: [{ name: "Fuel retail", what: "Station power stabilisation" }] },
 ];
 
 export function DeploymentMap() {
+  const [active, setActive] = useState<number | null>(null);
+  const uid = useId();
+  const rowId = (i: number) => `${uid}-site-${i}`;
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-6">
       <figure className="lg:col-span-6">
         <div className="relative mx-auto aspect-[818/926] w-full max-w-[560px]">
           <Image src="/images/maps/india.svg" alt="" fill unoptimized className="select-none object-contain" />
-          <ol aria-hidden="true">
+          <ol>
             {SITES.map((s, i) => {
               const pos = project(s.lat, s.lon);
+              const on = active === i;
               return (
-                <li
-                  key={s.place}
-                  className="absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-lithon-blue text-[11px] font-[600] text-white ring-2 ring-white sm:size-7 sm:text-[12px]"
-                  style={{ left: `${pos.left + (s.nudge?.x ?? 0)}%`, top: `${pos.top + (s.nudge?.y ?? 0)}%` }}
-                >
-                  {i + 1}
+                <li key={s.place} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos.left + (s.nudge?.x ?? 0)}%`, top: `${pos.top + (s.nudge?.y ?? 0)}%` }}>
+                  <button
+                    type="button"
+                    aria-label={`${i + 1}: ${s.place}`}
+                    aria-describedby={rowId(i)}
+                    aria-pressed={on}
+                    onClick={() => setActive(on ? null : i)}
+                    onMouseEnter={() => setActive(i)}
+                    onMouseLeave={() => setActive(null)}
+                    onFocus={() => setActive(i)}
+                    onBlur={() => setActive(null)}
+                    className={cn(
+                      "tabular flex size-6 items-center justify-center rounded-full text-[11px] font-[600] text-on-dark ring-2 ring-canvas transition-[scale,background-color] duration-300 ease-out motion-reduce:transition-none sm:size-7 sm:text-[12px]",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue",
+                      on ? "scale-125 bg-lithon-red-ink" : "bg-lithon-blue"
+                    )}
+                  >
+                    <span aria-hidden="true">{i + 1}</span>
+                  </button>
                 </li>
               );
             })}
@@ -89,8 +114,24 @@ export function DeploymentMap() {
 
       <ol className="border-t border-line lg:col-span-6">
         {SITES.map((s, i) => (
-          <li key={s.place} className="grid grid-cols-[2.25rem_1fr] border-b border-line py-4">
-            <span className="tabular flex size-6 items-center justify-center rounded-full bg-lithon-blue text-[11px] font-[600] text-white">{i + 1}</span>
+          <li
+            key={s.place}
+            id={rowId(i)}
+            className={cn(
+              "relative isolate grid grid-cols-[2.25rem_1fr] border-b border-line py-4",
+              "before:absolute before:inset-y-0 before:-inset-x-3 before:-z-10 before:rounded-control before:bg-canvas-warm before:opacity-0 before:transition-opacity motion-reduce:before:transition-none",
+              active === i && "before:opacity-100"
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "tabular flex size-6 items-center justify-center rounded-full text-[11px] font-[600] text-on-dark transition-colors motion-reduce:transition-none",
+                active === i ? "bg-lithon-red-ink" : "bg-lithon-blue"
+              )}
+            >
+              {i + 1}
+            </span>
             <div>
               <p className="text-body font-[500] text-ink">{s.place}</p>
               <ul className="mt-1 space-y-0.5 text-small text-ink-2">

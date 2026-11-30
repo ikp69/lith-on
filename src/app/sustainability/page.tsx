@@ -114,7 +114,7 @@ export default function SustainabilityPage() {
       </section>
 
       {/* SUS-05 */}
-      <section id="grap" aria-labelledby="grap-title" className="section scroll-mt-24 bg-canvas-warm">
+      <section id="grap" aria-labelledby="grap-title" className="section scroll-mt-24 bg-canvas-warm ground-pattern pattern-dots pattern-fade">
         <div className="container-site space-y-16 lg:space-y-24">
           <div className="grid gap-6 lg:grid-cols-12">
             <h2 id="grap-title" className="text-heading-1 text-ink lg:col-span-5">

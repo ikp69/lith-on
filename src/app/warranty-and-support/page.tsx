@@ -4,14 +4,14 @@ import Link from "next/link";
 import { CountUp } from "@/components/motion/CountUp";
 import { Button } from "@/components/system/Button";
 import { PageHero } from "@/components/system/PageHero";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { ResponseScale } from "@/components/warranty/ResponseScale";
 import { TelemetryPanel } from "@/components/warranty/TelemetryPanel";
 
 export const metadata: Metadata = {
   title: "Warranty and Support | Product Warranty and 24/7 Monitoring | Lith-On",
   description:
-    "Lith-On's 10-year manufacturer warranty, cells rated for 6,000+ cycles, 24/7 cloud monitoring from Noida and 4–8 hour on-site response in Delhi-NCR.",
+    "Lith-On's 10-year manufacturer warranty, cells rated for 6,000+ cycles, 24/7 cloud monitoring from Noida, and spare parts direct from our plant.",
 };
 
 /**
@@ -19,8 +19,9 @@ export const metadata: Metadata = {
  * the visual (WAR-01) → how the warranty works: what sets the terms, coverage,
  * conditions (WAR-02). Owner decision 26 Nov 2026: a 10-year manufacturer
  * warranty site-wide (vault §2; replaces the 20 Nov "depends on the product"
- * decision, CLAIMS_REVIEW item 20). No capacity floor is stated → telemetry illustration and 99.9% (WAR-03) → response-time scale
- * (WAR-04) → one support panel (WAR-05/06 merged). Sources:
+ * decision, CLAIMS_REVIEW item 20). No capacity floor is stated → telemetry illustration and 99.9% (WAR-03) → spare parts
+ * (WAR-04) → one support panel (WAR-05/06 merged). Owner decision 29 Nov 2026: this page states no on-site
+ * response-time commitment, so the response-time scale is removed (docs/REDESIGN_PLAN.md, decision 4). Sources:
  * content/warranty-and-support.md; 99.9% availability from
  * content/why-lith-on.md (kept per CLAIMS_REVIEW §3).
  */
@@ -131,25 +132,26 @@ export default function WarrantyAndSupportPage() {
               <p className="mt-1 text-small text-ink-3">Maintained with 24/7 remote monitoring and factory-trained field engineers</p>
             </div>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="space-y-6 lg:col-span-6 lg:col-start-7">
             <TelemetryPanel />
+            <PhotoNeeded
+              kind="screenshot"
+              subject="Cloud SCADA, cell-level view of one rack: voltages, temperatures and an active alarm (customer details removed)"
+              size="2400 × 1500 px, landscape, PNG"
+              ratio="16/10"
+            />
           </div>
         </div>
       </section>
 
-      {/* WAR-04 */}
-      <section id="response" aria-labelledby="response-title" className="section scroll-mt-24 bg-canvas-warm">
+      {/* WAR-04: no response-time commitment on this page (owner decision 29 Nov 2026) */}
+      <section id="parts" aria-labelledby="parts-title" className="section-tight scroll-mt-24 bg-canvas-warm ground-pattern pattern-cells pattern-fade">
         <div className="container-site">
           <SectionIntro
-            title={<span id="response-title">On-site response</span>}
-            lead="How quickly a field engineer reaches your site after a critical alert."
+            title={<span id="parts-title">Diagnostics and spare parts</span>}
+            lead="Remote diagnostics run 24/7. Replacement modules, BMS boards and contactors ship directly from our Noida plant."
             split
-            className="mb-8 lg:mb-12"
           />
-          <ResponseScale />
-          <p className="mt-6 max-w-3xl text-small text-ink-2">
-            Pan-India dispatch is backed by 24/7 remote diagnostics. Replacement modules, BMS boards and contactors are available directly from our Noida plant.
-          </p>
         </div>
       </section>
 

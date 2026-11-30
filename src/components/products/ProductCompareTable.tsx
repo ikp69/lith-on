@@ -2,18 +2,19 @@ import Link from "next/link";
 import { PRODUCTS_DATA } from "@/data/products";
 
 /**
- * PRD-02 comparison table. One row per product so it reads on any width;
- * scrolls sideways on phones with the product column kept in view.
- * Values from src/data/products.ts.
+ * PRD-02 comparison. Values from src/data/products.ts.
+ * - From 768px: one table, one row per product, rows tint on hover.
+ * - Phones: one hairline entry per product (name, then a two-column
+ *   definition list), so no column starts off-screen at 320px.
  */
 export function ProductCompareTable() {
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" data-lenis-prevent="">
-      <table className="w-full min-w-[760px] border-collapse text-left text-small">
+    <>
+      <table className="hidden w-full border-collapse text-left text-small md:table">
         <caption className="sr-only">Comparison of Lith-On products by capacity, power, format and enclosure</caption>
         <thead>
           <tr className="border-b border-line-strong text-ink-3">
-            <th scope="col" className="sticky left-0 bg-canvas py-3 pr-6 font-[500]">
+            <th scope="col" className="py-3 pr-6 font-[500]">
               Product
             </th>
             <th scope="col" className="py-3 pr-6 font-[500]">
@@ -32,8 +33,8 @@ export function ProductCompareTable() {
         </thead>
         <tbody>
           {PRODUCTS_DATA.map((p) => (
-            <tr key={p.id} className="border-b border-line align-top transition-colors hover:bg-surface/60">
-              <th scope="row" className="sticky left-0 bg-canvas py-4 pr-6 font-[500]">
+            <tr key={p.id} className="border-b border-line align-top transition-colors hover:bg-canvas-warm motion-reduce:transition-none">
+              <th scope="row" className="py-4 pr-6 font-[500]">
                 <Link href={`/products/${p.slug}`} className="text-ink hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-lithon-blue">
                   {p.name}
                 </Link>
@@ -46,6 +47,30 @@ export function ProductCompareTable() {
           ))}
         </tbody>
       </table>
-    </div>
+
+      <ul className="border-t border-line-strong md:hidden">
+        {PRODUCTS_DATA.map((p) => (
+          <li key={p.id} className="border-b border-line py-5">
+            <Link href={`/products/${p.slug}`} className="text-body font-[500] text-ink hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-lithon-blue">
+              {p.name}
+            </Link>
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-small">
+              <div>
+                <dt className="text-ink-3">Capacity</dt>
+                <dd className="tabular text-ink">{p.capacity}</dd>
+              </div>
+              <div>
+                <dt className="text-ink-3">Power</dt>
+                <dd className="tabular text-ink">{p.powerRating}</dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="text-ink-3">Enclosure</dt>
+                <dd className="text-ink-2">{p.enclosureRating}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

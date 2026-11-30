@@ -135,7 +135,7 @@ export function Header() {
         scrolled ? '-translate-y-4' : 'translate-y-0'
       } ${
         scrolled || openDropdown
-          ? 'border-line bg-white/85 shadow-[0_10px_30px_-18px_rgb(15_23_42/0.22)] backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-white'
+          ? 'border-line bg-white/85 shadow-header backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-white'
           : 'border-line/60 bg-white'
       }`}
     >
@@ -246,7 +246,7 @@ export function Header() {
             inert={!isOpen}
             onMouseEnter={keepOpen}
             onMouseLeave={handleMouseLeave}
-            className={`absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_24px_48px_-24px_rgb(15_23_42/0.18)] lg:block transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+            className={`absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-menu lg:block transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
               isOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
             }`}
           >

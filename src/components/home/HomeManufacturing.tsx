@@ -62,7 +62,7 @@ export function HomeManufacturing() {
             <div className="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:relative lg:block lg:aspect-[760/600] lg:max-w-[760px]">
               {PHOTOS.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.12} className={cn("min-w-0", p.frame)}>
-                  <PhotoNeeded subject={p.subject} size={p.size} ratio={p.ratio} className="lg:shadow-[0_0_0_6px_#fff]" />
+                  <PhotoNeeded subject={p.subject} size={p.size} ratio={p.ratio} className="lg:shadow-ring-canvas" />
                 </Reveal>
               ))}
             </div>

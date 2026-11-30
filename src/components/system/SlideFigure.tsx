@@ -9,8 +9,8 @@ interface SlideFigureProps {
   height: number;
   /** One line under the figure: what it shows. */
   caption: string;
-  /** Which deck or catalogue page it came from. */
-  source: string;
+  /** Internal provenance (which deck or catalogue page). Never rendered: owner decision 29 Nov 2026, no source names on the site. */
+  source?: string;
   sizes?: string;
   /** Show the "Illustrative render" label (design.md §8) when the slide pictures rendered hardware. */
   illustrative?: boolean;
@@ -23,7 +23,7 @@ interface SlideFigureProps {
  * Slides carry their own text, which gets small on phones, so the figure always
  * links to the full-size file.
  */
-export function SlideFigure({ src, alt, width, height, caption, source, sizes = "(min-width: 1360px) 1200px, 100vw", illustrative = false, className }: SlideFigureProps) {
+export function SlideFigure({ src, alt, width, height, caption, sizes = "(min-width: 1360px) 1200px, 100vw", illustrative = false, className }: SlideFigureProps) {
   return (
     <figure className={cn("min-w-0", className)}>
       <a
@@ -40,12 +40,9 @@ export function SlideFigure({ src, alt, width, height, caption, source, sizes = 
       </a>
       <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-small">
         <span className="text-ink-2">{caption}</span>
-        <span className="text-ink-3">
-          {source}.{" "}
-          <a href={src} target="_blank" rel="noopener noreferrer" className="text-lithon-blue underline-offset-2 hover:underline">
-            Open full size
-          </a>
-        </span>
+        <a href={src} target="_blank" rel="noopener noreferrer" className="text-lithon-blue underline-offset-2 hover:underline">
+          Open full size
+        </a>
       </figcaption>
     </figure>
   );

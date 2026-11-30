@@ -1,7 +1,7 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { ArrowDown, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/animations/gsap-register";
@@ -507,7 +507,7 @@ function CinematicStage() {
                   onBlur={() => setHovered(null)}
                   style={{ left: `${d.marker.x * 100}%`, top: `${d.marker.y * 100}%` }}
                   className={cn(
-                    "-translate-x-1/2 -translate-y-1/2 invisible absolute flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pr-3.5 pl-1.5 font-[600] text-[13px] shadow-[0_6px_20px_rgba(17,24,39,0.16)] backdrop-blur-sm",
+                    "-translate-x-1/2 -translate-y-1/2 invisible absolute flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pr-3.5 pl-1.5 font-[600] text-[13px] shadow-marker backdrop-blur-sm",
                     "transition-[background-color,color,scale] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-lithon-blue focus-visible:outline-offset-4",
                     hovered === d.id ? "scale-105 bg-ink text-white" : "bg-white/95 text-ink"
                   )}
@@ -550,7 +550,7 @@ function CinematicStage() {
             key={d.id}
             data-caption={d.id}
             className={cn(
-              "invisible absolute bottom-6 w-[min(420px,34vw)] rounded-media bg-white/95 p-8 opacity-0 shadow-[0_24px_60px_rgba(17,24,39,0.16)] backdrop-blur-md",
+              "invisible absolute bottom-6 w-[min(420px,34vw)] rounded-media bg-white/95 p-8 opacity-0 shadow-popover backdrop-blur-md",
               d.side === "left" ? "left-6" : "right-[200px]"
             )}
           >
@@ -561,12 +561,16 @@ function CinematicStage() {
         {/* Closing line once the camera is back out */}
         <div
           data-outro
-          className="invisible absolute top-[60%] left-1/2 w-[min(640px,calc(100%-48px))] -translate-x-1/2 -translate-y-1/2 rounded-media bg-white/95 px-8 py-7 opacity-0 shadow-[0_24px_60px_rgba(17,24,39,0.16)] backdrop-blur-md"
+          className="invisible absolute top-[60%] left-1/2 w-[min(640px,calc(100%-48px))] -translate-x-1/2 -translate-y-1/2 rounded-media bg-white/95 px-8 py-7 opacity-0 shadow-popover backdrop-blur-md"
         >
           <div className="flex items-center justify-between gap-8">
             <div>
               <p className="text-heading-3 text-ink">Size a system for your site</p>
-              <p className="mt-1 text-small text-ink-3">500+ MWh deployed · 25+ countries · 250 MWh made a year</p>
+              <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-small text-ink-3">
+                <li>500+ MWh deployed</li>
+                <li className="border-l border-line pl-4">25+ countries</li>
+                <li className="border-l border-line pl-4">250 MWh made a year</li>
+              </ul>
             </div>
             <Button href="/contact" variant="primary" arrow>
               Request sizing
@@ -580,7 +584,7 @@ function CinematicStage() {
           onClick={() => jump(control === "play" ? "start" : "end")}
           inert={control === "hidden"}
           className={cn(
-            "absolute top-5 right-5 z-10 inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white/90 px-4 font-medium text-[13px] text-ink shadow-[0_6px_20px_rgba(17,24,39,0.10)] backdrop-blur-md",
+            "absolute top-5 right-5 z-10 inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white/90 px-4 font-medium text-[13px] text-ink shadow-control backdrop-blur-md",
             "transition-[opacity,translate,background-color] duration-250 ease-out hover:bg-white focus-visible:outline-2 focus-visible:outline-lithon-blue focus-visible:outline-offset-2",
             control === "hidden" ? "pointer-events-none -translate-y-1 opacity-0" : "translate-y-0 opacity-100"
           )}
@@ -602,7 +606,7 @@ function CinematicStage() {
         <nav
           data-rail
           aria-label="Districts"
-          className="invisible absolute top-1/2 right-5 -translate-y-1/2 rounded-media bg-white/90 p-2 opacity-0 shadow-[0_12px_40px_rgba(17,24,39,0.12)] backdrop-blur-md"
+          className="invisible absolute top-1/2 right-5 -translate-y-1/2 rounded-media bg-white/90 p-2 opacity-0 shadow-panel backdrop-blur-md"
         >
           <ol className="flex flex-col">
             {DISTRICTS.map((d, i) => {
@@ -618,15 +622,16 @@ function CinematicStage() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "h-px transition-[width,background-color] duration-300 ease-out",
-                        on ? "w-6 bg-lithon-red" : "w-3 bg-line-strong group-hover:w-5"
+                        "h-px w-6 origin-left transition-[scale,background-color] duration-300 ease-out motion-reduce:transition-none",
+                        on ? "scale-x-100 bg-lithon-red" : "scale-x-50 bg-line-strong group-hover:scale-x-[0.83]"
                       )}
                     />
                     <span className={cn("tabular text-[13px]", on ? "font-[600] text-ink" : "text-ink-3")}>{pad(i)}</span>
+                    {/* Every sector stays named, so hovering never shifts the panel's layout. */}
                     <span
                       className={cn(
-                        "overflow-hidden whitespace-nowrap text-[13px] transition-[max-width,opacity] duration-300 ease-out",
-                        on ? "max-w-40 text-ink opacity-100" : "max-w-0 opacity-0 group-hover:max-w-40 group-hover:opacity-100"
+                        "whitespace-nowrap text-[13px] transition-colors duration-300 ease-out motion-reduce:transition-none",
+                        on ? "text-ink" : "text-ink-3 group-hover:text-ink"
                       )}
                     >
                       {d.sector}
@@ -741,8 +746,8 @@ function StackedHero() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "h-1.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
-                  i === index ? "w-4 bg-lithon-blue sm:w-6" : "w-1.5 bg-line-strong group-hover:bg-ink-3"
+                  "size-1.5 rounded-full transition-[scale,background-color] duration-300 motion-reduce:transition-none",
+                  i === index ? "scale-[1.67] bg-lithon-blue" : "bg-line-strong group-hover:bg-ink-3"
                 )}
               />
             </button>
@@ -750,10 +755,10 @@ function StackedHero() {
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous sector" className={arrow}>
-              <span aria-hidden="true">←</span>
+              <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
             </button>
             <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label="Next sector" className={arrow}>
-              <span aria-hidden="true">→</span>
+              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>

@@ -147,7 +147,7 @@ export default function ContactPage() {
       {/* CON-03 */}
       <section id="fraud-notice" aria-labelledby="fraud-title" className="section-tight scroll-mt-24">
         <div className="container-site">
-          <div className="max-w-4xl rounded-media border border-line p-6 sm:p-10">
+          <div className="ground-pattern pattern-hatch max-w-4xl overflow-hidden rounded-media border border-line p-6 [--pattern-opacity:0.05] sm:p-10">
             <h2 id="fraud-title" className="flex items-center gap-3 text-heading-3 text-ink">
               <AlertTriangle className="h-5 w-5 shrink-0 text-lithon-red-ink" aria-hidden="true" />
               Recruitment fraud warning

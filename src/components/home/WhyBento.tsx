@@ -2,6 +2,7 @@ import { GraduationCap, Layers, ShieldCheck, ThermometerSun } from "lucide-react
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/system/Button";
+import { VoltyPose } from "@/components/volty/VoltyPose";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,6 +24,13 @@ const FAMILY = [
   { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, name: "Magna-C&I 260", cap: "260 kWh", height: "clamp(190px, 19.5vw, 285px)" },
   { src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, name: "LT215", cap: "215 kWh", height: "clamp(210px, 22vw, 320px)" },
   { src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(120px, 12.5vw, 180px)" },
+];
+
+/* LITHON_DATA_VAULT.md §1 (Foshan R&D hub) and §2 (LFP, >6,000 cycles at 88–90% DoD). */
+const GLANCE = [
+  { k: "Manufacturing", v: "Sector 136, Noida" },
+  { k: "R&D hub", v: "Foshan, China" },
+  { k: "Cell chemistry", v: "LiFePO4, 6,000+ cycles" },
 ];
 
 const STACK = [
@@ -87,9 +95,20 @@ export function WhyBento() {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
       {/* Intro: open, no card */}
       <Reveal className="flex min-w-0 flex-col justify-between gap-10 py-2 md:col-span-2 lg:col-span-5 lg:pr-8">
-        <h2 id="why-lithon-title" className="min-w-0 text-display-l text-ink [overflow-wrap:break-word]">
-          Why Lith-On
-        </h2>
+        <div>
+          <h2 id="why-lithon-title" className="min-w-0 text-display-l text-ink [overflow-wrap:break-word]">
+            Why Lith-On
+          </h2>
+          {/* Company at a glance: facts the stat band above and the tiles below don't repeat */}
+          <dl className="mt-6 border-line border-b">
+            {GLANCE.map((g) => (
+              <div key={g.k} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-line border-t py-2.5">
+                <dt className="text-small text-ink-3">{g.k}</dt>
+                <dd className="text-body text-ink">{g.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div>
           <p className="text-pretty text-lead text-ink">
             Lith-On Bharat Energy is an Indian manufacturer and integrator of lithium battery packs and turnkey battery energy
@@ -99,18 +118,23 @@ export function WhyBento() {
             Founded in 2022 as Neoclo Energy, we deliver safe, scalable LiFePO4 storage that helps commercial and industrial sites cut
             diesel use, manage peak demand and keep power continuous.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
+          <div className="mt-8">
             <Button href="/about" variant="tertiary">
               More about Lith-On
             </Button>
-            <p className="text-small text-ink-3">Headquarters and plant in Sector 136, Noida</p>
           </div>
         </div>
       </Reveal>
 
       {/* Signature: the product family, genuine cut-outs on surface */}
-      <Reveal delay={0.09} className="md:col-span-2 lg:col-span-7">
-        <figure className="flex h-full flex-col justify-end rounded-media bg-surface px-6 pt-10 pb-6 sm:px-10 sm:pt-14">
+      <Reveal delay={0.09} className="relative mt-20 sm:mt-24 md:col-span-2 lg:col-span-7 lg:mt-0">
+        {/* VOLTY perched on the frame's top edge (design.md §18); seat line ~62% down the pose */}
+        <VoltyPose
+          pose="sitting"
+          displayHeight={160}
+          className="absolute top-0 right-[6%] z-10 h-[110px] -translate-y-[62%] sm:h-[140px] lg:h-[160px]"
+        />
+        <figure className="flex h-full flex-col justify-center rounded-media bg-surface px-6 pt-10 pb-6 sm:px-10 sm:pt-14">
           <ul className="grid grid-cols-2 items-end gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-4">
             {FAMILY.map((p) => (
               <li key={p.name} className="flex min-w-0 flex-col items-center">

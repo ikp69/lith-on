@@ -11,7 +11,7 @@ export const INTENTS = ["assessment", "distributor", "support"] as const;
 export type Intent = (typeof INTENTS)[number];
 
 /** Everything /api/contact accepts: the three Contact page intents plus the catalogue download form. */
-export const API_INTENTS = [...INTENTS, "catalogue"] as const;
+export const API_INTENTS = [...INTENTS, "catalogue", "callback"] as const;
 export type ApiIntent = (typeof API_INTENTS)[number];
 
 export type FieldType = "text" | "email" | "tel" | "number" | "select" | "textarea";
@@ -137,9 +137,18 @@ export const CATALOGUE_FIELDS: FieldDef[] = [
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
 ];
 
+/** Quick callback (contact page shortcut, 29 Nov 2026): name and phone only. */
+export const CALLBACK_FIELDS: FieldDef[] = [
+  { name: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
+  { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
+];
+
 export function fieldsFor(intent: ApiIntent): FieldDef[] {
   if (intent === "catalogue") {
     return CATALOGUE_FIELDS;
+  }
+  if (intent === "callback") {
+    return CALLBACK_FIELDS;
   }
   if (intent === "assessment") {
     return ASSESSMENT_STEPS.flatMap((s) => s.fields);
@@ -152,6 +161,7 @@ export const INTENT_LABEL: Record<ApiIntent, string> = {
   distributor: "Distributor application",
   support: "Support request",
   catalogue: "Catalogue download",
+  callback: "Callback request",
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

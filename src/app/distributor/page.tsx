@@ -86,7 +86,7 @@ export default function DistributorPage() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:pl-6">
-            <div className="rounded-media border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)] sm:p-10">
+            <div className="rounded-media border border-line bg-canvas p-6 shadow-card sm:p-10">
               <DistributorForm />
             </div>
           </div>

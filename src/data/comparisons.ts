@@ -65,7 +65,7 @@ export const DG_VS_BESS: Comparison = {
       ],
     },
   ],
-  note: "General comparison from the Lith-On product catalogue; space and noise from the housing society presentation. Lith-On systems are specified for round-trip efficiency above 95%, more than 6,000 cycles and a 15–20 year design life.",
+  note: "General comparison. Lith-On systems are specified for round-trip efficiency above 95%, more than 6,000 cycles and a 15–20 year design life.",
 };
 
 export const LEAD_ACID_VS_LITHIUM: Comparison = {
@@ -86,5 +86,5 @@ export const LEAD_ACID_VS_LITHIUM: Comparison = {
       ],
     },
   ],
-  note: "Typical values for each technology, from the Lith-On product catalogue. Lith-On LFP systems are specified for more than 6,000 cycles at 88–90% depth of discharge, with a 10-year manufacturer warranty.",
+  note: "Typical values for each technology. Lith-On LFP systems are specified for more than 6,000 cycles at 88–90% depth of discharge, with a 10-year manufacturer warranty.",
 };

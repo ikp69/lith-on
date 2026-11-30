@@ -5,6 +5,7 @@ import { animate } from "motion";
 import { useEffect, useId, useRef, useState } from "react";
 import { EASE_OUT, prefersReducedMotion } from "@/components/motion/motion-env";
 import { Button } from "@/components/system/Button";
+import { VoltyPose } from "@/components/volty/VoltyPose";
 import { cn } from "@/lib/utils";
 import { ASSUMPTIONS, EXAMPLES, estimateSavings, formatInr, type SavingsInput } from "@/lib/savings";
 
@@ -220,7 +221,9 @@ export function Calculator() {
 
       {/* Results */}
       <div className="lg:col-span-7 lg:col-start-6 lg:pl-6">
-        <div className="rounded-media border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)] sm:p-10 lg:sticky lg:top-28">
+        <div className="relative rounded-media border border-line bg-canvas p-6 shadow-card sm:p-10 lg:sticky lg:top-28">
+          {/* VOLTY points left at the saving figure (design.md §18) */}
+          <VoltyPose pose="point-left" displayHeight={176} className="absolute top-4 right-4 hidden h-36 sm:block xl:h-44" />
           <h2 className="sr-only">Your estimate</h2>
           <div aria-live="polite" aria-atomic="true" className="sr-only">
             {positive

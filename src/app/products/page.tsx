@@ -64,7 +64,7 @@ export default function ProductsPage() {
       <HomeRange />
 
       {/* Comparison */}
-      <section aria-labelledby="compare-title" className="section">
+      <section aria-labelledby="compare-title" className="section ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
           <SectionIntro title={<span id="compare-title">Compare at a glance</span>} lead="Capacity, power and enclosure for every system, side by side." split className="mb-8 lg:mb-10" />
           <ProductCompareTable />

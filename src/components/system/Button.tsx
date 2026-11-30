@@ -35,7 +35,7 @@ function classesFor(variant: ButtonVariant, tone: ButtonTone, size: "md" | "sm")
     return cn(
       base,
       sizing,
-      "bg-lithon-red-ink text-white hover:bg-lithon-red-ink-hover active:bg-[#8A2112]",
+      "bg-lithon-red-ink text-white hover:bg-lithon-red-ink-hover active:bg-lithon-red-ink-active",
       tone === "dark" ? "focus-visible:outline-white" : "focus-visible:outline-lithon-blue"
     );
   }

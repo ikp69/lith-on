@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { DeploymentMap } from "@/components/case-studies/DeploymentMap";
@@ -63,7 +64,7 @@ const FEATURES: Feature[] = [
     place: "Gurugram, Delhi-NCR",
     href: "/case-studies/residential-society-500",
     media: (
-      <ActiveOnView className="relative overflow-hidden rounded-media bg-white shadow-[0_1px_2px_rgb(15_23_42/0.06),0_12px_32px_-12px_rgb(15_23_42/0.12)] lg:aspect-[5/4]">
+      <ActiveOnView className="relative overflow-hidden rounded-media bg-white shadow-card-raised lg:aspect-[5/4]">
         <DieselVisual />
       </ActiveOnView>
     ),
@@ -80,7 +81,7 @@ const FEATURES: Feature[] = [
     place: "NH-48 corridor, Haryana",
     href: "/case-studies/ev-charging-hub",
     media: (
-      <ActiveOnView className="relative overflow-hidden rounded-media bg-white shadow-[0_1px_2px_rgb(15_23_42/0.06),0_12px_32px_-12px_rgb(15_23_42/0.12)] lg:aspect-[5/4]">
+      <ActiveOnView className="relative overflow-hidden rounded-media bg-white shadow-card-raised lg:aspect-[5/4]">
         <PeakVisual />
       </ActiveOnView>
     ),
@@ -111,6 +112,7 @@ const INSTALLS = [
 export default function CaseStudiesPage() {
   return (
     <div className="bg-canvas">
+      <MobileQuoteBar title="Get a model for your site" subtitle="Savings and payback" label="Request a model" href="/contact?type=assessment" />
       {/* CS-01 */}
       <PageHero
         variant="editorial"

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReadingProgress } from "@/components/motion/ReadingProgress";
+import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { BLOG_POSTS, type BlogSection, getPost } from "@/data/blog";
@@ -19,7 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) {
     return {};
   }
-  return { title: `${post.title} | Lith-On`, description: post.description };
+  return {
+    title: `${post.title} | Lith-On`,
+    description: post.description,
+    alternates: { canonical: `https://www.lith-on.com/blog/${post.slug}` },
+    openGraph: { type: "article", title: post.title, description: post.description, url: `https://www.lith-on.com/blog/${post.slug}` },
+  };
 }
 
 function SectionTable({ table }: { table: NonNullable<BlogSection["table"]> }) {
@@ -69,7 +76,9 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div className="bg-canvas">
-      <article aria-labelledby="post-title">
+      <ArticleJsonLd post={post} />
+      <ReadingProgress targetId="post-body" />
+      <article id="post-body" aria-labelledby="post-title">
         <header className="border-b border-line bg-canvas-warm">
           <div className="container-site pt-10 pb-12 lg:pt-16 lg:pb-16">
             <nav aria-label="Breadcrumb" className="mb-6 text-small text-ink-3">
@@ -119,7 +128,6 @@ export default async function BlogPostPage({ params }: Props) {
                 </Button>
               ))}
             </div>
-            <p className="mt-6 text-small text-ink-3">Sources: {post.sources.join("; ")}.</p>
           </div>
         </div>
       </article>

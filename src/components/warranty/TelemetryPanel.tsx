@@ -18,7 +18,7 @@ export function TelemetryPanel() {
   return (
     <ActiveOnView>
       <figure
-        className="rounded-media border border-line bg-canvas p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_24px_-12px_rgba(17,24,39,0.12)] sm:p-7"
+        className="rounded-media border border-line bg-canvas p-5 shadow-card sm:p-7"
         aria-label="Illustration of cell-level telemetry: sixteen cell voltages, one of them drifting lower than the rest and flagged for attention."
       >
         <div className="flex items-baseline justify-between gap-4">
