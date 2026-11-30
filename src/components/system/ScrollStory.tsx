@@ -225,7 +225,8 @@ export function ScrollStory({
             )}
             {c.image && (
               <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-media bg-surface lg:hidden">
-                <Image src={c.image.src} alt={c.image.alt} fill sizes="100vw" className="object-cover" />
+                {/* Phones and tablets only (lg:hidden): full width there, never shown from 1024px. */}
+                <Image src={c.image.src} alt={c.image.alt} fill sizes="(max-width: 1023px) 100vw, 1px" className="object-cover" />
                 {c.image.illustrative && (
                   <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">Illustrative scene</span>
                 )}

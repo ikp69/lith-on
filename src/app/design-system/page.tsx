@@ -22,6 +22,7 @@ import { EmsConsole } from "@/components/technology/EmsConsole";
 import { PRODUCTS_DATA } from "@/data/products";
 import { GroundsPreview } from "./GroundsPreview";
 import { PatternGrounds } from "./PatternGrounds";
+import { VoltyRoamDemo } from "./VoltyRoamDemo";
 
 // Preview data comes from the product record, never typed in here.
 const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "magna-ci") ?? PRODUCTS_DATA[0];
@@ -91,7 +92,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion"].map((s) => (
+            {["Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion", "Volty"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -442,6 +443,10 @@ export default function DesignSystemPage() {
             </ul>
           </Reveal>
         </div>
+      </Block>
+
+      <Block id="Volty" title="VOLTY on the live site" note="Live on every page since 30 Nov 2026 (design.md §18). He is on this page now, at the bottom of the screen.">
+        <VoltyRoamDemo />
       </Block>
     </div>
   );

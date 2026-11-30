@@ -37,7 +37,7 @@ export function IndustriesHero({ sectors }: { sectors: HeroSector[] }) {
               alt={i === active ? s.alt : ""}
               fill
               priority={i === 0}
-              sizes="100vw"
+              sizes="(min-width: 1024px) 60vw, 100vw"
               quality={70}
               className={cn("object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none", i === active ? "opacity-100" : "opacity-0")}
             />

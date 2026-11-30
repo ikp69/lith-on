@@ -52,3 +52,9 @@ export const markTipSeen = (id: string) => write("session", TIPS_KEY, JSON.strin
 /** Visitor asked VOLTY to stop popping up. Remembered across visits. */
 export const isQuiet = () => read("local", QUIET_KEY) === "1";
 export const setQuietStored = (quiet: boolean) => write("local", QUIET_KEY, quiet ? "1" : null);
+
+const MUTED_KEY = "volty:muted";
+
+/** Visitor turned VOLTY's sound effects off. Remembered across visits. */
+export const isMuted = () => read("local", MUTED_KEY) === "1";
+export const setMutedStored = (muted: boolean) => write("local", MUTED_KEY, muted ? "1" : null);

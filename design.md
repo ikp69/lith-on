@@ -268,7 +268,7 @@ Motion is a design language of its own and is used **intentionally, not maximall
 - **Approved exceptions** (owner decisions, recorded so audits do not flag them):
   - **Footer cityscape drift** (29 Nov 2026): the footer's line-art cityscape drifts slowly right to left, continuously, on every page (`.animate-cityscape`, one loop every 90 s). It stays still under `prefers-reduced-motion: reduce`.
   - **Homepage hero district markers** (29 Nov 2026): the red markers on the city map pulse continuously (a blink plus two rippling rings, staggered across the city), so they read as clickable. Still under `prefers-reduced-motion: reduce`.
-  - **VOLTY mascot** (29 Nov 2026): VOLTY's slide-in entrance, his 2 s waving loop beside page tips, and his 5 s idle loop inside the open panel are allowed to move continuously while visible. He is the one character on the site; see §18. Still poses under `prefers-reduced-motion: reduce`.
+  - **VOLTY mascot** (29 Nov 2026): VOLTY's sky landing, his 5 s idle loop (at the bottom of the screen and inside the open panel) and his hops along the bottom edge (every 12 to 16 s, updated 30 Nov 2026) are allowed while visible, as are his homepage landing inside the city image and his flight into the panel. His 5 s power pose (fist raised, 30 Nov 2026) plays once per trigger, never on a loop. He is the one character on the site; see §18. Still poses under `prefers-reduced-motion: reduce`.
 
 ### The nine patterns (the only ones allowed)
 | # | Pattern | Library |
@@ -351,12 +351,15 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 
 **Sources.** Character sheet and masters: `data-sources/VOLTY/` (`VOLTY-web-assets/README.md` lists every pose). Web copies: `public/images/volty/`. Use only these files; never redraw him or alter his suit, colours or logo.
 
-**Global companion** (`src/components/volty/VoltyCompanion.tsx`, mounted in the root layout):
-- A floating dock, bottom-right on every page: VOLTY's round launcher with the WhatsApp button stacked above it. Mobile bottom bars lift the whole dock (`html[data-quote-bar]`).
-- First page of a session (640 px and up): he slides in (plays once) beside a speech bubble, then shrinks into the launcher after 11 s. On phones he waves instead.
-- Every later page: he waves beside a one-line, page-specific tip, once per page type per session. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
-- The launcher opens a non-modal panel with his idle loop, page-specific next steps, WhatsApp and call. This panel is the slot for the future chatbot. Visitors can silence the pop-up tips (remembered).
+**Global companion** (`src/components/volty/VoltyCompanion.tsx`, mounted in the root layout; the figure is `VoltyRoamer.tsx`). Approved by the owner, 30 Nov 2026; replaces the round launcher, slide-in and waving figure.
+- He lands from the sky (sky-landing clip, plays once) at the bottom-right of the screen, then idles. Every 12 to 16 s he hops in an arc to another spot **along the bottom edge only**; he never flies up into the page content. Some stops end with the thinking pose or the power pose. Mobile bottom bars lift his ground line (`html[data-quote-bar]`).
+- The WhatsApp button stays in the bottom-right dock; his home spot keeps clear of it.
+- Once per page type per session he says the page's tip in a bubble above his head. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
+- Visitors can drag him anywhere; he lands with the power pose. A click (or Enter) sends him flying off the top of the screen, and the non-modal panel opens with him diving into its header (`VoltyPanelArrival.tsx`). The panel holds next steps, WhatsApp and call, and is the slot for the future chatbot. When it closes he lands back on the page.
+- **Homepage** (desktop cinematic hero only, `src/components/hero2/CityVolty.tsx`): as soon as the city image is on screen he dives in from its top edge, inside the image, and lands on the central plaza with a thud, then idles (no power pose on page load). Scrolling into the tour makes him jump out of the image; he then lands at the bottom of the screen as above. Only one VOLTY is ever on screen.
+- Visitors can silence the tips and mute his sounds from the panel (both remembered).
 - Anything on the site can summon him with `summonVolty()` (`volty-events.ts`).
+- Reduced motion: a still standing pose at the bottom-right, no wandering, no flights; the panel opens straight away.
 
 **Poses on pages** (`VoltyPose`):
 | Pose | Where |
@@ -368,10 +371,16 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 | Shrug | 404 page, FAQ search with no results |
 | Waving | Page tips; still fallback for reduced motion |
 
+**Power pose** (approved by the owner, 30 Nov 2026): VOLTY raises a fist, 5 s, played once and then back to his idle loop. Made from `data-sources/VOLTY/VOLTY-MP4.mp4` with the white background removed. Masters: `data-sources/VOLTY/VOLTY-web-assets/animations/volty-power-pose.webm` + `.webp`. Web copies: `public/videos/volty/volty-power-pose.webm` (transparent VP9, drawn at the idle clip's scale and foot line) and `public/images/volty/volty-power-pose.webp` (animated, for Safari).
+- Use it only as a short reaction to something the visitor did, such as dropping the roaming VOLTY after dragging him, or as an occasional stop while he wanders. Never on page load, never looped, never as a pose on a page.
+- It counts as one VOLTY appearance under the rules below and replaces whatever he was showing; it never plays next to a second VOLTY.
+- Skipped entirely under `prefers-reduced-motion: reduce`.
+- Used by the companion (`VoltyRoamer.tsx`) and the homepage landing (`CityVolty.tsx`).
+
 **Rules.**
 - At most one VOLTY pose per screen besides the global companion; never more than two on a page.
 - He sits beside or on the edge of real photographs, never inside them as if part of the scene, and never on a fabricated product. Product imagery stays genuine (§12).
 - Decorative by default (`alt=""`); the text next to him carries the meaning.
 - No poses on legal pages (privacy, terms) or inside data tables, specification sheets or diagrams; only the docked companion appears there.
-- Sound effects, when added, play only after a visitor's click or tap.
+- Sound effects play only after the visitor has clicked, tapped or pressed a key on the page (the browser's user-activation rule), are synthesised in code (`volty-sound.ts`), and can be muted from the panel. Currently: the thud of the homepage landing.
 

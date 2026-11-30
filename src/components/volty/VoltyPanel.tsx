@@ -6,12 +6,17 @@ import Link from "next/link";
 import { ArrowRight, Phone, X } from "lucide-react";
 import { WHATSAPP_URL } from "@/components/ui/WhatsAppButton";
 import { prefersReducedMotion } from "@/components/motion/motion-env";
+import { VoltyPanelArrival } from "./VoltyPanelArrival";
 import type { VoltyTip } from "./volty-script";
 
 type Props = {
   tip: VoltyTip;
+  /** VOLTY dives in from above (he just flew off-screen as the roaming guide). */
+  arrive?: boolean;
   quiet: boolean;
   onToggleQuiet: () => void;
+  muted: boolean;
+  onToggleMuted: () => void;
   onNavigate: () => void;
 };
 
@@ -20,7 +25,7 @@ type Props = {
  * team. Non-modal Radix dialog, so the page stays usable and Escape closes it.
  * The body is the slot a future chatbot will occupy.
  */
-export function VoltyPanel({ tip, quiet, onToggleQuiet, onNavigate }: Props) {
+export function VoltyPanel({ tip, arrive = false, quiet, onToggleQuiet, muted, onToggleMuted, onNavigate }: Props) {
   // The panel only renders on the client after a click, so reading the media query here is safe.
   const reducedMotion = prefersReducedMotion();
   const rowClass =
@@ -35,15 +40,19 @@ export function VoltyPanel({ tip, quiet, onToggleQuiet, onNavigate }: Props) {
       >
         <div className="relative flex h-40 shrink-0 justify-center overflow-hidden bg-surface-blue-grey">
           {/* Transparent idle loop (5 s, seamless). It only exists while the panel is open. */}
-          <Image
-            src={reducedMotion ? "/images/volty/poses/volty-wave.webp" : "/images/volty/volty-idle.webp"}
-            alt=""
-            width={reducedMotion ? 425 : 261}
-            height={reducedMotion ? 800 : 280}
-            unoptimized={!reducedMotion}
-            loading="eager"
-            className="mt-3 h-[230px] w-auto max-w-none"
-          />
+          {arrive && !reducedMotion ? (
+            <VoltyPanelArrival />
+          ) : (
+            <Image
+              src={reducedMotion ? "/images/volty/poses/volty-wave.webp" : "/images/volty/volty-idle.webp"}
+              alt=""
+              width={reducedMotion ? 425 : 261}
+              height={reducedMotion ? 800 : 280}
+              unoptimized={!reducedMotion}
+              loading="eager"
+              className="mt-3 h-[230px] w-auto max-w-none"
+            />
+          )}
           <Dialog.Close asChild>
             <button
               type="button"
@@ -97,14 +106,24 @@ export function VoltyPanel({ tip, quiet, onToggleQuiet, onNavigate }: Props) {
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={onToggleQuiet}
-            aria-pressed={quiet}
-            className="mt-4 min-h-11 text-label text-ink-3 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-lithon-blue"
-          >
-            {quiet ? "Let VOLTY share page tips again" : "Stop VOLTY's pop-up tips"}
-          </button>
+          <div className="mt-4 flex flex-wrap gap-x-5">
+            <button
+              type="button"
+              onClick={onToggleQuiet}
+              aria-pressed={quiet}
+              className="min-h-11 text-label text-ink-3 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-lithon-blue"
+            >
+              {quiet ? "Let VOLTY share page tips again" : "Stop VOLTY's pop-up tips"}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleMuted}
+              aria-pressed={muted}
+              className="min-h-11 text-label text-ink-3 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-lithon-blue"
+            >
+              {muted ? "Turn VOLTY's sounds on" : "Mute VOLTY's sounds"}
+            </button>
+          </div>
         </div>
       </Dialog.Content>
     </Dialog.Portal>

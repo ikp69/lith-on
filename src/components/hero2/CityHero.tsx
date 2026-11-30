@@ -9,6 +9,7 @@ import { getLenis } from "@/components/motion/SmoothScroll";
 import { Button } from "@/components/system/Button";
 import { cn } from "@/lib/utils";
 import { CITY_OVERVIEW, DISTRICTS, type District } from "./cityDistricts";
+import { CityVolty } from "./CityVolty";
 
 gsap.registerPlugin(useGSAP);
 
@@ -531,6 +532,8 @@ function CinematicStage() {
                   </span>
                 </button>
               ))}
+              {/* VOLTY lands on the central plaza, inside the image (moves and scales with the camera) */}
+              <CityVolty />
             </div>
           </div>
         </div>
