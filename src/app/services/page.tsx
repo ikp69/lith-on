@@ -27,7 +27,7 @@ const STEPS = [
     text: "Second-by-second power logging to find peak demand, generator run hours and time-of-day tariff penalties. To start, we need your monthly consumption, operating hours, roof or ground area for solar, grid tariff and how long power cuts last each day.",
   },
   { title: "Sizing and payback", text: "Battery capacity, inverter rating and any solar matched to your site, with a transparent payback projection." },
-  { title: "Build and install", text: "Systems are built and tested in Noida, then installed: foundations, DC and AC cabling, switchgear, transformer and fire suppression." },
+  { title: "Build and install", text: "Systems are built and tested at our Ghaziabad plant, then installed: foundations, DC and AC cabling, switchgear, transformer and fire suppression." },
   { title: "Approvals", text: "Documents for state discom approval, Chief Electrical Inspectorate (CEIG) compliance and net-metering permits." },
   { title: "Commissioning", text: "Field commissioning, staff training and connection to our 24/7 cloud SCADA monitoring." },
 ];
@@ -48,7 +48,7 @@ const MONITORING = [
 
 const FIELD_SERVICE = [
   { title: "Field engineers", text: "Factory-trained field engineers carry out on-site service across India." },
-  { title: "Spare parts", text: "Replacement modules, BMS boards and contactors ship from our Noida plant." },
+  { title: "Spare parts", text: "Replacement modules, BMS boards and contactors ship from our Ghaziabad plant." },
   { title: "Support hours", text: "Monday to Saturday, 9:00 am to 7:00 pm IST. Emergency remote diagnostics 24/7." },
 ];
 
@@ -114,8 +114,8 @@ export default function ServicesPage() {
             </h2>
             <p className="mt-4 text-body text-ink-2">Every commercial and industrial system connects to our cloud SCADA platform over encrypted cellular or industrial Ethernet links.</p>
             <div className="mt-8 border-t border-line pt-6">
-              <p className="tabular text-heading-1 text-ink">6,000+ cycles</p>
-              <p className="mt-1 text-small text-ink-2">Cell rating at 88–90% depth of discharge, with a 10-year manufacturer warranty.</p>
+              <p className="tabular text-heading-1 text-ink">8,000+ cycles</p>
+              <p className="mt-1 text-small text-ink-2">C&I cell rating at 88–90% depth of discharge (6,000+ for residential), with a 10-year manufacturer warranty.</p>
               <div className="mt-4">
                 <Button href="/warranty-and-support" variant="tertiary">
                   Warranty and support

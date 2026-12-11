@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { DocumentRequest } from "@/components/resources/DocumentRequest";
 import { PRODUCTS_DATA } from "@/data/products";
+import { datasheetFor } from "@/lib/documents";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = ["All", "Commercial", "Modular", "Industrial", "Utility"] as const;
@@ -12,8 +14,8 @@ const link = "rounded-sm underline-offset-4 hover:underline focus-visible:outlin
 
 /**
  * RES-03: compact datasheet library (product, capacity, file, request),
- * filterable by category. Datasheets are sent on request: each row's action
- * prefills the contact form with the product's datasheet reference.
+ * filterable by category. Each row's action opens the DocumentRequest dialog:
+ * details once, then one click per datasheet.
  */
 export function DatasheetLibrary() {
   const [category, setCategory] = useState<Category>("All");
@@ -66,8 +68,7 @@ export function DatasheetLibrary() {
           </thead>
           <tbody>
             {rows.map((p) => {
-              const sheet = p.documents.find((d) => d.type === "datasheet");
-              const href = sheet?.downloadUrl ?? `/contact?doc=${encodeURIComponent(`${p.slug}-datasheet`)}`;
+              const sheet = datasheetFor(p.slug);
               return (
                 <tr key={p.id} className="border-b border-line">
                   <th scope="row" className="py-4 pr-6 font-[400]">
@@ -79,9 +80,12 @@ export function DatasheetLibrary() {
                   <td className="tabular py-4 pr-6 text-body text-ink-2">{p.capacity}</td>
                   <td className="py-4 pr-6 text-body text-ink-2">{p.category}</td>
                   <td className="py-4 text-right">
-                    <Link href={href} className={cn(link, "inline-flex min-h-11 items-center text-small font-[600] text-lithon-blue")}>
-                      Request PDF<span className="sr-only">: {p.name} datasheet</span>
-                    </Link>
+                    {sheet && (
+                      <DocumentRequest doc={sheet} variant="link" className={cn(link, "inline-flex min-h-11 items-center text-small font-[600] text-lithon-blue")}>
+                        {sheet.file ? "Download PDF" : "Request PDF"}
+                        <span className="sr-only">: {p.name} datasheet</span>
+                      </DocumentRequest>
+                    )}
                   </td>
                 </tr>
               );

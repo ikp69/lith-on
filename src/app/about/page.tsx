@@ -10,14 +10,14 @@ import { StatBand } from "@/components/system/Stat";
 import { getDeckBlock } from "@/data/deck-content";
 
 export const metadata: Metadata = {
-  title: "About Lith-On Bharat Energy | Battery Storage Manufacturer in Noida",
+  title: "About Lith-On Bharat Energy | Battery Storage Manufacturer in Uttar Pradesh",
   description:
-    "Founded in 2022 as Neoclo Energy, Lith-On designs and manufactures battery energy storage at a 20,000 sq. ft. plant in Noida, with a hub in Foshan.",
+    "Founded in 2022, Lith-On Bharat Energy designs and manufactures battery energy storage at a 20,000 sq. ft. plant in Ghaziabad, with its corporate office in Noida.",
 };
 
 /**
  * /about (audit §6.8). Editorial hero → stat band (ABT-02) → our story
- * (ABT-03/04 merged) → Noida and Foshan (ABT-05) → timeline rail (ABT-07) →
+ * (ABT-03/04 merged) → Noida and Ghaziabad offices (ABT-05) → timeline rail (ABT-07) →
  * standards (ABT-08) → values (ABT-09) → statement closing (ABT-10).
  * ABT-06 exports removed (projects live in Case Studies). Sources:
  * LITHON_DATA_VAULT.md §1–2, §5; timeline from the client corporate deck
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
  */
 
 const TIMELINE = [
-  { year: "2022", title: "Lith-On established", text: "Founded as Neoclo Energy Private Limited, with a vision to redefine energy storage in India. BESS production started." },
+  { year: "2022", title: "Lith-On established", text: "Founded with a vision to redefine energy storage in India. BESS production started." },
   { year: "2023", title: "First lithium battery", text: "Launched for the inverter segment. The first 100 kWh industrial BESS was delivered, and white-label supply for established brands began." },
   { year: "2024", title: "First 50 kWh systems", text: "Production capacity scaled to 150 kWh. Systems delivered to NTPC, the Indian Army, fuel stations and hospitals; products for homes launched." },
   { year: "2025", title: "Critical BESS commissioned", text: "For PSUs, Defence and large corporates, with capacities up to 1.5 MWh." },
@@ -42,7 +42,7 @@ const VISION = missionBlock.points?.[2]?.text ?? "";
 const VALUES = [
   { title: "Engineered for Indian conditions", text: "Systems designed for summer heat up to 60 °C ambient, unstable grids and diesel restrictions." },
   { title: "Safety at every level", text: "LFP chemistry, multi-stage electrical isolation, cell-level telemetry and the IceBattery® thermal shield." },
-  { title: "Built to last", text: "More than 6,000 cycles at 88–90% depth of discharge, a 15–20 year design life and a 10-year manufacturer warranty." },
+  { title: "Built to last", text: "8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge, a 15–20 year design life and a 10-year manufacturer warranty." },
   { title: "With you after commissioning", text: "Cloud SCADA monitoring with predictive anomaly detection, cell-level health tracking and alarms." },
 ];
 
@@ -50,6 +50,10 @@ const STANDARDS = [
   { code: "IEC 61508", text: "Functional safety of electrical, electronic and programmable safety-related systems, covering the battery and PCS controller architecture." },
   { code: "IEC 61850", text: "Communication for substation automation, teleprotection and grid-interactive SCADA." },
   { code: "BIS", text: "Bureau of Indian Standards compliance for lithium cell chemistry, module packaging and domestic distribution." },
+  { code: "IEC 62619", text: "Safety of secondary lithium cells and batteries for industrial applications, including stationary storage." },
+  { code: "IEC 61439-1:2020", text: "General rules for low-voltage switchgear and controlgear assemblies." },
+  { code: "ISO 9001:2015", text: "Quality management system." },
+  { code: "ISO 14001:2015", text: "Environmental management system." },
 ];
 
 export default function AboutPage() {
@@ -60,7 +64,7 @@ export default function AboutPage() {
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "About" }]}
         title={["Battery storage,", "built in India"]}
-        lead="Founded in 2022 as Neoclo Energy, Lith-On designs and manufactures battery energy storage in Noida."
+        lead="Founded in 2022, Lith-On Bharat Energy designs and manufactures battery energy storage in India."
         visual={
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
@@ -80,7 +84,7 @@ export default function AboutPage() {
           <StatBand
             stats={[
               { value: 250, unit: "MWh", label: "Annual manufacturing capacity", note: "50 MWh BESS and 200 MWh battery packs" },
-              { value: 20000, label: "Sq. ft. assembly and testing plant", note: "Sector 136, Noida" },
+              { value: 20000, label: "Sq. ft. assembly and testing plant", note: "Ghaziabad, Uttar Pradesh" },
               { value: 500, unit: "+ MWh", label: "Deployed globally" },
               { value: 25, unit: "+", label: "Countries", note: "Asia, Middle East, Africa, N. America" },
               { value: 100, unit: "+", label: "Industrial projects delivered", note: "By 2026" },
@@ -98,10 +102,10 @@ export default function AboutPage() {
           <p className="mt-6 max-w-4xl text-display-l text-balance text-ink">We design storage for Indian conditions: summer heat, unstable grids and diesel restrictions.</p>
           <div className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-6">
             <div>
-              <h3 className="text-heading-3 text-ink">From Neoclo Energy to Lith-On</h3>
+              <h3 className="text-heading-3 text-ink">The company</h3>
               <p className="mt-3 text-body text-ink-2">
-                The company was incorporated in 2022 as Neoclo Energy Private Limited. It now operates as Lith-On Bharat Energy Private Limited, making battery packs and
-                energy storage systems for commercial, industrial and utility customers.
+                Lith-On Bharat Energy Private Limited was incorporated in 2022. It makes battery packs and energy storage systems for commercial, industrial and utility
+                customers.
               </p>
             </div>
             <div>
@@ -126,7 +130,7 @@ export default function AboutPage() {
       {/* ABT-05 */}
       <section id="manufacturing" aria-labelledby="sites-title" className="section scroll-mt-24">
         <div className="container-site">
-          <SectionIntro title={<span id="sites-title">Two sites</span>} lead="Manufacturing in Noida, with an international innovation and supply hub in Foshan." split className="mb-8 lg:mb-10" />
+          <SectionIntro title={<span id="sites-title">Our offices</span>} lead="Our manufacturing unit and registered office in Ghaziabad, and our corporate office in Noida." split className="mb-8 lg:mb-10" />
           <SitesSplit plantLink />
         </div>
       </section>
@@ -166,7 +170,7 @@ export default function AboutPage() {
           </div>
           <dl className="border-t border-white/25 lg:col-span-8">
             {STANDARDS.map((s) => (
-              <div key={s.code} className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <div key={s.code} className="grid gap-1 border-b border-white/25 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
                 <dt className="tabular text-heading-3 text-on-dark">{s.code}</dt>
                 <dd className="text-body text-on-dark-2">{s.text}</dd>
               </div>
@@ -196,8 +200,8 @@ export default function AboutPage() {
       {/* ABT-10 */}
       <ClosingCTA
         variant="statement"
-        title={["Visit the plant", "in Noida"]}
-        lead="See how systems are assembled and tested at our Sector 136 plant, and talk through your site with our engineers."
+        title={["Visit the plant", "in Ghaziabad"]}
+        lead="See how systems are assembled and tested at our Ghaziabad plant, and talk through your site with our engineers."
         primary={{ label: "Arrange a visit", href: "/contact" }}
         links={[
           { label: "Manufacturing", href: "/capabilities", description: "Our six-step process" },

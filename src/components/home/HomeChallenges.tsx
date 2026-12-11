@@ -52,7 +52,7 @@ const CHAPTERS: StoryChapter[] = [
   {
     id: "challenge-outage",
     title: "Stay on when the grid fails",
-    body: "The system takes over in under 10 milliseconds. Lifts keep moving, servers keep running, and nothing needs restarting.",
+    body: "The system takes over in under 20 milliseconds. Lifts keep moving, servers keep running, and nothing needs restarting.",
     visual: <OutageVisual />,
     aside: (
       <Outcome
@@ -79,7 +79,7 @@ const CHAPTERS: StoryChapter[] = [
 
 export function HomeChallenges() {
   return (
-    <section aria-labelledby="home-challenges-title" className="section bg-canvas-warm">
+    <section aria-labelledby="home-challenges-title" data-ground-v2="steel" className="section bg-canvas-warm">
       <div className="container-site">
         <ScrollStory
           chapters={CHAPTERS}

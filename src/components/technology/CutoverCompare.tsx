@@ -3,7 +3,7 @@ import { ActiveOnView } from "@/components/motion/ActiveOnView";
 /**
  * TEC-04: the supply waveform when the grid fails, Lith-On vs a diesel
  * generator. Draws when it enters view (M7). One 50 Hz cycle is 20 ms, so the
- * Lith-On cutover is under half a cycle. The diesel gap (10–30 s) is not to
+ * Lith-On cutover finishes within one cycle. The diesel gap (10–30 s) is not to
  * scale. Figures from LITHON_DATA_VAULT.md §2.
  */
 
@@ -26,9 +26,9 @@ function Row({ label, ours }: { label: string; ours: boolean }) {
     <div className="border-t border-line py-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className={ours ? "text-body font-[500] text-lithon-blue" : "text-body font-[500] text-ink-2"}>{label}</p>
-        <p className="tabular text-small text-ink-3">{ours ? "Under 10 ms without power" : "10–30 s without power (not to scale)"}</p>
+        <p className="tabular text-small text-ink-3">{ours ? "Under 20 ms without power" : "10–30 s without power (not to scale)"}</p>
       </div>
-      <svg viewBox="0 0 900 140" className="mt-3 h-auto w-full" role="img" aria-label={ours ? "The waveform continues through the cutover, which takes under 10 milliseconds" : "The supply drops to zero for 10 to 30 seconds while the generator starts"}>
+      <svg viewBox="0 0 900 140" className="mt-3 h-auto w-full" role="img" aria-label={ours ? "The waveform continues through the cutover, which takes under 20 milliseconds" : "The supply drops to zero for 10 to 30 seconds while the generator starts"}>
         <line x1={cut} x2={cut} y1="10" y2="130" className="stroke-lithon-red" strokeWidth="1.5" strokeDasharray="4 3" />
         <text x={cut + 6} y="20" className="fill-lithon-red text-[13px] max-sm:text-[22px]">
           Grid fails
@@ -36,7 +36,7 @@ function Row({ label, ours }: { label: string; ours: boolean }) {
         <path d={sine(20, cut, 75, 45, period)} className="fill-none stroke-ink-3" strokeWidth="2" />
         {ours ? (
           <>
-            <rect x={cut} y="22" width={period / 2} height="106" className={`fill-lithon-blue/10 ${fade}`} />
+            <rect x={cut} y="22" width={period} height="106" className={`fill-lithon-blue/10 ${fade}`} />
             <path d={sine(cut, 880, 75, 45, period)} pathLength={1} className={`fill-none stroke-lithon-blue ${draw}`} strokeWidth="2.5" />
           </>
         ) : (

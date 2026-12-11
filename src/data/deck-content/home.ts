@@ -12,7 +12,7 @@ export const HOME_BLOCKS: readonly DeckBlock[] = [
       { title: "Indian Army", text: "Forward bases, Jammu & Kashmir" },
       { title: "Srinagar", text: "Jammu & Kashmir" },
       { title: "NTPC", text: "Lucknow and Shravasti (Uttar Pradesh), Jammu & Kashmir" },
-      { title: "RVUNL", text: "Jaipur, Rajasthan" },
+      { title: "RVUNL", text: "Jodhpur, Rajasthan" },
       { title: "PwC", text: "New Delhi" },
       { title: "Fuel station", text: "Lucknow, Uttar Pradesh" },
       { title: "Ghaziabad", text: "Uttar Pradesh" },

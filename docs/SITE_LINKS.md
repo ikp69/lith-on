@@ -44,9 +44,9 @@ Last updated 26 Nov 2026. Local links work while `npm run dev` is running; live 
 
 | Product | Local | Live |
 |---|---|---|
-| Lith-On-50 (48 kWh) | http://localhost:3000/products/lithon-50 | https://www.lith-on.com/products/lithon-50 |
-| LT215 (215 kWh) | http://localhost:3000/products/lt215 | https://www.lith-on.com/products/lt215 |
-| Magna-C&I 260 kWh | http://localhost:3000/products/magna-ci | https://www.lith-on.com/products/magna-ci |
+| Lith-On-50 (50 kWh) | http://localhost:3000/products/lithon-50 | https://www.lith-on.com/products/lithon-50 |
+| Lith-On 1 MWh | http://localhost:3000/products/lithon-1mwh | https://www.lith-on.com/products/lithon-1mwh |
+| C&I 261 kWh | http://localhost:3000/products/ci-261 | https://www.lith-on.com/products/ci-261 |
 | Magna-C&I 215 kWh | http://localhost:3000/products/magna-ci-215 | https://www.lith-on.com/products/magna-ci-215 |
 | Magna-UTL 373 kWh | http://localhost:3000/products/magna-utl-373 | https://www.lith-on.com/products/magna-utl-373 |
 | Magna-UTL 418 kWh | http://localhost:3000/products/magna-utl-418 | https://www.lith-on.com/products/magna-utl-418 |

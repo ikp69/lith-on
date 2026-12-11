@@ -117,7 +117,7 @@ export function HomeHero() {
             />
             <Reveal delay={0.35}>
               <p className="mt-6 text-lead text-ink-2 measure text-pretty">
-                Cabinet and containerised energy storage, engineered and manufactured at our 20,000 sq. ft. plant in Noida.
+                Cabinet and containerised energy storage, engineered and manufactured at our 20,000 sq. ft. plant in Ghaziabad.
               </p>
             </Reveal>
             <Reveal delay={0.45}>

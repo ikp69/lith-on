@@ -39,6 +39,14 @@ const RULES: Rule[] = [
     },
   },
   {
+    prefix: "/products/battery-energy-storage-systems",
+    tip: {
+      id: "products",
+      message: "Comparing systems? Share your load and backup hours with our engineers and they will recommend a model.",
+      actions: [SIZING, CALCULATOR, DATASHEETS],
+    },
+  },
+  {
     prefix: "/products/",
     tip: {
       id: "product-detail",
@@ -130,7 +138,7 @@ const RULES: Rule[] = [
     prefix: "/capabilities",
     tip: {
       id: "capabilities",
-      message: "Every system on this site is built at our 20,000 sq. ft. plant in Noida.",
+      message: "Every system on this site is built at our 20,000 sq. ft. plant in Ghaziabad.",
       actions: [PRODUCTS, SIZING],
     },
   },

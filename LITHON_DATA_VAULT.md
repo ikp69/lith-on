@@ -4,13 +4,17 @@
 ---
 
 ## 1. Corporate Identity & Global Footprint
-- **Official Legal Entity**: `LITH-ON BHARAT ENERGY PRIVATE LIMITED` (Originally founded in 2022 as Neoclo Energy Private Limited; rebranded/formalized as Lith-On).
-- **Headquarters & Manufacturing Plant (India)**:
-  - Address: Arihant Business Centre, Sector 136, Noida - 201304 (Uttar Pradesh), India.
+- **Official Legal Entity**: `LITH-ON BHARAT ENERGY PRIVATE LIMITED` (founded 2022). Do not use any former company name in website copy (owner instruction, 4 Dec 2026).
+- **Group structure** (owner, 8 Dec 2026): "Lith-On" is the group brand. Companies under it include Lith-On Bharat Energy Private Limited, Neoclo Energy Private Limited and Nizmo Energy Solutions (list not exhaustive). The manufacturing unit's invoicing entity is Neoclo Energy Private Limited. The website shows the brand "Lith-On" and the legal entity Lith-On Bharat Energy Private Limited; do not publish the group list, GSTIN or CIN without owner approval.
+- **Registered Office (India)**:
+  - Address: Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad - 201003 (Uttar Pradesh), India.
+- **Manufacturing Unit (India)** (owner, 8 Dec 2026):
+  - Address: Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad - 201001 (Uttar Pradesh), India.
   - Facility Size: **20,000 sq. ft.** advanced assembly and testing plant.
   - Annual Production Capacity: **250 MWh** total (comprising **50 MWh BESS** utility/commercial containers and **200 MWh battery packs**).
-- **International Innovation & Supply Hub**:
-  - Address: C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan, China.
+- **Corporate Office (India)**:
+  - Address: A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida - 201304 (Uttar Pradesh), India.
+- *Office roles confirmed by the owner on 4 Dec 2026; manufacturing unit address added by the owner on 8 Dec 2026. No overseas office is listed on the website.*
 - **Global Deployment Base**:
   - **500+ MWh** deployed globally.
   - Export footprint spanning **25+ countries** across Asia, the Middle East, Africa, and North America.
@@ -26,7 +30,7 @@
 ## 2. Core Battery Technology & Thermal Architecture
 - **Cell Chemistry**: Lithium Iron Phosphate (**LiFePO4 / LFP**), recognized for intrinsic thermal stability, zero cobalt/nickel dependencies, and non-combustion under puncture testing.
 - **Cycle Life & Longevity**:
-  - **>6,000 charge-discharge cycles** at 88% to 90% Depth of Discharge (DoD).
+  - **8,000+ charge-discharge cycles** for C&I / utility systems and **6,000+ cycles** for residential units, at 88% to 90% Depth of Discharge (DoD). Owner instruction, 5 Dec 2026. Exceptions that keep their own catalogue figures: Tele-Rack 100 (>6,000 cycles at 90% DoD), the 480 V telecom system (>3,000 cycles at 80% DoD) and the e-rickshaw battery (>3,500 cycles).
   - Designed for a **15 to 20-year operational lifespan** with a standard **10-year manufacturer warranty**.
 - **Efficiency & Loss Profile**:
   - Round-trip energy efficiency: **>95% to 98%**.
@@ -38,8 +42,8 @@
   - **Reduces internal cabinet operating temperature by 15°C – 30°C**.
   - Sustains full-power operation under extreme ambient heat up to **60°C** without triggering HVAC thermal throttling.
   - Cuts HVAC parasitic cooling energy consumption by **>20%**.
-- **Instantaneous Sub-10ms Cutover**:
-  - Seamless grid-to-island transfer in **<10 ms (<0.010 seconds)**.
+- **Instantaneous Sub-20ms Cutover**:
+  - Seamless grid-to-island transfer in **<20 ms (<0.020 seconds)**.
   - Prevents micro-interruptions: Elevators do not stall, Wi-Fi routers do not reboot, and mission-critical IT servers run uninterrupted without separate double-conversion UPS units.
 - **Integrated Full-Stack Ecosystem**:
   - **In-House BMS (Battery Management System)**: 3-tier cell-level active balancing, telemetry, over-voltage/under-voltage/over-current/over-temperature multi-stage isolation.
@@ -53,9 +57,9 @@
 
 | Product Model | Rated Capacity | Power Rating | Form Factor / Enclosure | Key Target Applications |
 |---|---|---|---|---|
-| **Magna-C&I Series** | 260 kWh | 125 kW | Outdoor All-in-One Liquid/Air-Cooled IP55 Cabinet | Commercial buildings, malls, universities, industrial factories |
-| **Lith-On-50 Compact ESS** | 48 kWh (scalable) | 48 kW | Modular Compact Industrial Cabinet (Indoor/Outdoor) | High-rise residential common areas, retail hubs, telecom towers |
-| **LT215 All-in-One Container** | 215 kWh | 110 kW | Modular Weatherproof Container (1P240S LFP, IP67 compartments) | Microgrids, EV fast-charging stations, fuel retail outlets |
+| **C&I Series** | 261 kWh | 125 kW | Outdoor All-in-One Liquid/Air-Cooled IP55 Cabinet | Commercial buildings, malls, universities, industrial factories |
+| **Lith-On-50 Compact ESS** | 50 kWh (scalable) | 48 kW | Modular Compact Industrial Cabinet (Indoor/Outdoor) | High-rise residential common areas, retail hubs, telecom towers |
+| **Lith-On 1 MWh All-in-One Container** | 1 MWh | 500 kW | Modular Weatherproof Container (1P240S LFP, IP67 compartments) | Microgrids, EV fast-charging stations, fuel retail outlets |
 | **Max-20HC-5000 Containerized ESS** | 5,000 kWh (5.0 MWh) | 1,250 kW (1.25 MW) | 20-ft High-Cube Standard ISO Shipping Container | Utility grid substation, large IPP solar farms, massive heavy industry |
 
 ---
@@ -97,7 +101,7 @@
 ### Case Study D: Verified Institutional & Enterprise Deployments
 - **Indian Army**: Border zone forward operational bases in Srinagar & Jammu & Kashmir.
 - **NTPC (National Thermal Power Corporation)**: Strategic installations across Lucknow, Shravasti, and Jammu & Kashmir.
-- **RVUNL (Rajasthan Rajya Vidyut Utpadan Nigam Ltd.)**: Critical substation buffering in Jaipur.
+- **RVUNL (Rajasthan Rajya Vidyut Utpadan Nigam Ltd.)**: Critical substation buffering in Jodhpur.
 - **PwC (PricewaterhouseCoopers)**: High-reliability backup for corporate headquarters in New Delhi.
 - **National Fuel Retail Networks**: Station power stabilization across Lucknow, Ghaziabad, and Patna.
 
@@ -109,6 +113,12 @@
   2. **IEC 61850**: International communication protocol for intelligent substation automation, teleprotection, and SCADA grid-interactive utility integration.
   3. **BIS (Bureau of Indian Standards)**: Full mandatory compliance for lithium cell chemistry, module packaging, and domestic distribution.
   - *Time-to-Replicate Barrier*: 24 to 36 months for any competitor to attain all three simultaneously.
+- **Further standards (owner instruction, 5 Dec 2026)**: together with the trifecta these make the seven.
+  4. **IEC 62619**: Safety requirements for secondary lithium cells and batteries for industrial applications.
+  5. **IEC 61439-1:2020**: Low-voltage switchgear and controlgear assemblies, general rules.
+  6. **ISO 9001:2015**: Quality management system.
+  7. **ISO 14001:2015**: Environmental management system.
+  - *To confirm*: certificate numbers, issuing body, validity dates, and which products or sites each certificate covers.
 - **Environmental Mandate Immunity**:
   - 100% compliant with CAQM / Delhi-NCR **GRAP Stage I, II, III, IV** regulations banning diesel generator operation during air quality crisis periods.
 
@@ -120,7 +130,7 @@
 |---|---|---|---|
 | **Tata Power** | Large Utility & Grid-scale | 100 MW / 200 MWh Jaisalmer | Tata is agility-constrained; Lith-On is modular and deploys sub-MW systems for EV stations and commercial facilities **3x faster**. |
 | **Adani Energy** | Giga-Scale Hybrid Plants | 1,126 MW / 3,530 MWh Khavda | Lith-On maintains **100% in-house BMS, EMS, PCS, SCADA** with IceBattery® coating reducing operational cooling costs by **>20%**. |
-| **JSW Energy** | Large Utility Integration | 500 MWh Maharashtra & Karnataka | JSW lacks specialized Indian Commercial & Industrial (C&I) certifications and localized sub-10ms UPS capabilities. |
+| **JSW Energy** | Large Utility Integration | 500 MWh Maharashtra & Karnataka | JSW lacks specialized Indian Commercial & Industrial (C&I) certifications and localized sub-20ms UPS capabilities. |
 | **Exide Energy** | Lead-Acid legacy & Gigafactory | 12 GWh Bengaluru Gigafactory | Exide offers standard industrial warranties (3-5 years); Lith-On provides an industry-leading **10-year transparent warranty** with cycle-life backing. |
 
 ---

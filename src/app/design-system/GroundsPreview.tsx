@@ -73,7 +73,7 @@ export function GroundsPreview() {
           <Label dark>Option 2 · stage-dark #0E1116 with grid marks, once per page, mid-page or later</Label>
           <h3 className="mt-3 text-heading-1 text-on-dark max-w-[18ch]">Engineered for 60 °C Indian summers</h3>
           <p className="mt-4 text-lead text-on-dark-2 measure">
-            IceBattery® cells carry a 300–400 µm ceramic coating, and the static transfer switch moves the site to battery in under 10 ms.
+            IceBattery® cells carry a 300–400 µm ceramic coating, and the static transfer switch moves the site to battery in under 20 ms.
           </p>
           <div className="mt-14">
             <StatBand
@@ -99,7 +99,7 @@ export function GroundsPreview() {
       <div className="relative isolate min-h-[70vh] overflow-hidden bg-stage-dark">
         <Image
           src="/images/factory/factory-floor-cabinets.webp"
-          alt="Finished Lith-On outdoor battery cabinets lined up on the Noida factory floor"
+          alt="Finished Lith-On outdoor battery cabinets lined up on the Ghaziabad factory floor"
           fill
           sizes="100vw"
           quality={80}
@@ -108,7 +108,7 @@ export function GroundsPreview() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
         <div className="container-site flex min-h-[70vh] flex-col justify-end py-16">
           <Label dark>Option 3 · full-width photograph section</Label>
-          <h3 className="mt-3 text-heading-1 text-on-dark max-w-[16ch]">Built and tested in Noida</h3>
+          <h3 className="mt-3 text-heading-1 text-on-dark max-w-[16ch]">Built and tested in Ghaziabad</h3>
           <p className="mt-4 text-lead text-on-dark-2 measure">A 20,000 sq. ft. plant with 250 MWh of annual manufacturing capacity.</p>
         </div>
       </div>
@@ -128,14 +128,14 @@ export function GroundsPreview() {
         <div className="container-site section grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Label>Option 5 · lit studio sweep behind a product cut-out</Label>
-            <h3 className="mt-3 text-heading-1 text-ink">Magna-C&amp;I 260 kWh</h3>
+            <h3 className="mt-3 text-heading-1 text-ink">C&amp;I 261 kWh</h3>
             <p className="mt-4 text-lead text-ink-2">For product heroes, the products page and product detail pages, in place of the flat grey stage.</p>
           </div>
           <div className="relative lg:col-span-7">
             <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px]">
               <Image
                 src="/images/products/bess-cabinet-clean.png"
-                alt="Lith-On Magna-C&I 260 kWh outdoor battery cabinet"
+                alt="Lith-On C&I 261 kWh outdoor battery cabinet"
                 fill
                 sizes="(min-width: 1024px) 560px, 90vw"
                 className="object-contain"
@@ -163,7 +163,7 @@ export function GroundsPreview() {
                 ["Annual manufacturing capacity", "250 MWh"],
                 ["Deployed globally", "500+ MWh"],
                 ["Countries", "25+"],
-                ["Grid-to-island cutover", "Under 10 ms"],
+                ["Grid-to-island cutover", "Under 20 ms"],
               ].map(([k, v]) => (
                 <tr key={k} className="border-b border-line">
                   <td className="py-4 text-body text-ink-2">{k}</td>

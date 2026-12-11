@@ -79,7 +79,7 @@ export const PATTERNS: Pattern[] = [
   {
     id: "wave",
     name: "AC waveform",
-    meaning: "Power quality and the under-10 ms switchover",
+    meaning: "Power quality and the under-20 ms switchover",
     w: 48,
     h: 24,
     body: (c) => `<path d="M0 12C6 2 18 2 24 12S42 22 48 12" ${S(c)}/>`,

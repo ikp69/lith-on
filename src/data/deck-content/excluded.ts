@@ -9,16 +9,11 @@ export const EXCLUDED: readonly ExcludedItem[] = [
     sources: SHARED.moats,
   },
   // ten-year-warranty: removed 26 Nov 2026; the owner approved a 10-year warranty site-wide (OWNER_REVIEW R17).
-  {
-    id: "seven-certifications",
-    content: "'The 7 Certification Compliance Wall: hold seven international certifications'",
-    reason: "Only IEC 61508, IEC 61850 and BIS are named or verified. Owner decision C6. Owner decision 26 Nov 2026: three certifications confirmed (R6); investor slide 5 is shown as-is with its 'seven' wording.",
-    sources: SHARED.best,
-  },
+  // seven-certifications: removed 5 Dec 2026; the owner named the other four (IEC 62619, IEC 61439-1:2020, ISO 9001:2015, ISO 14001:2015) and approved the seven-certification wall.
   {
     id: "unverified-certs",
-    content: "ISO (Corporate Deck pp.3, 7), 'IEC, ISO, ROHS, UN38.3' (e-rickshaw page), Make in India badge",
-    reason: "Removed earlier as unsupported (CLAIMS_REVIEW §1–2).",
+    content: "'ROHS, UN38.3' (e-rickshaw page), Make in India badge",
+    reason: "Removed earlier as unsupported (CLAIMS_REVIEW §1–2). ISO 9001 and ISO 14001 were confirmed by the owner on 5 Dec 2026 and are now on the site.",
     sources: [src("corporate", 3, 7), src("catalogue", 1, 28)],
   },
   {

@@ -1,6 +1,6 @@
 ---
 title: "BESS & Lithium Battery Solutions | Lith-On Product Catalog"
-description: "Explore Lith-On's comprehensive line of Battery Energy Storage Systems: Magna-C&I 260 kWh, Lith-On-50 48 kWh, LT215 Container 215 kWh, and Max-20HC 5.0 MWh utility storage."
+description: "Explore Lith-On's comprehensive line of Battery Energy Storage Systems: C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh Container, and Max-20HC 5.0 MWh utility storage."
 slug: "solutions"
 ---
 
@@ -12,17 +12,17 @@ Lith-On designs, manufactures, and integrates energy storage solutions across fo
 
 ## Technical Specifications Matrix
 
-| Technical Parameter | Magna-C&I Series | Lith-On-50 Compact ESS | LT215 All-in-One Container | Max-20HC-5000 Utility |
+| Technical Parameter | C&I Series | Lith-On-50 Compact ESS | Lith-On 1 MWh All-in-One Container | Max-20HC-5000 Utility |
 |---|---|---|---|---|
-| **Nominal Energy Capacity** | 260 kWh | 48 kWh (scalable) | 215 kWh | 5,000 kWh (5.0 MWh) |
-| **Rated Output Power** | 125 kW | 48 kW | 110 kW | 1,250 kW (1.25 MW) |
+| **Nominal Energy Capacity** | 261 kWh | 50 kWh (scalable) | 1 MWh | 5,000 kWh (5.0 MWh) |
+| **Rated Output Power** | 125 kW | 48 kW | 500 kW | 1,250 kW (1.25 MW) |
 | **Cell Chemistry** | LiFePO4 (LFP) | LiFePO4 (LFP) | LiFePO4 (LFP, 1P240S) | LiFePO4 (LFP) |
 | **Depth of Discharge (DoD)** | 90% | 90% | 88%–90% | 90% |
-| **Cycle Life (@ 88% DoD, 25°C)** | >6,000 Cycles | >6,000 Cycles | >6,000 Cycles | >6,000 Cycles |
+| **Cycle Life (@ 88% DoD, 25°C)** | 8,000+ Cycles | 8,000+ Cycles | 8,000+ Cycles | 8,000+ Cycles |
 | **Round-Trip Efficiency** | >95% to 98% | >98% | >95% | >95% |
 | **Thermal Protection** | IceBattery® Ceramic + Liquid/Air Cooling | IceBattery® Ceramic + Smart Forced Air | IceBattery® Ceramic + Precision HVAC | IceBattery® Ceramic + Industrial Dual HVAC |
 | **Operating Ambient Temp** | -10°C to +60°C | -10°C to +55°C | -20°C to +60°C | -25°C to +60°C |
-| **UPS Transfer Switchover Time** | <10 ms | <10 ms | <10 ms | <20 ms (Grid Standard) |
+| **UPS Transfer Switchover Time** | <20 ms | <20 ms | <20 ms | <20 ms (Grid Standard) |
 | **Ingress Protection Rating** | IP55 (Outdoor) | IP54 / IP20 (Indoor/Outdoor) | IP55 / IP67 Compartments | IP55 (Weatherproof ISO Container) |
 | **Communication Protocols** | Modbus TCP/RTU, CAN, IEC 61850 | Modbus RTU, CAN | Modbus TCP, IEC 61850 | IEC 61850, IEC 60870-5-104, Modbus TCP |
 | **Standard Warranty** | 10 Years | 10 Years | 10 Years | 10 Years |
@@ -31,24 +31,24 @@ Lith-On designs, manufactures, and integrates energy storage solutions across fo
 
 ## Product Deep Dives
 
-### 1. Magna-C&I Series (260 kWh / 125 kW)
+### 1. C&I Series (261 kWh / 125 kW)
 Designed for commercial real estate, manufacturing plants, educational campuses, and retail malls.
 - **Form Factor**: Outdoor all-in-one IP55 enclosure with a compact footprint requiring 50% less space than an equivalent diesel generator set.
 - **Smart Peak Shaving**: Automatically caps maximum demand spikes, preventing costly utility penalties.
 - **Liquid/Air Cooling Options**: Intelligent temperature monitoring at the cell level ensures that cell delta-T remains below 3°C across the entire pack.
 - **Turnkey Integration**: Includes internal AC circuit breakers, bi-directional PCS, isolation transformer, and pre-commissioned EMS edge controller.
 
-### 2. Lith-On-50 Compact ESS (48 kWh / 48 kW)
+### 2. Lith-On-50 Compact ESS (50 kWh / 48 kW)
 Designed for residential high-rise common areas, retail bank branches, fuel stations, and decentralized telecom infrastructure.
-- **Modular Scalability**: Connect multiple 48 kWh cabinets in parallel to scale from 48 kWh up to 288 kWh as demand expands.
-- **Instantaneous Islanding**: Detects grid failure in <10ms, eliminating elevator stoppages and preventing smart-home automation dropouts.
+- **Modular Scalability**: Connect multiple 50 kWh cabinets in parallel as demand expands.
+- **Instantaneous Islanding**: Detects grid failure in <20ms, eliminating elevator stoppages and preventing smart-home automation dropouts.
 - **Whisper-Quiet Operation**: Solid-state power conversion operates at <55 dB, allowing installation directly adjacent to residential lobbies or parking structures.
 
-### 3. LT215 All-in-One Container (215 kWh / 110 kW)
+### 3. Lith-On 1 MWh All-in-One Container (1 MWh / 500 kW)
 Engineered for EV fast-charging station peak buffering, commercial microgrids, and remote industrial setups.
 - **Heavy-Duty Architecture**: 1P240S LFP string configuration with IP67-sealed cell compartments for dust and water resistance.
 - **High-Rate Discharge**: Capable of sustained 0.5C to 1C discharge bursts to buffer simultaneous 60 kW to 350 kW DC fast chargers.
-- **Rapid Commissioning**: Factory pre-assembled, wired, and tested in Noida; plug-and-play installation on-site within 48 hours.
+- **Rapid Commissioning**: Factory pre-assembled, wired, and tested at our Ghaziabad plant; plug-and-play installation on-site within 48 hours.
 
 ### 4. Max-20HC-5000 Containerized ESS (5.0 MWh / 1.25 MW)
 Utility-grade energy storage housed in a standard 20-ft High-Cube ISO container.

@@ -45,7 +45,7 @@ Generated from `src/data/deck-content/` on 25 Nov 2026. **Edit the copy here.** 
 - **Indian Army:** Forward bases, Jammu & Kashmir
 - **Srinagar:** Jammu & Kashmir
 - **NTPC:** Lucknow and Shravasti (Uttar Pradesh), Jammu & Kashmir
-- **RVUNL:** Jaipur, Rajasthan
+- **RVUNL:** Jodhpur, Rajasthan
 - **PwC:** New Delhi
 - **Fuel station:** Lucknow, Uttar Pradesh
 - **Ghaziabad:** Uttar Pradesh
@@ -92,7 +92,7 @@ Generated from `src/data/deck-content/` on 25 Nov 2026. **Edit the copy here.** 
 
 - **50 MWh**: In-house BESS production capacity a year _[BESS presentation for universities p.2]_
 - **200 MWh**: Battery pack production capacity a year _[BESS presentation for universities p.2]_
-- **20,000 sq ft**: Production facility, Noida _[Lith-On Corporate Deck p.2]_
+- **20,000 sq ft**: Production facility, Ghaziabad _[Lith-On Corporate Deck p.2]_
 - **500+ MWh**: Installed base _[BESS presentation for universities p.2]_
 - **25+**: Countries _[BESS presentation for universities p.5]_
 
@@ -105,7 +105,7 @@ Generated from `src/data/deck-content/` on 25 Nov 2026. **Edit the copy here.** 
 - **Component:** HorizontalRail (TIMELINE)
 - **Source:** BESS presentation for universities p.2; BESS in Housing Society Presentation (500 Flats) p.2; Hyundai Lith-On presentation (EV charging) p.2; Lith-On presentation for business applications (Kenya) p.2; Lith-On presentation for school application in Kenya p.2; Lith-On BESS presentation for Investors (Kenya) p.12
 
-- **2022:** Founded as Neoclo Energy; BESS production started.
+- **2022:** Lith-On founded; BESS production started.
 - **2023:** White-label supply for established battery brands began; first industrial BESS of 100 kWh delivered; 200 kWh BESS production started.
 - **2024:** Systems delivered to NTPC, the Indian Army, fuel stations and hospitals; products for homes launched.
 - **2025:** BESS with liquid cooling and integrated PCS introduced.
@@ -162,10 +162,10 @@ Generated from `src/data/deck-content/` on 25 Nov 2026. **Edit the copy here.** 
 - **Built for Indian heat:** Designed to work in ambient temperatures up to 60 °C.
 - **IceBattery® coating:** Lowers internal temperature by 15–30 °C, cutting HVAC running cost.
 - **Exported to 25+ countries:** Systems supplied well beyond India.
-- **Long cycle life:** More than 6,000 charge and discharge cycles.
+- **Long cycle life:** 8,000+ charge and discharge cycles (C&I) / 6,000+ (residential).
 - **One integrated stack:** BMS, PCS, EMS and SCADA developed in-house so every part works together.
 
-> **Editor note:** The slide's '7 certification compliance wall' stays off as page copy: the owner confirmed three certifications (26 Nov 2026). The 10-year warranty is approved site-wide (26 Nov 2026).
+> **Editor note:** The slide's '7 certification compliance wall' is now on the site: the owner named all seven (5 Dec 2026). The 10-year warranty is approved site-wide (26 Nov 2026).
 
 ---
 
@@ -251,7 +251,7 @@ Lith-On's own SCADA system watches each installation in real time.
 - **Component:** StatBand
 - **Source:** BESS presentation for universities p.6; BESS in Housing Society Presentation (500 Flats) p.6; Hyundai Lith-On presentation (EV charging) p.6; Lith-On presentation for business applications (Kenya) p.9; Lith-On presentation for school application in Kenya p.7; Lith-On BESS presentation for Investors (Kenya) p.13; BESS presentation for universities p.5; BESS in Housing Society Presentation (500 Flats) p.5; Hyundai Lith-On presentation (EV charging) p.5; Lith-On presentation for business applications (Kenya) p.8; Lith-On presentation for school application in Kenya p.6; Lith-On BESS presentation for Investors (Kenya) p.5
 
-- **>6,000**: Cycles at 88% depth of discharge
+- **8,000+**: Cycles at 88% depth of discharge (C&I); 6,000+ residential
 - **90%**: Depth of discharge supported
 - **<2.5%**: Self-discharge a month
 - **60 °C**: Ambient temperature the system is designed for
@@ -271,7 +271,7 @@ _Charging time, lithium vs lead-acid_
 |---|---|---|
 | Charging time | 2–4 hours | 8–12 hours |
 
-> **Editor note:** CONFLICT (owner review R19): the table on the site already has a charging row from catalogue p.30, 'Full charge in 5–6 hours'; the Corporate Deck says 2–4 hours. Not changed until the owner picks one. Take only the charging row. The same slide gives lifespan as '10+ years, 3,000–6,000 cycles', which conflicts with the vault (>6,000 cycles, 15–20 years); don't copy it.
+> **Editor note:** CONFLICT (owner review R19): the table on the site already has a charging row from catalogue p.30, 'Full charge in 5–6 hours'; the Corporate Deck says 2–4 hours. Not changed until the owner picks one. Take only the charging row. The same slide gives lifespan as '10+ years, 3,000–6,000 cycles', which conflicts with the vault (8,000+ cycles C&I / 6,000+ residential, 15–20 years); don't copy it.
 
 ---
 
@@ -357,7 +357,7 @@ Diesel generators cost a society more than fuel. Storage removes the generator f
 - **The cost of diesel:** Fuel is 75–80% of the cost of generating power, and generators leave 10–30 seconds of blackout before they start. _[BESS in Housing Society Presentation (500 Flats) p.3]_
 - **Noise and space:** Generators run at 75–90 dB, and the sets and fuel tanks take space that could hold EV charging or parking. _[BESS in Housing Society Presentation (500 Flats) p.3]_
 - **Lower maintenance bills:** The battery stores grid power at normal rates and supplies it during outages, so the society stops paying for diesel units and monthly common-area bills fall. _[BESS in Housing Society Presentation (500 Flats) p.4]_
-- **No flicker:** Switchover in under 10 ms: lifts don't stall, Wi-Fi routers don't drop and computers don't restart. _[BESS in Housing Society Presentation (500 Flats) p.4]_
+- **No flicker:** Switchover in under 20 ms: lifts don't stall, Wi-Fi routers don't drop and computers don't restart. _[BESS in Housing Society Presentation (500 Flats) p.4]_
 - **Fits inside the society:** Near-silent, with no exhaust, so it can stand close to the towers; needs up to 50% less space than generators and fuel tanks. _[BESS in Housing Society Presentation (500 Flats) p.4]_
 - **Little upkeep:** No moving parts and no fuel deliveries; the BMS runs regular digital health checks. _[BESS in Housing Society Presentation (500 Flats) p.4]_
 
@@ -374,9 +374,9 @@ _Which Lith-On system suits each part of a campus_
 
 | Campus zone | What it needs | System |
 |---|---|---|
-| Academic blocks and administration | Daytime peak shaving of air-conditioning demand charges | Magna-C&I 260 kWh |
-| Student hostels | Silent backup at night, storing daytime solar | Lith-On-50 (48 kWh) |
-| Research labs and data centres | Building-scale UPS with sub-10 ms switchover for sensitive instruments | LT215 (215 kWh) |
+| Academic blocks and administration | Daytime peak shaving of air-conditioning demand charges | C&I 261 kWh |
+| Student hostels | Silent backup at night, storing daytime solar | Lith-On-50 (50 kWh) |
+| Research labs and data centres | Building-scale UPS with sub-20 ms switchover for sensitive instruments | Lith-On 1 MWh |
 | Campus substation and microgrid hub | Stabilising the 33/11 kV supply, energy arbitrage, a closed-loop campus microgrid | Max-20HC-5000 (5 MWh) |
 
 > **Editor note:** Slide typos to ignore: Max-20HC-5000 is printed as '5.0 kWh / 1.25 MW' (it is 5 MWh; the site follows the catalogue's 2.5 MW). Hostels list an unclear '2 KVA wall-mounts'. The slide's lab example is electron microscopes.
@@ -506,7 +506,7 @@ _Illustrative station with three 150 kW fast chargers_
 - **Source:** Lith-On Corporate Deck p.10; BESS presentation for universities p.13; BESS in Housing Society Presentation (500 Flats) p.12; Hyundai Lith-On presentation (EV charging) p.14; Lith-On presentation for business applications (Kenya) p.13; Lith-On presentation for school application in Kenya p.12; Lith-On BESS presentation for Investors (Kenya) p.15
 
 - **Jammu & Kashmir:** Indian Army forward bases; Srinagar; NTPC
-- **Rajasthan:** RVUNL, Jaipur
+- **Rajasthan:** RVUNL, Jodhpur
 - **Delhi:** PwC, New Delhi
 - **Uttar Pradesh:** NTPC Lucknow; NTPC Shravasti; fuel station, Lucknow; Ghaziabad; RSPL, Kanpur
 - **Bihar:** Patna
@@ -533,7 +533,7 @@ _Illustrative station with three 150 kW fast chargers_
 - **Patna:** public/images/installations/catalogue/patna.webp
 - **Invertis University:** public/images/installations/invertis-bess-yard.jpg, invertis-900kw-solar.jpg, invertis-university-facade.jpg _[Lith-On Corporate Deck p.9]_
 
-> **Editor note:** Several cabinets carry 'Neoclo Energy' branding, the company's former name (resolved in CLAIMS_REVIEW 12).
+> **Editor note:** Several cabinets carry the company's former branding in the photographs (resolved in CLAIMS_REVIEW 12); owner asked on 4 Dec 2026 that the former name not appear in site copy.
 
 ---
 
@@ -583,7 +583,7 @@ _Monthly bill without storage_
 | Electricity duty | 8% on energy and surcharge | 10,800 |
 | Total | ₹29,01,600 a year | 2,41,800 |
 
-> **Editor note:** The demand-charge correction (₹96,000 → ₹0) is already live on the page. The rest waits on owner decision C1: this is a proposal model, not a recorded deployment. Don't quote the slide's after-storage bill (it prints ₹16,18,380 a year, but its line items add up to about ₹1,38,865 a month). content/case-studies.md says 'four 60 kW chargers' and 'LT215'; the deck says 150 + 60 + 30 kW and names no model, so follow the deck.
+> **Editor note:** The demand-charge correction (₹96,000 → ₹0) is already live on the page. The rest waits on owner decision C1: this is a proposal model, not a recorded deployment. Don't quote the slide's after-storage bill (it prints ₹16,18,380 a year, but its line items add up to about ₹1,38,865 a month). content/case-studies.md says 'four 60 kW chargers' and 'Lith-On 1 MWh'; the deck says 150 + 60 + 30 kW and names no model, so follow the deck.
 
 ---
 
@@ -637,7 +637,7 @@ LiFePO4 batteries designed for electric rickshaws.
 - About 50% lighter and 40% smaller than a lead-AGM battery with the same usable energy
 - No lead, rare earths or acid
 
-> **Editor note:** Confirm it is still sold. The page credits Neoclo Energy (the former name). Leave out 'no thermal runaway, no fire or explosion risks' (rejected wording) and the certification line 'IEC, ISO, ROHS, UN38.3, BIS' (only BIS is verified).
+> **Editor note:** Confirm it is still sold. The source page credits the company's former name; do not repeat it. Leave out 'no thermal runaway, no fire or explosion risks' (rejected wording) and the certification line 'IEC, ISO, ROHS, UN38.3, BIS' (only BIS is verified).
 
 ### Batteries for home inverters
 
@@ -677,9 +677,9 @@ LiFePO4 batteries designed for electric rickshaws.
 - **Component:** Product detail page
 - **Source:** BESS presentation for universities p.4
 
-- **Magna-C&I 260 kWh:** Academic and office blocks: daytime peak shaving of air-conditioning demand charges. → `/products/magna-ci`
+- **C&I 261 kWh:** Academic and office blocks: daytime peak shaving of air-conditioning demand charges. → `/products/ci-261`
 - **Lith-On-50:** Hostels and residential blocks: silent night-time backup, storing daytime solar. → `/products/lithon-50`
-- **LT215:** Labs and data centres: building-scale UPS with sub-10 ms switchover for sensitive equipment. → `/products/lt215`
+- **Lith-On 1 MWh:** Labs and data centres: building-scale UPS with sub-20 ms switchover for sensitive equipment. → `/products/lithon-1mwh`
 - **Max-20HC-5000:** Campus or site substations: stabilising the 33/11 kV supply, energy arbitrage and microgrid control. → `/products/max-20hc`
 
 > **Editor note:** Same source as the Industries campus zone map (ind-education-zones).
@@ -726,7 +726,7 @@ LiFePO4 batteries designed for electric rickshaws.
 - **Source:** BESS presentation for universities p.4; Lith-On Corporate Deck p.10
 
 - A Max-20HC-5000 at a site substation stabilises the 33/11 kV supply, runs energy arbitrage and anchors a closed-loop microgrid.
-- Installed for utilities including RVUNL (Jaipur) and NTPC (Lucknow, Shravasti, Jammu & Kashmir). _[Lith-On Corporate Deck p.10]_
+- Installed for utilities including RVUNL (Jodhpur) and NTPC (Lucknow, Shravasti, Jammu & Kashmir). _[Lith-On Corporate Deck p.10]_
 
 > **Editor note:** RVUNL and NTPC are already named on the page; the substation role is new. Grid-service specifications remain open (CLAIMS_REVIEW 5).
 
@@ -742,8 +742,9 @@ LiFePO4 batteries designed for electric rickshaws.
 - **Component:** SitesSplit, Footer, LegalAddress, layout JSON-LD
 - **Source:** Lith-On BESS Products Catalogue p.33; Lith-On Corporate Deck p.11
 
-- **Corporate office and plant, India:** A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida, Uttar Pradesh 201304 _[Lith-On BESS Products Catalogue p.33]_
-- **International hub, China:** C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan _[Lith-On Corporate Deck p.11]_
+- **Corporate office:** A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida, Uttar Pradesh 201304 _[Lith-On BESS Products Catalogue p.33]_
+- **Registered office:** Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad, Uttar Pradesh 201003 _[owner instruction, 4 Dec 2026]_
+- **Manufacturing unit:** Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad, Uttar Pradesh 201001 _[owner, 8 Dec 2026]_
 - **Phone:** +91 70000 13009, +91 70000 17005 _[Lith-On Corporate Deck p.11]_
 - **Email:** tech@lith-onbharat.com _[Lith-On Corporate Deck p.11]_
 
@@ -887,9 +888,9 @@ To keep their grid draw under the contracted limit, operators turn chargers down
 - **Component:** FaqBrowser
 - **Source:** BESS in Housing Society Presentation (500 Flats) p.3, 4; BESS presentation for universities p.8
 
-Usually 10 to 30 seconds, long enough to stop lifts and restart computers. Lith-On storage takes over in under 10 milliseconds.
+Usually 10 to 30 seconds, long enough to stop lifts and restart computers. Lith-On storage takes over in under 20 milliseconds.
 
-> **Editor note:** Already answered in src/data/faqs.ts (residential group: diesel start-up delay of 10–30 seconds and sub-10 ms switchover), so no new entry was added.
+> **Editor note:** Already answered in src/data/faqs.ts (residential group: diesel start-up delay of 10–30 seconds and sub-20 ms switchover), so no new entry was added.
 
 ---
 
@@ -899,7 +900,7 @@ Usually 10 to 30 seconds, long enough to stop lifts and restart computers. Lith-
 | Content | Why | Source |
 |---|---|---|
 | Competitor table: Tata Power, Adani Energy, JSW Energy, Exide Energy vs Lith-On | Unverified comparative claims (AGENTS.md). The Adani row also contradicts the vault ('<20%' vs '>20%'). | BESS presentation for universities p.12; BESS in Housing Society Presentation (500 Flats) p.11; Hyundai Lith-On presentation (EV charging) p.13; Lith-On presentation for business applications (Kenya) p.12; Lith-On presentation for school application in Kenya p.11; Lith-On BESS presentation for Investors (Kenya) p.14 |
-| 'The 7 Certification Compliance Wall: hold seven international certifications' | Only IEC 61508, IEC 61850 and BIS are named or verified. Owner decision C6. | BESS presentation for universities p.5; BESS in Housing Society Presentation (500 Flats) p.5; Hyundai Lith-On presentation (EV charging) p.5; Lith-On presentation for business applications (Kenya) p.8; Lith-On presentation for school application in Kenya p.6; Lith-On BESS presentation for Investors (Kenya) p.5 |
+| ~~'The 7 Certification Compliance Wall: hold seven international certifications'~~ | No longer excluded: the owner named all seven on 5 Dec 2026 (IEC 61508, IEC 61850, BIS, IEC 62619, IEC 61439-1:2020, ISO 9001:2015, ISO 14001:2015). | BESS presentation for universities p.5; BESS in Housing Society Presentation (500 Flats) p.5; Hyundai Lith-On presentation (EV charging) p.5; Lith-On presentation for business applications (Kenya) p.8; Lith-On presentation for school application in Kenya p.6; Lith-On BESS presentation for Investors (Kenya) p.5 |
 | ISO (Corporate Deck pp.3, 7), 'IEC, ISO, ROHS, UN38.3' (e-rickshaw page), Make in India badge | Removed earlier as unsupported (CLAIMS_REVIEW §1–2). | Lith-On Corporate Deck p.3, 7; Lith-On BESS Products Catalogue p.1, 28 |
 | 'No thermal runaway, no fire or explosion risks' | Rejected wording in src/data/claims.ts; use 'high thermal stability'. | Lith-On BESS Products Catalogue p.28 |
 | '100% green backup', '100% regulatory compliance … zero exhaust and zero carbon emissions', 'Emissions: Zero' | CLAIMS_REVIEW 17: say 'no fuel burned on site' and 'keeps running through every GRAP stage'. | BESS in Housing Society Presentation (500 Flats) p.4, 8, 10; BESS presentation for universities p.8 |

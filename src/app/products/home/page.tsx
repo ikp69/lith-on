@@ -1,0 +1,171 @@
+import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BackupFinder } from "@/components/home-range/BackupFinder";
+import { ClientNames } from "@/components/home-range/ClientNames";
+import { HeroLineup } from "@/components/home-range/HeroLineup";
+import { HomeRangeBrowser } from "@/components/home-range/HomeRangeBrowser";
+import { LeadAcidBand } from "@/components/home-range/LeadAcidBand";
+import { Reveal } from "@/components/motion/Reveal";
+import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { PageHero } from "@/components/system/PageHero";
+import { SectionIntro } from "@/components/system/SectionIntro";
+import { HOME_PRODUCTS, HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
+
+export const metadata: Metadata = {
+  title: "Lithium Batteries & Inverters for Homes and Shops | Lith-On",
+  description:
+    "Lith-On LiFePO4 batteries, inverters with built-in batteries and solar hybrid inverters for homes, shops and small offices. 6,000+ cycles and a 5-year warranty.",
+  alternates: { canonical: "/products/home" },
+};
+
+/**
+ * /products/home: the home and small-business range (design.md, "Two
+ * audiences"). Consumer language, appliances and hours instead of kWh and
+ * tariffs; WhatsApp and phone as the actions (no form and no "buy" button:
+ * owner, 7 Dec 2026). No prices. Data: src/data/home-products.ts.
+ */
+
+const GUIDE = [
+  { need: "I already have an inverter", answer: "Replace its lead-acid battery with a lithium retrofit battery, in 12 V, 24 V and 48 V.", href: "#batteries", to: "Lithium batteries" },
+  { need: "I need backup and have no inverter", answer: "An inverter with a built-in lithium battery, 1 to 3 kVA, in one wall-mount unit.", href: "#built-in", to: "Inverters with built-in battery" },
+  { need: "I have solar, or plan to add it", answer: "A hybrid inverter stores solar, runs through power cuts and exports the surplus to the grid.", href: "#hybrid-battery", to: "Hybrid inverters" },
+  { need: "I need to run ACs or a bigger load", answer: "A 5 to 10 kVA off-grid inverter with a 5 to 12 kW lithium battery.", href: "#off-grid", to: "Off-grid inverters" },
+];
+
+const HERO_FACTS = [
+  { value: "LiFePO4", label: "cell chemistry" },
+  { value: "6,000+", label: "charge cycles" },
+  { value: "5 years", label: "standard warranty" },
+  { value: String(HOME_PRODUCTS.length), label: "products" },
+];
+
+const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm";
+
+export default function HomeRangePage() {
+  const whatsapp = whatsappLink(HOME_WHATSAPP_MESSAGE);
+  return (
+    <div className="bg-canvas">
+      <PageHero
+        variant="product"
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Home & small business" }]}
+        title={["Lithium power backup", "for homes and shops"]}
+        emphasisLine={1}
+        lead="Lithium batteries and inverters for homes, shops and small offices. Replace a lead-acid battery, add backup for power cuts, or store your solar."
+        primary={{ label: "Find the right system", href: "#finder" }}
+        secondary={{ label: "See the range", href: "#range" }}
+        product={{ src: "/images/products/home/ib-2.webp", alt: "Lith-On 2 kVA inverter with built-in lithium battery, white with a round display" }}
+        visual={<HeroLineup />}
+        visualFirst
+        footnote={
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 sm:gap-x-4">
+            {HERO_FACTS.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse gap-1 border-l-2 border-lithon-red pl-3">
+                <dt className="text-small leading-snug text-ink-2">{f.label}</dt>
+                <dd className="tabular text-[1.5rem] font-[400] leading-none tracking-[-0.02em] whitespace-nowrap text-lithon-red">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
+
+      {/* Which one do I need? */}
+      <section aria-labelledby="guide-title" className="section">
+        <div className="container-site">
+          <SectionIntro title={<span id="guide-title">Which one do I need?</span>} lead="Start from where you are today." split className="mb-8 lg:mb-12" />
+          <Reveal>
+            <ol className="border-t border-line">
+              {GUIDE.map((g) => (
+                <li key={g.href} className="border-b border-line">
+                  <a href={g.href} className="group grid gap-2 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue md:grid-cols-12 md:items-baseline md:gap-6">
+                    <span className="text-heading-3 text-ink group-hover:text-lithon-blue md:col-span-4">{g.need}</span>
+                    <span className="text-body text-ink-2 md:col-span-5">{g.answer}</span>
+                    <span className="inline-flex items-center gap-2 text-small font-[500] text-lithon-blue md:col-span-3 md:justify-end">
+                      {g.to}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Backup finder */}
+      <section id="finder" aria-labelledby="finder-title" className="section scroll-mt-20 bg-canvas-warm">
+        <div className="container-site">
+          <SectionIntro
+            title={<span id="finder-title">What do you want to run in a power cut?</span>}
+            lead="Add your appliances and choose how many hours of backup you need. We will suggest a system."
+            split
+            className="mb-10 lg:mb-14"
+          />
+          <BackupFinder />
+        </div>
+      </section>
+
+      {/* The range */}
+      <section id="range" aria-labelledby="range-title" className="scroll-mt-20 pt-20 lg:pt-28">
+        <div className="container-site">
+          <SectionIntro title={<span id="range-title">The home range</span>} lead="Lithium batteries, inverters and solar hybrids, all with LiFePO4 cells." split className="mb-6 lg:mb-8" />
+          <HomeRangeBrowser />
+          <p className="mt-14 border-t border-line py-6 text-small text-ink-3">Images are representative. Models, specifications and features may change without notice.</p>
+        </div>
+      </section>
+
+      {/* Lithium vs lead-acid: the page's one dark band (design.md §11) */}
+      <LeadAcidBand />
+
+      {/* How to buy */}
+      <section aria-labelledby="buy-title" className="section-tight">
+        <div className="container-site">
+          <SectionIntro title={<span id="buy-title">How to buy</span>} className="mb-8" />
+          <div className="grid gap-x-6 border-t border-line md:grid-cols-3">
+            <div className="border-b border-line py-7 md:border-b-0">
+              <h3 className="text-heading-3 text-ink">Talk to us</h3>
+              <p className="mt-2 text-body text-ink-2">
+                Call{" "}
+                <a href="tel:+917000013009" className={link}>
+                  +91 70000 13009
+                </a>{" "}
+                or{" "}
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
+                  message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                . We will help you choose a model.
+              </p>
+            </div>
+            <div className="border-b border-line py-7 md:border-b-0">
+              <h3 className="text-heading-3 text-ink">Buy from a dealer</h3>
+              <p className="mt-2 text-body text-ink-2">Lith-On dealers and distributors sell and install the home range. Ask us for the dealer nearest you.</p>
+            </div>
+            <div className="py-7">
+              <h3 className="text-heading-3 text-ink">Sell Lith-On</h3>
+              <p className="mt-2 text-body text-ink-2">
+                Battery shops, electricians and solar installers can{" "}
+                <Link href="/distributor" className={link}>
+                  become a Lith-On dealer
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 max-w-[72ch] border-t border-line pt-5 text-small text-ink-3">
+            Warranty conditions: surge protection (SPD), fuses, earthing and lightning protection must be installed for warranty claims. Inverters are not returnable.
+          </p>
+        </div>
+      </section>
+
+      <ClientNames className="border-t border-line" />
+
+      <ClosingCTA
+        variant="inline"
+        title={["Not sure which system you need?"]}
+        lead="Tell us what you want to run and for how long. We will suggest a model and a dealer near you."
+        primary={{ label: "Ask on WhatsApp", href: whatsapp, external: true }}
+        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+      />
+    </div>
+  );
+}

@@ -11,6 +11,8 @@ import { MediaFrame } from "./MediaFrame";
 export interface HeroAction {
   label: string;
   href: string;
+  /** Opens in a new tab (e.g. WhatsApp). */
+  external?: boolean;
 }
 
 interface Crumb {
@@ -36,6 +38,10 @@ interface BaseHeroProps {
 interface ProductHeroProps extends BaseHeroProps {
   variant: "product";
   product: { src: string; alt: string };
+  /** Replaces the single product cut-out, e.g. a line-up of several products. */
+  visual?: ReactNode;
+  /** Show the product visual above the headline on mobile instead of below the text. */
+  visualFirst?: boolean;
   /** Optional environment behind the product (rendered scenes must set illustrative). */
   scene?: { src: string; alt: string; illustrative?: boolean };
   /** Small factual line under the actions, e.g. a key figure. */
@@ -45,7 +51,7 @@ interface ProductHeroProps extends BaseHeroProps {
 interface ImageHeroProps extends BaseHeroProps {
   variant: "image";
   image: { src: string; alt: string; illustrative?: boolean };
-  /** What and where the photograph is, e.g. "LT215 at a Noida commercial site". Shown small, bottom right. */
+  /** What and where the photograph is, e.g. "Lith-On 1 MWh at a Noida commercial site". Shown small, bottom right. */
   caption?: ReactNode;
   /**
    * The page's one memorable element (docs/REDESIGN_PLAN.md): a key figure or
@@ -120,12 +126,12 @@ function Actions({ primary, secondary, tone }: { primary?: HeroAction; secondary
   return (
     <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
       {primary && (
-        <Button href={primary.href} tone={tone} arrow>
+        <Button href={primary.href} external={primary.external} tone={tone} arrow>
           {primary.label}
         </Button>
       )}
       {secondary && (
-        <Button href={secondary.href} variant="tertiary" tone={tone}>
+        <Button href={secondary.href} external={secondary.external} variant="tertiary" tone={tone}>
           {secondary.label}
         </Button>
       )}
@@ -152,8 +158,8 @@ export function PageHero(props: PageHeroProps) {
             )}
           </div>
         )}
-        <div className="container-site relative grid min-h-[min(88vh,860px)] grid-cols-1 items-center gap-10 pt-10 pb-14 lg:grid-cols-12 lg:gap-6 lg:py-20">
-          <div className="lg:col-span-6">
+        <div className={cn("container-site relative grid min-h-[min(88vh,860px)] grid-cols-1 items-center gap-10 pt-10 pb-14 lg:grid-cols-12 lg:gap-6 lg:py-20", props.visualFirst && "max-lg:min-h-0 max-lg:gap-6 max-lg:pt-6")}>
+          <div className="min-w-0 lg:col-span-6">
             <Breadcrumb items={breadcrumb} tone="light" />
             <Headline title={title} emphasisLine={emphasisLine} display={display} tone="light" />
             {lead && (
@@ -164,11 +170,13 @@ export function PageHero(props: PageHeroProps) {
             <Actions primary={primary} secondary={secondary} tone="light" />
             {props.footnote && <div className="mt-10 border-t border-line pt-5 text-small text-ink-3">{props.footnote}</div>}
           </div>
-          <div className="relative lg:col-span-6">
+          <div className={cn("relative min-w-0 lg:col-span-6", props.visualFirst && "max-lg:order-first")}>
             <Reveal delay={0.15} distance={40}>
-              <div className="relative mx-auto aspect-[5/4] w-full max-w-[760px]">
-                <Image src={props.product.src} alt={props.product.alt} fill priority sizes="(max-width: 1024px) 90vw, 55vw" className="object-contain mix-blend-multiply" />
-              </div>
+              {props.visual ?? (
+                <div className="relative mx-auto aspect-[5/4] w-full max-w-[760px]">
+                  <Image src={props.product.src} alt={props.product.alt} fill priority sizes="(max-width: 1024px) 90vw, 55vw" className="object-contain mix-blend-multiply" />
+                </div>
+              )}
             </Reveal>
           </div>
         </div>

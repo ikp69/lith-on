@@ -52,10 +52,10 @@ export const FAQ_BLOCKS: readonly DeckBlock[] = [
     placement: "Diesel replacement group",
     component: "FaqBrowser",
     heading: "How long does a diesel generator take to restore power?",
-    lead: "Usually 10 to 30 seconds, long enough to stop lifts and restart computers. Lith-On storage takes over in under 10 milliseconds.",
+    lead: "Usually 10 to 30 seconds, long enough to stop lifts and restart computers. Lith-On storage takes over in under 20 milliseconds.",
     sources: [src("housing", 3, 4), src("universities", 8)],
     status: "ready",
     onSite: true,
-    note: "Already answered in src/data/faqs.ts (residential group: diesel start-up delay of 10–30 seconds and sub-10 ms switchover), so no new entry was added.",
+    note: "Already answered in src/data/faqs.ts (residential group: diesel start-up delay of 10–30 seconds and sub-20 ms switchover), so no new entry was added.",
   },
 ];

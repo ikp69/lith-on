@@ -1,0 +1,153 @@
+import { ChevronDown, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
+import { type HomeProduct, productWhatsappLink } from "@/data/home-products";
+import { cn } from "@/lib/utils";
+
+/**
+ * Building blocks for home-range products, shared by the list view, the grid
+ * cards and the specification dialog (HomeRangeBrowser). No prices (owner,
+ * 7 Dec 2026); the action is WhatsApp, pre-filled with the model.
+ */
+
+export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue";
+
+export function ProductPlate({ p, sizes, className, pad = "p-5" }: { p: HomeProduct; sizes: string; className?: string; pad?: string }) {
+  return (
+    <div className={cn("relative overflow-hidden rounded-media bg-surface", className)}>
+      {p.image ? (
+        <Image src={p.image} alt={p.alt ?? ""} fill sizes={sizes} quality={75} className={cn("object-contain mix-blend-multiply", pad)} />
+      ) : (
+        <PhotoNeeded subject={p.name} fill compact />
+      )}
+    </div>
+  );
+}
+
+/** What it runs, backup, pairing and ideal use. */
+export function ProductFacts({ p }: { p: HomeProduct }) {
+  return (
+    <>
+      {p.powers && (
+        <div className="mt-5">
+          <p className="text-label text-ink-3">Runs during a power cut</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {p.powers.map(([what, count]) => (
+              <li key={what} className="rounded-full border border-line px-3 py-1 text-small text-ink-2">
+                <span className="tabular font-[500] text-ink">{what === "Extra load" ? `+${count}` : `${count} ×`}</span> {what === "Extra load" ? "other load" : what.toLowerCase()}
+              </li>
+            ))}
+          </ul>
+          {p.backup && (
+            <p className="mt-2 text-small text-ink-2">
+              Backup: <span className="font-[500] text-ink">{p.backup.toLowerCase()}</span>
+            </p>
+          )}
+        </div>
+      )}
+      {p.pair && <p className="mt-5 border-l-2 border-lithon-blue pl-4 text-small text-ink-2">{p.pair}</p>}
+      {p.idealFor && (
+        <p className="mt-4 text-small text-ink-2">
+          <span className="text-ink-3">Ideal for </span>
+          {p.idealFor.toLowerCase()}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Variant table, specification list and features. */
+export function ProductSpecs({ p }: { p: HomeProduct }) {
+  return (
+    <>
+      {p.variants?.some((v) => v.specs) && (
+        <div className="mb-4 overflow-x-auto">
+          <table className="w-full min-w-[22rem] text-left text-small">
+            <caption className="sr-only">{p.name}: variants</caption>
+            <thead>
+              <tr className="border-b border-line text-ink-3">
+                <th scope="col" className="py-2 pr-4 font-[500]">
+                  Variant
+                </th>
+                {p.variants[0].specs?.map(([label]) => (
+                  <th key={label} scope="col" className="py-2 pr-4 font-[500]">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {p.variants.map((v) => (
+                <tr key={v.label} className="border-b border-line">
+                  <th scope="row" className="py-2 pr-4 font-[500] text-ink">
+                    {v.label}
+                  </th>
+                  {v.specs?.map(([label, value]) => (
+                    <td key={label} className="tabular py-2 pr-4 text-ink-2">
+                      {value}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <dl className="text-small">
+        {p.specs.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[minmax(0,11rem)_1fr] gap-x-4 border-b border-line py-2 last:border-b-0">
+            <dt className="text-ink-3">{label}</dt>
+            <dd className="tabular text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-4 list-disc space-y-1 pl-5 text-small text-ink-2 marker:text-ink-3">
+        {p.features.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function WhatsAppProductLink({ p, className }: { p: HomeProduct; className?: string }) {
+  return (
+    <a href={productWhatsappLink(p.name)} target="_blank" rel="noopener noreferrer" className={cn("group inline-flex min-h-11 items-center gap-2 text-small font-[500] text-lithon-blue", focusRing, className)}>
+      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+      <span className="underline-offset-4 group-hover:underline">Ask about the {p.name} on WhatsApp</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** List view: photo beside the facts, full specifications in a native disclosure. */
+export function ProductListEntry({ p }: { p: HomeProduct }) {
+  return (
+    <article id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-36 border-t border-line py-10 first:border-t-0 first:pt-0 sm:grid sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-8">
+      <ProductPlate p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 aspect-square w-full max-w-[16rem] sm:mb-0 sm:max-w-none" />
+      <div className="min-w-0">
+        <h3 id={`${p.id}-name`} className="text-heading-3 text-ink">
+          {p.name}
+        </h3>
+        <p className="tabular mt-1 text-small text-ink-3">{p.tags.join(" · ")}</p>
+        {p.variants && (
+          <p className="mt-3 text-small text-ink-2">
+            <span className="text-ink-3">Available as </span>
+            {p.variants.map((v) => v.label).join(", ")}
+          </p>
+        )}
+        <ProductFacts p={p} />
+        <details className="group mt-5 border-t border-line">
+          <summary className={cn("flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-small font-[500] text-ink [&::-webkit-details-marker]:hidden", focusRing)}>
+            Specifications and features
+            <ChevronDown className="h-4 w-4 text-ink-3 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+          </summary>
+          <div className="pb-2">
+            <ProductSpecs p={p} />
+          </div>
+        </details>
+        <WhatsAppProductLink p={p} className="mt-3" />
+      </div>
+    </article>
+  );
+}

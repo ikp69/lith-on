@@ -42,18 +42,18 @@ The visual language is **light, architectural, minimal, editorial, and technolog
     - Left: `Power ⚡` (with red/gold lightning accent).
     - Right: `Future` or `Storage`.
   - *Floating Asymmetric Feature Card (Mid-Left)*: Frosted translucent card (`rounded-2xl bg-white/30 backdrop-blur-md border border-white/40 p-5 text-white`) highlighting:
-    - Label: `MAGNA-C&I 260 kWh` (in Lith-On Red `#F74530` or gold accent).
-    - Description: "Sub-10ms instantaneous UPS switchover with 60°C IceBattery® thermal management."
+    - Label: `C&I 261 kWh` (in Lith-On Red `#F74530` or gold accent).
+    - Description: "Sub-20ms instantaneous UPS switchover with 60°C IceBattery® thermal management."
     - Action: `VIEW SPECS ↗` circular link.
   - *Bottom Tri-Panel Architectural Shelf (Anchored to Viewport Base)*:
     1. **Panel 1 (Left — Institutional Scale)**: `500+ MWh Deployed Across 25+ Countries` with verified deployment metrics.
-    2. **Panel 2 (Center — Arched Hardware Showcase)**: Prominent elevated/arched card showcasing authentic Lith-On Magna-C&I / LT215 BESS enclosures.
+    2. **Panel 2 (Center — Arched Hardware Showcase)**: Prominent elevated/arched card showcasing authentic Lith-On C&I / Lith-On 1 MWh BESS enclosures.
     3. **Panel 3 (Right — Severe Climate Shield)**: `All-Weather Protection` badge highlighting `IceBattery® 300–400µm Ceramic Shield`, `60°C Ambient Heat Tolerance`, and `IP55 Outdoor Enclosure`.
 
 #### B. Proven Metrics Bar
 - Clean horizontal strip on off-white (`#FAFAF8`) with subtle 1px dividers:
-  - `250 MWh` (Annual Noida Assembly & Testing Capacity)
-  - `20,000 sq. ft.` (Sector 136, Noida Advanced Facility)
+  - `250 MWh` (Annual Ghaziabad Assembly & Testing Capacity)
+  - `20,000 sq. ft.` (Ghaziabad Advanced Facility)
   - `500+ MWh` (Proven Global Deployment Base)
   - `25+ Countries` (Export Footprint Across Asia, Middle East & Global Markets)
 - *Typography*: Large, confident Manrope regular numbers (`text-4xl font-normal text-gray-900`) paired with muted uppercase labels (`text-xs tracking-wider text-gray-500`).
@@ -67,15 +67,15 @@ The visual language is **light, architectural, minimal, editorial, and technolog
 
 #### D. Core Product Matrix Showcase
 - Restrained architectural presentation of verified hardware models:
-  1. **Magna-C&I Series (260 kWh / 125 kW)**: All-in-one IP55 outdoor cabinet.
-  2. **Lith-On-50 Compact ESS (48 kWh / 48 kW)**: Modular cabinet for residential common areas.
-  3. **LT215 Container (215 kWh / 110 kW)**: Weatherproof compact container.
+  1. **C&I Series (261 kWh / 125 kW)**: All-in-one IP55 outdoor cabinet.
+  2. **Lith-On-50 Compact ESS (50 kWh / 48 kW)**: Modular cabinet for residential common areas.
+  3. **Lith-On 1 MWh Container (1 MWh / 500 kW)**: Weatherproof compact container.
   4. **Max-20HC-5000 Container (5.0 MWh / 1.25 MW)**: 20-ft High-Cube utility-scale container.
 - Clean white cards with light grey specification tables and subtle blue technical badges (`#0B3388`).
 
 #### E. Pan-India & Global Deployment Map
 - **Visual Concept**: Clean light-mode vector map of India with crisp geographic coordinates:
-  - Verified nodes: Srinagar (Defense), Bareilly (University), Jaipur (Substation), Gurugram (Residential Society), Noida (Manufacturing HQ).
+  - Verified nodes: Srinagar (Defense), Bareilly (University), Jodhpur (Substation), Gurugram (Residential Society), Ghaziabad (Manufacturing plant).
   - Clean hover tooltips revealing installed capacity and operating metrics.
 
 #### F. The 7 Structural Moats Stack
@@ -86,8 +86,7 @@ The visual language is **light, architectural, minimal, editorial, and technolog
 ### PAGE 2: ABOUT US (`/about`)
 
 #### A. Corporate Facility Showcase
-- Wide-angle daylight photography of the **20,000 sq. ft. Noida Assembly Plant** showing cleanroom-grade assembly lines, laser welding cells, and battery cycling racks.
-- Secondary feature on the **Foshan Innovation Hub** in Guangdong, China, illustrating direct access to global supply chains.
+- Wide-angle daylight photography of the **20,000 sq. ft. Ghaziabad Assembly Plant** showing cleanroom-grade assembly lines, laser welding cells, and battery cycling racks.
 
 #### B. 6-Step Manufacturing Process (Sequential Stepper)
 - Six clean editorial steps on light grey surfaces:
@@ -115,7 +114,7 @@ The visual language is **light, architectural, minimal, editorial, and technolog
 
 - Sector-specific architectural case layouts:
   1. **High-Rise Residential Societies**: Diesel replacement, 100% CAQM GRAP Stage II–IV compliance, zero emissions, and continuous lift operation.
-  2. **Healthcare & Hospitals**: Sub-10ms uninterrupted power protecting operating rooms, ICUs, and diagnostics.
+  2. **Healthcare & Hospitals**: Sub-20ms uninterrupted power protecting operating rooms, ICUs, and diagnostics.
   3. **Commercial Parks & Offices**: Peak demand shaving and Time-of-Day (ToD) tariff optimization.
   4. **EV Fast Charging Plazas**: Buffering high-power 350 kW charger spikes to avoid heavy grid demand penalties.
   5. **Remote Defense & Microgrids**: High-altitude alpine temperature tolerance in Jammu & Kashmir.
@@ -130,8 +129,8 @@ The visual language is **light, architectural, minimal, editorial, and technolog
   - Deep-space thermal radiation (Far-Infrared FIR 8–13µm emission).
   - 15°C–30°C internal operating temperature reduction with >20% HVAC savings.
 
-#### B. Sub-10ms UPS Switchover Oscilloscope
-- Interactive sine wave comparison illustrating seamless transfer in <10ms vs 10–30s blackout delay from conventional diesel generators.
+#### B. Sub-20ms UPS Switchover Oscilloscope
+- Interactive sine wave comparison illustrating seamless transfer in <20ms vs 10–30s blackout delay from conventional diesel generators.
 
 #### C. In-House Technology Stack
 - Clean flowchart showing cell-level BMS active balancing, bi-directional PCS inverters, autonomous EMS dispatch algorithms, and 24/7 cloud SCADA telemetry.
@@ -156,10 +155,10 @@ The visual language is **light, architectural, minimal, editorial, and technolog
 
 ### PAGE 8: WARRANTY & SUPPORT (`/warranty-and-support`)
 
-- 10-year / 6,000-cycle performance guarantee terms and 24/7 cloud SCADA monitoring SLAs.
+- 10-year / 8,000-cycle (C&I) or 6,000-cycle (residential) performance guarantee terms and 24/7 cloud SCADA monitoring SLAs.
 
 ---
 
 ### PAGE 9: CONTACT & RFQ CONSULTATION (`/contact`)
 
-- Clean technical sizing RFQ form, Noida HQ & Foshan Hub coordinates, direct dial telephone, and anti-fraud recruitment warning banner.
+- Clean technical sizing RFQ form, Ghaziabad and Noida office addresses, direct dial telephone, and anti-fraud recruitment warning banner.

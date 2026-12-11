@@ -8,7 +8,7 @@ export interface NavChild {
   label: string;
   href: string;
   description?: string;
-  /** Short figure shown by product entries, e.g. "260 kWh · 125 kW". */
+  /** Short figure shown by product entries, e.g. "261 kWh · 125 kW". */
   meta?: string;
   /** Image for panels that show one (product cut-out or illustrative scene). */
   image?: string;
@@ -39,7 +39,20 @@ export const MORE_PRODUCTS: NavChild[] = [
   { label: "Solar-Hybrid 500", href: "/products/solar-hybrid-500", meta: "500 kWh" },
   { label: "Max-20HC-3440", href: "/products/max-20hc-3440", meta: "3.44 MWh" },
   { label: "Mega-40HC", href: "/products/mega-40hc-10000", meta: "10 MWh" },
-  { label: "Home & small business", href: "/products#home-small-business", meta: "Batteries and inverters" },
+];
+
+/**
+ * Home & small business range (src/data/home-products.ts), shown as its own
+ * "For homes & shops" group beside the business systems so the two buyer
+ * groups never mix (design.md, "Two audiences").
+ */
+export const HOME_RANGE_HREF = "/products/home";
+
+export const HOME_NAV: NavChild[] = [
+  { label: "Lithium batteries", href: "/products/home#batteries", meta: "1–12 kW", image: "/images/products/home/bat-1kw.webp" },
+  { label: "Inverter with built-in battery", href: "/products/home#built-in", meta: "1–3 kVA", image: "/images/products/home/ib-2.webp" },
+  { label: "Hybrid solar inverters", href: "/products/home#hybrid-battery", meta: "3.6–10 kW", image: "/images/products/home/hy-l.webp" },
+  { label: "Off-grid inverters", href: "/products/home#off-grid", meta: "5–10 kVA", image: "/images/products/home/inv-5.webp" },
 ];
 
 export const MAIN_NAVIGATION: NavItem[] = [
@@ -49,9 +62,9 @@ export const MAIN_NAVIGATION: NavItem[] = [
     overview: "All products",
     description: "From home batteries to 10 MWh containers",
     children: [
-      { label: "Lith-On-50", href: "/products/lithon-50", meta: "48 kWh · 48 kW", description: "Compact cabinet, indoor or outdoor", image: "/images/products/catalogue/lithon-50.webp" },
-      { label: "LT215", href: "/products/lt215", meta: "215 kWh · 110 kW", description: "All-in-one weatherproof system", image: "/images/products/catalogue/lt215.webp" },
-      { label: "Magna-C&I", href: "/products/magna-ci", meta: "260 kWh · 125 kW", description: "Outdoor all-in-one IP55 cabinet", image: "/images/products/catalogue/magna-ci-260.webp" },
+      { label: "Lith-On-50", href: "/products/lithon-50", meta: "50 kWh · 48 kW", description: "Compact cabinet, indoor or outdoor", image: "/images/products/catalogue/lithon-50.webp" },
+      { label: "C&I", href: "/products/ci-261", meta: "261 kWh · 125 kW", description: "Outdoor all-in-one IP55 cabinet", image: "/images/products/catalogue/lt215.webp" },
+      { label: "Lith-On 1 MWh", href: "/products/lithon-1mwh", meta: "1 MWh · 500 kW", description: "All-in-one weatherproof system", image: "/images/products/catalogue/magna-ci-260.webp" },
       { label: "Max-20HC-5000", href: "/products/max-20hc", meta: "5 MWh · 2.5 MW", description: "20-ft high-cube ISO container", image: "/images/products/catalogue/max-20hc-5000.webp" },
     ],
     more: [
@@ -69,7 +82,7 @@ export const MAIN_NAVIGATION: NavItem[] = [
       { label: "Diesel replacement", href: "/solutions#dg-reduction", description: "Replace diesel generator backup with silent storage" },
       { label: "Peak demand shaving", href: "/solutions#peak-shaving", description: "Keep grid draw under your contracted maximum demand" },
       { label: "Solar shifting", href: "/solutions#solar-shifting", description: "Store midday solar for the evening peak" },
-      { label: "Backup power", href: "/solutions#backup-power", description: "Cutover in under 10 ms when the grid fails" },
+      { label: "Backup power", href: "/solutions#backup-power", description: "Cutover in under 20 ms when the grid fails" },
       { label: "Microgrids", href: "/solutions#microgrids", description: "Storage with solar for remote and off-grid sites" },
     ],
     more: [
@@ -100,9 +113,9 @@ export const MAIN_NAVIGATION: NavItem[] = [
     description: "The engineering inside each cabinet",
     children: [
       { label: "IceBattery® thermal shield", href: "/technology#icebattery", description: "300–400 µm ceramic coating, 15–30 °C cooler inside" },
-      { label: "Grid-to-battery cutover", href: "/technology#waveform", description: "Switchover in under 10 milliseconds" },
+      { label: "Grid-to-battery cutover", href: "/technology#waveform", description: "Switchover in under 20 milliseconds" },
       { label: "Control stack", href: "/technology#stack", description: "In-house BMS, PCS, EMS and SCADA" },
-      { label: "LFP cells", href: "/technology#lifepo4", description: "More than 6,000 cycles at 88–90% depth of discharge" },
+      { label: "LFP cells", href: "/technology#lifepo4", description: "8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% DoD" },
     ],
     more: [
       { label: "Insights", href: "/blog" },
@@ -115,9 +128,9 @@ export const MAIN_NAVIGATION: NavItem[] = [
     overview: "About Lith-On",
     description: "Who we are and where we build",
     children: [
-      { label: "Manufacturing", href: "/capabilities", description: "Our 20,000 sq. ft. plant in Noida" },
+      { label: "Manufacturing", href: "/capabilities", description: "Our 20,000 sq. ft. plant in Ghaziabad" },
       { label: "Case studies", href: "/case-studies", description: "Documented results from installed systems" },
-      { label: "Certifications", href: "/certifications", description: "IEC 61508, IEC 61850 and BIS" },
+      { label: "Certifications", href: "/certifications", description: "IEC, ISO and BIS standards we build to" },
       { label: "Why Lith-On", href: "/why-lith-on", description: "How we compare" },
       { label: "Sustainability", href: "/sustainability", description: "Diesel displacement and recycling" },
     ],

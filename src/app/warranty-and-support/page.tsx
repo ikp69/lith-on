@@ -11,7 +11,7 @@ import { TelemetryPanel } from "@/components/warranty/TelemetryPanel";
 export const metadata: Metadata = {
   title: "Warranty and Support | Product Warranty and 24/7 Monitoring | Lith-On",
   description:
-    "Lith-On's 10-year manufacturer warranty, cells rated for 6,000+ cycles, 24/7 cloud monitoring from Noida, and spare parts direct from our plant.",
+    "Lith-On's 10-year manufacturer warranty, cells rated for 8,000+ cycles (C&I) / 6,000+ (residential), 24/7 cloud monitoring from Noida, and spare parts direct from our Ghaziabad plant.",
 };
 
 /**
@@ -33,7 +33,7 @@ const COVERAGE = [
 
 const TERMS = [
   { title: "Ten years", text: "Every Lith-On storage system carries a 10-year manufacturer warranty from commissioning." },
-  { title: "Backed by cycle life", text: "Cells are rated for more than 6,000 cycles at 88–90% depth of discharge, with a 15–20 year design life." },
+  { title: "Backed by cycle life", text: "Cells are rated for 8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge, with a 15–20 year design life." },
   { title: "Operating conditions", text: "Operation within the recommended temperature and C-rate limits." },
 ];
 
@@ -52,10 +52,10 @@ export default function WarrantyAndSupportPage() {
         visual={
           <div className="border-t border-ink pt-4">
             <p className="tabular text-[clamp(140px,18vw,240px)] leading-[0.85] font-[300] tracking-[-0.05em] text-lithon-blue">
-              <CountUp value={6000} />
+              <CountUp value={8000} />
               <span className="text-[0.4em]">+</span>
             </p>
-            <p className="mt-4 text-heading-3 text-ink">cycles at 88–90% depth of discharge</p>
+            <p className="mt-4 text-heading-3 text-ink">cycles at 88–90% depth of discharge for C&I systems (6,000+ residential)</p>
           </div>
         }
       />
@@ -63,7 +63,7 @@ export default function WarrantyAndSupportPage() {
       {/* WAR-02 */}
       <section id="warranty" aria-labelledby="warranty-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="warranty-title">How the warranty works</span>} lead="A 10-year manufacturer warranty on every system, backed by more than 6,000 rated cycles." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="warranty-title">How the warranty works</span>} lead="A 10-year manufacturer warranty on every system, backed by 8,000+ rated cycles (C&I) / 6,000+ (residential)." split className="mb-10 lg:mb-14" />
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-7">
               <h3 className="text-heading-3 text-ink">The terms</h3>
@@ -97,7 +97,7 @@ export default function WarrantyAndSupportPage() {
                 <ul className="mt-3 space-y-2 border-l-2 border-line pl-4 text-small text-ink-2">
                   <li>The warranty runs for 10 years from commissioning.</li>
                   <li>It applies when the system is operated within its recommended temperature and C-rate limits.</li>
-                  <li>Cells are rated for more than 6,000 cycles at 88–90% depth of discharge.</li>
+                  <li>Cells are rated for 8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge.</li>
                   <li>
                     For the full terms for your system,{" "}
                     <Link href="/contact?type=support" className={link}>
@@ -149,7 +149,7 @@ export default function WarrantyAndSupportPage() {
         <div className="container-site">
           <SectionIntro
             title={<span id="parts-title">Diagnostics and spare parts</span>}
-            lead="Remote diagnostics run 24/7. Replacement modules, BMS boards and contactors ship directly from our Noida plant."
+            lead="Remote diagnostics run 24/7. Replacement modules, BMS boards and contactors ship directly from our Ghaziabad plant."
             split
           />
         </div>

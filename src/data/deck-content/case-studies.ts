@@ -11,7 +11,7 @@ export const CASE_STUDY_BLOCKS: readonly DeckBlock[] = [
     heading: "Installed across India",
     points: [
       { title: "Jammu & Kashmir", text: "Indian Army forward bases; Srinagar; NTPC" },
-      { title: "Rajasthan", text: "RVUNL, Jaipur" },
+      { title: "Rajasthan", text: "RVUNL, Jodhpur" },
       { title: "Delhi", text: "PwC, New Delhi" },
       { title: "Uttar Pradesh", text: "NTPC Lucknow; NTPC Shravasti; fuel station, Lucknow; Ghaziabad; RSPL, Kanpur" },
       { title: "Bihar", text: "Patna" },
@@ -45,7 +45,7 @@ export const CASE_STUDY_BLOCKS: readonly DeckBlock[] = [
     sources: [src("catalogue", 31, 32), src("corporate", 9)],
     status: "ready",
     onSite: true,
-    note: "Several cabinets carry 'Neoclo Energy' branding, the company's former name (resolved in CLAIMS_REVIEW 12).",
+    note: "Several cabinets carry the company's former branding in the photographs (resolved in CLAIMS_REVIEW 12); owner asked on 4 Dec 2026 that the former name not appear in site copy.",
   },
   {
     id: "cs-invertis-facts",
@@ -92,7 +92,7 @@ export const CASE_STUDY_BLOCKS: readonly DeckBlock[] = [
     sources: [src("hyundai-ev", 9, 10, 11)],
     status: "confirm",
     onSite: true,
-    note: "The demand-charge correction (₹96,000 → ₹0) is already live on the page. The rest waits on owner decision C1: this is a proposal model, not a recorded deployment. Don't quote the slide's after-storage bill (it prints ₹16,18,380 a year, but its line items add up to about ₹1,38,865 a month). content/case-studies.md says 'four 60 kW chargers' and 'LT215'; the deck says 150 + 60 + 30 kW and names no model, so follow the deck.",
+    note: "The demand-charge correction (₹96,000 → ₹0) is already live on the page. The rest waits on owner decision C1: this is a proposal model, not a recorded deployment. Don't quote the slide's after-storage bill (it prints ₹16,18,380 a year, but its line items add up to about ₹1,38,865 a month). content/case-studies.md says 'four 60 kW chargers' and 'Lith-On 1 MWh'; the deck says 150 + 60 + 30 kW and names no model, so follow the deck.",
   },
   {
     id: "cs-gurugram-five-year",

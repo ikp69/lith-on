@@ -36,7 +36,7 @@ function Figure({ value, unit, caption, dark }: { value: string; unit?: string; 
 
 export function HomeEngineering() {
   return (
-    <section aria-labelledby="home-engineering-title" className="section bg-canvas-warm ground-pattern pattern-hex pattern-fade">
+    <section aria-labelledby="home-engineering-title" data-ground-v2="wash-blue" className="section bg-canvas-warm ground-pattern pattern-hex pattern-fade">
       <div className="container-site">
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
           <SectionIntro
@@ -106,7 +106,7 @@ export function HomeEngineering() {
           <BentoTile cols={5} surface="plain" className="rounded-media bg-white p-6 lg:p-8">
             <ActiveOnView className="flex h-full flex-col">
               <TileHead label="Lithium iron phosphate cells" />
-              <Figure value=">6,000" unit="cycles" caption="At 88–90% depth of discharge, for a 15–20 year design life." />
+              <Figure value="8,000+" unit="cycles" caption="C&I systems at 88–90% depth of discharge (6,000+ residential), for a 15–20 year design life." />
               <div className="mt-6">
                 <CyclesVisual />
                 <p className="mt-2 text-[13px] text-ink-3">Each mark is 100 cycles</p>

@@ -4,13 +4,14 @@ import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
+import { HOME_NAV, HOME_RANGE_HREF, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
  * G2 mega-menu panels (audit §4). Full-width, light, one composition per
- * group: Products shows the four families as catalogue cut-outs, then every
- * other system as a compact list (MORE_PRODUCTS); Industries
+ * group: Products splits into "For business & utilities" (the four families
+ * as catalogue cut-outs, then every other system as a compact list,
+ * MORE_PRODUCTS) and "For homes & shops" (HOME_NAV); Industries
  * crossfades an illustrative scene on hover; Solutions, Technology and
  * Company pair a list with one real proof point.
  */
@@ -59,52 +60,111 @@ function SideColumn({ item }: { item: NavItem }) {
   );
 }
 
+function ProductCard({ p }: { p: NavChild }) {
+  return (
+    <li className="min-w-0">
+      <Link href={p.href} className="group/p block rounded-media focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue">
+        <span className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media bg-surface">
+          {p.image && (
+            <Image
+              src={p.image}
+              alt=""
+              width={240}
+              height={240}
+              sizes="180px"
+              className="h-[78%] w-auto object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/p:scale-[1.03] motion-reduce:transition-none"
+            />
+          )}
+        </span>
+        <span className="mt-3 block text-body leading-snug font-[500] text-ink group-hover/p:text-lithon-blue">{p.label}</span>
+        {p.meta && <span className="tabular mt-0.5 block text-small text-ink-2">{p.meta}</span>}
+        {p.description && <span className="mt-0.5 block text-small text-ink-3">{p.description}</span>}
+      </Link>
+    </li>
+  );
+}
+
+const cardGrid = "mt-3 grid grid-cols-4 gap-3 xl:gap-4";
+
 function ProductsPanel({ item }: { item: NavItem }) {
   return (
-    <div className="grid grid-cols-12 gap-6">
-      <div className="col-span-9">
-      <ul className="grid grid-cols-4 gap-4">
-        {item.children?.map((p) => (
-          <li key={p.href}>
-            <Link href={p.href} className="group/p block rounded-media focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue">
-              <span className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media bg-surface">
-                {p.image && (
-                  <Image
-                    src={p.image}
-                    alt=""
-                    width={240}
-                    height={240}
-                    sizes="200px"
-                    className="h-[78%] w-auto object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/p:scale-[1.03] motion-reduce:transition-none"
-                  />
-                )}
-              </span>
-              <span className="mt-3 block text-body font-[500] text-ink group-hover/p:text-lithon-blue">{p.label}</span>
-              <span className="tabular mt-0.5 block text-small text-ink-2">{p.meta}</span>
-              <span className="mt-0.5 block text-small text-ink-3">{p.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 border-t border-line pt-4">
-        <p className="text-label text-ink-3">More systems</p>
-        <ul className="mt-2 grid grid-cols-3 gap-x-6">
-          {MORE_PRODUCTS.map((p) => (
-            <li key={p.href}>
-              <Link
-                href={p.href}
-                className="group/m flex min-h-9 items-baseline justify-between gap-3 border-b border-line py-1.5 text-small focus-visible:outline-2 focus-visible:outline-lithon-blue"
-              >
-                <span className="font-[500] text-ink group-hover/m:text-lithon-blue">{p.label}</span>
-                <span className="tabular whitespace-nowrap text-ink-3">{p.meta}</span>
-              </Link>
-            </li>
+    <div className="grid grid-cols-2 gap-x-8 xl:gap-x-10">
+      {/* For business & utilities */}
+      <div className="min-w-0">
+        <p className="text-label text-ink-3">For business &amp; utilities</p>
+        <ul className={cardGrid}>
+          {item.children?.map((p) => (
+            <ProductCard key={p.href} p={p} />
           ))}
         </ul>
+        <div className="mt-5 border-t border-line pt-3">
+          <p className="text-label text-ink-3">More systems</p>
+          <ul className="mt-1 grid grid-cols-2 gap-x-6">
+            {MORE_PRODUCTS.map((p) => (
+              <li key={p.href}>
+                <Link
+                  href={p.href}
+                  className="group/m flex min-h-9 items-baseline justify-between gap-3 border-b border-line py-1.5 text-small focus-visible:outline-2 focus-visible:outline-lithon-blue"
+                >
+                  <span className="font-[500] text-ink group-hover/m:text-lithon-blue">{p.label}</span>
+                  <span className="tabular whitespace-nowrap text-ink-3">{p.meta}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/products/battery-energy-storage-systems"
+            className="group/ov mt-2 inline-flex min-h-9 items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+          >
+            See all storage systems
+            <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+
+      {/* For homes & shops */}
+      <div className="min-w-0 border-l border-line pl-8 xl:pl-10">
+        <p className="text-label text-ink-3">For homes &amp; shops</p>
+        <ul className={cardGrid}>
+          {HOME_NAV.map((h) => (
+            <ProductCard key={h.href} p={h} />
+          ))}
+        </ul>
+        <div className="mt-5 border-t border-line pt-3">
+          <p className="text-label text-ink-3">Batteries, inverters and solar hybrids with LiFePO4 cells</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link
+              href={HOME_RANGE_HREF}
+              className="group/ov inline-flex min-h-9 items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            >
+              See the home range
+              <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            </Link>
+            <Link href="/distributor" className="inline-flex min-h-9 items-center text-small text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue">
+              Become a dealer
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="col-span-3 border-l border-line pl-6">
-        <SideColumn item={item} />
+
+      {/* Shared links */}
+      <div className="col-span-2 mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line pt-4">
+        <Link
+          href={item.href}
+          className="group/ov inline-flex items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+        >
+          {item.overview}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+        </Link>
+        {item.more?.map((m) => (
+          <Link key={m.href} href={m.href} className="inline-flex min-h-9 items-center text-small text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue">
+            {m.label}
+          </Link>
+        ))}
+        <a href="tel:+917000013009" className="ml-auto inline-flex items-center gap-2 text-small text-ink-2 hover:text-lithon-blue">
+          <Phone className="h-3.5 w-3.5 text-lithon-blue" aria-hidden="true" />
+          Call <span className="tabular whitespace-nowrap">+91 70000 13009</span>
+        </a>
       </div>
     </div>
   );
@@ -224,8 +284,8 @@ export function MegaPanelContent({ item }: { item: NavItem }) {
               width={960}
               height={720}
               alt="Row of Lith-On outdoor battery cabinets on the factory floor"
-              title="Made in Noida"
-              note="Assembled and tested at our Sector 136 plant"
+              title="Made in Ghaziabad"
+              note="Assembled and tested at our Ghaziabad plant"
             />
           }
         />

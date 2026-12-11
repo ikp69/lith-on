@@ -86,7 +86,7 @@ export function PatternGrounds() {
         <div className="container-site flex flex-col gap-4 py-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-label text-white/80">Pairing C · red ink #C2301E + AC waveform · one thin accent band</p>
-            <h3 className="mt-3 text-heading-2">Under 10 ms from grid to battery</h3>
+            <h3 className="mt-3 text-heading-2">Under 20 ms from grid to battery</h3>
           </div>
           <p className="text-body text-white/90 measure">Short band only: a single statement, never a full section or a closing CTA.</p>
         </div>
@@ -102,7 +102,7 @@ export function PatternGrounds() {
               ["250 MWh", "Annual capacity"],
               ["500+ MWh", "Deployed"],
               ["25+", "Countries"],
-              ["< 10 ms", "Cutover"],
+              ["< 20 ms", "Cutover"],
             ].map(([v, k]) => (
               <div key={k} className="border-t border-line-strong pt-4">
                 <dt className="text-small text-ink-3">{k}</dt>

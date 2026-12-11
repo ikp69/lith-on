@@ -66,7 +66,7 @@ const CHAPTERS: StoryChapter[] = [
       <Detail
         stat={{ value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" }}
         points={[
-          "Takes over in under 10 milliseconds when the grid fails, so lifts and pumps keep running.",
+          "Takes over in under 20 milliseconds when the grid fails, so lifts and pumps keep running.",
           "Compliant with CAQM GRAP Stages I–IV, which restrict diesel generators in Delhi-NCR during air-quality emergencies.",
           "The energy management system runs a diesel-minimisation mode where a generator is kept for long outages.",
           "A 500 kVA generator burns 105–150 litres of diesel an hour, so each kWh it makes costs ₹25–40; fuel is 75–80% of the cost of generating.",
@@ -96,7 +96,7 @@ const CHAPTERS: StoryChapter[] = [
   {
     id: "backup-power",
     title: "Backup power",
-    body: "The system switches from grid to battery in under 10 milliseconds. Lifts keep moving, servers keep running, and nothing needs restarting.",
+    body: "The system switches from grid to battery in under 20 milliseconds. Lifts keep moving, servers keep running, and nothing needs restarting.",
     visual: <OutageVisual />,
     aside: (
       <Detail
@@ -248,7 +248,7 @@ export default function SolutionsPage() {
         lead="Share your diesel run hours or maximum demand. Our engineers will recommend a system and estimate the payback."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
         links={[
-          { label: "Browse products", href: "/products", description: "From 10 kWh modules to 10 MWh containers" },
+          { label: "Browse storage systems", href: "/products/battery-energy-storage-systems", description: "From 10 kWh modules to 10 MWh containers" },
           { label: "See case studies", href: "/case-studies", description: "Documented results from installed systems" },
           { label: "Call +91 70000 13009", href: "tel:+917000013009", description: "Sector 136, Noida" },
         ]}

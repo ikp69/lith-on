@@ -30,7 +30,7 @@ const MORE = [
 
 export function HomeResults() {
   return (
-    <section aria-labelledby="home-results-title" className="section bg-canvas-warm">
+    <section aria-labelledby="home-results-title" data-ground-v2="steel" className="section bg-canvas-warm">
       <div className="container-site">
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
           <SectionIntro

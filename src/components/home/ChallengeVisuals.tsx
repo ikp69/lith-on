@@ -105,14 +105,14 @@ export function OutageVisual() {
   return (
     <Panel label="Power to critical loads when the grid fails" ratio="400 / 280" schematic>
       <svg viewBox="0 0 400 280" className={svgCls} preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby={`${uid}-t`}>
-        <title id={`${uid}-t`}>When the grid fails, Lith-On keeps power on with a cutover under 10 milliseconds; a diesel generator leaves 10 to 30 seconds without power</title>
+        <title id={`${uid}-t`}>When the grid fails, Lith-On keeps power on with a cutover under 20 milliseconds; a diesel generator leaves 10 to 30 seconds without power</title>
         <line x1="150" x2="150" y1="40" y2="270" className="stroke-ink-3" strokeWidth="1" strokeDasharray="4 4" />
         <text x="150" y="28" textAnchor="middle" className="fill-ink-2 text-[13px] max-sm:text-[17px] font-[500]">Grid fails</text>
 
         <text x="30" y="82" className="fill-ink text-[13px] max-sm:text-[17px] font-[500]">Lith-On BESS</text>
         <line x1="30" x2="370" y1="132" y2="132" className="stroke-line" strokeWidth="1" />
         <path d="M30 100 H148 L150 105 L152 100 H370" pathLength={1} fill="none" strokeWidth="3" strokeLinejoin="round" className={`stroke-lithon-blue ${draw} motion-safe:duration-[1200ms]`} />
-        <text x="160" y="94" className={`fill-lithon-blue text-[13px] max-sm:text-[17px] font-[600] ${fade}`} style={delay(900)}>Under 10 ms</text>
+        <text x="160" y="94" className={`fill-lithon-blue text-[13px] max-sm:text-[17px] font-[600] ${fade}`} style={delay(900)}>Under 20 ms</text>
 
         <text x="30" y="182" className="fill-ink text-[13px] max-sm:text-[17px] font-[500]">Diesel generator</text>
         <line x1="30" x2="370" y1="250" y2="250" className="stroke-line" strokeWidth="1" />

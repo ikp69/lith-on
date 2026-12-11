@@ -17,7 +17,7 @@ Lith-On Bharat Energy stands behind every battery pack and containerized BESS wi
 |                  LITH-ON 10-YEAR WARRANTY AT A GLANCE                   |
 +-------------------------------------------------------------------------+
 | Coverage Period         | 10 Full Years (120 Months)                    |
-| Cycle Life Guarantee    | >6,000 Full Charge-Discharge Cycles (@ 88% DoD)|
+| Cycle Life Guarantee    | 8,000+ Full Cycles (C&I) / 6,000+ (Residential) (@ 88% DoD)|
 | Capacity Retention      | >=70% Usable Capacity at Year 10              |
 | Structural Hardware     | Heavy-gauge enclosure, busbars, laser welds   |
 | Electronics & Telemetry | BMS hardware, sensors, firmware, contactors   |
@@ -27,7 +27,7 @@ Lith-On Bharat Energy stands behind every battery pack and containerized BESS wi
 
 ### Transparent Warranty Terms
 Unlike ambiguous third-party warranties that penalize customers with unreasonable exclusions, Lith-On’s warranty explicitly covers:
-1. **Capacity Degradation Protection**: Guarantees that the usable energy capacity will remain at or above **70% of initial rated nameplate capacity** for either 10 years from commissioning or 6,000 full cycles (whichever occurs first), when operated within recommended temperature and C-rate parameters.
+1. **Capacity Degradation Protection**: Guarantees that the usable energy capacity will remain at or above **70% of initial rated nameplate capacity** for either 10 years from commissioning or 8,000 full cycles for C&I systems / 6,000 full cycles for residential units (whichever occurs first), when operated within recommended temperature and C-rate parameters.
 2. **Workmanship & Structural Integrity**: Full coverage for structural module enclosures, high-conductivity copper busbars, laser-welded terminals, internal cabling, and the IceBattery® thermal shield coating.
 3. **Power Electronics & BMS**: Complete warranty repair or replacement for cell-level BMS boards, active balancers, pyrofuses, contactors, and digital sensors.
 
@@ -55,7 +55,7 @@ Every commercial and industrial Lith-On BESS connects to our centralized cloud t
 - **Delhi-NCR Region**: On-site field engineer dispatch within **4 to 8 hours** of a critical incident alert.
 - **Tier-1 Indian Cities**: On-site technician arrival within **24 hours**.
 - **Pan-India & Remote Sites**: Guaranteed 48-hour on-site dispatch, supported by 24/7 remote cloud bypass and diagnostic capabilities.
-- **Spare Parts Availability**: Guaranteed availability of critical replacement modules, BMS boards, and contactors directly from our Noida manufacturing hub.
+- **Spare Parts Availability**: Guaranteed availability of critical replacement modules, BMS boards, and contactors directly from our Ghaziabad manufacturing plant.
 
 ---
 

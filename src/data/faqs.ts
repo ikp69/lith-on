@@ -83,7 +83,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "lifespan",
         question: "How long do Lith-On battery systems last?",
         answer:
-          "Lith-On systems deliver more than 6,000 full charge-discharge cycles at 88–90% depth of discharge under 25 °C standard conditions. Cycling once a day, that is a design life of 15 to 20 years, with over 70% residual capacity at end of life.",
+          "Lith-On C&I systems deliver 8,000+ full charge-discharge cycles (residential units 6,000+) at 88–90% depth of discharge under 25 °C standard conditions. Cycling once a day, that is a design life of 15 to 20 years, with over 70% residual capacity at end of life.",
       },
       {
         id: "efficiency",
@@ -101,7 +101,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "different",
         question: "What makes Lith-On systems different from standard imported battery packs?",
         answer:
-          "Many low-cost assemblers import pre-packaged battery cabinets with third-party software that is not tuned for Indian conditions. Lith-On designs and builds its own cell-level BMS, bi-directional PCS and EMS in its 20,000 sq. ft. Noida facility, and coats its enclosures with proprietary IceBattery® ceramic insulation to withstand 60 °C ambient heat.",
+          "Many low-cost assemblers import pre-packaged battery cabinets with third-party software that is not tuned for Indian conditions. Lith-On designs and builds its own cell-level BMS, bi-directional PCS and EMS in its 20,000 sq. ft. Ghaziabad facility, and coats its enclosures with proprietary IceBattery® ceramic insulation to withstand 60 °C ambient heat.",
       },
     ],
   },
@@ -245,7 +245,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "residential-cuts",
         question: "How does a Lith-On BESS solve high-rise residential power cuts?",
         answer:
-          "Sub-10 ms switchover means lift motors never lose drive power, corridor lights stay on and residents see no interruption. The system runs quietly (below 55 dB) with no fuel burned on site, so it can keep operating through every GRAP stage.",
+          "Sub-20 ms switchover means lift motors never lose drive power, corridor lights stay on and residents see no interruption. The system runs quietly (below 55 dB) with no fuel burned on site, so it can keep operating through every GRAP stage.",
       },
       {
         id: "space",
@@ -317,7 +317,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "warranty",
         question: "What warranty do Lith-On batteries carry?",
         answer:
-          "Every Lith-On storage system carries a 10-year manufacturer warranty, backed by cells rated for more than 6,000 cycles at 88–90% depth of discharge. The warranty applies when the system is operated within factory guidelines for temperature and charge rate.",
+          "Every Lith-On storage system carries a 10-year manufacturer warranty, backed by cells rated for 8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge. The warranty applies when the system is operated within factory guidelines for temperature and charge rate.",
       },
       {
         id: "monitoring",

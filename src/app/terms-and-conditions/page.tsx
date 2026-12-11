@@ -52,7 +52,7 @@ const SECTIONS: LegalSection[] = [
           property of Lith-On Bharat Energy Private Limited or its licensors and is protected by Indian and international intellectual property laws.
         </p>
         <p>
-          &ldquo;Lith-On&rdquo;, &ldquo;IceBattery&rdquo;, the Lith-On logo, and associated product names (Magna-C&amp;I, LT215, Max-20HC) are trademarks of Lith-On Bharat Energy Private
+          &ldquo;Lith-On&rdquo;, &ldquo;IceBattery&rdquo;, the Lith-On logo, and associated product names (C&amp;I, Lith-On 1 MWh, Max-20HC) are trademarks of Lith-On Bharat Energy Private
           Limited. Use of these marks without prior written consent is prohibited.
         </p>
       </>

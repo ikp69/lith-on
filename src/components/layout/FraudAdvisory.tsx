@@ -54,7 +54,7 @@ export function FraudAdvisory() {
                   <a href="mailto:tech@lith-onbharat.com" className="font-[500] text-lithon-blue underline underline-offset-2">
                     tech@lith-onbharat.com
                   </a>{" "}
-                  or call our Noida plant on{" "}
+                  or call us on{" "}
                   <a href="tel:+917000013009" className="font-[500] text-lithon-blue underline underline-offset-2">
                     +91 70000 13009
                   </a>

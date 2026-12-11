@@ -20,13 +20,13 @@ Every coding agent working on the UI **must read `design.md`** before implementi
   - Open editorial layouts: image-led heroes, split asymmetric compositions, clean specification tables, and selective overlapping panels.
   - Avoid repetitive three-card grids. Avoid enclosing every paragraph inside a boxed card.
 - **Asset Authenticity**:
-  - Use genuine product and facility imagery from `data-sources/` (Magna-C&I 260 kWh, LT215, Lith-On-50, Max-20HC-5000, Noida 20,000 sq. ft. plant).
+  - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
   - Do NOT substitute generic residential rooftop solar imagery when discussing commercial or utility BESS.
   - Do NOT generate fictional product renderings and represent them as real Lith-On hardware.
 
 ## Source of Truth
 - Use the existing Markdown files in `content/` and `LITHON_DATA_VAULT.md` as the approved starting point for website copy.
-- Preserve product names, company terminology, and verified metrics (250 MWh annual throughput, 500+ MWh deployed, 25+ countries, 300–400µm IceBattery® coating, sub-10ms UPS switchover, IEC 61508 + IEC 61850 + BIS).
+- Preserve product names, company terminology, and verified metrics (250 MWh annual throughput, 500+ MWh deployed, 25+ countries, 300–400µm IceBattery® coating, sub-20ms UPS switchover, IEC 61508 + IEC 61850 + BIS).
 - Do not invent or assume technical specifications, performance figures, product availability, prices, warranty periods, certifications, compliance claims, customer names, case studies, or service commitments.
 - If information is missing, leave it out or mark it clearly for confirmation rather than filling the gap with a guess.
 - If two source files conflict, flag the conflict for human review instead of silently choosing one.

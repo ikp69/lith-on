@@ -16,7 +16,7 @@ Find detailed, technically verified answers regarding Lith-On Battery Energy Sto
 Lith-On exclusively utilizes Tier-1 Lithium Iron Phosphate (LiFePO4 / LFP). LFP is selected for its superior thermal stability, non-combustible olivine crystal structure, zero cobalt/nickel dependencies, and outstanding cycle life. It does not suffer from thermal runaway under standard nail puncture, crushing, or overcharging conditions.
 
 ### 2. How long do Lith-On battery systems last?
-Lith-On systems deliver **greater than 6,000 full charge-discharge cycles** at 88%–90% Depth of Discharge (DoD) under 25°C standard conditions. In typical commercial or residential applications cycling once per day, this translates to an operational design life of **15 to 20 years** with over 70% residual capacity remaining at end-of-life.
+Lith-On C&I systems deliver **8,000+ full charge-discharge cycles** (residential units **6,000+**) at 88%–90% Depth of Discharge (DoD) under 25°C standard conditions. In typical commercial or residential applications cycling once per day, this translates to an operational design life of **15 to 20 years** with over 70% residual capacity remaining at end-of-life.
 
 ### 3. What is the round-trip energy efficiency of a Lith-On BESS?
 Our systems achieve a round-trip AC-to-AC energy efficiency of **>95% to 98%**, depending on operating C-rates and temperature profiles. The self-discharge rate is extremely low, at **less than 2.5% per month** (compared to 10%–15% for traditional lead-acid batteries).
@@ -25,7 +25,7 @@ Our systems achieve a round-trip AC-to-AC energy efficiency of **>95% to 98%**, 
 Depth of Discharge (DoD) indicates the percentage of the battery's total capacity that can be safely discharged. Lith-On batteries support a high **90% DoD**, allowing you to utilize almost the entire nominal battery capacity on every cycle without accelerating cell degradation.
 
 ### 5. What makes Lith-On systems different from standard imported battery packs?
-Most low-cost assemblers import generic, pre-packaged battery cabinets with third-party software that is not tuned for Indian conditions. Lith-On designs and manufactures its own cell-level BMS, bi-directional PCS, and EMS in our 20,000 sq. ft. Noida facility, coating our enclosures with proprietary IceBattery® ceramic insulation to withstand 60°C ambient heat.
+Most low-cost assemblers import generic, pre-packaged battery cabinets with third-party software that is not tuned for Indian conditions. Lith-On designs and manufactures its own cell-level BMS, bi-directional PCS, and EMS in our 20,000 sq. ft. Ghaziabad facility, coating our enclosures with proprietary IceBattery® ceramic insulation to withstand 60°C ambient heat.
 
 ---
 
@@ -70,7 +70,7 @@ Across verified client deployments, commercial and industrial payback typically 
 - **Regulatory Bans**: The Commission for Air Quality Management (CAQM) enforces Graded Response Action Plan (**GRAP Stage II, III, and IV**) directives banning diesel generator operations across Delhi-NCR.
 
 ### 2. How does Lith-On BESS solve high-rise residential power cuts?
-Lith-On BESS provides **sub-10ms instantaneous switchover**, meaning elevator motors never lose drive power, corridor lights stay on, and residents experience zero interruption. It operates completely silently (<55 dB) with zero emissions, ensuring **100% legal compliance with GRAP regulations** year-round.
+Lith-On BESS provides **sub-20ms instantaneous switchover**, meaning elevator motors never lose drive power, corridor lights stay on, and residents experience zero interruption. It operates completely silently (<55 dB) with zero emissions, ensuring **100% legal compliance with GRAP regulations** year-round.
 
 ### 3. How much space does a residential BESS require compared to a DG set?
 Lith-On BESS requires **up to 50% less physical footprint** than an equivalent diesel generator set and its mandatory bulk diesel storage tanks and exhaust chimney piping.
@@ -93,7 +93,7 @@ Yes. Lith-On ruggedized LFP systems are deployed with the **Indian Army** in for
 Yes. Lith-On BESS supports standard open industrial protocols including Modbus TCP/RTU, CAN, and IEC 61850, allowing seamless communication with leading bi-directional commercial inverters, solar charge controllers, and SCADA networks.
 
 ### 2. What is covered under the Lith-On 10-Year Warranty?
-Lith-On provides a comprehensive **10-year manufacturer warranty** covering cell capacity retention (>70% at 10 years or 6,000 cycles at 88% DoD), internal busbar connections, BMS electronics, and enclosure integrity when operated within factory operating guidelines.
+Lith-On provides a comprehensive **10-year manufacturer warranty** covering cell capacity retention (>70% at 10 years or 8,000 cycles for C&I / 6,000 cycles for residential, at 88% DoD), internal busbar connections, BMS electronics, and enclosure integrity when operated within factory operating guidelines.
 
 ### 3. Does Lith-On provide 24/7 remote monitoring and after-sales service?
 Yes. All systems connect to our secure cloud SCADA monitoring center. Our engineering team in Noida proactively monitors cell voltages, temperatures, and state-of-health 24/7, with field engineering support available for on-site service across India.

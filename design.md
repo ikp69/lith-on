@@ -13,7 +13,7 @@
 The Lith-On website embodies a visual aesthetic that is:
 **Light, premium, minimal, editorial, architectural, and technology-focused.**
 
-Lith-On is an advanced Indian manufacturer of industrial Battery Energy Storage Systems (BESS) and heavy-duty lithium battery packs with deep engineering roots, a 20,000 sq. ft. automated manufacturing facility in Noida, and an international R&D hub in Foshan, China. 
+Lith-On is an advanced Indian manufacturer of industrial Battery Energy Storage Systems (BESS) and heavy-duty lithium battery packs with deep engineering roots, a 20,000 sq. ft. automated manufacturing facility in Ghaziabad, and its corporate office in Noida. 
 
 The website must convey high engineering credibility and sophisticated visual presentation. It must:
 - Feel like a world-class industrial clean-technology brand.
@@ -38,18 +38,38 @@ Directly inspired by the approved reference design (the clean, architectural sol
    - The central installation photography rises up naturally between the two words, creating a 3D architectural framing effect.
 3. **Floating Asymmetric Feature Card**:
    - A floating frosted translucent panel (`rounded-2xl bg-white/30 backdrop-blur-md border border-white/40 p-5 text-white`) positioned on the mid-left:
-     - High-emphasis sub-label (e.g., `MAGNA-C&I 260 kWh` in Lith-On Red `#F74530` or gold accent).
-     - Concise 2-line technical description (sub-10ms switchover, 60°C ambient tolerance).
+     - High-emphasis sub-label (e.g., `C&I 261 kWh` in Lith-On Red `#F74530` or gold accent).
+     - Concise 2-line technical description (sub-20ms switchover, 60°C ambient tolerance).
      - Circular micro-CTA link (`View datasheet`).
 4. **Bottom Tri-Panel Architectural Shelf**:
    - Three cohesive, rounded cards resting along the lower viewport edge:
      - **Panel 1 (Left — Institutional Proof)**: Metric callout (`500+ MWh Deployed`, `25+ Countries`, or verified institutional client trust).
-     - **Panel 2 (Center — Hardware Focus)**: Prominent arched / elevated card showcasing authentic Lith-On BESS enclosures (`Magna-C&I` or `LT215`) in natural daylight.
+     - **Panel 2 (Center — Hardware Focus)**: Prominent arched / elevated card showcasing authentic Lith-On BESS enclosures (`C&I` or `Lith-On 1 MWh`) in natural daylight.
      - **Panel 3 (Right — Engineering Shield)**: Severe climate resilience badge (`IceBattery® 300–400µm Ceramic Shield`, `60°C Ambient Heat Resilience`, `IP55 Outdoor Rated`).
 
 ### Adaptation to Lith-On (Engineering vs. Residential)
-- **Lith-On Context**: While the reference image depicts a residential solar home, Lith-On specializes in **Commercial & Industrial (C&I), High-Rise Residential GRAP Compliance, and Utility-Scale BESS**.
+- **Lith-On Context**: While the reference image depicts a residential solar home, Lith-On's lead business is **Commercial & Industrial (C&I), High-Rise Residential GRAP Compliance, and Utility-Scale BESS**. It also sells a **Home & small business** range (batteries and inverters for homes, shops and small offices), which has its own page and rules (§2a).
 - We adapt the visual composition (soft atmospheric sky, architectural framing, floating translucent cards, and split oversized typography) while featuring **genuine industrial BESS hardware, commercial facility photography, and authentic engineering data**.
+
+### 2a. Two audiences: business and homes (owner decision, 7 Dec 2026)
+The site serves two buyer groups that must never be confused. One visual system, two clearly separated doors.
+
+| | For business & utilities | For homes & shops |
+|---|---|---|
+| **Name in the UI** | "For business & utilities"; products by name (Lith-On-50, C&I…) | "Home & small business" (page), "For homes & shops" (menu label) |
+| **Where** | `/products/battery-energy-storage-systems` (catalogue), `/products/[slug]`, Solutions, Industries | `/products/home` only (plus its door on the `/products` hub, the menu group and the homepage two-door band) |
+| **Units** | kWh, kW, MWh, tariffs, payback | kVA, V/Ah, appliances, hours of backup |
+| **Main action** | Request sizing or a consultation (`/contact`) | WhatsApp (pre-filled with the model) and phone. No form, no "buy" or "enquire" buttons, no checkout |
+| **Proof** | Case studies, deployments, certifications, payback | Cycle life, warranty, lithium vs lead-acid, client names |
+| **Warranty** | 10-year manufacturer warranty | 5-year standard warranty. Never show "10-year" on home pages |
+| **Prices** | Not shown | Not shown (owner, 7 Dec 2026) |
+
+- **Naming:** "Residential societies" stays a C&I industry (housing societies buy storage systems). "Home & small business" means individual homes, shops and small offices. Do not call the home range "residential".
+- **Language:** home pages may use plain consumer language ("power cut", "what will it run?"). Business pages keep the engineering register.
+- **Separation:** never mix home models into business lists (catalogue filters, comparison tables, the sizing form's product list) or business systems into home lists. Cross-links between the two are one line, not a mixed grid.
+- **URLs (owner decision, 8 Dec 2026):** `/products` is the hub with one door per audience and no product grid. The business catalogue lives at `/products/battery-energy-storage-systems`, the home range at `/products/home`. Product detail pages stay flat at `/products/[slug]` (not nested under a category) so their URLs never change if categories are reorganised. Slugs are lowercase words joined by hyphens: no `&`, no abbreviations such as `c&i`. Business-only links ("Browse storage systems", "Compare") go to the catalogue; generic "Products" links go to the hub.
+- **Homepage:** a two-door band after the proof strip (`HomeAudienceSplit`), text links only, so the hero keeps the page's one primary action.
+- **Client names** appear as text, never logos (logos need permission; the Indian Army crest is restricted).
 
 ---
 
@@ -171,9 +191,9 @@ Rules:
 
 ## 9. Navigation & Header
 
-- **Five primary items:** Products · Solutions · Industries · Technology · Company. Supporting pages live inside their groups: Company holds About, Capabilities, Why Lith-On, Case Studies, Certifications, Sustainability, Distributors, Careers and Contact; Products holds Resources, Calculator and Warranty; Solutions holds Services, Grid Services and Financing; Technology holds Insights (`/blog`) and FAQs. Every public page sits in exactly one group, and a panel never lists its own overview page twice. The footer mirrors these groups (updated 26 Nov 2026).
+- **Five primary items:** Products · Solutions · Industries · Technology · Company. Supporting pages live inside their groups: Company holds About, Capabilities, Why Lith-On, Case Studies, Certifications, Sustainability, Distributors, Careers and Contact; Products holds the business catalogue (`/products/battery-energy-storage-systems`), Resources, Calculator, Warranty and the Home & small business range (`/products/home`); Solutions holds Services, Grid Services and Financing; Technology holds Insights (`/blog`) and FAQs. Every public page sits in exactly one group, and a panel never lists its own overview page twice. The footer mirrors these groups (updated 26 Nov 2026).
 - **Header:** white, compact; becomes translucent (`bg-white/85` + blur) with a hairline after scrolling. Logo left, nav centre, one primary action right ("Get quote"). The phone number lives inside the menus, not in the bar.
-- **Mega-menus:** full-width panels that can show product cut-outs or a featured image; open on hover and on keyboard focus; close on Escape.
+- **Mega-menus:** full-width panels that can show product cut-outs or a featured image; open on hover and on keyboard focus; close on Escape. The Products panel has two labelled groups, "For business & utilities" (left, wider) and "For homes & shops" (right, after a hairline), with shared links and the phone number in a bottom row (§2a). The mobile sheet uses the same two subheadings.
 - **Mobile:** full-screen sheet with large rows and the primary action anchored at the bottom.
 - **Page transitions:** a subtle fade + rise via React `<ViewTransition>` (see `docs/MOTION_SYSTEM.md`). The header is anchored and never moves during a transition.
 
@@ -226,7 +246,7 @@ Repeating SVG patterns drawn from Lith-On's engineering world, in `src/app/globa
 | `pattern-dots` | Dot grid | Quiet statement sections, the dark defence band |
 | `pattern-plus` | Plus marks | Standards and certification |
 | `pattern-hex` | Cell honeycomb | Cells, IceBattery, pack engineering |
-| `pattern-wave` | AC waveform | Power quality, the under-10 ms cutover |
+| `pattern-wave` | AC waveform | Power quality, the under-20 ms cutover |
 | `pattern-circuit` | Busbar lines | Solar, grid services, EMS flows |
 | `pattern-cells` | Cell rows | Manufacturing, process, parts |
 | `pattern-hatch` | Diagonal hatch | Fraud and safety notices only |
@@ -245,11 +265,12 @@ Each page ends with one of three light, editorial `ClosingCTA` variants: **State
 
 - **Source of Truth**: All photography and technical schematics originate from `data-sources/` and verified project assets.
 - **Equipment Authenticity**: Depict genuine Lith-On hardware:
-  - Magna-C&I 260 kWh Outdoor All-in-One Cabinet.
-  - Lith-On-50 48 kWh Modular Enclosure.
-  - LT215 215 kWh Weatherproof Container.
+  - C&I 261 kWh Outdoor All-in-One Cabinet.
+  - Lith-On-50 50 kWh Modular Enclosure.
+  - Lith-On 1 MWh Weatherproof Container.
   - Max-20HC-5000 5.0 MWh Utility Container.
-  - Noida 20,000 sq. ft. manufacturing facility and testing bays.
+  - Ghaziabad 20,000 sq. ft. manufacturing facility and testing bays.
+  - Home range studio cut-outs in `public/images/products/home/` (from `data-sources/lith-on-reco/img`). Catalogue and proposal scenes with houses, people or air conditioners are renders: do not use them as product photos. Never show any image or label reading "Made in China", or the company's former name.
 - **Image Processing**: Clean, natural color balance with true daylight tones. Avoid hyper-saturated cybernetic filters or artificial lens flares.
 - **Accessibility**: All images must include descriptive, informative `alt` text. Purely decorative elements must carry empty `alt=""`.
 - **Fit the frame to the photo**: Portrait photographs go in portrait frames (4:5 or taller). Never stretch a photo much past its native pixel size or crop a portrait into a wide frame.
@@ -268,7 +289,7 @@ Motion is a design language of its own and is used **intentionally, not maximall
 - **Approved exceptions** (owner decisions, recorded so audits do not flag them):
   - **Footer cityscape drift** (29 Nov 2026): the footer's line-art cityscape drifts slowly right to left, continuously, on every page (`.animate-cityscape`, one loop every 90 s). It stays still under `prefers-reduced-motion: reduce`.
   - **Homepage hero district markers** (29 Nov 2026): the red markers on the city map pulse continuously (a blink plus two rippling rings, staggered across the city), so they read as clickable. Still under `prefers-reduced-motion: reduce`.
-  - **VOLTY mascot** (29 Nov 2026): VOLTY's sky landing, his 5 s idle loop (at the bottom of the screen and inside the open panel) and his hops along the bottom edge (every 12 to 16 s, updated 30 Nov 2026) are allowed while visible, as are his homepage landing inside the city image and his flight into the panel. His 5 s power pose (fist raised, 30 Nov 2026) plays once per trigger, never on a loop. He is the one character on the site; see §18. Still poses under `prefers-reduced-motion: reduce`.
+  - **VOLTY mascot** (29 Nov 2026): VOLTY's sky landing and his hands-on-hips stance loop (at the bottom of the screen and inside the open panel; 8 Dec 2026, replacing the fist-raise idle loop there) are allowed while visible. He no longer wanders along the bottom edge (owner, 8 Dec 2026). Also allowed: as are his homepage landing inside the city image and his flight into the panel. His 5 s power pose (fist raised, 30 Nov 2026) plays once per trigger, never on a loop. He is the one character on the site; see §18. Still poses under `prefers-reduced-motion: reduce`.
 
 ### The nine patterns (the only ones allowed)
 | # | Pattern | Library |
@@ -318,6 +339,7 @@ Durations `fast` 250ms, `standard` 500ms, `relaxed` 800ms, `deliberate` 1200ms; 
 9. **NO Maximum Motion**: Stay within the motion budget (§13).
 10. **NO Identical Page Openings or Endings**: Choose `PageHero` and `ClosingCTA` variants deliberately.
 11. **NO Renders Presented as Installations**: Label illustrative scenes.
+12. **NO Mixed Audiences**: Do not put home-range products and business storage in one grid, table or sizing-form list (the support form may list both), and never show the C&I 10-year warranty next to home products (§2a).
 
 ---
 
@@ -352,11 +374,13 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 **Sources.** Character sheet and masters: `data-sources/VOLTY/` (`VOLTY-web-assets/README.md` lists every pose). Web copies: `public/images/volty/`. Use only these files; never redraw him or alter his suit, colours or logo.
 
 **Global companion** (`src/components/volty/VoltyCompanion.tsx`, mounted in the root layout; the figure is `VoltyRoamer.tsx`). Approved by the owner, 30 Nov 2026; replaces the round launcher, slide-in and waving figure.
-- He lands from the sky (sky-landing clip, plays once) at the bottom-right of the screen, then idles. Every 12 to 16 s he hops in an arc to another spot **along the bottom edge only**; he never flies up into the page content. Some stops end with the thinking pose or the power pose. Mobile bottom bars lift his ground line (`html[data-quote-bar]`).
+- He lands from the sky (sky-landing clip, plays once) at the bottom-right of the screen, then crossfades into his **hands-on-hips stance** and stays there (owner, 8 Dec 2026). He does not wander along the bottom edge; he only moves when dragged, when he flies into the panel, or for the hand-off to a page pose below. Mobile bottom bars lift his ground line (`html[data-quote-bar]`).
+- **Stance loop** (owner, 8 Dec 2026): made from `data-sources/VOLTY/VOLTY-hero-stance.mp4` (white background removed), eased forward and back like a pendulum (the cape slows to rest at each end before swinging back, in-between frames blended), a seamless 12 s loop. Web copies: `public/videos/volty/volty-stance-loop.webm` (transparent VP9, on the same 840×900 canvas as the old idle loop with the same head, feet and face centre) and `public/images/volty/volty-stance-loop-480.webp` / `volty-stance-loop.webp` (animated, for Safari and the panel). The old fist-raise idle loop (`volty-idle`) stays only on the homepage city hero and for his hop out of it, which starts on the hero's exact frame; he switches to the stance as he lands in the corner.
 - The WhatsApp button stays in the bottom-right dock; his home spot keeps clear of it.
-- Once per page type per session he says the page's tip in a bubble above his head. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
-- Visitors can drag him anywhere; he lands with the power pose. A click (or Enter) sends him flying off the top of the screen, and the non-modal panel opens with him diving into its header (`VoltyPanelArrival.tsx`). The panel holds next steps, WhatsApp and call, and is the slot for the future chatbot. When it closes he lands back on the page.
-- **Homepage** (desktop cinematic hero only, `src/components/hero2/CityVolty.tsx`): as soon as the city image is on screen he dives in from its top edge, inside the image, and lands on the central plaza with a thud, then idles (no power pose on page load). Scrolling into the tour makes him jump out of the image; he then lands at the bottom of the screen as above. Only one VOLTY is ever on screen.
+- Once per page type per session he says the page's tip in a bubble above his head (`VoltyBubble.tsx`): white card with a hairline border, 20px radius and a tail pointing at his head; "VOLTY · energy guide" header, the message in ink, the page's first action as a small Lith-On Red pill and "More options" (opens the panel) as a text button. It grows in once from the tail, shows three typing dots for 0.9 s, then the message fades in (no dots under reduced motion). On the homepage the tip waits until the city hero (`data-volty-hero`) has scrolled off the screen; it is marked as seen only once it has actually shown. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
+- Visitors can drag him anywhere; he shows the stance while held. On the first drop of each visit he raises a fist once (power pose, 5 s), then stands again; later drops go straight back to the stance (owner, 8 Dec 2026). A click (or Enter) sends him flying off the top of the screen, and the non-modal panel opens with him diving into its header (`VoltyPanelArrival.tsx`). The panel holds next steps, WhatsApp and call, and is the slot for the future chatbot. When it closes he lands back on the page.
+- **Homepage** (desktop cinematic hero only, `src/components/hero2/CityVolty.tsx`): as soon as the city image is on screen he dives in from its top edge, inside the image, and lands on the central plaza with a thud, then idles with the fist-raise loop (no power pose on page load). Scrolling into the tour while he stands on the plaza makes him hop out of the image from that spot, in an arc down to the bottom-right corner, growing to his usual size and landing with a squash (no sky landing; owner, 2 Dec 2026). If he is still diving in at that moment, he jumps out of the image instead and lands at the bottom of the screen as above. Only one VOLTY is ever on screen.
+- **Hand-off to page poses** (approved by the owner, 2 Dec 2026; `volty-stage.ts`). Only one VOLTY is ever on screen. Page poses start hidden. When about 85% of one is on screen, the roaming VOLTY hops toward it, shrinking to its size, and fades out as the pose fades in, lining up his head and body with the pose's, so it reads as him moving there. When less than half of the pose is still on screen he takes over again from the same spot: he fades in over the pose as it fades out, hops off it and drops to the bottom of the screen, growing back to his own size, and lands with a squash (approved by the owner, 2 Dec 2026). The sky landing stays the default for every other arrival (first visit, panel closed with no pose on screen, a pose removed by navigation or already fully below the screen). A pose already on screen when the page loads simply fades in and he does not land. If two poses are on screen, only one is shown. While the panel is open, page poses fade out (the panel's VOLTY is the one on screen). Reduced motion: an instant swap, no hop.
 - Visitors can silence the tips and mute his sounds from the panel (both remembered).
 - Anything on the site can summon him with `summonVolty()` (`volty-events.ts`).
 - Reduced motion: a still standing pose at the bottom-right, no wandering, no flights; the panel opens straight away.
@@ -371,14 +395,14 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 | Shrug | 404 page, FAQ search with no results |
 | Waving | Page tips; still fallback for reduced motion |
 
-**Power pose** (approved by the owner, 30 Nov 2026): VOLTY raises a fist, 5 s, played once and then back to his idle loop. Made from `data-sources/VOLTY/VOLTY-MP4.mp4` with the white background removed. Masters: `data-sources/VOLTY/VOLTY-web-assets/animations/volty-power-pose.webm` + `.webp`. Web copies: `public/videos/volty/volty-power-pose.webm` (transparent VP9, drawn at the idle clip's scale and foot line) and `public/images/volty/volty-power-pose.webp` (animated, for Safari).
-- Use it only as a short reaction to something the visitor did, such as dropping the roaming VOLTY after dragging him, or as an occasional stop while he wanders. Never on page load, never looped, never as a pose on a page.
+**Power pose** (approved by the owner, 30 Nov 2026): VOLTY raises a fist, 5 s, played once and then back to his stance loop. Made from `data-sources/VOLTY/VOLTY-MP4.mp4` with the white background removed. Masters: `data-sources/VOLTY/VOLTY-web-assets/animations/volty-power-pose.webm` + `.webp`. Web copies: `public/videos/volty/volty-power-pose.webm` (transparent VP9, drawn at the idle clip's scale and foot line) and `public/images/volty/volty-power-pose.webp` (animated, for Safari).
+- Use it only as a short reaction to something the visitor did, such as the first time the visitor drops the roaming VOLTY after dragging him (once per visit). Never on page load, never looped, never as a pose on a page.
 - It counts as one VOLTY appearance under the rules below and replaces whatever he was showing; it never plays next to a second VOLTY.
 - Skipped entirely under `prefers-reduced-motion: reduce`.
 - Used by the companion (`VoltyRoamer.tsx`) and the homepage landing (`CityVolty.tsx`).
 
 **Rules.**
-- At most one VOLTY pose per screen besides the global companion; never more than two on a page.
+- Only one VOLTY on screen at a time, companion included: the companion hands over to a page pose as described above. Never more than two poses on a page.
 - He sits beside or on the edge of real photographs, never inside them as if part of the scene, and never on a fabricated product. Product imagery stays genuine (§12).
 - Decorative by default (`alt=""`); the text next to him carries the meaning.
 - No poses on legal pages (privacy, terms) or inside data tables, specification sheets or diagrams; only the docked companion appears there.

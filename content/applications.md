@@ -6,7 +6,7 @@ slug: "applications"
 
 # Real-World Energy Storage Applications Across Critical Sectors
 
-Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute power challenges across residential, commercial, industrial, and institutional environments. By combining sub-10ms cutover, high thermal tolerance, and smart tariff arbitrage, Lith-On turns volatile power liabilities into predictable financial savings.
+Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute power challenges across residential, commercial, industrial, and institutional environments. By combining sub-20ms cutover, high thermal tolerance, and smart tariff arbitrage, Lith-On turns volatile power liabilities into predictable financial savings.
 
 ---
 
@@ -32,14 +32,14 @@ Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute po
 - **The Challenge**: Multi-tower residential communities in Delhi-NCR and major metros face recurring grid outages. Traditional diesel generators require 10–30 seconds to kick in, causing elevators to freeze between floors, Wi-Fi routers to reset, and home appliances to reboot. Furthermore, annual DG fuel expenses can exceed ₹6 Crore per community, while pollution mandates (CAQM GRAP Stages II, III, IV) ban diesel operation outright during winter months.
 - **The Lith-On Solution**: Centralized 2.0 MW to 7.0 MWh BESS (or decentralized Lith-On-50 modular cabinets) connected directly to common area distribution panels.
 - **Key Outcomes**:
-  - **Sub-10ms switchover**: Lifts, water booster pumps, corridor lighting, and home Wi-Fi never lose power.
+  - **Sub-20ms switchover**: Lifts, water booster pumps, corridor lighting, and home Wi-Fi never lose power.
   - **100% GRAP compliant**: Zero tailpipe exhaust, zero particulate matter (PM2.5), zero diesel fumes.
   - **Near-total silence**: Replaces 85+ dB engine noise with whisper-quiet solid-state operation (<55 dB).
   - **Direct cost reduction**: Slashes annual operating expenses from ₹6.52 Cr to ₹1.76 Cr, delivering a **1.6-year payback**.
 
 ### 2. Commercial Buildings, Malls & Tech Parks
 - **The Challenge**: Commercial facilities under Time-of-Day (ToD) electricity tariffs face exorbitant peak-hour energy rates and heavy Maximum Demand Charges when cooling systems, chillers, and tenant appliances surge simultaneously.
-- **The Lith-On Solution**: Magna-C&I 260 kWh systems configured for autonomous peak shaving and tariff arbitrage.
+- **The Lith-On Solution**: C&I 261 kWh systems configured for autonomous peak shaving and tariff arbitrage.
 - **Key Outcomes**:
   - Charges during low-cost off-peak grid hours and discharges during peak tariff windows.
   - Automatically clips demand spikes, keeping maximum registered kVA safely below contracted billing thresholds.
@@ -47,7 +47,7 @@ Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute po
 
 ### 3. Healthcare Facilities & Hospitals
 - **The Challenge**: Operating theaters, intensive care units (ICUs), dialysis machines, and neonatal ventilators cannot tolerate even a millisecond of power interruption. Diesel generators have a dangerous 10–30 second startup gap and generate noxious fumes and vibration incompatible with medical environments.
-- **The Lith-On Solution**: Hospital-grade Magna-C&I BESS providing true online UPS functionality with sub-10ms cutover.
+- **The Lith-On Solution**: Hospital-grade C&I BESS providing true online UPS functionality with sub-20ms cutover.
 - **Key Outcomes**:
   - Zero blackout delay for surgical suites and life-support equipment.
   - Completely fume-free and silent operation, allowing installation inside basement service rooms or adjacent grounds.
@@ -63,7 +63,7 @@ Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute po
 
 ### 5. High-Power EV Fast-Charging Hubs
 - **The Challenge**: Simultaneous fast-charging of multiple electric vehicles (60 kW to 350 kW DC chargers) creates massive power surges that trigger exorbitant utility Maximum Demand Charges (often 40%–60% of total commercial electricity bills) or exceed local transformer capacity.
-- **The Lith-On Solution**: LT215 and Magna-C&I BESS acting as high-rate energy buffers.
+- **The Lith-On Solution**: Lith-On 1 MWh and C&I BESS acting as high-rate energy buffers.
 - **Key Outcomes**:
   - **Demand charge elimination**: BESS discharges during EV charging spikes to flatten the grid draw.
   - **Grid expansion avoidance**: Operators install ultra-fast chargers without waiting 12–24 months for costly utility substation transformer upgrades.

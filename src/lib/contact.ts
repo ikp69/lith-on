@@ -1,4 +1,6 @@
+import { HOME_PRODUCTS } from "@/data/home-products";
 import { PRODUCTS_DATA } from "@/data/products";
+import { ALL_DOCUMENTS, CATALOGUE_DOC } from "@/lib/documents";
 
 /**
  * Contact intake schema, shared by the form (src/components/contact) and the
@@ -10,8 +12,8 @@ import { PRODUCTS_DATA } from "@/data/products";
 export const INTENTS = ["assessment", "distributor", "support"] as const;
 export type Intent = (typeof INTENTS)[number];
 
-/** Everything /api/contact accepts: the three Contact page intents plus the catalogue download form. */
-export const API_INTENTS = [...INTENTS, "catalogue", "callback"] as const;
+/** Everything /api/contact accepts: the three Contact page intents, the catalogue and document dialogs, and the quick callback. */
+export const API_INTENTS = [...INTENTS, "catalogue", "document", "callback"] as const;
 export type ApiIntent = (typeof API_INTENTS)[number];
 
 export type FieldType = "text" | "email" | "tel" | "number" | "select" | "textarea";
@@ -29,6 +31,9 @@ export interface FieldDef {
   wide?: boolean;
   /** Message when a required field is empty (defaults to "Enter …" / "Choose …"). */
   requiredMessage?: string;
+  /** Format check for non-empty values (tested case-insensitively), with its message. */
+  pattern?: RegExp;
+  patternMessage?: string;
 }
 
 export interface StepDef {
@@ -51,13 +56,45 @@ export const FACILITY_TYPES = [
   { key: "other", label: "Other" },
 ] as const;
 
-const PRODUCT_NAMES = PRODUCTS_DATA.map((p) => p.name);
+/** Storage systems (the project and sizing form is for business buyers). */
+const STORAGE_NAMES = PRODUCTS_DATA.map((p) => p.name);
+/** Storage systems first, then the home and small-business range (src/data/home-products.ts), for support requests. */
+const PRODUCT_NAMES = [...STORAGE_NAMES, ...HOME_PRODUCTS.map((p) => p.name)];
+
+/**
+ * Product name for a `?product=` value (a storage slug or a home-range id), or
+ * for a `?doc=` value such as "magna-ci-215-datasheet" (longest matching slug).
+ */
+export function productNameFor(product: string | null, doc?: string | null): string | undefined {
+  const direct = PRODUCTS_DATA.find((p) => p.slug === product) ?? HOME_PRODUCTS.find((p) => p.id === product);
+  if (direct || !doc) {
+    return direct?.name;
+  }
+  const fromDoc = PRODUCTS_DATA.filter((p) => doc.startsWith(`${p.slug}-`)).sort((a, b) => b.slug.length - a.slug.length)[0];
+  return fromDoc?.name;
+}
+
+/** Indian GSTIN: state code, PAN, entity number, "Z", check character. */
+const GSTIN_RE = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[\dA-Z]$/;
+
+const gstField = (wide = false): FieldDef => ({
+  name: "gst",
+  label: "GSTIN (optional)",
+  type: "text",
+  autoComplete: "off",
+  placeholder: "e.g. 09ABCDE1234F1Z5",
+  hint: "Helps us prepare a quotation in your company's name.",
+  pattern: GSTIN_RE,
+  patternMessage: "Enter the 15-character GSTIN, e.g. 09ABCDE1234F1Z5",
+  wide,
+});
 
 const contactFields = (prefix = ""): FieldDef[] => [
   { name: "name", label: `${prefix}Name`, type: "text", required: true, autoComplete: "name" },
   { name: "organisation", label: "Organisation", type: "text", required: true, autoComplete: "organization" },
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
   { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
+  gstField(true),
 ];
 
 export const ASSESSMENT_STEPS: StepDef[] = [
@@ -67,7 +104,7 @@ export const ASSESSMENT_STEPS: StepDef[] = [
       { name: "facility", label: "Facility type", type: "select", required: true, options: FACILITY_TYPES.map((f) => f.label) },
       { name: "city", label: "City and state", type: "text", required: true, autoComplete: "address-level2", placeholder: "e.g. Gurugram, Haryana" },
       { name: "timeline", label: "Timeline", type: "select", required: true, options: ["Within 3 months", "3 to 6 months", "6 to 12 months", "Exploring options"] },
-      { name: "product", label: "Product (optional)", type: "select", options: [RECOMMEND, ...PRODUCT_NAMES] },
+      { name: "product", label: "Product (optional)", type: "select", options: [RECOMMEND, ...STORAGE_NAMES] },
     ],
   },
   {
@@ -102,18 +139,28 @@ export const ASSESSMENT_STEPS: StepDef[] = [
 
 export const DISTRIBUTOR_FIELDS: FieldDef[] = [
   { name: "organisation", label: "Company", type: "text", required: true, autoComplete: "organization" },
+  gstField(),
   {
     name: "business",
     label: "Business type",
     type: "select",
     required: true,
-    options: ["Solar or electrical EPC", "Electrical equipment distributor", "Diesel generator dealer", "EV charging integrator", "Engineering or MEP consultant", "Other"],
+    options: [
+      "Inverter and battery dealer",
+      "Electrical retailer or electrician",
+      "Solar or electrical EPC",
+      "Electrical equipment distributor",
+      "Diesel generator dealer",
+      "EV charging integrator",
+      "Engineering or MEP consultant",
+      "Other",
+    ],
   },
   { name: "territory", label: "States you cover", type: "text", required: true, placeholder: "e.g. Gujarat, Maharashtra" },
   { name: "turnover", label: "Annual turnover (optional)", type: "select", options: ["Prefer not to say", "Under ₹5 crore", "₹5–20 crore", "₹20–50 crore", "Over ₹50 crore"] },
   { name: "name", label: "Contact person", type: "text", required: true, autoComplete: "name" },
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
-  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", wide: true },
+  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
   { name: "notes", label: "Your experience (optional)", type: "textarea", wide: true, placeholder: "Installed volume, brands you work with, client base…" },
 ];
 
@@ -137,6 +184,16 @@ export const CATALOGUE_FIELDS: FieldDef[] = [
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
 ];
 
+/**
+ * Document request dialog (DocumentRequest): the catalogue fields plus the
+ * document's label, which must be one the site lists (src/lib/documents.ts).
+ * The dialog sets `doc` itself; visitors never type it.
+ */
+export const DOCUMENT_FIELDS: FieldDef[] = [
+  ...CATALOGUE_FIELDS,
+  { name: "doc", label: "Document", type: "select", required: true, options: ALL_DOCUMENTS.filter((d) => d !== CATALOGUE_DOC).map((d) => d.label) },
+];
+
 /** Quick callback (contact page shortcut, 29 Nov 2026): name and phone only. */
 export const CALLBACK_FIELDS: FieldDef[] = [
   { name: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
@@ -150,6 +207,9 @@ export function fieldsFor(intent: ApiIntent): FieldDef[] {
   if (intent === "callback") {
     return CALLBACK_FIELDS;
   }
+  if (intent === "document") {
+    return DOCUMENT_FIELDS;
+  }
   if (intent === "assessment") {
     return ASSESSMENT_STEPS.flatMap((s) => s.fields);
   }
@@ -161,6 +221,7 @@ export const INTENT_LABEL: Record<ApiIntent, string> = {
   distributor: "Distributor application",
   support: "Support request",
   catalogue: "Catalogue download",
+  document: "Document request",
   callback: "Callback request",
 };
 
@@ -193,6 +254,9 @@ export function validateField(field: FieldDef, raw: string | undefined): string 
   }
   if (field.type === "select" && field.options && !field.options.includes(value)) {
     return "Choose an option from the list";
+  }
+  if (field.pattern && !field.pattern.test(value.toUpperCase())) {
+    return field.patternMessage ?? "Check the format";
   }
   return "";
 }

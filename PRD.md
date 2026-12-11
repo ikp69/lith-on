@@ -20,17 +20,17 @@ Define the product requirements for the Lith-On Bharat Energy public-facing webs
 ## 4. Scope & Information Architecture
 The approved route structure comprises 12 primary pages plus core SEO routes:
 1. **Home (`/`)**: High-impact architectural hero, verified metrics bar, value propositions, featured products, deployments, and live financial savings calculator.
-2. **Solutions (`/solutions`)**: Technical datasheet matrix for Magna-C&I (260 kWh), Lith-On-50 (48 kWh), LT215 (215 kWh), and Max-20HC-5000 (5.0 MWh).
+2. **Solutions (`/solutions`)**: Technical datasheet matrix for C&I (261 kWh), Lith-On-50 (50 kWh), Lith-On 1 MWh, and Max-20HC-5000 (5.0 MWh).
 3. **Applications (`/applications`)**: Priority sector blueprints (Hospitals, C&I, Data Centers, Microgrids, EV Fast Charging).
 4. **Case Studies (`/case-studies`)**: Audited financial models (Kashmir Defense 1.2 MWh, Bareilly Univ 400 kWh, NCR 500 kWh, Hyundai Dealership).
-5. **Technology (`/technology`)**: IceBattery® 300–400µm ceramic coating physics, sub-10ms UPS cutover, in-house 3-tier BMS/EMS/PCS stack.
-6. **Capabilities (`/capabilities`)**: Noida Sector 136 20,000 sq. ft. plant, 250 MWh annual throughput, Foshan R&D hub.
+5. **Technology (`/technology`)**: IceBattery® 300–400µm ceramic coating physics, sub-20ms UPS cutover, in-house 3-tier BMS/EMS/PCS stack.
+6. **Capabilities (`/capabilities`)**: Ghaziabad 20,000 sq. ft. plant, 250 MWh annual throughput, Noida corporate office.
 7. **Why Lith-On (`/why-lith-on`)**: The 7 Moats, Trifecta Certifications (`IEC 61508 + IEC 61850 + BIS`), TCO comparison matrix.
-8. **About Us (`/about`)**: Entity evolution (est. 2022 as Neoclo Energy), IIT alumni leadership, vision, and mission.
+8. **About Us (`/about`)**: Company story (est. 2022), IIT alumni leadership, vision, and mission.
 9. **Sustainability (`/sustainability`)**: Scope 1 & 2 carbon abatement, 2,800+ MT CO2 offset, CAQM GRAP diesel compliance, hydrometallurgical recycling.
-10. **Warranty & Support (`/warranty-and-support`)**: 10-year warranty, >6,000 cycles guarantee, 24/7 cloud SCADA telemetry.
+10. **Warranty & Support (`/warranty-and-support`)**: 10-year warranty, 8,000+ (C&I) / 6,000+ (residential) cycles guarantee, 24/7 cloud SCADA telemetry.
 11. **FAQs (`/faqs`)**: Categorized technical accordion covering chemistry, thermal safety, economics, and delivery.
-12. **Contact & Sizing RFQ (`/contact`)**: Interactive sizing RFQ form, Noida HQ & Foshan Hub coordinates, direct dial (`+91-7000013009`), recruitment fraud warning.
+12. **Contact & Sizing RFQ (`/contact`)**: Interactive sizing RFQ form, Ghaziabad manufacturing unit and registered office, Noida corporate office, direct dial (`+91-7000013009`), recruitment fraud warning.
 13. **SEO Endpoints**: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
 
 ## 5. Visual & UX Requirements (New Visual Direction)

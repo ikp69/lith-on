@@ -29,6 +29,8 @@ const THUD_AT = 0.58;
 /** Scrolled this share of a screen into the hero: he jumps out to the bottom of the screen. */
 const LEAVE_AT = 0.45;
 const START_DELAY = 500;
+/** Longest he waits on screen for the companion to take over before hiding anyway. */
+const RELEASE_MS = 700;
 
 type Stage = "waiting" | "landing" | "idle" | "gone";
 
@@ -101,7 +103,31 @@ export function CityVolty() {
         goneQuietly();
         return;
       }
-      // Jump up and out of the image, then hand over to the companion.
+      // Standing on the plaza: the companion takes over in the same spot, size and idle frame,
+      // and hops down to his corner, so it reads as one VOLTY leaving the image.
+      // He stays visible until the companion is ready to show (release), at most RELEASE_MS.
+      const r = root.getBoundingClientRect();
+      if (now === "idle" && r.height > 0 && r.bottom > 0) {
+        stageRef.current = "gone";
+        let released = false;
+        const release = () => {
+          if (!released) {
+            released = true;
+            setStage("gone");
+          }
+        };
+        window.setTimeout(release, RELEASE_MS);
+        announceHeroLeft({
+          measure: () => {
+            const box = rootRef.current?.getBoundingClientRect();
+            return box && box.height > 0 ? { feetX: box.left + box.width / 2, feetY: box.bottom, height: box.height } : null;
+          },
+          idleTime: idleRef.current?.currentTime ?? 0,
+          release,
+        });
+        return;
+      }
+      // Still diving in: jump up and out of the image, then the companion lands from the sky.
       gsap.to(figureRef.current, {
         yPercent: -70,
         autoAlpha: 0,

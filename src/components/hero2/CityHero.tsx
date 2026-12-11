@@ -116,7 +116,7 @@ function Actions({ className }: { className?: string }) {
 }
 
 const LEAD =
-  "Battery energy storage built in Noida for campuses, factories, warehouses, housing societies, EV hubs and hospitals.";
+  "Battery energy storage built in Ghaziabad for campuses, factories, warehouses, housing societies, EV hubs and hospitals.";
 
 function Caption({ d, i }: { d: District; i: number }) {
   return (
@@ -479,6 +479,7 @@ function CinematicStage() {
     <section
       ref={rootRef}
       aria-label="Where Lith-On storage works"
+      data-volty-hero=""
       className="city-hero relative hidden bg-canvas lg:pointer-fine:motion-safe:block"
     >
       {/* Rounded frame with an even margin on all four sides */}
@@ -699,7 +700,7 @@ function StackedHero() {
     "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink hover:bg-canvas-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue disabled:pointer-events-none disabled:opacity-35";
 
   return (
-    <section aria-label="Where Lith-On storage works" className="bg-canvas lg:pointer-fine:motion-safe:hidden">
+    <section aria-label="Where Lith-On storage works" data-volty-hero="" className="bg-canvas lg:pointer-fine:motion-safe:hidden">
       <div className="container-site pt-12 pb-10 sm:pt-16">
         <Headline />
         <p className="mt-5 max-w-[56ch] text-ink-2 text-lead">{LEAD}</p>

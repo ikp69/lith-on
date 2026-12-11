@@ -18,7 +18,7 @@ Analyzed case-studies.ts:L61-331
 Ran search for industry keywords in content markdown files
 Analyzed heroScenes.ts:L1-134
 
-Battery Energy Storage Systems (**BESS**) are one of the most versatile power assets in modern electrical engineering. Because modern lithium BESS (such as Lithium Iron Phosphate / LiFePO4) combines **bidirectional high-speed power conversion (PCS)**, **sub-10ms islanding/UPS transfer**, and **smart energy management (EMS)**, it serves applications ranging from microsecond power quality to multi-hour diesel displacement and grid stabilization.
+Battery Energy Storage Systems (**BESS**) are one of the most versatile power assets in modern electrical engineering. Because modern lithium BESS (such as Lithium Iron Phosphate / LiFePO4) combines **bidirectional high-speed power conversion (PCS)**, **sub-20ms islanding/UPS transfer**, and **smart energy management (EMS)**, it serves applications ranging from microsecond power quality to multi-hour diesel displacement and grid stabilization.
 
 ---
 
@@ -31,13 +31,13 @@ The Lith-On codebase (`content/applications.md`, `src/data/industries.ts`, `src/
 * **Core Drivers**: 
   * Time-of-Day (ToD) tariff arbitrage (charging off-peak at low rates, discharging during high peak windows).
   * Shaving Maximum Demand (kVA) spikes caused by chillers, HVAC compressors, and tenant appliances.
-  * Sub-10ms cutover preventing IT workstation reboots, server drops, and corridor darkness.
+  * Sub-20ms cutover preventing IT workstation reboots, server drops, and corridor darkness.
 
 #### 2. High-Rise Gated Residential Housing Societies
 * **Facilities**: Multi-tower residential communities (e.g., 500-flat, 14-tower society model in Gurugram NCR).
 * **Core Drivers**:
   * **100% CAQM GRAP Compliance**: Operates legally during winter diesel generator bans (Stages II, III, IV) in Delhi-NCR where diesel operation is prohibited.
-  * **Zero Elevator Stalls**: Sub-10ms switchover keeps lifts, water booster pumps, security CCTV, and common lighting running without a flicker.
+  * **Zero Elevator Stalls**: Sub-20ms switchover keeps lifts, water booster pumps, security CCTV, and common lighting running without a flicker.
   * **Financial Relief**: Slashes annual operating expenses by ~73% compared to expensive diesel fuel (₹30–₹40/kWh vs. ₹7/kWh off-peak grid).
 
 #### 3. Heavy Manufacturing & Industrial Plants
@@ -55,7 +55,7 @@ The Lith-On codebase (`content/applications.md`, `src/data/industries.ts`, `src/
 #### 4. Healthcare, Critical Care & Hospitals
 * **Facilities**: Multispecialty hospitals, trauma centers, surgical suites, ICUs, dialysis centers, diagnostic MRI/CT clinics.
 * **Core Drivers**:
-  * **True Online UPS (<10ms)**: Critical life-support systems (ventilators, anesthesia machines, bypass equipment) cannot tolerate the 10–30 second delay of diesel generators.
+  * **True Online UPS (<20ms)**: Critical life-support systems (ventilators, anesthesia machines, bypass equipment) cannot tolerate the 10–30 second delay of diesel generators.
   * **NABH/Clean Environment**: 100% fume-free, zero exhaust emissions, and silent operation (<55 dB), permitting installation in hospital basements or near wards.
 
 #### 5. Educational Campuses & Universities
@@ -168,7 +168,7 @@ While the codebase covers high-impact commercial, industrial, defense, and utili
 
 | Operational Function | Codebase Industries | Additional Global Industries |
 |---|---|---|
-| **Sub-10ms UPS & Power Quality** | Hospitals, High-Rise Residential, Plastics, Automotive, Tech Parks, Data Centers | Stadiums, AI GPU Clusters, Film Sets, Petrochemical Plants |
+| **Sub-20ms UPS & Power Quality** | Hospitals, High-Rise Residential, Plastics, Automotive, Tech Parks, Data Centers | Stadiums, AI GPU Clusters, Film Sets, Petrochemical Plants |
 | **Peak Shaving & Demand Limiting** | EV Fast-Charging, Commercial Malls, Cold Storage, Factories | Ports & Cranes, Train Traction Substations, Desalination, Water Utilities |
 | **Diesel Displacement & Fuel Savings** | High-Rise Societies (GRAP), University Campuses, Defense Posts | Offshore Oil Rigs, Construction Sites, Marine Vessels, Aquaculture |
 | **Intermittent Generation Buffering** | Rooftop & Ground-Mount Solar Microgrids, Utility Substations | Offshore Wind Farms, Green Hydrogen Electrolyzers, Disaster Response |

@@ -67,17 +67,17 @@ export function ThermalVisual() {
   );
 }
 
-/** <10 ms cutover: one 50 Hz cycle is 20 ms, so the cutover is under half a cycle. */
+/** <20 ms cutover: one 50 Hz cycle is 20 ms, so the cutover finishes within one cycle. */
 export function CutoverVisual() {
   const period = 80; // 20 ms
   const cut = 180;
-  const band = period / 2; // 10 ms
+  const band = period; // 20 ms
   return (
-    <svg viewBox="0 0 400 150" className="h-full w-full overflow-visible" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The supply waveform continues through the switch from grid to battery, which takes under 10 milliseconds">
+    <svg viewBox="0 0 400 150" className="h-full w-full overflow-visible" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The supply waveform continues through the switch from grid to battery, which takes under 20 milliseconds">
       <rect x={cut} y="16" width={band} height="104" className={`fill-lithon-blue/10 ${fade}`} />
       <line x1={cut} x2={cut} y1="16" y2="120" className="stroke-lithon-red" strokeWidth="1.5" strokeDasharray="4 3" />
       <text x={cut + band / 2} y="10" textAnchor="middle" className={`fill-lithon-blue text-[13px] max-sm:text-[19px] font-[500] ${fade}`} style={delay(600)}>
-        &lt; 10 ms
+        &lt; 20 ms
       </text>
       <path d={sine(20, cut, 68, 38, period)} className="fill-none stroke-ink-3" strokeWidth="2" />
       <path d={sine(cut, 380, 68, 38, period)} pathLength={1} className={`fill-none stroke-lithon-blue ${draw}`} strokeWidth="2.5" style={delay(200)} />
@@ -91,12 +91,12 @@ export function CutoverVisual() {
   );
 }
 
-/** >6,000 cycles: sixty marks of 100 cycles each. */
+/** 8,000+ cycles (C&I): eighty marks of 100 cycles each. */
 export function CyclesVisual() {
   return (
-    <svg viewBox="0 0 300 36" className="h-auto w-full" role="img" aria-label="Sixty marks, each representing 100 charge and discharge cycles">
-      {Array.from({ length: 60 }, (_, i) => (
-        <rect key={`c${i * 100}`} x={i * 5} y="0" width="3" height="36" rx="1" className={`fill-lithon-blue ${growY}`} style={delay(i * 14)} />
+    <svg viewBox="0 0 400 36" className="h-auto w-full" role="img" aria-label="Eighty marks, each representing 100 charge and discharge cycles">
+      {Array.from({ length: 80 }, (_, i) => (
+        <rect key={`c${i * 100}`} x={i * 5} y="0" width="3" height="36" rx="1" className={`fill-lithon-blue ${growY}`} style={delay(i * 10)} />
       ))}
     </svg>
   );

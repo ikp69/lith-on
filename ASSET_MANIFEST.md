@@ -12,7 +12,7 @@ To safeguard Lith-On's engineering credibility and avoid deceptive representatio
 
 | Classification | Definition | Permitted Sources | Rules |
 | :--- | :--- | :--- | :--- |
-| **AUTHENTIC MANDATORY** | Real hardware, factory benches, testing facilities, and verified customer sites. | Lith-On Engineering, Noida Plant, Field Commissioning Logs, CAD models. | **Never substitute third-party or generic battery containers.** All cabinet dimensions, vents, branding, and doors must be 100% accurate. |
+| **AUTHENTIC MANDATORY** | Real hardware, factory benches, testing facilities, and verified customer sites. | Lith-On Engineering, Ghaziabad Plant, Field Commissioning Logs, CAD models. | **Never substitute third-party or generic battery containers.** All cabinet dimensions, vents, branding, and doors must be 100% accurate. |
 | **LICENSED ENVIRONMENTAL** | Wide background architecture, campus grounds, hospital facilities, and EV plazas. | Curated Unsplash, Pexels (commercial license verified), high-resolution stock. | Used solely as background environmental layers behind anchored Lith-On BESS hardware. Must fit the light-first palette. |
 
 ---
@@ -23,7 +23,7 @@ To safeguard Lith-On's engineering credibility and avoid deceptive representatio
 
 | Filename | Dimensions | Format | Classification | Intended Usage | Recommended Source / Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `lithon-bess-transparent.webp` | 1800 × 1600 | WebP / PNG | **AUTHENTIC MANDATORY** | Anchored foreground BESS cabinet across all 5 hero environmental shifts. | Isolated cutout of Magna-C&I 260 kWh cabinet (`bess-shelter-anchor.webp`). |
+| `lithon-bess-transparent.webp` | 1800 × 1600 | WebP / PNG | **AUTHENTIC MANDATORY** | Anchored foreground BESS cabinet across all 5 hero environmental shifts. | Isolated cutout of C&I 261 kWh cabinet (`bess-shelter-anchor.webp`). |
 | `hero-commercial.webp` | 2400 × 1350 | WebP | LICENSED ENVIRONMENTAL | Background scene: IT park, commercial office complex. | Wide daylight architectural campus photography. |
 | `hero-industrial.webp` | 2400 × 1350 | WebP | LICENSED ENVIRONMENTAL | Background scene: Heavy manufacturing / logistics plant. | Modern industrial park with solar panels. |
 | `hero-education.webp` | 2400 × 1350 | WebP | LICENSED ENVIRONMENTAL | Background scene: University campus / academic institute. | Campus grounds, library quad with clean daylight. |
@@ -35,7 +35,7 @@ To safeguard Lith-On's engineering credibility and avoid deceptive representatio
 
 ### Section B — Product Hardware Photography (`public/images/products/`)
 
-#### 1. Magna-C&I 260 kWh Flagship (`/products/magna-ci/`)
+#### 1. C&I 261 kWh Flagship (`/products/ci-261/`)
 | Filename | Dimensions | Format | Classification | Intended Usage |
 | :--- | :--- | :--- | :--- | :--- |
 | `magna-ci-front-3q.webp` | 1600 × 1400 | WebP | **AUTHENTIC MANDATORY** | Hero product display (front-three-quarter isometric view). |
@@ -43,10 +43,10 @@ To safeguard Lith-On's engineering credibility and avoid deceptive representatio
 | `magna-ci-open.webp` | 1600 × 1400 | WebP | **AUTHENTIC MANDATORY** | Internal door-open view revealing LFP module racks and wiring. |
 | `magna-ci-transparent.png` | 1600 × 1400 | PNG (Alpha) | **AUTHENTIC MANDATORY** | Clean product cutout for interactive carousel and stage. |
 
-#### 2. LT215 215 kWh Modular Cabinet (`/products/lt215/`)
+#### 2. Lith-On 1 MWh Modular Cabinet (`/products/lithon-1mwh/`)
 | Filename | Dimensions | Format | Classification | Intended Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| `lt215-front-3q.webp` | 1600 × 1400 | WebP | **AUTHENTIC MANDATORY** | Front-three-quarter view of 215 kWh cabinet. |
+| `lt215-front-3q.webp` | 1600 × 1400 | WebP | **AUTHENTIC MANDATORY** | Front-three-quarter view of the Lith-On 1 MWh cabinet. |
 | `lt215-open.webp` | 1600 × 1400 | WebP | **AUTHENTIC MANDATORY** | Open cabinet showing liquid cooling manifolds and DC busbars. |
 | `lt215-transparent.png` | 1600 × 1400 | PNG (Alpha) | **AUTHENTIC MANDATORY** | Clean product cutout for horizontal product showcase. |
 
@@ -92,11 +92,11 @@ To safeguard Lith-On's engineering credibility and avoid deceptive representatio
 
 ### Section E — Manufacturing & Quality Testing (`public/images/factory/`)
 
-All factory images must depict the **Noida Sector 136 production campus**:
+All factory images must depict the **Ghaziabad production plant (Delhi Meerut Road)**:
 
 | Filename | Dimensions | Format | Classification | Intended Step in Journey |
 | :--- | :--- | :--- | :--- | :--- |
-| `factory-exterior.webp` | 1800 × 1100 | WebP | **AUTHENTIC MANDATORY** | Noida 20,000 sq. ft. plant building and logistics yard. |
+| `factory-exterior.webp` | 1800 × 1100 | WebP | **AUTHENTIC MANDATORY** | Ghaziabad 20,000 sq. ft. plant building and logistics yard. |
 | `cell-sorting.webp` | 1600 × 1000 | WebP | **AUTHENTIC MANDATORY** | Step 01: Automated 16-channel OCV/IR cell sorter bench. |
 | `laser-welding.webp` | 1600 × 1000 | WebP | **AUTHENTIC MANDATORY** | Step 02: Multi-axis robotic fiber laser busbar welding. |
 | `module-assembly.webp` | 1600 × 1000 | WebP | **AUTHENTIC MANDATORY** | Step 03: Automotive wiring harness & BMS board routing. |
@@ -122,10 +122,10 @@ All factory images must depict the **Noida Sector 136 production campus**:
 
 | Filename | Directory | Format | Description / Status |
 | :--- | :--- | :--- | :--- |
-| `hero-industrial-loop.mp4` | `public/videos/` | MP4 (H.264, muted) | 1080p ambient background b-roll loop (Noida plant / grid). |
-| `bess-product-rotation.mp4` | `public/videos/` | MP4 (H.264, 60fps) | 360° smooth turntable render of Magna-C&I 260 kWh. |
+| `hero-industrial-loop.mp4` | `public/videos/` | MP4 (H.264, muted) | 1080p ambient background b-roll loop (Ghaziabad plant / grid). |
+| `bess-product-rotation.mp4` | `public/videos/` | MP4 (H.264, 60fps) | 360° smooth turntable render of C&I 261 kWh. |
 | `magna-ci-exploded.glb` | `public/models/` | GLB (glTF 2.0) | Interactive 3D exploded model with discrete subsystem meshes. *(Pending Engineering delivery)* |
-| `lt215-model.glb` | `public/models/` | GLB (glTF 2.0) | High-fidelity 3D model of LT215 outdoor cabinet. *(Pending Engineering delivery)* |
+| `lt215-model.glb` | `public/models/` | GLB (glTF 2.0) | High-fidelity 3D model of Lith-On 1 MWh outdoor cabinet. *(Pending Engineering delivery)* |
 
 ---
 
@@ -134,13 +134,13 @@ All factory images must depict the **Noida Sector 136 production campus**:
 Copy and share this exact checklist with Lith-On internal teams:
 
 ### 📦 Product & CAD Team
-- [ ] Magna-C&I 260 kWh: Front-three-quarter, side, open-door, and transparent cutout.
-- [ ] LT215 215 kWh: Front-three-quarter, open-door, and transparent cutout.
+- [ ] C&I 261 kWh: Front-three-quarter, side, open-door, and transparent cutout.
+- [ ] Lith-On 1 MWh: Front-three-quarter, open-door, and transparent cutout.
 - [ ] Lith-On-50: High-res module photograph showing terminals and locking connectors.
 - [ ] Max-20HC-5000: 20-ft containerized ISO enclosure on test pad.
-- [ ] 3D CAD Export: STEP / FBX / GLB file of Magna-C&I cabinet with separated subsystem hierarchy (enclosure, racks, BMS, PCS, chillers).
+- [ ] 3D CAD Export: STEP / FBX / GLB file of C&I cabinet with separated subsystem hierarchy (enclosure, racks, BMS, PCS, chillers).
 
-### 🏭 Manufacturing & QA Team (Noida Sector 136)
+### 🏭 Manufacturing & QA Team (Ghaziabad plant)
 - [ ] High-resolution photograph of 20,000 sq. ft. plant exterior with company signage.
 - [ ] Automated 16-channel cell sorting and OCV/IR grading bench.
 - [ ] Multi-axis robotic laser welding machine in action on busbar terminals.

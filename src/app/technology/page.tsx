@@ -14,9 +14,9 @@ import { ThermalStep } from "@/components/technology/ThermalStep";
 import { LEAD_ACID_VS_LITHIUM } from "@/data/comparisons";
 
 export const metadata: Metadata = {
-  title: "Technology | IceBattery®, Under-10 ms Cutover and LFP | Lith-On",
+  title: "Technology | IceBattery®, Under-20 ms Cutover and LFP | Lith-On",
   description:
-    "How Lith-On storage works: IceBattery® thermal shielding, under-10 ms cutover, an in-house BMS, PCS, EMS and SCADA stack, and LFP cells rated for 6,000+ cycles.",
+    "How Lith-On storage works: IceBattery® thermal shielding, under-20 ms cutover, an in-house BMS, PCS, EMS and SCADA stack, and LFP cells rated for 8,000+ cycles (C&I) / 6,000+ (residential).",
 };
 
 /**
@@ -69,7 +69,7 @@ const MORE_MODES = [
 ];
 
 const SUBSYSTEMS = [
-  { name: "LFP battery racks", fact: "Lithium iron phosphate cells rated for more than 6,000 cycles at 88–90% depth of discharge." },
+  { name: "LFP battery racks", fact: "Lithium iron phosphate cells rated for 8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge." },
   { name: "Battery management (BMS)", fact: "Monitors every cell's voltage, temperature, current, state of charge and state of health, with three-tier active balancing and isolation on over-temperature, over-voltage or over-current." },
   { name: "Fire suppression", fact: "An integrated aerosol or clean-agent fire extinguishing system, with multi-gas detection sensors inside the enclosure." },
   { name: "Power conversion (PCS)", fact: "Bi-directional inverters with four-quadrant grid support and synthetic inertia." },
@@ -89,7 +89,7 @@ export default function TechnologyPage() {
         lead="A ceramic thermal shield, instant cutover, a control stack built in-house and long-life LFP cells."
         index={[
           { label: "IceBattery® thermal shield", href: "#icebattery" },
-          { label: "Under-10 ms cutover", href: "#waveform" },
+          { label: "Under-20 ms cutover", href: "#waveform" },
           { label: "Control stack and modes", href: "#stack" },
           { label: "LFP cells", href: "#lifepo4" },
         ]}
@@ -103,7 +103,7 @@ export default function TechnologyPage() {
             src="/images/deck/system-architecture.webp"
             width={2800}
             height={1271}
-            alt="Annotated cutaway of a Lith-On container. Thermal management: IceBattery coating on the exterior plus liquid or HVAC cooling inside, holding cells near 20 °C. Battery chemistry: LFP cells, 90% depth of discharge, more than 6,000 cycles at 88% depth of discharge. Battery management system: in-house, cell-level monitoring of voltage, temperature, current, state of charge and state of health, with protection against over-temperature, over-voltage and over-current. Energy management system: peak shaving, load shifting, backup, renewable firming, off-grid and hybrid operation, zero feed-in. SCADA: real-time monitoring at cell, module, rack and system level."
+            alt="Annotated cutaway of a Lith-On container. Thermal management: IceBattery coating on the exterior plus liquid or HVAC cooling inside, holding cells near 20 °C. Battery chemistry: LFP cells, 90% depth of discharge, 8,000+ cycles (C&I) / 6,000+ (residential) at 88% depth of discharge. Battery management system: in-house, cell-level monitoring of voltage, temperature, current, state of charge and state of health, with protection against over-temperature, over-voltage and over-current. Energy management system: peak shaving, load shifting, backup, renewable firming, off-grid and hybrid operation, zero feed-in. SCADA: real-time monitoring at cell, module, rack and system level."
             caption="Thermal management, LFP cells, BMS, EMS and SCADA in one container"
             source="Lith-On BESS presentation for Investors, slide 13"
             illustrative
@@ -149,7 +149,7 @@ export default function TechnologyPage() {
       {/* TEC-04 Cutover */}
       <section id="waveform" aria-labelledby="waveform-title" className="section scroll-mt-24">
         <div className="container-site">
-          <SectionIntro title={<span id="waveform-title">Cutover in under 10 milliseconds</span>} lead="When the grid fails, the supply carries on. One 50 Hz cycle lasts 20 ms; the cutover takes less than half of one." split className="mb-8 lg:mb-10" />
+          <SectionIntro title={<span id="waveform-title">Cutover in under 20 milliseconds</span>} lead="When the grid fails, the supply carries on. One 50 Hz cycle lasts 20 ms; the cutover finishes within one." split className="mb-8 lg:mb-10" />
           <CutoverCompare />
           <p className="mt-6 max-w-3xl text-small text-ink-3">Lifts do not stall, Wi-Fi routers do not reboot, and IT servers run through the outage without a separate double-conversion UPS.</p>
         </div>
@@ -199,7 +199,7 @@ export default function TechnologyPage() {
           <StatBand
             tone="dark"
             stats={[
-              { value: 6000, prefix: ">", unit: "cycles", label: "At 88–90% depth of discharge", note: "15–20 year design life" },
+              { value: 8000, unit: "+ cycles", label: "C&I, at 88–90% depth of discharge", note: "6,000+ for residential; 15–20 year design life" },
               { value: 90, unit: "%", label: "Depth of discharge supported" },
               { value: 95, prefix: ">", unit: "%", label: "Round-trip efficiency" },
               { value: 2.5, decimals: 1, prefix: "<", unit: "% / month", label: "Self-discharge", note: "Against 10–15% for lead-acid" },
@@ -218,7 +218,7 @@ export default function TechnologyPage() {
         title={["Talk to an engineer about your site"]}
         lead="We will recommend a system and explain how it would run."
         primary={{ label: "Talk to an engineer", href: "/contact?type=assessment" }}
-        secondary={{ label: "Browse products", href: "/products" }}
+        secondary={{ label: "Browse storage systems", href: "/products/battery-energy-storage-systems" }}
       />
     </div>
   );

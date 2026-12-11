@@ -1,4 +1,5 @@
 import { API_INTENTS, type ApiIntent, fieldsFor, INTENT_LABEL, validateFields } from "@/lib/contact";
+import { documentByLabel } from "@/lib/documents";
 
 /**
  * POST /api/contact: receives a Contact page submission and emails it to the
@@ -12,9 +13,12 @@ import { API_INTENTS, type ApiIntent, fieldsFor, INTENT_LABEL, validateFields } 
  * Until the key and sender are set, the route answers 503 "not_configured"
  * and the form shows the phone and email fallback.
  *
- * Catalogue downloads (intent "catalogue") never block the visitor: when email
- * is not configured or fails, the route still answers ok with delivered:false
- * so the download unlocks. Leads are not stored anywhere yet; saveLead() is
+ * Downloads never block the visitor: for the catalogue, and for a document
+ * request (intent "document") whose PDF is on the site, the route still
+ * answers ok with delivered:false when email is not configured or fails, so
+ * the download starts. A document with no PDF yet must reach the team (they
+ * email it), so that case fails like the contact form and the dialog shows
+ * the phone and email fallback. Leads are not stored anywhere yet; saveLead() is
  * the single place to add the database later (owner: database work comes last).
  */
 
@@ -105,7 +109,7 @@ export async function POST(request: Request) {
     return json({ error: "rate_limited" }, 429);
   }
 
-  const lenient = intent === "catalogue";
+  const lenient = intent === "catalogue" || (intent === "document" && Boolean(documentByLabel(values.doc)?.file));
   const stored = lenient ? await saveLead(intent, values) : false;
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -119,7 +123,8 @@ export async function POST(request: Request) {
     .filter(Boolean);
 
   const who = values.organisation || values.site || values.name;
-  const subject = `${INTENT_LABEL[intent]}: ${who}`.replace(LINE_BREAKS, " ").slice(0, 150);
+  const what = values.doc ? ` (${values.doc})` : "";
+  const subject = `${INTENT_LABEL[intent]}: ${who}${what}`.replace(LINE_BREAKS, " ").slice(0, 150);
   const text = [
     `${INTENT_LABEL[intent]} from the lith-on.com contact page`,
     "",

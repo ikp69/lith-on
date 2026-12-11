@@ -86,14 +86,14 @@ lithon/
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Header.tsx     # Light-first sticky navbar, logo, quick dial, mobile drawer
-│   │   │   └── Footer.tsx     # Clean footer with Noida/Foshan coords, Trifecta badges, fraud modal
+│   │   │   └── Footer.tsx     # Clean footer with Ghaziabad/Noida office addresses, Trifecta badges, fraud modal
 │   │   ├── ui/
 │   │   │   └── WhatsAppButton.tsx # Floating WhatsApp quick-connect button
 │   │   ├── calculator/
 │   │   │   └── SavingsCalculator.tsx # Interactive DG vs BESS financial engine
 │   │   ├── illustrations/
 │   │   │   ├── IceBatteryThermal.tsx # Ceramic thermal shield physics diagram
-│   │   │   ├── Sub10msWaveform.tsx   # Oscilloscope UPS waveform visualizer
+│   │   │   ├── Sub20msWaveform.tsx   # Oscilloscope UPS waveform visualizer
 │   │   │   ├── PanIndiaMap.tsx       # Vector India deployment telemetry map
 │   │   │   └── SevenMoatsStack.tsx   # 3D architectural moats stack
 │   │   └── products/

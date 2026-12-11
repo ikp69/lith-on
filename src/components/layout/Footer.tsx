@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MORE_PRODUCTS } from "@/data/navigation";
+import { OFFICES } from "@/data/offices";
 import { AskAI } from "./AskAI";
 import { FraudAdvisory } from "./FraudAdvisory";
 
@@ -19,10 +20,12 @@ const COLUMNS = [
   {
     title: "Products",
     links: [
-      { label: "Magna-C&I", href: "/products/magna-ci" },
       { label: "Lith-On-50", href: "/products/lithon-50" },
-      { label: "LT215", href: "/products/lt215" },
+      { label: "C&I", href: "/products/ci-261" },
+      { label: "Lith-On 1 MWh", href: "/products/lithon-1mwh" },
       { label: "Max-20HC-5000", href: "/products/max-20hc" },
+      { label: "Battery storage systems", href: "/products/battery-energy-storage-systems" },
+      { label: "Home & small business", href: "/products/home" },
       { label: "All products", href: "/products" },
       { label: "Savings calculator", href: "/calculator" },
     ],
@@ -63,10 +66,6 @@ const COLUMNS = [
   },
 ];
 
-const OFFICES = [
-  { title: "Headquarters and plant", lines: ["A-162, Arihant Business Centre, 7th Floor", "Sector 136, Noida 201304, Uttar Pradesh, India"] },
-  { title: "International hub", lines: ["C11-6, Foshan Innovation Torchpark", "Jihua 2 Road, Chancheng, Foshan, China"] },
-];
 
 /** Full-width horizontal rule under each band. */
 const band = "border-line border-b";
@@ -96,7 +95,7 @@ export function Footer() {
               <Link href="/" aria-label="Lith-On Bharat Energy home" className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue">
                 <Image src="/images/logo/logo-dark.png" alt="" width={532} height={133} className="h-8 w-auto" />
               </Link>
-              <p className="mt-4 max-w-[32ch] text-small text-ink-2">Battery energy storage, engineered and manufactured in Noida.</p>
+              <p className="mt-4 max-w-[32ch] text-small text-ink-2">Battery energy storage, engineered and manufactured in Ghaziabad.</p>
             </div>
 
             <div className="mt-6 sm:mt-0 lg:mt-10">
@@ -157,11 +156,11 @@ export function Footer() {
         </nav>
       </div>
 
-      {/* Band 2: offices and certifications */}
+      {/* Band 2: offices and manufacturing unit */}
       <div className={band}>
         <dl className={`${frame} grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-12`}>
           {OFFICES.map((o, i) => (
-            <div key={o.title} className={`bg-canvas p-5 sm:p-6 lg:col-span-4 ${i === 0 ? "lg:pl-8" : ""}`}>
+            <div key={o.id} className={`bg-canvas p-5 sm:p-6 lg:col-span-4 ${i === 0 ? "lg:pl-8" : ""} ${i === 2 ? "sm:col-span-2 lg:col-span-4" : ""}`}>
               <dt className="text-label text-ink-3">{o.title}</dt>
               <dd className="mt-1 text-small text-ink-2">
                 <address className="not-italic">
@@ -172,16 +171,6 @@ export function Footer() {
               </dd>
             </div>
           ))}
-          <div className="bg-canvas p-5 sm:col-span-2 sm:p-6 lg:col-span-4">
-            <dt className="text-label text-ink-3">Standards</dt>
-            <dd className="mt-1">
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-small text-ink-2">
-                <li>IEC 61508</li>
-                <li className="border-l border-line pl-4">IEC 61850</li>
-                <li className="border-l border-line pl-4">BIS</li>
-              </ul>
-            </dd>
-          </div>
         </dl>
       </div>
 

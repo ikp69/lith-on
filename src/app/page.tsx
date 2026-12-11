@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CityHero } from '@/components/hero2/CityHero';
 import { HomeProof } from '@/components/home/HomeProof';
+import { HomeAudienceSplit } from '@/components/home/HomeAudienceSplit';
 import { HomeAbout } from '@/components/home/HomeAbout';
 import { HomeChallenges } from '@/components/home/HomeChallenges';
 import { HomeProducts } from '@/components/home/HomeProducts';
@@ -12,13 +13,14 @@ import { HomeClosing } from '@/components/home/HomeClosing';
 export const metadata: Metadata = {
   title: 'Lith-On Bharat Energy | Industrial BESS & Commercial Energy Storage',
   description:
-    "Lith-On designs and builds battery energy storage in Noida: 250 MWh a year, under-10 ms switchover, IceBattery® cooling for 60 °C heat, and diesel replacement.",
+    "Lith-On designs and builds battery energy storage in Uttar Pradesh: 250 MWh a year, under-20 ms switchover, IceBattery® cooling for 60 °C heat, and diesel replacement.",
   keywords: [
     'Battery Energy Storage System India',
+    'BESS Manufacturer Ghaziabad',
     'BESS Manufacturer Noida',
     'C&I Energy Storage',
     'CAQM GRAP Diesel Replacement',
-    'Sub-10ms Static Transfer Switch',
+    'Sub-20ms Static Transfer Switch',
     'IceBattery Ceramic Cooling',
     'LiFePO4 Containerized BESS',
   ],
@@ -36,6 +38,9 @@ export default function HomePage() {
       {/* 02 — PROOF (HOME-02): open stat band */}
       <HomeProof />
 
+      {/* 02a — TWO DOORS: business & utilities vs homes & shops (design.md, "Two audiences") */}
+      <HomeAudienceSplit />
+
       {/* 02b — ABOUT: who Lith-On is, why Lith-On, route to /about */}
       <HomeAbout />
 
@@ -48,7 +53,7 @@ export default function HomePage() {
       {/* 05 — ENGINEERING (HOME-05): bento of four technology tiles */}
       <HomeEngineering />
 
-      {/* 06 — MADE IN NOIDA (HOME-06): process beside factory photographs */}
+      {/* 06 — MADE IN GHAZIABAD (HOME-06): process beside factory photographs */}
       <HomeManufacturing />
 
       {/* 07 — RESULTS (HOME-07): Invertis feature, case rows, deployments */}

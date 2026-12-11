@@ -61,4 +61,4 @@ Lith-On battery packs and enclosures are designed for end-of-life disassembly:
 - Through partnerships with government-authorized battery recycling facilities, spent LFP cells are processed via hydrometallurgical recycling, recovering over 95% of lithium carbonate and iron phosphate for remanufacturing into new energy storage cells.
 
 ### 3. Second-Life Repurposing
-Cells retired after 6,000 cycles still retain ~70% to 75% of their original capacity. Lith-On supports secondary repurposing programs, transitioning retired commercial cells into low-rate rural microgrids, agricultural solar water pumping, or street lighting projects before final chemical recycling.
+Cells retired after their rated life (8,000+ cycles for C&I, 6,000+ for residential) still retain ~70% to 75% of their original capacity. Lith-On supports secondary repurposing programs, transitioning retired commercial cells into low-rate rural microgrids, agricultural solar water pumping, or street lighting projects before final chemical recycling.

@@ -36,9 +36,9 @@ const OPEN_ROLES: Role[] = [];
 
 const TEAMS = [
   { title: "Battery management and firmware", text: "Cell-level BMS, active balancing, EMS algorithms and SCADA telemetry, all developed in-house." },
-  { title: "Power electronics", text: "Bi-directional PCS inverters for four-quadrant grid support and sub-10 ms switchover." },
+  { title: "Power electronics", text: "Bi-directional PCS inverters for four-quadrant grid support and sub-20 ms switchover." },
   { title: "Thermal engineering", text: "Liquid and air cooling, and the IceBattery® ceramic coating that keeps cabinets running at 60 °C." },
-  { title: "Manufacturing and testing", text: "Cell grading, laser welding, assembly and end-of-line validation at the 20,000 sq. ft. Noida plant." },
+  { title: "Manufacturing and testing", text: "Cell grading, laser welding, assembly and end-of-line validation at the 20,000 sq. ft. Ghaziabad plant." },
   { title: "Projects and commissioning", text: "Site audits, turnkey installation, commissioning and after-sales service across India." },
   { title: "Sales and applications", text: "Sizing systems for housing societies, factories, campuses, EV hubs and utilities." },
 ];
@@ -55,13 +55,13 @@ export default function CareersPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Company", href: "/about" }, { label: "Careers" }]}
         title={["Build energy storage", "in India"]}
         emphasisLine={1}
-        lead="Lith-On designs its own BMS, PCS and EMS and builds every system in Noida. We look for engineers and builders who want to work on the whole stack."
+        lead="Lith-On designs its own BMS, PCS and EMS and builds every system at its Ghaziabad plant. We look for engineers and builders who want to work on the whole stack."
         primary={{ label: "Send your CV", href: APPLY }}
         secondary={{ label: "Teams we hire for", href: "#teams" }}
         visual={
           <figure>
-            <PhotoNeeded subject="Lith-On team at work on the Noida plant floor" size="2400 × 1600 px, landscape" ratio="3/2" />
-            <figcaption className="mt-2 text-small text-ink-3">Battery pack assembly, Noida</figcaption>
+            <PhotoNeeded subject="Lith-On team at work on the Ghaziabad plant floor" size="2400 × 1600 px, landscape" ratio="3/2" />
+            <figcaption className="mt-2 text-small text-ink-3">Battery pack assembly, Ghaziabad</figcaption>
           </figure>
         }
       />
@@ -77,7 +77,7 @@ export default function CareersPage() {
               </h2>
               <p className="mt-2 text-body text-ink-2 measure">
                 We never ask for money, application fees, deposits or training charges at any stage of hiring. Genuine messages come only from @lith-onbharat.com or
-                @lith-on.com addresses. If someone claiming to represent Lith-On or Neoclo Energy asks you for payment, report it to{" "}
+                @lith-on.com addresses. If someone claiming to represent Lith-On asks you for payment, report it to{" "}
                 <a href="mailto:tech@lith-onbharat.com" className={link}>
                   tech@lith-onbharat.com
                 </a>{" "}

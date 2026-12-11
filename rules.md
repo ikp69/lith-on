@@ -33,7 +33,7 @@ Treat `memory.md` as context, not as authority to override current instructions,
    - Avoid repetitive three-card grids. Use varied layouts: asymmetric editorial compositions, split image-and-text layouts, clean tabular specification matrixes, and full-bleed photography.
    - Restrained cards: 8px to 12px radii (`rounded-xl`), delicate 1px borders (`border-gray-200`), and soft ambient shadows (`shadow-sm`). No glowing borders or heavy glassmorphism.
 5. **Authentic Imagery & Engineering Assets**:
-   - Use genuine product and facility imagery from `data-sources/` (Magna-C&I 260 kWh, LT215, Lith-On-50, Max-20HC-5000, Noida 20,000 sq. ft. plant).
+   - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
    - Do not use generic residential solar stock imagery to represent commercial/utility BESS.
    - Do not generate or present fictional product renderings as real Lith-On products.
 6. **Animation & Motion Restraint**:
@@ -47,7 +47,7 @@ Treat `memory.md` as context, not as authority to override current instructions,
 
 - Use supplied Lith-On content from `content/` and `LITHON_DATA_VAULT.md` as the approved source of truth.
 - **Never fabricate or assume**: Product specifications, capacity numbers, cycle life, prices, warranty periods, compliance standards, customer names, or case study metrics.
-- All metrics (250 MWh annual capacity, 500+ MWh deployed, 25+ countries, 300–400µm IceBattery® coating, sub-10ms UPS switchover, IEC 61508 + IEC 61850 + BIS) must remain 100% faithful to the authentic source material.
+- All metrics (250 MWh annual capacity, 500+ MWh deployed, 25+ countries, 300–400µm IceBattery® coating, sub-20ms UPS switchover, IEC 61508 + IEC 61850 + BIS) must remain 100% faithful to the authentic source material.
 - Clearly flag missing or conflicting information for human review.
 
 ---

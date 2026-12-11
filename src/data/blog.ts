@@ -51,7 +51,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: "The storage system",
         paragraphs: [
-          "The replacement is a 7,000 kWh, 2,400 kW Lith-On system, enough for three hours at full demand. It runs at 90% depth of discharge and 95% efficiency, and switches over in under 10 milliseconds, so lifts keep moving through an outage.",
+          "The replacement is a 7,000 kWh, 2,400 kW Lith-On system, enough for three hours at full demand. It runs at 90% depth of discharge and 95% efficiency, and switches over in under 20 milliseconds, so lifts keep moving through an outage.",
         ],
         table: {
           caption: "Annual operating cost",
@@ -59,7 +59,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
           rows: [
             ["Annual cost", "₹6.52 Cr", "₹1.76 Cr"],
             ["How it is powered", "Diesel at ₹98.8 a litre", "Grid power at ₹7 per kWh"],
-            ["Switchover", "10–30 seconds", "Under 10 ms"],
+            ["Switchover", "10–30 seconds", "Under 20 ms"],
           ],
         },
       },
@@ -93,7 +93,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: "What it is",
         paragraphs: [
-          "IceBattery® is an inorganic ceramic coating, 300–400 µm thick, applied to the outside of Lith-On cabinets and containers at the Noida plant.",
+          "IceBattery® is an inorganic ceramic coating, 300–400 µm thick, applied to the outside of Lith-On cabinets and containers at the Ghaziabad plant.",
         ],
       },
       {
@@ -120,7 +120,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     ],
     related: [
       { label: "IceBattery® on the technology page", href: "/technology#icebattery" },
-      { label: "Browse storage systems", href: "/products" },
+      { label: "Browse storage systems", href: "/products/battery-energy-storage-systems" },
     ],
     sources: ["LITHON_DATA_VAULT.md §2", "Lith-On BESS presentation for Investors, slides 6 and 13"],
   },

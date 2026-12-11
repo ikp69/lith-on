@@ -48,9 +48,9 @@ function recommend(facility: Facility, scale: Scale): string {
     return "lithon-50";
   }
   if (facility === "industrial") {
-    return "lt215";
+    return "lithon-1mwh";
   }
-  return "magna-ci";
+  return "ci-261";
 }
 
 function Choice<T extends string>({

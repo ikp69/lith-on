@@ -84,7 +84,7 @@
       "tenYearRoiPercent": 360,
       "annualDieselDisplacedLiters": 184000,
       "annualCo2ReducedMetricTons": 493,
-      "grapStatus": "Instantaneous Sub-10ms Cutover (Zero Elevator Stalls)"
+      "grapStatus": "Instantaneous Sub-20ms Cutover (Zero Elevator Stalls)"
     }
   ],
   "calculationFormulas": {

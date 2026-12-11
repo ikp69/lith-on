@@ -6,7 +6,6 @@ import { errorMessage, Field } from "@/components/contact/FormField";
 import { QuickCallback } from "@/components/contact/QuickCallback";
 import { Button } from "@/components/system/Button";
 import { VoltyPose } from "@/components/volty/VoltyPose";
-import { PRODUCTS_DATA } from "@/data/products";
 import {
   ASSESSMENT_STEPS,
   DISTRIBUTOR_FIELDS,
@@ -17,11 +16,13 @@ import {
   INTENTS,
   type Intent,
   initialValues,
+  productNameFor,
   SUPPORT_FIELDS,
   URGENT,
   validateFields,
 } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { readVisitor, saveVisitor } from "@/lib/visitor";
 
 /**
  * CON-01 contact intake (audit §6.13). Left: the page intro, three intents as
@@ -30,7 +31,11 @@ import { cn } from "@/lib/utils";
  * bar fills). Submissions POST to /api/contact; errors show inline and the
  * phone and email stay visible as a fallback. Query parameters used across the
  * site (type, product, sector, doc, download, insight, sanctionedLoad,
- * dgCapacity) preselect the intent and prefill fields.
+ * dgCapacity) preselect the intent and prefill fields. Name, email and phone
+ * remembered from an earlier form on this browser (src/lib/visitor.ts)
+ * prefill every intent, and a successful send remembers them. Both are read in
+ * the initial state: useSearchParams under the page's Suspense boundary keeps
+ * this component out of the server render, so there is no hydration mismatch.
  */
 
 const PHONE = "+91 70000 13009";
@@ -71,10 +76,14 @@ function fromParams(params: URLSearchParams): { intent: Intent; values: Values; 
   const values: Values = { assessment: initialValues("assessment"), distributor: initialValues("distributor"), support: initialValues("support") };
   const a = values.assessment;
 
-  const product = PRODUCTS_DATA.find((p) => p.slug === params.get("product"));
+  const doc = params.get("doc") ?? params.get("download");
+  const product = productNameFor(params.get("product"), doc);
   if (product) {
-    a.product = product.name;
-    values.support.product = product.name;
+    // Home-range models are only in the support list; the sizing form lists storage systems.
+    if (fieldsFor("assessment").some((f) => f.name === "product" && f.options?.includes(product))) {
+      a.product = product;
+    }
+    values.support.product = product;
   }
   const sector = FACILITY_TYPES.find((f) => f.key === params.get("sector"));
   if (sector) {
@@ -84,14 +93,13 @@ function fromParams(params: URLSearchParams): { intent: Intent; values: Values; 
   a.dg = numberParam(params, "dgCapacity");
   a.outage = numberParam(params, "outage");
 
-  const doc = params.get("doc") ?? params.get("download");
   const insight = params.get("insight");
   const calcLoad = numberParam(params, "load");
   let request: string | undefined;
   if (params.get("from") === "calculator" && calcLoad) {
     request = `From the savings calculator: back up ${calcLoad} kW for ${a.outage || "?"} h a day, with a ${a.dg || "?"} kVA generator today.`;
   } else if (type === "factory-visit") {
-    request = "I would like to visit the Noida plant.";
+    request = "I would like to visit the Ghaziabad plant.";
   } else if (type === "ecatalogue") {
     request = "Please send me the product catalogue.";
   } else if (doc) {
@@ -101,6 +109,12 @@ function fromParams(params: URLSearchParams): { intent: Intent; values: Values; 
   }
   if (request) {
     a.notes = request;
+  }
+  const visitor = readVisitor();
+  if (visitor) {
+    for (const v of Object.values(values)) {
+      Object.assign(v, visitor);
+    }
   }
   return { intent, values, request };
 }
@@ -176,6 +190,7 @@ export function ContactIntake({ intro, contacts }: { intro: ReactNode; contacts:
         body: JSON.stringify({ intent, values: current, website: honeypot }),
       });
       if (res.ok) {
+        saveVisitor(current);
         setStatus({ kind: "sent" });
         return;
       }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useRef, useState } from "react";
+import { HomeRangeStrip } from "@/components/home/HomeRangeStrip";
 import { Button } from "@/components/system/Button";
 import { HorizontalRail, type RailSeek, RailItem } from "@/components/system/HorizontalRail";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -36,36 +37,36 @@ const PRODUCTS: RailProduct[] = [
   {
     slug: "lithon-50",
     name: "Lith-On-50 Compact ESS",
-    kwh: 48,
-    capacity: "48",
+    kwh: 50,
+    capacity: "50",
     capacityUnit: "kWh",
     capacityNote: "Scalable",
-    axisLabel: "48 kWh",
+    axisLabel: "50 kWh",
     power: "48 kW",
     format: "Modular compact cabinet, indoor or outdoor",
     image: { src: "/images/products/catalogue/lithon-50.webp", width: 845, height: 1126, alt: "Lith-On-50 compact energy storage cabinet" },
   },
   {
-    slug: "lt215",
-    name: "LT215 All-in-One Container",
-    kwh: 215,
-    capacity: "215",
+    slug: "ci-261",
+    name: "C&I",
+    kwh: 261,
+    capacity: "261",
     capacityUnit: "kWh",
-    axisLabel: "215",
-    power: "110 kW",
-    format: "Modular weatherproof container",
-    image: { src: "/images/products/catalogue/lt215.webp", width: 947, height: 1600, alt: "LT215 all-in-one energy storage cabinet with ventilation grille" },
-  },
-  {
-    slug: "magna-ci",
-    name: "Magna-C&I Series",
-    kwh: 260,
-    capacity: "260",
-    capacityUnit: "kWh",
-    axisLabel: "260",
+    axisLabel: "261",
     power: "125 kW",
     format: "Outdoor all-in-one IP55 cabinet",
-    image: { src: "/images/products/catalogue/magna-ci-260.webp", width: 709, height: 1044, alt: "Magna-C&I outdoor cabinet with control display" },
+    image: { src: "/images/products/catalogue/lt215.webp", width: 947, height: 1600, alt: "C&I all-in-one energy storage cabinet with ventilation grille" },
+  },
+  {
+    slug: "lithon-1mwh",
+    name: "Lith-On 1 MWh",
+    kwh: 1000,
+    capacity: "1",
+    capacityUnit: "MWh",
+    axisLabel: "1 MWh",
+    power: "500 kW",
+    format: "Modular weatherproof container",
+    image: { src: "/images/products/catalogue/magna-ci-260.webp", width: 709, height: 1044, alt: "Lith-On 1 MWh outdoor cabinet with control display" },
   },
   {
     slug: "max-20hc",
@@ -277,13 +278,12 @@ function CapacityAxis({ progress, trackEnd, seekRef }: { progress: number; track
       <div ref={axisRef} className="relative mx-1 h-16" aria-hidden="true">
         {/* product labels */}
         {PRODUCTS.map((p, idx) => {
-          const align = p.slug === "lt215" ? "-translate-x-full pr-1.5" : p.slug === "magna-ci" ? "pl-1.5" : "-translate-x-1/2";
-          return (
+                    return (
             <span
               key={p.slug}
               className={cn(
                 "tabular absolute top-0 text-small whitespace-nowrap transition-colors duration-300",
-                align,
+                "-translate-x-1/2",
                 idx === active ? "font-[500] text-ink" : "text-ink-3"
               )}
               style={{ left: `${POSITIONS[idx]}%` }}
@@ -357,17 +357,17 @@ export function HomeProducts() {
   const active = Math.round(Math.min(1, rail.progress / rail.trackEnd) * LAST);
 
   return (
-    <section aria-labelledby="home-products-title" className="section bg-canvas">
+    <section aria-labelledby="home-products-title" data-ground-v2="studio" className="section bg-canvas">
       <div className="container-site">
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
           <SectionIntro
-            title={<span id="home-products-title">Four product families, 48 kWh to 5 MWh</span>}
-            lead="Cabinets and containers, each assembled and tested at our Noida plant. The full range runs from home batteries to 10 MWh containers."
+            title={<span id="home-products-title">Four product families, 50 kWh to 5 MWh</span>}
+            lead="Cabinets and containers, each assembled and tested at our Ghaziabad plant. The full range runs from home batteries to 10 MWh containers."
             className="mb-6 lg:mb-12"
           />
           <div className="mb-10 lg:mb-12 lg:shrink-0">
-            <Button href="/products" variant="tertiary">
-              All products
+            <Button href="/products/battery-energy-storage-systems" variant="tertiary">
+              All storage systems
             </Button>
           </div>
         </div>
@@ -402,6 +402,7 @@ export function HomeProducts() {
             ))}
           </ul>
         </div>
+        <HomeRangeStrip />
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 ---
 title: "Manufacturing & Engineering Capabilities | Lith-On Facility & EPC"
-description: "Explore Lith-On's 20,000 sq. ft. Noida manufacturing facility (250 MWh annual capacity), testing laboratories, 6-step assembly process, and turnkey EPC capabilities."
+description: "Explore Lith-On's 20,000 sq. ft. Ghaziabad manufacturing facility (250 MWh annual capacity), testing laboratories, 6-step assembly process, and turnkey EPC capabilities."
 slug: "capabilities"
 ---
 
@@ -12,7 +12,7 @@ Lith-On operates an integrated industrial manufacturing infrastructure designed 
 
 ## Manufacturing Footprint
 
-### Noida Manufacturing & Integration Plant (Sector 136, Noida, U.P.)
+### Ghaziabad Manufacturing & Integration Plant (Delhi Meerut Road, Ghaziabad, U.P.)
 - **Facility Area**: 20,000 sq. ft. modern climate-controlled industrial complex.
 - **Annual Production Capacity**: **250 MWh Total**
   - **50 MWh**: Utility-scale and commercial containerized BESS enclosures.
@@ -23,9 +23,10 @@ Lith-On operates an integrated industrial manufacturing infrastructure designed 
   - Calibrated torque-controlled pneumatic fastening and busbar assembly.
   - Enclosure fabrication and specialized IceBattery® ceramic spray-coating booths.
 
-### International Innovation & Supply Hub (Foshan, China)
-- Located at C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan.
-- Facilitates direct technical collaboration with leading global cell manufacturers and provides an international logistics platform for high-grade raw material procurement.
+### Offices
+- **Registered office**: Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad - 201003, Uttar Pradesh.
+- **Manufacturing unit**: Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad - 201001, Uttar Pradesh.
+- **Corporate office**: A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida - 201304, Uttar Pradesh.
 
 ---
 
@@ -46,7 +47,7 @@ To guarantee field reliability under harsh operating conditions, Lith-On's testi
 - **Insulation Resistance & Dielectric Testing**: Validates high-voltage isolation between live electrical circuits and metal chassis ground (up to 3,000V DC).
 - **Thermal Chamber Stress Cycling**: Subjecting battery modules to rapid temperature shifts from -20°C to +60°C to verify BMS temperature trip points and thermal dissipation.
 - **Vibration & Mechanical Stress Simulation**: Verifying busbar weld integrity and electrical harness retention under transport and earthquake load simulations.
-- **Grid-Simulation & Islanding Test Stand**: Validating sub-10ms UPS transfer switching and harmonic distortion compliance (<3% THD) on a live bi-directional AC test bench.
+- **Grid-Simulation & Islanding Test Stand**: Validating sub-20ms UPS transfer switching and harmonic distortion compliance (<3% THD) on a live bi-directional AC test bench.
 
 ---
 

@@ -71,7 +71,7 @@ Also changed in 0.1: the homepage hero's sector index now names every sector at 
 ## Phase 1: Tier 1
 
 **Progress (29 Nov 2026):**
-- [x] `/products/[slug]`: `SpecSheet` with model switcher; "A closer look" `HotspotFigure` on Magna-C&I 260, LT215 and Max-20HC-5000 (markers placed by eye on each product's own photo, text read from the product record: `src/data/product-hotspots.ts`, **positions need engineering confirmation**); `MobileQuoteBar` below 1024px once the hero actions scroll away, lifting the WhatsApp button above it. Not done: the open `PhotoNeeded` (needs the photo), datasheet files (none supplied).
+- [x] `/products/[slug]`: `SpecSheet` with model switcher; "A closer look" `HotspotFigure` on C&I 261, Lith-On 1 MWh and Max-20HC-5000 (markers placed by eye on each product's own photo, text read from the product record: `src/data/product-hotspots.ts`, **positions need engineering confirmation**); `MobileQuoteBar` below 1024px once the hero actions scroll away, lifting the WhatsApp button above it. Not done: the open `PhotoNeeded` (needs the photo), datasheet files (none supplied).
 - [x] `/technology`: `EmsConsole` beside the EMS screenshot slot in the control-stack section.
 - [x] `/solutions`: already met. Scroll story with a live diagram per solution (kept instead of the console: its portrait media frame does not suit a landscape screen); `CompareTable` already hairline rows with a stacked phone layout.
 - [x] `/products`: lineup already met the signature (real cut-outs on one floor line, by capacity; kept static rather than a scroll rail, to save motion budget); residential range already after C&I; closing already Split. Changed: the comparison table becomes stacked entries on phones (it opened with columns off-screen at 375px).
@@ -84,7 +84,7 @@ Also changed in 0.1: the homepage hero's sector index now names every sector at 
 
 | Page | Hero / closing | Signature | Key changes |
 |---|---|---|---|
-| `/products/[slug]` | Product / to `/contact` | `HotspotFigure` on the real cabinet photo (IceBattery® 300–400µm, BMS, IP rating, under-10ms switchover where it applies) | `SpecSheet` with model switcher; datasheet action; sticky mobile RFQ bar; fill the open `PhotoNeeded` |
+| `/products/[slug]` | Product / to `/contact` | `HotspotFigure` on the real cabinet photo (IceBattery® 300–400µm, BMS, IP rating, under-20ms switchover where it applies) | `SpecSheet` with model switcher; datasheet action; sticky mobile RFQ bar; fill the open `PhotoNeeded` |
 | `/products` | Product / Split | Real cut-outs in one row, ordered by capacity | `ProductsLineup` as a rail; `ProductCompareTable` on `SpecSheet`; residential range after C&I |
 | `/contact` | Utility | Three-step `ContactIntake` with a `scaleX` progress bar and inline validation | Success state on the page; fraud warning; `?product=` prefill |
 | `/solutions` | Image / Statement | `EmsConsole` in a `ScrollStory`, one chapter per EMS algorithm | `CompareTable` as hairline rows; screenshot slot for the real EMS view |

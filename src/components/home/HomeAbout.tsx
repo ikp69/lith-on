@@ -8,7 +8,7 @@ import { WhyBento } from "./WhyBento";
  */
 export function HomeAbout() {
   return (
-    <section aria-labelledby="why-lithon-title" className="section bg-canvas">
+    <section aria-labelledby="why-lithon-title" data-ground-v2="mist" className="section bg-canvas">
       <div className="container-site">
         <WhyBento />
       </div>

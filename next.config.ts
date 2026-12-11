@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: false,
       },
+      // Product renames (owner, 4 Dec 2026): Magna-C&I 260 kWh became C&I 261 kWh,
+      // LT215 became Lith-On 1 MWh. Old links keep working.
+      {
+        source: "/products/magna-ci",
+        destination: "/products/ci-261",
+        permanent: true,
+      },
+      {
+        source: "/products/lt215",
+        destination: "/products/lithon-1mwh",
+        permanent: true,
+      },
       {
         source: "/applications/:path*",
         destination: "/industries/:path*",

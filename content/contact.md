@@ -1,6 +1,6 @@
 ---
 title: "Contact & Global Offices | Lith-On Bharat Energy"
-description: "Contact Lith-On Bharat Energy Private Limited. Request an engineering consultation or visit our Noida manufacturing facility and Foshan innovation hub."
+description: "Contact Lith-On Bharat Energy Private Limited. Request an engineering consultation or visit our Ghaziabad manufacturing facility or Noida corporate office."
 slug: "contact"
 ---
 
@@ -12,18 +12,20 @@ Get in touch with our energy storage specialists for custom system sizing, comme
 
 ## Global Office Locations
 
-### Indian Headquarters & Manufacturing Facility
+### Registered Office
 - **Company Name**: Lith-On Bharat Energy Private Limited
-- **Facility Address**: Arihant Business Centre, Sector 136, Noida - 201304, Uttar Pradesh, India
+- **Address**: Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad - 201003, Uttar Pradesh, India
+
+### Manufacturing Unit
+- **Address**: Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad - 201001, Uttar Pradesh, India
 - **Facility Footprint**: 20,000 sq. ft. Advanced Assembly, Testing & Integration Plant
 - **Annual Production Capacity**: 250 MWh (50 MWh BESS + 200 MWh Battery Pack)
+
+### Corporate Office
+- **Address**: A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida - 201304, Uttar Pradesh, India
 - **Direct Telephone**: `+91-7000013009` | `+91-7000017005`
 - **Official Email**: `tech@lith-onbharat.com`
 - **Website**: `www.lith-on.com`
-
-### International Innovation & Supply Hub
-- **Location**: C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan, Guangdong, China
-- **Focus**: Global component procurement, advanced cell technology research, and international supply chain coordination.
 
 ---
 
@@ -55,7 +57,7 @@ To help our engineering team calculate accurate BESS sizing, payback projections
 
 ## Important Notice: Fraudulent Recruitment Warning
 
-It has been brought to our attention that unauthorized individuals and agencies may falsely claim to represent Lith-On Bharat Energy Private Limited (or Neoclo Energy), offering fictitious employment opportunities and demanding money, application fees, or security deposits.
+It has been brought to our attention that unauthorized individuals and agencies may falsely claim to represent Lith-On Bharat Energy Private Limited, offering fictitious employment opportunities and demanding money, application fees, or security deposits.
 
 **Please Note**:
 - Lith-On Bharat Energy **NEVER requests any monetary fees, recruitment deposits, or training charges** at any stage of the recruitment process.

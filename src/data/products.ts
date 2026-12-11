@@ -2,7 +2,19 @@ export interface ProductDocument {
   title: string;
   type: "datasheet" | "manual" | "certificate" | "specification";
   format: "PDF";
+  /**
+   * Contact-page fallback link; its `?doc=` value is the document's id
+   * (src/lib/documents.ts). Visitors normally use the DocumentRequest dialog.
+   */
   downloadUrl: string;
+  /**
+   * Path of the real PDF under public/, once one is approved and supplied. With
+   * a file the dialog downloads it at once; without one it sends a request and
+   * the team emails the document.
+   */
+  file?: string;
+  /** File size shown next to the direct link, e.g. "1.2 MB". */
+  size?: string;
 }
 
 export interface ProductDetail {
@@ -41,159 +53,34 @@ export interface ProductDetail {
   documents: ProductDocument[];
   overview: string;
   faqs: { question: string; answer: string }[];
+  /**
+   * How the rated capacity is built up, shown under the headline figure. Only
+   * set where the catalogue gives the series cell count and cell Ah, or the
+   * pack voltage and Ah. `series` uses the LFP nominal 3.2 V per cell.
+   */
+  packBuild?: { series?: number; volts?: number; ah: number; units?: number };
 }
 
 export const PRODUCTS_DATA: ProductDetail[] = [
   {
-    id: "magna-ci",
-    slug: "magna-ci",
-    name: "Magna-C&I 260 kWh",
-    modelCode: "LO-MC-260",
-    tagline: "All-in-One Outdoor BESS Cabinet with Integrated Bi-directional PCS",
-    category: "Commercial",
-    image: "/images/products/catalogue/magna-ci-260.webp",
-    diagramImage: "/images/deck/container-cutaway.webp",
-    capacity: "260 kWh",
-    powerRating: "125 kW",
-    chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 88%–90% DoD",
-    enclosureRating: "IP55 Outdoor Weatherproof",
-    formFactor: "Integrated All-in-One Outdoor Cabinet",
-    typicalUser: "Commercial Complexes, Hospital Wings, Tech Parks & Light Industrial Campuses",
-    scalability: "Modular parallel clustering up to 1.04 MWh (4 units)",
-    coolingMethod: "Dual Smart HVAC Air / Liquid Hybrid Thermal Loop",
-    switchoverTime: "<10 ms Instantaneous Grid Loss Cutover",
-    thermalTech: "IceBattery® 300–400µm Ceramic Coating (>90% NIR Solar Rejection)",
-    dimensions: "1,400 × 1,300 × 2,250 mm",
-    weight: "~2,850 kg",
-    acVoltage: "415V AC, 3-Phase 4-Wire (50 Hz)",
-    dcVoltage: "672V–864V DC Bus",
-    efficiency: ">95% System Round-Trip AC-to-AC",
-    operatingTemp: "-10°C to +60°C Ambient",
-    warranty: "10-year manufacturer warranty",
-    certifications: ["IEC 61508 SIL 2 Conformance", "IEC 61850 SCADA Ready", "BIS Certified"],
-    applications: [
-      "Commercial Demand Limiting & Peak Shaving",
-      "CAQM GRAP Compliant Diesel Generator Replacement",
-      "Mission-Critical Healthcare Power Continuity",
-      "Rooftop Solar PV Surplus Energy Shifting"
-    ],
-    keyFeatures: [
-      "Pre-assembled, factory-commissioned outdoor enclosure requiring minimal civil foundation",
-      "Integrated sub-10ms static transfer switch maintains continuous elevator and server operations",
-      "IceBattery® passive ceramic outer shield eliminates summer heat throttling up to 60°C",
-      "In-house 3-tier BMS with continuous cell-level millivolt telemetry and aerosol fire safety"
-    ],
-    standardConfigurations: [
-      "IP55 weatherized outdoor cabinet with bi-directional 125 kW PCS",
-      "Tier-1 LFP high-voltage battery module string (260 kWh nominal)",
-      "IceBattery® passive solar-reflective ceramic coating",
-      "Aerosol fire suppression system with multi-gas detection sensors",
-      "Integrated static transfer switch (<10ms cutover)"
-    ],
-    optionalConfigurations: [
-      "Integrated isolation transformer skid for high-impedance grids",
-      "4G/5G cellular dual-redundant cloud SCADA gateway",
-      "Dual HVAC redundancy package for harsh desert/coastal environments"
-    ],
-    documents: [
-      {
-        title: "Magna-C&I 260 kWh Technical Datasheet",
-        type: "datasheet",
-        format: "PDF",
-        downloadUrl: "/contact?doc=magna-ci-datasheet"
-      },
-      {
-        title: "Installation & Foundation Guide",
-        type: "manual",
-        format: "PDF",
-        downloadUrl: "/contact?doc=magna-ci-manual"
-      }
-    ],
-    overview: "The Magna-C&I 260 kWh is Lith-On's flagship commercial energy storage solution, purpose-built for Indian facilities facing steep maximum demand surcharges, sudden grid voltage sags, and mandatory CAQM GRAP winter diesel generator bans. Integrating high-voltage Tier-1 LiFePO4 cells, a bi-directional PCS inverter, and autonomous EMS firmware inside a single weatherproof IP55 cabinet, it eliminates the need for expensive dedicated inverter rooms.",
-    faqs: [
-      {
-        question: "Can the Magna-C&I 260 kWh completely replace our commercial facility's diesel generator?",
-        answer: "Yes. For essential base loads such as high-rise elevators, emergency fire booster pumps, data server rooms, and staircase lighting, the Magna-C&I provides seamless sub-10ms power switchover, eliminating the 15–30 second blackout delay inherent in mechanical diesel generators."
-      },
-      {
-        question: "How does the IceBattery® coating benefit this cabinet in extreme North Indian heat?",
-        answer: "Under direct 45°C+ summer sun, steel cabinets absorb intense solar radiation, heating battery cells towards thermal cutoff limits. Lith-On's 300–400µm inorganic ceramic coating reflects >90% of near-infrared solar rays and radiates heat into the cold atmospheric window, lowering internal cabinet temperatures by 15°C–30°C and reducing HVAC parasitic power draw by over 20%."
-      }
-    ]
-  },
-  {
-    id: "magna-ci-215",
-    slug: "magna-ci-215",
-    name: "Magna-C&I 215 kWh",
-    modelCode: "Magna-C&I-215",
-    tagline: "AC outdoor liquid-cooled battery system",
-    category: "Commercial",
-    image: "/images/products/catalogue/magna-ci-260.webp",
-    capacity: "215 kWh @ 0.5C",
-    powerRating: "100 kW",
-    chemistry: "LFP, 280 Ah cells",
-    cycleLife: "Contact us for details",
-    enclosureRating: "IP55",
-    formFactor: "AC outdoor liquid-cooled cabinet",
-    typicalUser: "Industrial parks, factories, commercial services, data centres",
-    scalability: "Multiple units can be interconnected",
-    coolingMethod: "Liquid cooling",
-    switchoverTime: "Contact us for details",
-    thermalTech: "Contact us for details",
-    dimensions: "W1300 × D1310 × H2265 mm",
-    weight: "≈2,550 kg",
-    acVoltage: "380 V AC",
-    dcVoltage: "1P 240S configuration",
-    efficiency: "Contact us for details",
-    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
-    warranty: "10-year manufacturer warranty",
-    certifications: [
-      "Functional safety class B"
-    ],
-    applications: [
-      "Industrial parks",
-      "Zero-carbon parks",
-      "Production factories",
-      "Green transportation",
-      "Commercial services",
-      "Data centres"
-    ],
-    keyFeatures: [
-      "Liquid cooling with low core temperature difference",
-      "Multiple units can be interconnected; small footprint",
-      "Modular design for on-site maintenance",
-      "Shipped after testing, ready for on-site connection"
-    ],
-    standardConfigurations: [
-      "215 kWh LFP battery (1P 240S, 280 Ah)",
-      "100 kW AC output at 380 V",
-      "CAN and RS485 communication"
-    ],
-    optionalConfigurations: [],
-    documents: [],
-    overview: "The Magna-C&I 215 is an AC outdoor liquid-cooled battery system for industrial and commercial sites. It delivers 215 kWh at 0.5C and 100 kW from an IP55 cabinet, and several units can be interconnected as demand grows. Source: Lith-On BESS products catalogue.",
-    faqs: [],
-  },
-  {
     id: "lithon-50",
     slug: "lithon-50",
-    name: "Lith-On-50 (48 kWh)",
+    name: "Lith-On-50 (50 kWh)",
     modelCode: "LO-50-48",
     tagline: "Modular Commercial & Institutional Battery Storage System",
     category: "Modular",
     image: "/images/products/catalogue/lithon-50.webp",
     diagramImage: "/images/deck/container-cutaway.webp",
-    capacity: "48 kWh (Scalable to 192 kWh)",
+    capacity: "50 kWh",
     powerRating: "48 kW",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 88%–90% DoD",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
     enclosureRating: "IP54 Indoor / Sheltered Outdoor",
     formFactor: "Modular Vertical Rack-Mount Enclosure",
     typicalUser: "Branch Banks, EV Charging Plazas, Diagnostics Centers & Small Educational Institutes",
-    scalability: "Parallel expansion up to 4 racks (192 kWh total)",
+    scalability: "Parallel expansion up to 4 racks",
     coolingMethod: "Smart Forced-Air Multi-Fan Thermal Extraction",
-    switchoverTime: "<10 ms Static Transfer",
+    switchoverTime: "<20 ms Static Transfer",
     thermalTech: "IceBattery® Ceramic Heat Dissipation Shield",
     dimensions: "800 × 900 × 1,950 mm",
     weight: "~620 kg",
@@ -217,7 +104,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     ],
     standardConfigurations: [
       "Standard indoor/sheltered IP54 vertical rack cabinet",
-      "48 kWh LiFePO4 modular battery pack assembly",
+      "50 kWh LiFePO4 modular battery pack assembly",
       "48 kW bi-directional hybrid power inverter",
       "Smart multi-fan cooling management",
       "BMS controller with LCD touch display"
@@ -235,7 +122,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         downloadUrl: "/contact?doc=lithon-50-datasheet"
       }
     ],
-    overview: "The Lith-On-50 is engineered for commercial establishments that require modular, high-reliability lithium power without allocating heavy industrial plant space. Its standard 48 kWh capacity is easily expanded in 48 kWh increments up to 192 kWh, pairing directly with rooftop solar arrays to reduce retail electricity demand charges and provide immediate silent backup.",
+    overview: "The Lith-On-50 is engineered for commercial establishments that require modular, high-reliability lithium power without allocating heavy industrial plant space. Its standard 50 kWh capacity can be expanded with parallel cabinets, pairing directly with rooftop solar arrays to reduce retail electricity demand charges and provide immediate silent backup.",
     faqs: [
       {
         question: "Can Lith-On-50 be installed indoors?",
@@ -244,24 +131,102 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     ]
   },
   {
-    id: "lt215",
-    slug: "lt215",
-    name: "LT215 Industrial BESS",
+    id: "ci-261",
+    slug: "ci-261",
+    name: "C&I 261 kWh",
+    modelCode: "LO-MC-260",
+    tagline: "All-in-One Outdoor BESS Cabinet with Integrated Bi-directional PCS",
+    category: "Commercial",
+    image: "/images/products/catalogue/lt215.webp",
+    diagramImage: "/images/deck/container-cutaway.webp",
+    capacity: "261 kWh",
+    powerRating: "125 kW",
+    chemistry: "Tier-1 LiFePO4 (LFP)",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
+    enclosureRating: "IP55 Outdoor Weatherproof",
+    formFactor: "Integrated All-in-One Outdoor Cabinet",
+    typicalUser: "Commercial Complexes, Hospital Wings, Tech Parks & Light Industrial Campuses",
+    scalability: "Modular parallel clustering up to 1.04 MWh (4 units)",
+    coolingMethod: "Dual Smart HVAC Air / Liquid Hybrid Thermal Loop",
+    switchoverTime: "<20 ms Instantaneous Grid Loss Cutover",
+    thermalTech: "IceBattery® 300–400µm Ceramic Coating (>90% NIR Solar Rejection)",
+    dimensions: "1,400 × 1,300 × 2,250 mm",
+    weight: "~2,850 kg",
+    acVoltage: "415V AC, 3-Phase 4-Wire (50 Hz)",
+    dcVoltage: "672V–864V DC Bus",
+    efficiency: ">95% System Round-Trip AC-to-AC",
+    operatingTemp: "-10°C to +60°C Ambient",
+    warranty: "10-year manufacturer warranty",
+    certifications: ["IEC 61508 SIL 2 Conformance", "IEC 61850 SCADA Ready", "BIS Certified"],
+    applications: [
+      "Commercial Demand Limiting & Peak Shaving",
+      "CAQM GRAP Compliant Diesel Generator Replacement",
+      "Mission-Critical Healthcare Power Continuity",
+      "Rooftop Solar PV Surplus Energy Shifting"
+    ],
+    keyFeatures: [
+      "Pre-assembled, factory-commissioned outdoor enclosure requiring minimal civil foundation",
+      "Integrated sub-20ms static transfer switch maintains continuous elevator and server operations",
+      "IceBattery® passive ceramic outer shield eliminates summer heat throttling up to 60°C",
+      "In-house 3-tier BMS with continuous cell-level millivolt telemetry and aerosol fire safety"
+    ],
+    standardConfigurations: [
+      "IP55 weatherized outdoor cabinet with bi-directional 125 kW PCS",
+      "Tier-1 LFP high-voltage battery module string (261 kWh nominal)",
+      "IceBattery® passive solar-reflective ceramic coating",
+      "Aerosol fire suppression system with multi-gas detection sensors",
+      "Integrated static transfer switch (<20ms cutover)"
+    ],
+    optionalConfigurations: [
+      "Integrated isolation transformer skid for high-impedance grids",
+      "4G/5G cellular dual-redundant cloud SCADA gateway",
+      "Dual HVAC redundancy package for harsh desert/coastal environments"
+    ],
+    documents: [
+      {
+        title: "C&I 261 kWh Technical Datasheet",
+        type: "datasheet",
+        format: "PDF",
+        downloadUrl: "/contact?doc=ci-261-datasheet"
+      },
+      {
+        title: "Installation & Foundation Guide",
+        type: "manual",
+        format: "PDF",
+        downloadUrl: "/contact?doc=ci-261-manual"
+      }
+    ],
+    overview: "The C&I 261 kWh is Lith-On's flagship commercial energy storage solution, purpose-built for Indian facilities facing steep maximum demand surcharges, sudden grid voltage sags, and mandatory CAQM GRAP winter diesel generator bans. Integrating high-voltage Tier-1 LiFePO4 cells, a bi-directional PCS inverter, and autonomous EMS firmware inside a single weatherproof IP55 cabinet, it eliminates the need for expensive dedicated inverter rooms.",
+    faqs: [
+      {
+        question: "Can the C&I 261 kWh completely replace our commercial facility's diesel generator?",
+        answer: "Yes. For essential base loads such as high-rise elevators, emergency fire booster pumps, data server rooms, and staircase lighting, the C&I provides seamless sub-20ms power switchover, eliminating the 15–30 second blackout delay inherent in mechanical diesel generators."
+      },
+      {
+        question: "How does the IceBattery® coating benefit this cabinet in extreme North Indian heat?",
+        answer: "Under direct 45°C+ summer sun, steel cabinets absorb intense solar radiation, heating battery cells towards thermal cutoff limits. Lith-On's 300–400µm inorganic ceramic coating reflects >90% of near-infrared solar rays and radiates heat into the cold atmospheric window, lowering internal cabinet temperatures by 15°C–30°C and reducing HVAC parasitic power draw by over 20%."
+      }
+    ]
+  },
+  {
+    id: "lithon-1mwh",
+    slug: "lithon-1mwh",
+    name: "Lith-On 1 MWh Industrial BESS",
     modelCode: "LO-LT-215",
     tagline: "High-Density Liquid-Cooled Industrial Energy Storage Cabinet",
     category: "Industrial",
-    image: "/images/products/catalogue/lt215.webp",
+    image: "/images/products/catalogue/magna-ci-260.webp",
     diagramImage: "/images/deck/container-cutaway.webp",
-    capacity: "215 kWh",
-    powerRating: "110 kW",
+    capacity: "1 MWh",
+    powerRating: "500 kW",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 88%–90% DoD",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
     enclosureRating: "IP55 Liquid-Cooled Heavy Duty",
     formFactor: "Heavy Industrial Liquid-Cooled Skid Enclosure",
     typicalUser: "Automotive Component Plants, Textile Mills, Chemical Facilities & EV Charging Plazas",
-    scalability: "Multi-cabinet parallel clustering up to 2.15 MWh (Dual-cabinet 430 kWh cluster configuration available upon technical site review)",
+    scalability: "Multi-cabinet parallel clustering, configured after a technical site review",
     coolingMethod: "Precision Closed-Loop Liquid Thermal Balancing (ΔT < 2.5°C)",
-    switchoverTime: "<10 ms Seamless Islanding",
+    switchoverTime: "<20 ms Seamless Islanding",
     thermalTech: "IceBattery® Ceramic Barrier + Closed-Loop Glycol Chiller",
     dimensions: "1,350 × 1,300 × 2,300 mm",
     weight: "~2,600 kg",
@@ -285,196 +250,37 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     ],
     standardConfigurations: [
       "IP55 heavy-gauge galvanized steel cabinet",
-      "215 kWh nominal Tier-1 LiFePO4 battery pack",
+      "1 MWh nominal Tier-1 LiFePO4 battery pack",
       "Integrated closed-loop liquid thermal cooling system",
-      "110 kW bi-directional industrial PCS",
+      "500 kW bi-directional industrial PCS",
       "Integrated automated fire suppression system"
     ],
     optionalConfigurations: [
-      "Dual-unit parallel cluster configuration (430 kWh nominal) subject to technical review",
+      "Dual-unit parallel cluster configuration, subject to technical review",
       "Cold-climate internal loop heating for sub-zero alpine deployment",
       "Integrated smart billing revenue-grade energy meter"
     ],
     documents: [
       {
-        title: "LT215 Liquid-Cooled BESS Datasheet",
+        title: "Lith-On 1 MWh Liquid-Cooled BESS Datasheet",
         type: "datasheet",
         format: "PDF",
-        downloadUrl: "/contact?doc=lt215-datasheet"
+        downloadUrl: "/contact?doc=lithon-1mwh-datasheet"
       },
       {
         title: "Industrial Liquid Cooling Whitepaper",
         type: "specification",
         format: "PDF",
-        downloadUrl: "/contact?doc=lt215-cooling-spec"
+        downloadUrl: "/contact?doc=lithon-1mwh-cooling-spec"
       }
     ],
-    overview: "The LT215 delivers heavy-duty industrial storage in a compact, liquid-cooled form factor. Engineered for manufacturing facilities with aggressive thermal cycles and high-draw machinery, its closed-loop glycol thermal system holds cell-to-cell temperature variances below 2.5°C, ensuring uniform cell aging and maximum cycle longevity even in continuous 50°C+ summer environments.",
+    overview: "The Lith-On 1 MWh delivers heavy-duty industrial storage in a compact, liquid-cooled form factor. Engineered for manufacturing facilities with aggressive thermal cycles and high-draw machinery, its closed-loop glycol thermal system holds cell-to-cell temperature variances below 2.5°C, ensuring uniform cell aging and maximum cycle longevity even in continuous 50°C+ summer environments.",
     faqs: [
       {
         question: "Why is liquid cooling preferred for high-cycle industrial plants?",
         answer: "Liquid cooling maintains cell temperature variations within <2.5°C across the entire battery pack, compared to 5°C–8°C in conventional air-cooled cabinets. This thermal uniformity prevents premature cell degradation, extends system cycle life by >25%, and ensures consistent performance in high-ambient factory environments."
       }
     ]
-  },
-  {
-    id: "magna-utl-373",
-    slug: "magna-utl-373",
-    name: "Magna-UTL 373 kWh",
-    modelCode: "Magna-UTL-373",
-    tagline: "DC outdoor liquid-cooled battery system",
-    category: "Industrial",
-    image: "/images/products/catalogue/magna-utl.webp",
-    capacity: "372.7 kWh @ 0.5C",
-    powerRating: "180 kW",
-    chemistry: "LFP, 280 Ah cells",
-    cycleLife: "Contact us for details",
-    enclosureRating: "IP55",
-    formFactor: "DC outdoor liquid-cooled cabinet",
-    typicalUser: "Industrial parks, factories, commercial services, data centres",
-    scalability: "Connects in series with PCS; replaces container solutions for flexible layouts",
-    coolingMethod: "Liquid cooling",
-    switchoverTime: "Contact us for details",
-    thermalTech: "Contact us for details",
-    dimensions: "W1300 × D1300 × H2365 mm",
-    weight: "≈4,000 kg",
-    acVoltage: "Contact us for details",
-    dcVoltage: "900–1500 V DC",
-    efficiency: "Contact us for details",
-    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
-    warranty: "10-year manufacturer warranty",
-    certifications: [
-      "Functional safety class B",
-      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
-    ],
-    applications: [
-      "Industrial parks",
-      "Zero-carbon parks",
-      "Production factories",
-      "Green transportation",
-      "Commercial services",
-      "Data centres"
-    ],
-    keyFeatures: [
-      "Unit-level UL 9540A test listed in the catalogue",
-      "Liquid cooling keeps core temperature difference low",
-      "Each unit weighs under 4 tonnes for on-site hoisting",
-      "Modular design for on-site maintenance"
-    ],
-    standardConfigurations: [
-      "372.7 kWh LFP battery (1P 416S, 280 Ah)",
-      "900–1500 V DC output",
-      "CAN and RS485 communication"
-    ],
-    optionalConfigurations: [],
-    documents: [],
-    overview: "The Magna-UTL 373 is a DC outdoor liquid-cooled battery system that connects in series with a PCS. It stores 372.7 kWh at 0.5C in a single IP55 cabinet, offering an alternative to containers where layout flexibility matters. Source: Lith-On BESS products catalogue.",
-    faqs: [],
-  },
-  {
-    id: "magna-utl-418",
-    slug: "magna-utl-418",
-    name: "Magna-UTL 418 kWh",
-    modelCode: "Magna-UTL-418",
-    tagline: "DC outdoor liquid-cooled battery system",
-    category: "Industrial",
-    image: "/images/products/catalogue/magna-utl.webp",
-    capacity: "418 kWh @ 0.5C",
-    powerRating: "Up to 209 kW",
-    chemistry: "LFP, 314 Ah cells",
-    cycleLife: "Contact us for details",
-    enclosureRating: "IP55",
-    formFactor: "DC outdoor liquid-cooled cabinet",
-    typicalUser: "Industrial parks, factories, commercial services, data centres",
-    scalability: "Connects in series with PCS; replaces container solutions for flexible layouts",
-    coolingMethod: "Liquid cooling",
-    switchoverTime: "Contact us for details",
-    thermalTech: "Contact us for details",
-    dimensions: "W1300 × D1300 × H2365 mm",
-    weight: "≈4,100 kg",
-    acVoltage: "Contact us for details",
-    dcVoltage: "900–1500 V DC",
-    efficiency: "Contact us for details",
-    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
-    warranty: "10-year manufacturer warranty",
-    certifications: [
-      "Functional safety class B",
-      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
-    ],
-    applications: [
-      "Industrial parks",
-      "Zero-carbon parks",
-      "Production factories",
-      "Green transportation",
-      "Commercial services",
-      "Data centres"
-    ],
-    keyFeatures: [
-      "Unit-level UL 9540A test listed in the catalogue",
-      "Liquid cooling keeps core temperature difference low",
-      "Each unit weighs under 4 tonnes for on-site hoisting",
-      "Modular design for on-site maintenance"
-    ],
-    standardConfigurations: [
-      "418 kWh LFP battery (1P 416S, 314 Ah)",
-      "900–1500 V DC output",
-      "CAN and RS485 communication"
-    ],
-    optionalConfigurations: [],
-    documents: [],
-    overview: "The Magna-UTL 418 is the higher-capacity DC outdoor liquid-cooled battery system in the UTL family. It stores 418 kWh at 0.5C with 314 Ah cells in a single IP55 cabinet and connects in series with a PCS. Source: Lith-On BESS products catalogue.",
-    faqs: [],
-  },
-  {
-    id: "max-20hc-3440",
-    slug: "max-20hc-3440",
-    name: "Max-20HC-3440 (3.44 MWh)",
-    modelCode: "Max-20HC-3440",
-    tagline: "20-ft high-cube DC liquid-cooling container",
-    category: "Utility",
-    image: "/images/products/catalogue/max-20hc-3440.webp",
-    capacity: "3,440 kWh (3.44 MWh @ 0.5C)",
-    powerRating: "180 kW × 10 (1.7 MW)",
-    chemistry: "LFP, 280 Ah cells",
-    cycleLife: "Contact us for details",
-    enclosureRating: "IP54",
-    formFactor: "20-ft high-cube DC liquid-cooling container",
-    typicalUser: "Wind and solar generation, sites with large peak-valley price differences",
-    scalability: "Integrates with third-party SCADA and cloud EMS",
-    coolingMethod: "Liquid cooling",
-    switchoverTime: "Contact us for details",
-    thermalTech: "Contact us for details",
-    dimensions: "W6058 × D2438 × H2896 mm (20HC)",
-    weight: "< 36 t",
-    acVoltage: "Contact us for details",
-    dcVoltage: "900–1500 V DC",
-    efficiency: "> 95% DC charge and discharge (catalogue)",
-    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
-    warranty: "10-year manufacturer warranty",
-    certifications: [
-      "Functional safety class B",
-      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
-    ],
-    applications: [
-      "Wind or solar power generation",
-      "Regions with large peak-valley price differences",
-      "Sites with large daily load fluctuations"
-    ],
-    keyFeatures: [
-      "Designed for a 15-year service life (catalogue)",
-      "High energy density in a standard 20-ft container",
-      "Supports third-party SCADA and cloud EMS integration",
-      "Highly integrated design for simple scaling and installation"
-    ],
-    standardConfigurations: [
-      "3.44 MWh LFP battery (1P 384S × 10, 280 Ah)",
-      "900–1500 V DC output",
-      "CAN, RS485 and TCP/IP communication"
-    ],
-    optionalConfigurations: [],
-    documents: [],
-    overview: "The Max-20HC-3440 is a 20-ft high-cube DC liquid-cooling container that stores 3.44 MWh at 0.5C. It suits wind and solar plants and sites with large peak-valley price differences, and integrates with third-party SCADA and cloud EMS. Source: Lith-On BESS products catalogue.",
-    faqs: [],
   },
   {
     id: "max-20hc",
@@ -488,7 +294,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     capacity: "5,000 kWh (5.0 MWh)",
     powerRating: "2,500 kW (2 × 1.25 MW or 6 × 417 kW PCS)",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 90% DoD",
+    cycleLife: "8,000+ Cycles @ 90% DoD",
     enclosureRating: "IP55 Standard 20ft High-Cube Shipping Container",
     formFactor: "ISO 20ft High-Cube Containerized Energy Storage Unit",
     typicalUser: "Utility Transmission Substations, Independent Power Producers (IPPs), Large Solar Parks & Mining Complexes",
@@ -555,6 +361,222 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     ]
   },
   {
+    id: "magna-ci-215",
+    slug: "magna-ci-215",
+    name: "Magna-C&I 215 kWh",
+    modelCode: "Magna-C&I-215",
+    tagline: "AC outdoor liquid-cooled battery system",
+    category: "Commercial",
+    image: "/images/products/catalogue/magna-ci-260.webp",
+    capacity: "215 kWh @ 0.5C",
+    packBuild: { series: 240, ah: 280 },
+    powerRating: "100 kW",
+    chemistry: "LFP, 280 Ah cells",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
+    enclosureRating: "IP55",
+    formFactor: "AC outdoor liquid-cooled cabinet",
+    typicalUser: "Industrial parks, factories, commercial services, data centres",
+    scalability: "Multiple units can be interconnected",
+    coolingMethod: "Liquid cooling",
+    switchoverTime: "Contact us for details",
+    thermalTech: "Contact us for details",
+    dimensions: "W1300 × D1310 × H2265 mm",
+    weight: "≈2,550 kg",
+    acVoltage: "380 V AC",
+    dcVoltage: "1P 240S configuration",
+    efficiency: "Contact us for details",
+    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
+    warranty: "10-year manufacturer warranty",
+    certifications: [
+      "Functional safety class B"
+    ],
+    applications: [
+      "Industrial parks",
+      "Zero-carbon parks",
+      "Production factories",
+      "Green transportation",
+      "Commercial services",
+      "Data centres"
+    ],
+    keyFeatures: [
+      "Liquid cooling with low core temperature difference",
+      "Multiple units can be interconnected; small footprint",
+      "Modular design for on-site maintenance",
+      "Shipped after testing, ready for on-site connection"
+    ],
+    standardConfigurations: [
+      "215 kWh LFP battery (1P 240S, 280 Ah)",
+      "100 kW AC output at 380 V",
+      "CAN and RS485 communication"
+    ],
+    optionalConfigurations: [],
+    documents: [],
+    overview: "The Magna-C&I 215 is an AC outdoor liquid-cooled battery system for industrial and commercial sites. It delivers 215 kWh at 0.5C and 100 kW from an IP55 cabinet, and several units can be interconnected as demand grows. Source: Lith-On BESS products catalogue.",
+    faqs: [],
+  },
+  {
+    id: "magna-utl-373",
+    slug: "magna-utl-373",
+    name: "Magna-UTL 373 kWh",
+    modelCode: "Magna-UTL-373",
+    tagline: "DC outdoor liquid-cooled battery system",
+    category: "Industrial",
+    image: "/images/products/catalogue/magna-utl.webp",
+    capacity: "372.7 kWh @ 0.5C",
+    packBuild: { series: 416, ah: 280 },
+    powerRating: "180 kW",
+    chemistry: "LFP, 280 Ah cells",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
+    enclosureRating: "IP55",
+    formFactor: "DC outdoor liquid-cooled cabinet",
+    typicalUser: "Industrial parks, factories, commercial services, data centres",
+    scalability: "Connects in series with PCS; replaces container solutions for flexible layouts",
+    coolingMethod: "Liquid cooling",
+    switchoverTime: "Contact us for details",
+    thermalTech: "Contact us for details",
+    dimensions: "W1300 × D1300 × H2365 mm",
+    weight: "≈4,000 kg",
+    acVoltage: "Contact us for details",
+    dcVoltage: "900–1500 V DC",
+    efficiency: "Contact us for details",
+    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
+    warranty: "10-year manufacturer warranty",
+    certifications: [
+      "Functional safety class B",
+      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
+    ],
+    applications: [
+      "Industrial parks",
+      "Zero-carbon parks",
+      "Production factories",
+      "Green transportation",
+      "Commercial services",
+      "Data centres"
+    ],
+    keyFeatures: [
+      "Unit-level UL 9540A test listed in the catalogue",
+      "Liquid cooling keeps core temperature difference low",
+      "Each unit weighs under 4 tonnes for on-site hoisting",
+      "Modular design for on-site maintenance"
+    ],
+    standardConfigurations: [
+      "372.7 kWh LFP battery (1P 416S, 280 Ah)",
+      "900–1500 V DC output",
+      "CAN and RS485 communication"
+    ],
+    optionalConfigurations: [],
+    documents: [],
+    overview: "The Magna-UTL 373 is a DC outdoor liquid-cooled battery system that connects in series with a PCS. It stores 372.7 kWh at 0.5C in a single IP55 cabinet, offering an alternative to containers where layout flexibility matters. Source: Lith-On BESS products catalogue.",
+    faqs: [],
+  },
+  {
+    id: "magna-utl-418",
+    slug: "magna-utl-418",
+    name: "Magna-UTL 418 kWh",
+    modelCode: "Magna-UTL-418",
+    tagline: "DC outdoor liquid-cooled battery system",
+    category: "Industrial",
+    image: "/images/products/catalogue/magna-utl.webp",
+    capacity: "418 kWh @ 0.5C",
+    packBuild: { series: 416, ah: 314 },
+    powerRating: "Up to 209 kW",
+    chemistry: "LFP, 314 Ah cells",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
+    enclosureRating: "IP55",
+    formFactor: "DC outdoor liquid-cooled cabinet",
+    typicalUser: "Industrial parks, factories, commercial services, data centres",
+    scalability: "Connects in series with PCS; replaces container solutions for flexible layouts",
+    coolingMethod: "Liquid cooling",
+    switchoverTime: "Contact us for details",
+    thermalTech: "Contact us for details",
+    dimensions: "W1300 × D1300 × H2365 mm",
+    weight: "≈4,100 kg",
+    acVoltage: "Contact us for details",
+    dcVoltage: "900–1500 V DC",
+    efficiency: "Contact us for details",
+    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
+    warranty: "10-year manufacturer warranty",
+    certifications: [
+      "Functional safety class B",
+      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
+    ],
+    applications: [
+      "Industrial parks",
+      "Zero-carbon parks",
+      "Production factories",
+      "Green transportation",
+      "Commercial services",
+      "Data centres"
+    ],
+    keyFeatures: [
+      "Unit-level UL 9540A test listed in the catalogue",
+      "Liquid cooling keeps core temperature difference low",
+      "Each unit weighs under 4 tonnes for on-site hoisting",
+      "Modular design for on-site maintenance"
+    ],
+    standardConfigurations: [
+      "418 kWh LFP battery (1P 416S, 314 Ah)",
+      "900–1500 V DC output",
+      "CAN and RS485 communication"
+    ],
+    optionalConfigurations: [],
+    documents: [],
+    overview: "The Magna-UTL 418 is the higher-capacity DC outdoor liquid-cooled battery system in the UTL family. It stores 418 kWh at 0.5C with 314 Ah cells in a single IP55 cabinet and connects in series with a PCS. Source: Lith-On BESS products catalogue.",
+    faqs: [],
+  },
+  {
+    id: "max-20hc-3440",
+    slug: "max-20hc-3440",
+    name: "Max-20HC-3440 (3.44 MWh)",
+    modelCode: "Max-20HC-3440",
+    tagline: "20-ft high-cube DC liquid-cooling container",
+    category: "Utility",
+    image: "/images/products/catalogue/max-20hc-3440.webp",
+    capacity: "3,440 kWh (3.44 MWh @ 0.5C)",
+    packBuild: { series: 384, ah: 280, units: 10 },
+    powerRating: "180 kW × 10 (1.7 MW)",
+    chemistry: "LFP, 280 Ah cells",
+    cycleLife: "8,000+ Cycles @ 88%–90% DoD",
+    enclosureRating: "IP54",
+    formFactor: "20-ft high-cube DC liquid-cooling container",
+    typicalUser: "Wind and solar generation, sites with large peak-valley price differences",
+    scalability: "Integrates with third-party SCADA and cloud EMS",
+    coolingMethod: "Liquid cooling",
+    switchoverTime: "Contact us for details",
+    thermalTech: "Contact us for details",
+    dimensions: "W6058 × D2438 × H2896 mm (20HC)",
+    weight: "< 36 t",
+    acVoltage: "Contact us for details",
+    dcVoltage: "900–1500 V DC",
+    efficiency: "> 95% DC charge and discharge (catalogue)",
+    operatingTemp: "Charging 0–45 °C; discharging −20–50 °C",
+    warranty: "10-year manufacturer warranty",
+    certifications: [
+      "Functional safety class B",
+      "IEC 62619, IEC 62933, IEC 61000, UL 1973, UL 9540A (listed in catalogue)"
+    ],
+    applications: [
+      "Wind or solar power generation",
+      "Regions with large peak-valley price differences",
+      "Sites with large daily load fluctuations"
+    ],
+    keyFeatures: [
+      "Designed for a 15-year service life (catalogue)",
+      "High energy density in a standard 20-ft container",
+      "Supports third-party SCADA and cloud EMS integration",
+      "Highly integrated design for simple scaling and installation"
+    ],
+    standardConfigurations: [
+      "3.44 MWh LFP battery (1P 384S × 10, 280 Ah)",
+      "900–1500 V DC output",
+      "CAN, RS485 and TCP/IP communication"
+    ],
+    optionalConfigurations: [],
+    documents: [],
+    overview: "The Max-20HC-3440 is a 20-ft high-cube DC liquid-cooling container that stores 3.44 MWh at 0.5C. It suits wind and solar plants and sites with large peak-valley price differences, and integrates with third-party SCADA and cloud EMS. Source: Lith-On BESS products catalogue.",
+    faqs: [],
+  },
+  {
     id: "tele-rack-100",
     slug: "tele-rack-100",
     name: "Tele-Rack 100 (10 kWh)",
@@ -564,6 +586,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     image: null,
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "10 kWh (51.2V / 200Ah)",
+    packBuild: { volts: 51.2, ah: 200 },
     powerRating: "5 kW Continuous / 10 kW Peak",
     chemistry: "Tier-1 LiFePO4 (LFP)",
     cycleLife: ">6,000 Cycles @ 90% DoD",
@@ -634,13 +657,13 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     capacity: "120 kWh",
     powerRating: "60 kW / 75 kW",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 88% DoD",
+    cycleLife: "8,000+ Cycles @ 88% DoD",
     enclosureRating: "IP55 Outdoor Weatherproof",
     formFactor: "Compact Outdoor BESS Cabinet",
     typicalUser: "Residential Gated Societies, High-Rise Apartments, Builder Floor Complexes, Senior Living Facilities",
     scalability: "Parallel clustering up to 4 units (480 kWh)",
     coolingMethod: "Smart Forced-Air Cooling with IceBattery® Thermal Shield",
-    switchoverTime: "<10 ms Instantaneous Transfer",
+    switchoverTime: "<20 ms Instantaneous Transfer",
     thermalTech: "IceBattery® 300–400µm Ceramic Coating",
     dimensions: "1,200 × 1,100 × 2,100 mm",
     weight: "~1,650 kg",
@@ -657,7 +680,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
       "Society EV Charger Load Management"
     ],
     keyFeatures: [
-      "Sub-10ms cutover prevents elevator stalling between floors during grid trips",
+      "Sub-20ms cutover prevents elevator stalling between floors during grid trips",
       "Compact footprint fits into existing DG room or parking basement alcove",
       "Silent operation (<52 dB) suitable for residential proximity — no exhaust, no vibration",
       "IceBattery® ceramic coating enables year-round rooftop or terrace installation"
@@ -666,7 +689,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
       "IP55 outdoor cabinet with integrated 75 kW bi-directional PCS",
       "120 kWh LiFePO4 battery pack with 3-tier BMS",
       "IceBattery® passive thermal ceramic coating",
-      "Static transfer switch (<10ms cutover)",
+      "Static transfer switch (<20ms cutover)",
       "Fire detection and aerosol suppression system"
     ],
     optionalConfigurations: [
@@ -706,13 +729,13 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     capacity: "500 kWh",
     powerRating: "250 kW PCS + 300 kWp Solar Inverter",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 90% DoD",
+    cycleLife: "8,000+ Cycles @ 90% DoD",
     enclosureRating: "IP55 Outdoor Heavy Duty",
     formFactor: "Dual-Cabinet Outdoor Hybrid Power Station",
     typicalUser: "Manufacturing Plants with Rooftop Solar, IT Parks, Logistics Warehouses, Cold Storage Facilities",
     scalability: "Multi-unit clustering up to 2.0 MWh + 1.2 MWp Solar",
     coolingMethod: "Liquid-Cooled Battery + Air-Cooled PCS/Inverter",
-    switchoverTime: "<10 ms Grid-to-Island Transfer",
+    switchoverTime: "<20 ms Grid-to-Island Transfer",
     thermalTech: "IceBattery® Ceramic Shield + Closed-Loop Glycol Cooling",
     dimensions: "2× Cabinets: 1,400 × 1,300 × 2,250 mm each",
     weight: "~5,200 kg (combined)",
@@ -785,7 +808,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     capacity: "10,000 kWh (10.0 MWh)",
     powerRating: "2,500 kW / 5,000 kW",
     chemistry: "Tier-1 LiFePO4 (LFP)",
-    cycleLife: ">6,000 Cycles @ 90% DoD",
+    cycleLife: "8,000+ Cycles @ 90% DoD",
     enclosureRating: "IP55 Standard 40ft High-Cube ISO Container",
     formFactor: "ISO 40ft High-Cube Containerised Energy Storage Unit",
     typicalUser: "Utility-Scale Solar Parks, Pumped Hydro Hybrid, Large Industrial Complexes, Smart City Infrastructure",
@@ -851,5 +874,5 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         answer: "While single containers are available, farm configurations typically start at 2–5 containers (20–50 MWh) for cost-effective shared infrastructure including central SCADA, common transformer skid, and farm-level fire water suppression systems."
       }
     ]
-  }
+  },
 ];

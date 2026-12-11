@@ -107,9 +107,9 @@ const SECTORS: Sector[] = [
       "Annual energy cost down from ₹4.14 Cr to ₹1.88 Cr",
       "500 kW of backup for up to 2 hours across 700+ hostel rooms, 140 classrooms and 8 offices",
       "Midday solar stored for evening use, with the surplus exported to the grid",
-      "Cutover in under 10 ms when the grid fails",
+      "Cutover in under 20 ms when the grid fails",
     ],
-    product: "magna-ci",
+    product: "ci-261",
     caseLink: { href: "/case-studies/invertis-university", label: "Invertis case study" },
     detail: <EducationDetail />,
   },
@@ -123,7 +123,7 @@ const SECTORS: Sector[] = [
     challenge: "A short interruption can stop a production line, and motor start-ups push maximum demand charges up.",
     stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lines keep running through grid failures" },
     outcomes: ["Peak demand shaving keeps draw under the contracted limit", "Full power at ambient temperatures up to 60 °C", "In-house BMS, PCS and EMS, monitored over cloud SCADA"],
-    product: "magna-ci",
+    product: "ci-261",
   },
   {
     id: "commercial",
@@ -135,7 +135,7 @@ const SECTORS: Sector[] = [
     challenge: "Lifts, pumps and common areas need backup, air-conditioning drives up demand charges, and CAQM GRAP restricts diesel generators in Delhi-NCR.",
     stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lifts keep moving and computers stay on" },
     outcomes: ["Daytime peak shaving of air-conditioning demand charges", "Compliant with CAQM GRAP Stages I–IV", "Installed for PwC, New Delhi"],
-    product: "magna-ci",
+    product: "ci-261",
   },
   {
     id: "residential",
@@ -149,7 +149,7 @@ const SECTORS: Sector[] = [
     stat: { value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" },
     outcomes: [
       "Stores grid power at normal rates for outages, so monthly common-area maintenance bills fall",
-      "Switchover in under 10 ms: lifts do not stall and Wi-Fi routers do not drop",
+      "Switchover in under 20 ms: lifts do not stall and Wi-Fi routers do not drop",
       "Near-silent with no fuel burned on site, so it can stand close to the towers, in up to 50% less space",
       "No moving parts; the BMS runs regular digital health checks",
       "Keeps supplying power through every CAQM GRAP stage",
@@ -167,7 +167,7 @@ const SECTORS: Sector[] = [
     challenge: "Critical equipment cannot wait 10–30 seconds for a diesel generator to start.",
     stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" },
     outcomes: ["No exhaust near wards or entrances", "A critical-backup mode reserves charge for outages", "Full power at ambient temperatures up to 60 °C"],
-    product: "magna-ci",
+    product: "ci-261",
   },
   {
     id: "ev-infrastructure",
@@ -185,7 +185,7 @@ const SECTORS: Sector[] = [
       "With 75 kWp of solar: ₹20.26 lakh a year saved, 3.9-year payback",
       "Avoids waiting for a transformer upgrade",
     ],
-    product: "lt215",
+    product: "lithon-1mwh",
     caseLink: { href: "/case-studies/ev-charging-hub", label: "EV hub case study" },
     detail: <EvDetail />,
   },
@@ -356,7 +356,7 @@ export default function IndustriesPage() {
         title={["Not sure which system fits your site?"]}
         lead="Tell us how you use power and our engineers will recommend a system."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
-        secondary={{ label: "Browse products", href: "/products" }}
+        secondary={{ label: "Browse storage systems", href: "/products/battery-energy-storage-systems" }}
         image={{ src: "/images/factory/factory-floor-cabinets.webp", alt: "Four finished Lith-On outdoor battery cabinets of different sizes lined up on the factory floor" }}
       />
     </div>

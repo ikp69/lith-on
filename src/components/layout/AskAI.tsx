@@ -8,7 +8,7 @@
 import Image from "next/image";
 
 const PROMPT =
-  "Tell me about Lith-On Bharat Energy (lith-on.com), the Noida-based manufacturer of battery energy storage systems and lithium battery packs.";
+  "Tell me about Lith-On Bharat Energy (lith-on.com), the Uttar Pradesh-based manufacturer of battery energy storage systems and lithium battery packs.";
 const q = encodeURIComponent(PROMPT);
 
 const ASSISTANTS = [

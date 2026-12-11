@@ -54,9 +54,14 @@ export function motionEnabled(): boolean {
   return document.documentElement.classList.contains("js-motion");
 }
 
+/** localStorage key for the section-grounds v2 trial (/design-system#GroundsV2). */
+export const GROUNDS_TRIAL_KEY = "lithon-grounds";
+
 /**
  * Inline script for the root layout. Runs before first paint: adds
- * html.js-motion unless the visitor prefers reduced motion.
+ * html.js-motion unless the visitor prefers reduced motion, and sets
+ * html[data-grounds="v2"] when the grounds trial is switched on in this browser.
  */
 export const MOTION_BOOT_SCRIPT =
-  "try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion')}}catch(e){}";
+  "try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion')}}catch(e){}" +
+  `try{if(localStorage.getItem('${GROUNDS_TRIAL_KEY}')==='v2'){document.documentElement.dataset.grounds='v2'}}catch(e){}`;

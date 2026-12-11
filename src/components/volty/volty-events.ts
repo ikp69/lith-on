@@ -33,9 +33,23 @@ export function claimHero() {
   heroLeft = false;
 }
 
-export function announceHeroLeft() {
+/**
+ * The hero's VOLTY handing over while he stands in the image: the companion starts where
+ * he stands (measured live, in viewport pixels), at his size and idle frame, and hops down
+ * to his corner. The hero stays on screen until the companion calls release(), once its
+ * own video has a frame to show, so there is never a blank moment.
+ */
+export type VoltyHeroExit = {
+  measure: () => { feetX: number; feetY: number; height: number } | null;
+  idleTime: number;
+  release: () => void;
+};
+export type VoltyHeroLeftDetail = { from: VoltyHeroExit | null };
+
+/** Pass `from` when he is standing in the image; without it the companion lands from the sky. */
+export function announceHeroLeft(from: VoltyHeroExit | null = null) {
   heroLeft = true;
-  window.dispatchEvent(new Event(VOLTY_HERO_LEFT_EVENT));
+  window.dispatchEvent(new CustomEvent<VoltyHeroLeftDetail>(VOLTY_HERO_LEFT_EVENT, { detail: { from } }));
 }
 
 export const hasHeroLeft = () => heroLeft;

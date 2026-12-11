@@ -2,7 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { VoltyPanel } from "./VoltyPanel";
 import { VoltyRoamer } from "./VoltyRoamer";
@@ -24,8 +24,10 @@ const useIsClient = () =>
 /**
  * VOLTY, Lith-On's mascot, on every page (mounted in the root layout).
  *
- * - He lands from the sky at the bottom-right of the screen, then wanders
- *   along the bottom edge: hops, the odd think or fist raise. Drag him anywhere.
+ * - He lands from the sky at the bottom-right of the screen and stands there,
+ *   hands on hips (owner, 8 Dec 2026: no wandering). Drag him anywhere; on the
+ *   first drop of a visit he raises a fist once, then stands again.
+ *   He hops over to a page pose of him when one comes on screen (volty-stage.ts).
  * - Once per page type per session he says the page's tip in a bubble.
  * - Click him: he flies off the top and dives into the panel (next steps,
  *   WhatsApp, call; the future chatbot slot). He lands back when it closes.
@@ -60,10 +62,8 @@ export function VoltyCompanion() {
     if (isQuiet() || hasSeenTip(tip.id)) {
       return;
     }
-    const t = window.setTimeout(() => {
-      markTipSeen(tip.id);
-      setSay({ path: pathname, tip });
-    }, TIP_DELAY);
+    // Marked seen only once the bubble actually shows (sayDone): on the homepage it waits for the hero to scroll past.
+    const t = window.setTimeout(() => setSay({ path: pathname, tip }), TIP_DELAY);
     return () => window.clearTimeout(t);
   }, [pathname, tip]);
 
@@ -82,7 +82,16 @@ export function VoltyCompanion() {
     return () => window.removeEventListener(VOLTY_SUMMON_EVENT, onSummon);
   }, [setPanelOpen]);
 
-  const sayDone = useCallback(() => setSay(null), []);
+  const sayRef = useRef(say);
+  useEffect(() => {
+    sayRef.current = say;
+  }, [say]);
+  const sayDone = useCallback(() => {
+    if (sayRef.current) {
+      markTipSeen(sayRef.current.tip.id);
+    }
+    setSay(null);
+  }, []);
 
   const toggleQuiet = () => {
     const next = !quiet;
@@ -114,6 +123,8 @@ export function VoltyCompanion() {
           // Remount between the homepage and other pages, so he waits for the hero on "/" and lands fresh elsewhere.
           key={isHome ? "home" : "site"}
           waitForHero={waitForHero}
+          // Owner, 8 Dec 2026: no wandering along the bottom edge; he stands at the bottom right.
+          autoRoam={false}
           say={say?.path === pathname ? say.tip : null}
           onSayDone={sayDone}
         />

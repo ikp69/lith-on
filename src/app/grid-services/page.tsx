@@ -75,7 +75,7 @@ const SERVICES: { title: string; line: string; detail: string; diagram: GridDiag
 ];
 
 const DEPLOYMENTS = [
-  { name: "RVUNL", place: "Jaipur", text: "Critical substation buffering for Rajasthan Rajya Vidyut Utpadan Nigam." },
+  { name: "RVUNL", place: "Jodhpur", text: "Critical substation buffering for Rajasthan Rajya Vidyut Utpadan Nigam." },
   { name: "NTPC", place: "Lucknow, Shravasti, Jammu and Kashmir", text: "Strategic installations for the National Thermal Power Corporation." },
 ];
 

@@ -9,9 +9,9 @@ export const PRODUCTS_BLOCKS: readonly DeckBlock[] = [
     component: "Product detail page",
     heading: "Where it fits",
     points: [
-      { title: "Magna-C&I 260 kWh", text: "Academic and office blocks: daytime peak shaving of air-conditioning demand charges.", href: "/products/magna-ci" },
+      { title: "C&I 261 kWh", text: "Academic and office blocks: daytime peak shaving of air-conditioning demand charges.", href: "/products/ci-261" },
       { title: "Lith-On-50", text: "Hostels and residential blocks: silent night-time backup, storing daytime solar.", href: "/products/lithon-50" },
-      { title: "LT215", text: "Labs and data centres: building-scale UPS with sub-10 ms switchover for sensitive equipment.", href: "/products/lt215" },
+      { title: "Lith-On 1 MWh", text: "Labs and data centres: building-scale UPS with sub-20 ms switchover for sensitive equipment.", href: "/products/lithon-1mwh" },
       { title: "Max-20HC-5000", text: "Campus or site substations: stabilising the 33/11 kV supply, energy arbitrage and microgrid control.", href: "/products/max-20hc" },
     ],
     sources: [src("universities", 4)],
@@ -42,7 +42,7 @@ export const PRODUCTS_BLOCKS: readonly DeckBlock[] = [
     sources: [src("catalogue", 28)],
     status: "confirm",
     onSite: true,
-    note: "Confirm it is still sold. The page credits Neoclo Energy (the former name). Leave out 'no thermal runaway, no fire or explosion risks' (rejected wording) and the certification line 'IEC, ISO, ROHS, UN38.3, BIS' (only BIS is verified).",
+    note: "Confirm it is still sold. The source page credits the company's former name; do not repeat it. Leave out 'no thermal runaway, no fire or explosion risks' (rejected wording) and the certification line 'IEC, ISO, ROHS, UN38.3, BIS' (only BIS is verified).",
   },
   {
     id: "prod-home-inverter",

@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
 
 /**
  * G5 WhatsApp button (audit §4). Neutral ink, no pulse. Lives in the floating
@@ -14,6 +16,17 @@ export const WHATSAPP_URL = `https://wa.me/917000013009?text=${encodeURIComponen
   "Hello Lith-On Bharat Energy team, I would like to inquire about your BESS and lithium battery systems for my facility."
 )}`;
 
+/** Page-specific opening message: home buyers and dealers are not BESS buyers. */
+function whatsappFor(pathname: string): string {
+  if (pathname.startsWith("/products/home")) {
+    return whatsappLink(HOME_WHATSAPP_MESSAGE);
+  }
+  if (pathname.startsWith("/distributor")) {
+    return whatsappLink("Hello Lith-On, I would like to become a Lith-On dealer or distributor.");
+  }
+  return WHATSAPP_URL;
+}
+
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
@@ -23,6 +36,7 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 }
 
 export function WhatsAppButton({ suppressed = false }: { suppressed?: boolean }) {
+  const pathname = usePathname();
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -51,7 +65,7 @@ export function WhatsAppButton({ suppressed = false }: { suppressed?: boolean })
       }`}
     >
       <a
-        href={WHATSAPP_URL}
+        href={whatsappFor(pathname)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Lith-On on WhatsApp (opens in a new tab)"

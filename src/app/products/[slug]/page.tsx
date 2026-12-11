@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProductAssistantDrawer } from "@/components/products/ProductAssistantDrawer";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import { ProductCard } from "@/components/products/ProductCard";
+import { DocumentRequest } from "@/components/resources/DocumentRequest";
 import { ProductJsonLd } from "@/components/seo/ProductJsonLd";
 import { Button } from "@/components/system/Button";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
@@ -19,6 +20,8 @@ import { VoltyPose } from "@/components/volty/VoltyPose";
 import { type SpecGroup, SpecSheet } from "@/components/system/SpecSheet";
 import { hotspotsFor } from "@/data/product-hotspots";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
+import { splitCapacity } from "@/lib/capacity";
+import { datasheetFor } from "@/lib/documents";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -28,13 +31,26 @@ interface Props {
 const UNPUBLISHED = ["Contact us for details", "—", ""];
 const known = (v: string) => !UNPUBLISHED.includes(v.trim());
 
-function splitCapacity(capacity: string) {
-  const at = capacity.indexOf(" @ ");
-  if (at !== -1) {
-    return { main: capacity.slice(0, at), note: `Rated at ${capacity.slice(at + 3)}` };
+const LFP_CELL_VOLTS = 3.2;
+const num = (n: number, digits = 1) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: digits }).format(n);
+const energy = (kwh: number) => (kwh >= 1000 ? `${num(kwh / 1000, 2)} MWh` : `${num(kwh, kwh < 100 ? 2 : 1)} kWh`);
+
+/** "240 cells × 3.2 V = 768 V", "768 V × 280 Ah = 215 kWh", … from the catalogue's pack build. */
+function packSteps(build: ProductDetail["packBuild"]): string[] {
+  if (!build) {
+    return [];
   }
-  const i = capacity.indexOf(" (");
-  return i === -1 ? { main: capacity, note: "" } : { main: capacity.slice(0, i), note: capacity.slice(i + 2, -1) };
+  const volts = build.volts ?? (build.series ?? 0) * LFP_CELL_VOLTS;
+  if (volts <= 0) {
+    return [];
+  }
+  const kwh = (volts * build.ah) / 1000;
+  const steps = build.series ? [`${build.series} cells × ${LFP_CELL_VOLTS} V = ${num(volts)} V`] : [];
+  steps.push(`${num(volts)} V × ${build.ah} Ah = ${energy(kwh)}${build.units ? " per cabinet" : ""}`);
+  if (build.units) {
+    steps.push(`× ${build.units} cabinets = ${energy(kwh * build.units)}`);
+  }
+  return steps;
 }
 
 export function generateStaticParams() {
@@ -46,8 +62,8 @@ const WHERE_IT_FITS = new Map((getDeckBlock("prod-where-it-fits").points ?? []).
 
 /** Meta description within 160 characters; long taglines fall back to a shorter form. */
 function describe(product: { tagline: string; name: string; capacity: string; powerRating: string }): string {
-  const full = `${product.tagline}. Capacity ${product.capacity}, power ${product.powerRating}. Assembled and tested by Lith-On in Noida.`;
-  return full.length <= 160 ? full : `${product.name}: ${product.capacity}, ${product.powerRating}. Assembled and tested by Lith-On in Noida.`;
+  const full = `${product.tagline}. Capacity ${product.capacity}, power ${product.powerRating}. Assembled and tested by Lith-On in Ghaziabad.`;
+  return full.length <= 160 ? full : `${product.name}: ${product.capacity}, ${product.powerRating}. Assembled and tested by Lith-On in Ghaziabad.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -121,10 +137,14 @@ export default async function ProductDetailPage({ params }: Props) {
   }
 
   const { main, note } = splitCapacity(product.capacity);
+  const build = packSteps(product.packBuild);
   const groups = SpecGroups(product);
   const fit = WHERE_IT_FITS.get(product.slug);
   const hiddenRows = [product.acVoltage, product.efficiency, product.switchoverTime, product.cycleLife, product.thermalTech].some((v) => !known(v));
-  const datasheet = product.documents.find((d) => d.type === "datasheet");
+  const datasheet = datasheetFor(product.slug);
+  const datasheetAction = datasheet ? (
+    <DocumentRequest doc={datasheet}>{datasheet.file ? "Download the datasheet" : "Get the datasheet"}</DocumentRequest>
+  ) : null;
   const quoteHref = `/contact?type=assessment&product=${product.slug}`;
   const hotspots = hotspotsFor(product);
   const related = [...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category === product.category), ...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category !== product.category)].slice(0, 6);
@@ -151,6 +171,12 @@ export default async function ProductDetailPage({ params }: Props) {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/products/battery-energy-storage-systems" className="hover:text-ink">
+                  Battery energy storage systems
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-ink-2">
                 {product.name}
               </li>
@@ -168,6 +194,18 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="mt-8 border-t border-line pt-6">
                 <p className="tabular text-stat-xl leading-none text-ink">{main}</p>
                 {note && <p className="mt-2 text-small text-ink-3">{note}</p>}
+                {build.length > 0 && (
+                  <p className="mt-3 text-small text-ink-3">
+                    <span className="font-[500] text-ink-2">How it adds up: </span>
+                    {build.map((s, i) => (
+                      <span key={s} className="tabular">
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <span className="whitespace-nowrap">{s}</span>
+                        {i < build.length - 1 && <span className="sr-only">,</span>}
+                      </span>
+                    ))}
+                  </p>
+                )}
                 <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-small">
                   <dt className="text-ink-3">Power</dt>
                   <dd className="tabular text-ink">{product.powerRating}</dd>
@@ -182,9 +220,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <Button href={quoteHref} arrow>
                   Request a quote
                 </Button>
-                <Button href={datasheet?.downloadUrl ?? quoteHref} variant="tertiary">
-                  {datasheet ? "Get the datasheet" : "Ask for the datasheet"}
-                </Button>
+                {datasheetAction}
               </div>
             </div>
 
@@ -307,9 +343,7 @@ export default async function ProductDetailPage({ params }: Props) {
             models={PRODUCTS_DATA.map((p) => ({ slug: p.slug, name: p.name }))}
             currentSlug={product.slug}
             action={
-              <Button href={datasheet?.downloadUrl ?? quoteHref} variant="tertiary">
-                {datasheet ? "Get the datasheet" : "Ask for the datasheet"}
-              </Button>
+              datasheetAction
             }
             footnote={hiddenRows ? "Other specifications are available on request." : undefined}
           />

@@ -3,6 +3,7 @@ import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { DeploymentMap } from "@/components/case-studies/DeploymentMap";
+import { Testimonials } from "@/components/case-studies/Testimonials";
 import { DieselVisual, PeakVisual } from "@/components/home/ChallengeVisuals";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
 import { Reveal } from "@/components/motion/Reveal";
@@ -179,13 +180,19 @@ export default function CaseStudiesPage() {
       {/* CS-05/07 Installations */}
       <section id="deployment-map" aria-labelledby="installs-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro
-            title={<span id="installs-title">Installed across India</span>}
-            lead="Photographs of Lith-On systems on site, from cabinets at army posts to indoor units at utility offices."
-            split
-            className="mb-8 lg:mb-10"
-          />
-          <HorizontalRail label="Installation photographs" scrollDriven bleed>
+          <HorizontalRail
+            label="Installation photographs"
+            scrollDriven
+            bleed
+            header={
+              <SectionIntro
+                title={<span id="installs-title">Installed across India</span>}
+                lead="Photographs of Lith-On systems on site, from cabinets at army posts to indoor units at utility offices."
+                split
+                className="mb-8 lg:mb-10"
+              />
+            }
+          >
             {INSTALLS.map((p) => (
               <RailItem key={p.src} className="w-[min(70vw,280px)] lg:w-[300px]">
                 <figure>
@@ -218,6 +225,9 @@ export default function CaseStudiesPage() {
           How these figures are calculated: each case uses the project&apos;s financial model. Annual savings compare operating cost with diesel generators or demand charges against operating cost with Lith-On storage.
         </p>
       </div>
+
+      {/* Customer quotes tied to the installed system; hidden until approved quotes exist (src/data/testimonials.ts) */}
+      <Testimonials />
 
       {/* CS-08 */}
       <ClosingCTA

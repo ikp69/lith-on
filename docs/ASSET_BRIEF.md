@@ -35,7 +35,7 @@
 | 1.4 | Video loop: activity across the assembly floor | CAP-01 hero background |
 
 ### Priority 2 — Products
-For **each** of Magna-C&I 260 kWh, Lith-On-50, LT215 and Max-20HC-5000:
+For **each** of C&I 261 kWh, Lith-On-50, Lith-On 1 MWh and Max-20HC-5000:
 | # | Shot | Use |
 |---|---|---|
 | 2.1 | Front ¾ cut-out (the "hero" angle), doors closed | HOME-01, HOME-04, PRD-01/02, PDP-02, mega-menu |
@@ -44,9 +44,9 @@ For **each** of Magna-C&I 260 kWh, Lith-On-50, LT215 and Max-20HC-5000:
 | 2.4 | Close details: nameplate, IceBattery® coated surface, vents, connectors | PDP, Technology |
 | 2.5 | Family line-up: all four together, to scale | PRD-01 |
 
-Note: the old LT215 image carries a non-Lith-On logo and must not be used.
+Note: the old Lith-On 1 MWh image carries a non-Lith-On logo and must not be used.
 
-**Interim (18 Nov 2026):** item 2.1 is partly covered by renders extracted from the client catalogue (`data-sources/Lith-On Catalogue/`, pages 22–24). They have the background removed and are saved to `public/images/products/catalogue/` (Lith-On-50, LT215, Magna-C&I-260, Magna-UTL, Max-20HC-3440, Max-20HC-5000; 700–1,400 px). They are renders, not photographs. Higher-resolution source files would still help.
+**Interim (18 Nov 2026):** item 2.1 is partly covered by renders extracted from the client catalogue (`data-sources/Lith-On Catalogue/`, pages 22–24). They have the background removed and are saved to `public/images/products/catalogue/` (Lith-On-50, Lith-On 1 MWh, C&I-260, Magna-UTL, Max-20HC-3440, Max-20HC-5000; 700–1,400 px). They are renders, not photographs. Higher-resolution source files would still help.
 
 ### Priority 3 — Installations
 | # | Site | Shots | Use |
@@ -71,7 +71,7 @@ Client permission is required for every customer site; record it with the files.
 ### Priority 5 — CAD
 | # | Item | Use |
 |---|---|---|
-| 5.1 | General arrangement drawing of one cabinet (Magna-C&I preferred): front, side, internal layout with racks, BMS, PCS, HVAC, fire suppression | TEC-02 scroll-driven exploded view, PDP-04 |
+| 5.1 | General arrangement drawing of one cabinet (C&I preferred): front, side, internal layout with racks, BMS, PCS, HVAC, fire suppression | TEC-02 scroll-driven exploded view, PDP-04 |
 | 5.2 | Format: vector (SVG, DXF or PDF), simplified for public use (no confidential dimensions if needed) | |
 | 5.3 | Optional: a GLB/STEP model if one exists; only then would a 3D view be considered | |
 

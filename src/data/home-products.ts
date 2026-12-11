@@ -1,135 +1,562 @@
 /**
- * Home & small business range, from the Lith-On BESS products catalogue
- * (data-sources/Lith-On Catalogue, pages 8–21). Figures copied from the
- * catalogue spec tables. Product photos: studio shots supplied in
- * data-sources/Product Images (Nov 2026); inverter-to-rating mapping matched
- * by appearance against the catalogue pages, confirmed by owner.
- * Shown on /products#home-small-business. See CLAIMS_REVIEW item 16.
+ * Home & small business range, shown on /products/home.
+ *
+ * Sources, in order of authority:
+ *  1. Categories and models: the public price list
+ *     (data-sources/_PRICES_FOR_LITH-ON_BHARAT_with_Retailer_Price.docx, Dec 2026).
+ *     Prices are NOT published (owner, 7 Dec 2026). Never copy any price from that
+ *     file into the site: it also holds internal trade prices.
+ *  2. Specifications, features and "powers up to" counts: the product catalogue
+ *     (data-sources/Product-Catalogue) as compiled in data-sources/lith-on-reco.
+ *  3. Photos: studio cut-outs from data-sources/lith-on-reco/img. Owner will
+ *     replace images later (7 Dec 2026). Models without a photo use PhotoNeeded.
+ *
+ * Owner decisions, 7 Dec 2026: home-range warranty is 5 years; the small hybrid
+ * is 3.6 kW / 24 V with a 25.6 V battery (price list, not the catalogue's
+ * 3 kW / 48 V); the 10 kVA inverter is 10,000 VA (price list typo "1000VA");
+ * the 5 kVA + 5 kW AC claim reads "2 hours+"; the stackable inverter and the
+ * e-rickshaw battery (not in the price list) go at the end of the range.
+ * See CLAIMS_REVIEW item 16.
  */
+
+export type Spec = readonly [label: string, value: string];
+
+export interface HomeVariant {
+  label: string;
+  specs?: Spec[];
+}
 
 export interface HomeProduct {
   id: string;
   name: string;
-  kind: string;
-  headline: string;
-  headlineUnit: string;
-  specs: { label: string; value: string }[];
-  image: string;
-  alt: string;
+  /** Short facts shown under the name. */
+  tags: string[];
+  /** Path under /public, or undefined when a photo is still needed. */
+  image?: string;
+  alt?: string;
+  variants?: HomeVariant[];
+  specs: Spec[];
+  features: string[];
+  /** Typical appliances it runs during a power cut (catalogue). */
+  powers?: Spec[];
+  backup?: string;
+  /** A pairing that makes a complete system. */
+  pair?: string;
+  idealFor?: string;
 }
 
-export const HOME_PRODUCTS: HomeProduct[] = [
+export interface HomeFamily {
+  id: string;
+  title: string;
+  /** Label used in menus. */
+  short: string;
+  /** Very short label for the filter chips on /products/home. */
+  chip: string;
+  lead: string;
+  warranty?: string;
+  products: HomeProduct[];
+}
+
+const BATTERY_FEATURES = [
+  "Grade-A LiFePO4 cells",
+  "Built-in BMS protects against overcharge, over-discharge, short circuit, over-current and high temperature",
+  "6,000+ charge cycles, 10+ years battery life",
+  "Maintenance free: no water top-up, no acid",
+];
+
+const BUILT_IN_FEATURES = [
+  "Pure sine wave output",
+  "Built-in LiFePO4 battery with smart BMS",
+  "6,000+ charge cycles",
+  "Dedicated solar input",
+  "Fast charging",
+  "Wall-mount design with LCD display",
+];
+
+const HYBRID_FEATURES = [
+  "Solar compatible with grid export (import and export with net metering)",
+  "Built-in LiFePO4 battery, extendable with more batteries",
+  "Home backup priority and smart energy management",
+  "Multi-protection and advanced BMS",
+];
+
+const BUILT_IN_WARRANTY: Spec = ["Warranty", "5 years standard"];
+
+export const HOME_FAMILIES: HomeFamily[] = [
   {
-    id: "wall-5kwh",
-    name: "NEES-5 wall-mount battery",
-    kind: "Energy storage system",
-    headline: "5",
-    headlineUnit: "kWh",
-    specs: [
-      { label: "Energy", value: "4.8 kWh / 5.12 kWh (48 V / 51.2 V, 100 Ah)" },
-      { label: "Cycle life", value: "≥ 4,800 cycles at 80% DoD, 25 °C" },
-      { label: "Expansion", value: "Up to 16 modules in parallel" },
+    id: "batteries",
+    title: "Lithium batteries",
+    short: "Lithium batteries",
+    chip: "Batteries",
+    lead: "LiFePO4 batteries that replace a lead-acid battery in the inverter you already have, or pair with a Lith-On inverter.",
+    warranty: "5-year standard warranty",
+    products: [
+      {
+        id: "1kw-battery",
+        name: "1 kW retrofit battery",
+        tags: ["12.8 V", "100 Ah", "1,280 Wh"],
+        image: "/images/products/home/bat-1kw.webp",
+        alt: "Lith-On 12.8 V 100 Ah lithium battery with a blue label and black carry handle",
+        specs: [
+          ["Model", "NE-100012100"],
+          ["Nominal voltage", "12.8 V"],
+          ["Capacity", "100 Ah"],
+          ["Energy", "1,280 Wh"],
+          ["Usable energy", "95–97%"],
+          ["Cells", "Grade-A LiFePO4 prismatic"],
+          ["Cycle life", "6,000+"],
+          ["Battery life", "10+ years"],
+          ["Weight", "14–15 kg"],
+          ["Warranty", "5 years standard + 5 years extended"],
+        ],
+        features: ["Direct replacement for a 12 V lead-acid inverter battery", ...BATTERY_FEATURES, "One battery outlasts 4 lead-acid replacements over 10+ years"],
+      },
+      {
+        id: "2kw-battery",
+        name: "2.5 kW retrofit battery",
+        tags: ["25.6 V", "100 Ah", "2,560 Wh"],
+        image: "/images/products/home/bat-2kw.webp",
+        alt: "Lith-On 25.6 V 100 Ah lithium battery with a blue label and black case",
+        specs: [
+          ["Model", "NE-100025100"],
+          ["Nominal voltage", "25.6 V"],
+          ["Capacity", "100 Ah"],
+          ["Energy", "2,560 Wh usable"],
+          ["Cells", "Grade-A LiFePO4"],
+          ["Cycle life", "6,000+"],
+          ["Battery life", "10+ years"],
+          ["Warranty", "5 years standard"],
+        ],
+        features: ["Replaces a 24 V (2 × 12 V) lead-acid battery bank", ...BATTERY_FEATURES, "Outlasts up to 4 lead-acid replacements over 10+ years"],
+      },
+      {
+        id: "5kw-eco",
+        name: "5 kW lithium battery ECO",
+        tags: ["48 V / 51.2 V", "100 Ah", "Wall mount"],
+        image: "/images/products/home/bat-eco.webp",
+        alt: "Lith-On 5 kW ECO wall-mount battery, a plain white panel with the Lith-On logo",
+        variants: [
+          { label: "48 V 100 Ah", specs: [["Nominal voltage", "48 V"], ["Usable energy", "4,800 Wh"]] },
+          { label: "51.2 V 100 Ah", specs: [["Nominal voltage", "51.2 V"], ["Usable energy", "5,120 Wh"]] },
+        ],
+        specs: [
+          ["Capacity", "100 Ah"],
+          ["Cells", "Grade-A LiFePO4"],
+          ["Cycle life", "6,000+"],
+          ["Installation", "Wall mount"],
+          ["Warranty", "5 years standard"],
+        ],
+        features: ["Replaces 4 × 12 V 150 Ah lead-acid batteries", ...BATTERY_FEATURES, "Value model for 48 V home and shop inverters"],
+      },
+      {
+        id: "5kw-premium",
+        name: "5 kW lithium battery Premium",
+        tags: ["48 V / 51.2 V", "100 Ah", "LCD display"],
+        image: "/images/products/home/bat-prem.webp",
+        alt: "Lith-On 5 kW Premium wall-mount battery, white with a round display and side handle",
+        variants: [
+          { label: "48 V 100 Ah", specs: [["Nominal voltage", "48 V"], ["Energy", "4,800 Wh"], ["Charge voltage (max)", "54.7 V ±0.1 V"]] },
+          { label: "51.2 V 100 Ah", specs: [["Nominal voltage", "51.2 V"], ["Energy", "5,120 Wh"], ["Charge voltage (max)", "58.4 V ±0.1 V"]] },
+        ],
+        specs: [
+          ["Capacity", "100 Ah"],
+          ["Max charge / discharge", "100 A (1C)"],
+          ["Charge efficiency", "≥98%"],
+          ["Self-discharge", "≤3% per 28 days"],
+          ["Charge temperature", "0 to 45 °C"],
+          ["Discharge temperature", "−20 to 60 °C"],
+          ["Protection rating", "IP20"],
+          ["Dimensions", "405 × 182 × 704 mm"],
+          ["Weight", "≈45 kg"],
+          ["Communication", "RS485, CAN 2.0"],
+          ["Display", "LCD state of charge"],
+          ["Warranty", "5 years standard"],
+        ],
+        features: ["Wall-mount cabinet with LCD display", ...BATTERY_FEATURES, "High-rate 1C charge and discharge", "Design life up to 15+ years at 25 °C"],
+        pair: "Pair with the 5 kVA off-grid inverter to run 2 × 1.5-ton ACs plus fans and lights for 2 hours+.",
+      },
+      {
+        id: "hv-battery",
+        name: "10 kW / 12 kW LFP battery",
+        tags: ["96 V / 120 V", "100 Ah", "Stackable"],
+        image: "/images/products/home/bat-stack.webp",
+        alt: "Lith-On stackable battery: three white battery modules under a control unit with a display",
+        variants: [
+          { label: "10 kW · 96 V", specs: [["Nominal voltage", "96 V"], ["Energy", "9,600 Wh"]] },
+          { label: "12 kW · 120 V", specs: [["Nominal voltage", "120 V"], ["Energy", "12,000 Wh"]] },
+        ],
+        specs: [
+          ["Capacity", "100 Ah"],
+          ["Chemistry", "Lithium iron phosphate (LFP)"],
+          ["Cycle life", "6,000+"],
+          ["Installation", "Floor standing, stackable"],
+          ["Warranty", "5 years standard"],
+        ],
+        features: ["High-voltage battery bank for the 7.5 kVA and 10 kVA off-grid inverters", ...BATTERY_FEATURES],
+      },
     ],
-    image: "/images/products/home/wall-5kwh.webp",
-    alt: "Lith-On white wall-mount battery with round display and side handle",
   },
   {
-    id: "stackable",
-    name: "NESS-5LV stackable battery",
-    kind: "Energy storage system",
-    headline: "4.8–38.4",
-    headlineUnit: "kWh",
-    specs: [
-      { label: "Modules", value: "1 to 8 (NESS-5LV1 to NESS-5LV8), 48–384 V" },
-      { label: "Cycle life", value: "6,000 cycles, LFP" },
-      { label: "Protection", value: "IP65, floor installation" },
+    id: "built-in",
+    title: "Inverters with built-in battery",
+    short: "Inverter with built-in battery",
+    chip: "Inverter + battery",
+    lead: "Off-grid solar inverter and LiFePO4 battery in one wall-mount unit. The simplest way to add backup to a home or shop.",
+    warranty: "5-year standard warranty",
+    products: [
+      {
+        id: "1kva-inbuilt",
+        name: "1 kVA inverter with built-in battery",
+        tags: ["1,000 VA", "12.8 V 100 Ah"],
+        image: "/images/products/home/ib-1.webp",
+        alt: "Lith-On 1 kVA inverter with built-in battery, white with a round display",
+        specs: [
+          ["Rating", "1,000 VA"],
+          ["Built-in battery", "12.8 V 100 Ah LiFePO4"],
+          ["Output", "Pure sine wave"],
+          ["Cycle life", "6,000+"],
+          ["Solar", "Dedicated solar input"],
+          ["Mounting", "Wall mount"],
+          BUILT_IN_WARRANTY,
+        ],
+        features: BUILT_IN_FEATURES,
+        powers: [["Ceiling fans", "2–3"], ["LED TV", "1"], ["LED lights", "8–10"], ["RO purifier", "1"], ["Wi-Fi router", "1"]],
+        backup: "Up to 3–4 hours",
+      },
+      {
+        id: "2kva-inbuilt",
+        name: "2 kVA inverter with built-in battery",
+        tags: ["2,000 VA", "25.6 V 100 Ah"],
+        image: "/images/products/home/ib-2.webp",
+        alt: "Lith-On 2 kVA inverter with built-in battery, white with a round display",
+        specs: [
+          ["Rating", "2,000 VA"],
+          ["Built-in battery", "25.6 V 100 Ah LiFePO4"],
+          ["Output", "Pure sine wave"],
+          ["Cycle life", "6,000+"],
+          ["Solar", "Dedicated solar input"],
+          ["Mounting", "Wall mount"],
+          BUILT_IN_WARRANTY,
+        ],
+        features: BUILT_IN_FEATURES,
+        powers: [["Ceiling fans", "2–3"], ["LED TV", "1"], ["LED lights", "8–10"], ["RO purifier", "1"], ["Wi-Fi router", "1"], ["Refrigerator", "1"]],
+        backup: "Up to 3 hours",
+      },
+      {
+        id: "3kva-inbuilt",
+        name: "3 kVA inverter with built-in battery",
+        tags: ["3,000 VA", "25.6 V 100 Ah"],
+        image: "/images/products/home/ib-3.webp",
+        alt: "Lith-On 3 kVA inverter with built-in battery, white with a round display",
+        specs: [
+          ["Rating", "3,000 VA"],
+          ["Built-in battery", "25.6 V 100 Ah LiFePO4"],
+          ["Output", "Pure sine wave"],
+          ["Cycle life", "6,000+"],
+          ["Solar", "Dedicated solar input"],
+          ["Mounting", "Wall mount"],
+          BUILT_IN_WARRANTY,
+        ],
+        features: BUILT_IN_FEATURES,
+        powers: [["Ceiling fans", "4"], ["LED TV", "1"], ["LED lights", "10"], ["RO purifier", "1"], ["Wi-Fi router", "1"], ["Refrigerator", "1"], ["Extra load", "500 W"]],
+        backup: "Up to 3 hours",
+      },
     ],
-    image: "/images/products/home/stackable.webp",
-    alt: "Lith-On stackable battery: control unit with display on two battery modules",
   },
   {
-    id: "lithium-1kwh",
-    name: "1 kWh lithium battery",
-    kind: "Lead-acid replacement",
-    headline: "1.28",
-    headlineUnit: "kWh",
-    specs: [
-      { label: "Rating", value: "12.8 V, 100 Ah LiFePO4" },
-      { label: "Cycle life", value: "> 6,000 cycles at 100% DoD" },
-      { label: "Use", value: "Works with existing home inverters" },
+    id: "off-grid",
+    title: "Off-grid inverters",
+    short: "Off-grid inverters",
+    chip: "Off-grid inverters",
+    lead: "Pure sine wave inverters for 48 V, 96 V and 120 V lithium battery banks, for larger homes, shops and offices. Battery sold separately.",
+    products: [
+      {
+        id: "5kva-offgrid",
+        name: "5 kVA off-grid inverter",
+        tags: ["5,000 VA", "48 V / 51.2 V", "MPPT"],
+        image: "/images/products/home/inv-5.webp",
+        alt: "Lith-On 5 kVA MPPT off-grid inverter, a ventilated cabinet with an LCD panel",
+        specs: [
+          ["Rating", "5,000 VA"],
+          ["Battery voltage", "48 V / 51.2 V"],
+          ["Output", "Pure sine wave"],
+          ["Solar charging", "MPPT"],
+          ["Battery", "Lithium (LFP) compatible"],
+        ],
+        features: ["100% pure sine wave output", "Built-in MPPT solar charge controller", "Works with the 5 kW ECO and Premium lithium batteries", "Runs heavy-duty loads during power cuts"],
+        pair: "With the 5 kW Premium battery it runs 2 × 1.5-ton ACs plus fans and lights for 2 hours+.",
+      },
+      {
+        id: "7kva-offgrid",
+        name: "7.5 kVA off-grid inverter",
+        tags: ["7,500 VA", "96 V"],
+        specs: [
+          ["Rating", "7,500 VA"],
+          ["Battery voltage", "96 V"],
+          ["Output", "Pure sine wave"],
+          ["Battery", "Lithium (LFP) compatible"],
+        ],
+        features: ["Pure sine wave output for sensitive loads", "Pairs with the 10 kW 96 V LFP battery", "For large homes, shops and offices"],
+      },
+      {
+        id: "10kva-offgrid",
+        name: "10 kVA off-grid inverter",
+        tags: ["10,000 VA", "120 V"],
+        specs: [
+          ["Rating", "10,000 VA"],
+          ["Battery voltage", "120 V"],
+          ["Output", "Pure sine wave"],
+          ["Battery", "Lithium (LFP) compatible"],
+        ],
+        features: ["Pure sine wave output", "Pairs with the 12 kW 120 V LFP battery", "A quieter alternative to a diesel generator", "For large homes, offices, clinics and small industries"],
+      },
     ],
-    image: "/images/products/home/lithium-1kwh.webp",
-    alt: "Lith-On 12.8 V 100 Ah lithium battery with black case and carry handle",
   },
   {
-    /* Catalogue p.28 (src/data/deck-content: prod-erickshaw). Availability under owner review (docs/OWNER_REVIEW.md R11). */
-    id: "erickshaw",
-    name: "E-rickshaw battery",
-    kind: "Mobility battery",
-    headline: "51.2",
-    headlineUnit: "V",
-    specs: [
-      { label: "Capacity", value: "86 Ah to 200 Ah LiFePO4, with embedded BMS" },
-      { label: "Life", value: "> 3,500 cycles; calendar life over 10 years" },
-      { label: "Weight", value: "About 50% lighter and 40% smaller than lead-AGM" },
+    id: "hybrid-battery",
+    title: "Hybrid inverters with built-in battery",
+    short: "Hybrid with built-in battery",
+    chip: "Hybrid + battery",
+    lead: "Solar, battery and grid in one cabinet, with grid export for net metering. For homes that have solar or plan to add it.",
+    warranty: "5-year warranty",
+    products: [
+      {
+        id: "3kw-hybrid-battery",
+        name: "3.6 kW hybrid inverter with battery",
+        tags: ["3.6 kW", "24 V", "Grid export"],
+        image: "/images/products/home/hy-s1.webp",
+        alt: "Lith-On hybrid inverter with built-in battery, a black cabinet with a round display",
+        variants: [
+          { label: "25.6 V 100 Ah", specs: [["Built-in battery", "25.6 V 100 Ah LiFePO4 (2.56 kWh)"]] },
+          { label: "25.6 V 200 Ah", specs: [["Built-in battery", "25.6 V 200 Ah LiFePO4 (5.12 kWh)"]] },
+        ],
+        specs: [
+          ["Rated power", "3.6 kW"],
+          ["System voltage", "24 V"],
+          ["AC output", "230 V, 50 Hz"],
+          ["Grid export", "Yes, net metering ready"],
+          ["Communication", "RS485 / CAN / Wi-Fi"],
+          ["Parallel capability", "Yes"],
+          ["Warranty", "5 years"],
+        ],
+        features: HYBRID_FEATURES,
+        idealFor: "Homes, villas, shops, offices",
+      },
+      {
+        id: "5kw-hybrid-battery",
+        name: "5.5 kW hybrid inverter with battery",
+        tags: ["5.5 kW", "48 V 100 Ah", "Grid export"],
+        image: "/images/products/home/hy-s2.webp",
+        alt: "Lith-On hybrid inverter with built-in battery, a wide black cabinet with side handles and a round display",
+        specs: [
+          ["Rated power", "5.5 kW"],
+          ["Built-in battery", "48 V 100 Ah LiFePO4"],
+          ["Max PV input", "6,500 W"],
+          ["PV voltage range", "120–500 V DC"],
+          ["MPPT range", "120–450 V DC"],
+          ["MPPT channels", "2"],
+          ["AC output", "230 V, 50 Hz"],
+          ["Max charge / discharge", "100 A / 100 A"],
+          ["Communication", "RS485 / CAN / Wi-Fi"],
+          ["Parallel", "Up to 6 units"],
+          ["Grid export", "Yes"],
+          ["Efficiency (max)", ">95%"],
+          ["Warranty", "5 years"],
+        ],
+        features: HYBRID_FEATURES,
+        idealFor: "Homes, farmhouses, shops, offices, remote areas",
+      },
+      {
+        id: "10kw-hybrid-battery",
+        name: "10 kW hybrid inverter with battery",
+        tags: ["10 kW", "48 V 200 Ah", "Grid export"],
+        image: "/images/products/home/hy-l.webp",
+        alt: "Lith-On hybrid inverter with built-in battery, a tall black cabinet with a round display",
+        specs: [
+          ["Rated power", "10 kW"],
+          ["Built-in battery", "48 V 200 Ah LiFePO4"],
+          ["Max PV input", "13,000 W"],
+          ["PV voltage range", "200–500 V DC"],
+          ["MPPT range", "200–450 V DC"],
+          ["MPPT channels", "2"],
+          ["AC output", "230 V, 50 Hz"],
+          ["Max charge / discharge", "200 A / 200 A"],
+          ["Communication", "RS485 / CAN / Wi-Fi"],
+          ["Parallel", "Up to 6 units"],
+          ["Grid export", "Yes"],
+          ["Efficiency (max)", ">95%"],
+          ["Warranty", "5 years"],
+        ],
+        features: HYBRID_FEATURES,
+        idealFor: "Large homes, commercial buildings, institutions, factories",
+      },
     ],
-    image: "/images/products/home/erickshaw-battery.webp",
-    alt: "Lith-On e-rickshaw battery pack in a grey steel case with two handles",
   },
   {
-    id: "inverter-600va",
-    name: "600 VA solar inverter",
-    kind: "Off-grid inverter with built-in lithium battery",
-    headline: "600",
-    headlineUnit: "VA",
-    specs: [
-      { label: "Output", value: "480 W, 220 V single phase" },
-      { label: "Battery", value: "12.8 V LiFePO4, 50 / 86 / 100 Ah" },
-      { label: "Solar input", value: "Up to 660 Wp" },
+    id: "hybrid",
+    title: "Hybrid solar inverters",
+    short: "Hybrid solar inverters",
+    chip: "Hybrid inverters",
+    lead: "Single-phase hybrid inverters with grid export. Pair with a Lith-On 24 V or 48 V lithium battery, sold separately.",
+    warranty: "5-year warranty",
+    products: [
+      {
+        id: "hybrid-ip21",
+        name: "Hybrid solar inverter IP21",
+        tags: ["3.6–10 kW", "Grid export", "Indoor"],
+        variants: [
+          { label: "NE3624HF · 3.6 kW", specs: [["Model", "NE3624HF"], ["Rating", "3.6 kW"], ["Battery voltage", "24 V"]] },
+          { label: "NE6248HFP · 6.2 kW", specs: [["Model", "NE6248HFP"], ["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
+          { label: "NE10048HFP · 10 kW", specs: [["Model", "NE10048HFP"], ["Rating", "10 kW"], ["Battery voltage", "48 V"]] },
+        ],
+        specs: [
+          ["Phase", "Single phase"],
+          ["Enclosure", "IP21, indoor"],
+          ["Grid export", "Yes"],
+          ["Warranty", "5 years"],
+        ],
+        features: ["Solar, battery and grid in one inverter", "Exports surplus solar to the grid", "Works with Lith-On 24 V and 48 V lithium batteries"],
+      },
+      {
+        id: "hybrid-ip54",
+        name: "Hybrid solar inverter IP54",
+        tags: ["4.2–6.2 kW", "Grid export", "IP54"],
+        variants: [
+          { label: "4.2 kW · 24 V", specs: [["Rating", "4.2 kW"], ["Battery voltage", "24 V"]] },
+          { label: "6.2 kW · 48 V", specs: [["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
+        ],
+        specs: [
+          ["Phase", "Single phase"],
+          ["Enclosure", "IP54, dust and splash protected"],
+          ["Grid export", "Yes"],
+          ["Warranty", "5 years"],
+        ],
+        features: ["IP54 enclosure for dusty and humid sites", "Exports surplus solar to the grid", "Works with Lith-On 24 V and 48 V lithium batteries"],
+      },
     ],
-    image: "/images/products/home/inverter-600va.webp",
-    alt: "Lith-On 600 VA wall-mounted inverter with round display",
   },
   {
-    id: "inverter-1kva",
-    name: "1 kVA solar inverter",
-    kind: "Off-grid inverter with built-in lithium battery",
-    headline: "1",
-    headlineUnit: "kVA",
-    specs: [
-      { label: "Output", value: "800 W, 220 V single phase" },
-      { label: "Battery", value: "12.8 V LiFePO4, 50 / 86 / 100 Ah" },
-      { label: "Solar input", value: "Up to 660 Wp" },
+    /* Not in the Dec 2026 price list; shown last on owner instruction (7 Dec 2026). */
+    id: "more",
+    title: "More from Lith-On",
+    short: "Stackable inverter and e-rickshaw",
+    chip: "More",
+    lead: "A stackable inverter system for bigger loads and a lithium battery for e-rickshaws. Ask us about availability.",
+    products: [
+      {
+        id: "stackable-inverter",
+        name: "Stackable inverter system",
+        tags: ["10–35 kVA", "Up to 7 batteries"],
+        image: "/images/products/home/inv-stack.webp",
+        alt: "Lith-On stackable inverter system: an inverter unit with a display on top of stacked battery modules",
+        specs: [
+          ["Rating", "10–35 kVA"],
+          ["Batteries", "Add up to 7 battery modules"],
+          ["Usable energy", "95–97%"],
+          ["Replaces", "Diesel generators up to 50 kVA"],
+        ],
+        features: ["Grows with your load: add battery modules as you need them", "A silent alternative to a diesel generator", "For large homes, shops, offices and small industries"],
+      },
+      {
+        id: "erickshaw",
+        name: "5 kW e-rickshaw battery",
+        tags: ["51.2 V", "LiFePO4", "3,500+ cycles"],
+        image: "/images/products/home/erickshaw-battery.webp",
+        alt: "Lith-On e-rickshaw battery pack in a grey steel case with two handles",
+        specs: [
+          ["Nominal voltage", "51.2 V"],
+          ["Capacity", "86 Ah to 200 Ah LiFePO4"],
+          ["BMS", "Embedded"],
+          ["Cycle life", "3,500+"],
+          ["Replaces", "4 × 150 Ah lead-acid batteries"],
+        ],
+        features: ["Same or more mileage than lead-acid", "Lighter and more compact", "Faster charging", "Maintenance free"],
+      },
     ],
-    image: "/images/products/home/inverter-1kva.webp",
-    alt: "Lith-On 1 kVA inverter with round display and ventilated side panel",
-  },
-  {
-    id: "inverter-2kva",
-    name: "2 kVA solar inverter",
-    kind: "Off-grid inverter with built-in lithium battery",
-    headline: "2",
-    headlineUnit: "kVA",
-    specs: [
-      { label: "Output", value: "1,600 W, 220 V single phase" },
-      { label: "Battery", value: "25.6 V LiFePO4, 50 / 86 / 100 Ah" },
-      { label: "Solar input", value: "Up to 1,500 Wp" },
-    ],
-    image: "/images/products/home/inverter-2kva.webp",
-    alt: "Lith-On 2 kVA wall-mounted inverter with round display",
-  },
-  {
-    id: "inverter-3kva",
-    name: "3 kVA solar inverter",
-    kind: "Off-grid inverter with built-in lithium battery",
-    headline: "3",
-    headlineUnit: "kVA",
-    specs: [
-      { label: "Output", value: "2,400 W, 220 V single phase" },
-      { label: "Battery", value: "25.6 V LiFePO4, 86 / 100 Ah" },
-      { label: "Solar input", value: "Up to 2,000 Wp" },
-    ],
-    image: "/images/products/home/inverter-3kva.webp",
-    alt: "Lith-On 3 kVA inverter with round display and status lights",
   },
 ];
+
+/** Every home product, flat, in page order. */
+export const HOME_PRODUCTS: HomeProduct[] = HOME_FAMILIES.flatMap((f) => f.products);
+
+export const homeProduct = (id: string) => HOME_PRODUCTS.find((p) => p.id === id);
+
+/* ---------- WhatsApp ---------- */
+
+export const WHATSAPP_NUMBER = "917000013009";
+
+export const whatsappLink = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+export const HOME_WHATSAPP_MESSAGE = "Hello Lith-On, I would like to know more about your lithium batteries and inverters for my home or shop.";
+
+export const productWhatsappLink = (name: string) => whatsappLink(`Hello Lith-On, I am interested in the ${name}. Please share details and the nearest dealer.`);
+
+/* ---------- Backup finder (data-sources/lith-on-reco) ---------- */
+
+export interface Appliance {
+  key: string;
+  name: string;
+  watts: number;
+  /** Start-up surge multiple for motor loads. */
+  surge?: number;
+  /** Listed under "More appliances". */
+  extra?: boolean;
+}
+
+export const APPLIANCES: Appliance[] = [
+  { key: "led", name: "LED bulb", watts: 9 },
+  { key: "fan", name: "Ceiling fan", watts: 75 },
+  { key: "tv", name: "LED TV", watts: 80 },
+  { key: "router", name: "Wi-Fi router", watts: 12 },
+  { key: "fridge", name: "Refrigerator", watts: 180, surge: 3 },
+  { key: "cooler", name: "Air cooler", watts: 180 },
+  { key: "ro", name: "RO purifier", watts: 40 },
+  { key: "ac15", name: "1.5-ton AC", watts: 1500, surge: 2 },
+  { key: "tube", name: "LED tube light", watts: 20, extra: true },
+  { key: "bldc", name: "BLDC fan", watts: 30, extra: true },
+  { key: "laptop", name: "Laptop", watts: 65, extra: true },
+  { key: "pc", name: "Desktop PC", watts: 200, extra: true },
+  { key: "cctv", name: "CCTV, 4 cameras", watts: 40, extra: true },
+  { key: "mixer", name: "Mixer grinder", watts: 500, surge: 1.5, extra: true },
+  { key: "wash", name: "Washing machine", watts: 500, surge: 2, extra: true },
+  { key: "pump", name: "Water pump, 1 HP", watts: 750, surge: 3, extra: true },
+  { key: "micro", name: "Microwave", watts: 1200, extra: true },
+  { key: "ac1", name: "1-ton AC", watts: 1000, surge: 2, extra: true },
+];
+
+export type Load = Record<string, number>;
+
+export const LOAD_PRESETS: { name: string; load: Load }[] = [
+  { name: "1 BHK essentials", load: { led: 4, fan: 2, tv: 1, router: 1 } },
+  { name: "2–3 BHK home", load: { led: 8, fan: 4, tv: 1, router: 1, fridge: 1, ro: 1 } },
+  { name: "Home with AC", load: { led: 8, fan: 3, tv: 1, router: 1, fridge: 1, ac15: 1 } },
+  { name: "Shop or office", load: { tube: 6, fan: 4, pc: 3, router: 1, cctv: 1, ac15: 1 } },
+];
+
+/** Complete systems: continuous output in W (kVA × 0.8 for off-grid) and battery energy in Wh. */
+export interface HomeSystem {
+  productId: string;
+  watts: number;
+  wh: number;
+  note?: string;
+}
+
+export const HOME_SYSTEMS: HomeSystem[] = [
+  { productId: "1kva-inbuilt", watts: 800, wh: 1280 },
+  { productId: "2kva-inbuilt", watts: 1600, wh: 2560 },
+  { productId: "3kva-inbuilt", watts: 2400, wh: 2560 },
+  { productId: "3kw-hybrid-battery", watts: 3600, wh: 2560, note: "With the 25.6 V 100 Ah battery" },
+  { productId: "3kw-hybrid-battery", watts: 3600, wh: 5120, note: "With the 25.6 V 200 Ah battery" },
+  { productId: "5kva-offgrid", watts: 4000, wh: 5120, note: "With the 5 kW Premium battery, 51.2 V" },
+  { productId: "5kw-hybrid-battery", watts: 5500, wh: 4800 },
+  { productId: "7kva-offgrid", watts: 6000, wh: 9600, note: "With the 10 kW LFP battery, 96 V" },
+  { productId: "10kva-offgrid", watts: 8000, wh: 12_000, note: "With the 12 kW LFP battery, 120 V" },
+  { productId: "10kw-hybrid-battery", watts: 10_000, wh: 9600 },
+];
+
+/* ---------- Clients (dealer proposal, slide 2; names as text, no logos) ---------- */
+
+export const CLIENTS = {
+  government: ["Indian Army", "NTPC", "RVUNL", "SECI", "MSETCL", "ITI Limited"],
+  industry: ["RSPL Group", "Microtek", "Jio-bp", "SELCO", "Mineralia Impex", "Kajaria Ceramics", "Tierra Surfaces", "SPRP", "Comeron", "Livguard"],
+} as const;

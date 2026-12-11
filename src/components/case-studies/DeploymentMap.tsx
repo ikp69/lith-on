@@ -46,7 +46,7 @@ const SITES: Site[] = [
       { name: "NTPC", what: "Installations in Jammu & Kashmir" },
     ],
   },
-  { place: "Jaipur, Rajasthan", lat: 26.91, lon: 75.79, clients: [{ name: "RVUNL", what: "Substation buffering" }] },
+  { place: "Jodhpur, Rajasthan", lat: 26.24, lon: 73.02, clients: [{ name: "RVUNL", what: "Substation buffering" }] },
   {
     place: "Delhi-NCR",
     lat: 28.61,
@@ -85,7 +85,7 @@ export function DeploymentMap() {
               const pos = project(s.lat, s.lon);
               const on = active === i;
               return (
-                <li key={s.place} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos.left + (s.nudge?.x ?? 0)}%`, top: `${pos.top + (s.nudge?.y ?? 0)}%` }}>
+                <li key={s.place} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${(pos.left + (s.nudge?.x ?? 0)).toFixed(3)}%`, top: `${(pos.top + (s.nudge?.y ?? 0)).toFixed(3)}%` }}>
                   <button
                     type="button"
                     aria-label={`${i + 1}: ${s.place}`}

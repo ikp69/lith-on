@@ -21,11 +21,12 @@ import {
 import { EmsConsole } from "@/components/technology/EmsConsole";
 import { PRODUCTS_DATA } from "@/data/products";
 import { GroundsPreview } from "./GroundsPreview";
+import { GroundsV2 } from "./GroundsV2";
 import { PatternGrounds } from "./PatternGrounds";
 import { VoltyRoamDemo } from "./VoltyRoamDemo";
 
 // Preview data comes from the product record, never typed in here.
-const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "magna-ci") ?? PRODUCTS_DATA[0];
+const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "ci-261") ?? PRODUCTS_DATA[0];
 
 /**
  * Internal component showcase for Phase 1 review (design.md §16).
@@ -41,8 +42,8 @@ const TYPE = [
   ["display-xl", "text-display-xl", "Storage built for heat", "88 / 44px · 300"],
   ["display-l", "text-display-l", "Engineered in Noida", "64 / 36px · 300"],
   ["heading-1", "text-heading-1", "Four product families", "48 / 30px · 400"],
-  ["heading-2", "text-heading-2", "Sub-10ms cutover", "32 / 24px · 500"],
-  ["heading-3", "text-heading-3", "Magna-C&I 260 kWh", "22 / 19px · 500"],
+  ["heading-2", "text-heading-2", "Sub-20ms cutover", "32 / 24px · 500"],
+  ["heading-3", "text-heading-3", "C&I 261 kWh", "22 / 19px · 500"],
   ["lead", "text-lead", "One sentence that sets up the section and stops there.", "20 / 17px · 400"],
   ["body", "text-body", "Running text sits at 17px on desktop and 16px on phones, with a 1.65 line height and a 68-character measure for comfortable reading.", "17 / 16px · 400"],
   ["small", "text-small", "Captions and metadata", "14px · 400"],
@@ -64,8 +65,8 @@ const SWATCHES = [
 ] as const;
 
 const PRODUCTS = [
-  { name: "Lith-On-50", capacity: "48 kWh", note: "Modular compact cabinet, scalable", img: "/images/products/lithon-module-clean.png" },
-  { name: "Magna-C&I", capacity: "260 kWh", note: "125 kW outdoor all-in-one cabinet", img: "/images/products/bess-cabinet-clean.png" },
+  { name: "Lith-On-50", capacity: "50 kWh", note: "Modular compact cabinet, scalable", img: "/images/products/lithon-module-clean.png" },
+  { name: "C&I", capacity: "261 kWh", note: "125 kW outdoor all-in-one cabinet", img: "/images/products/bess-cabinet-clean.png" },
   { name: "Max-20HC-5000", capacity: "5,000 kWh", note: "2.5 MW in a 20-ft high-cube container", img: "/images/products/container-bess-clean.png" },
 ];
 
@@ -92,7 +93,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion", "Volty"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion", "Volty"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -100,6 +101,14 @@ export default function DesignSystemPage() {
           </nav>
         }
       />
+
+      <Block
+        id="GroundsV2"
+        title="Section grounds v2 (preview)"
+        note="Proposed 4 Dec 2026 to lower the site's overall lightness: five light tinted grounds and one deep-blue band, with no dark footer. Not yet in design.md. Switch the trial on to see them on the home page in this browser."
+      >
+        <GroundsV2 />
+      </Block>
 
       <Block id="Grounds" title="Section grounds" note="Approved 29 Nov 2026. canvas-warm is now #EEF0F3 (cool, 6% under white) and ink-3 is #646B78 so muted text holds 4.5:1 on it. One strong ground (stage-dark, ink or blue) per page body, never right under the hero and never the closing section.">
         <GroundsPreview />
@@ -188,7 +197,7 @@ export default function DesignSystemPage() {
 
       <Block id="Intros" title="SectionIntro" note="Heading plus an optional one-sentence lead. No eyebrow pill, no icon. Stacked, split or centred.">
         <div className="container-site space-y-4 pb-10">
-          <SectionIntro title="Four product families, one engineering standard" lead="From a 48 kWh cabinet to a 5 MWh container, every system is assembled and tested in Noida." />
+          <SectionIntro title="Four product families, one engineering standard" lead="From a 50 kWh cabinet to a 5 MWh container, every system is assembled and tested in Ghaziabad." />
           <SectionIntro split title="Made in a 20,000 sq. ft. plant" lead="250 MWh of annual capacity: 50 MWh of complete BESS and 200 MWh of battery packs." />
           <SectionIntro align="center" title="Proven in the field" lead="500+ MWh deployed across 25+ countries." />
         </div>
@@ -202,10 +211,10 @@ export default function DesignSystemPage() {
             display="xl"
             title={["Storage that", "keeps running at 60°C"]}
             emphasisLine={1}
-            lead="Industrial battery energy storage, engineered and manufactured in Noida."
+            lead="Industrial battery energy storage, engineered and manufactured in Ghaziabad."
             primary={{ label: "Request sizing", href: "/contact" }}
             secondary={{ label: "Explore products", href: "/products" }}
-            product={{ src: "/images/products/bess-cabinet-clean.png", alt: "Magna-C&I 260 kWh outdoor BESS cabinet" }}
+            product={{ src: "/images/products/bess-cabinet-clean.png", alt: "C&I 261 kWh outdoor BESS cabinet" }}
             scene={{ src: "/images/hero-sec/scene-industrial.webp", alt: "", illustrative: true }}
             footnote="250 MWh annual capacity · 500+ MWh deployed · 25+ countries"
           />
@@ -226,7 +235,7 @@ export default function DesignSystemPage() {
             lead="Four technologies that let Lith-On systems run hotter, switch faster and last longer."
             index={[
               { label: "IceBattery® ceramic shield", href: "#Story" },
-              { label: "Sub-10ms cutover", href: "#Story" },
+              { label: "Sub-20ms cutover", href: "#Story" },
               { label: "In-house BMS, PCS and EMS", href: "#Story" },
               { label: "Tier-1 LiFePO4 cells", href: "#Story" },
             ]}
@@ -247,7 +256,7 @@ export default function DesignSystemPage() {
             <MediaFrame src="/images/industries/industrial-sector.webp" alt="Factory with BESS enclosures" ratio="16/10" parallax illustrative caption="Photograph frame with parallax (M6) and the illustrative label." />
           </div>
           <div className="lg:col-span-5">
-            <MediaFrame src="/images/products/bess-cabinet-clean.png" alt="Magna-C&I cabinet" ratio="4/5" cutout caption="Cut-out on the surface stage, never cropped." />
+            <MediaFrame src="/images/products/bess-cabinet-clean.png" alt="C&I cabinet" ratio="4/5" cutout caption="Cut-out on the surface stage, never cropped." />
           </div>
         </div>
       </Block>
@@ -256,7 +265,7 @@ export default function DesignSystemPage() {
         <div className="container-site pb-14">
           <StatBand
             stats={[
-              { value: 250, unit: "MWh", label: "Annual manufacturing capacity", note: "Sector 136, Noida" },
+              { value: 250, unit: "MWh", label: "Annual manufacturing capacity", note: "Ghaziabad plant" },
               { value: 20000, unit: "sq. ft.", label: "Assembly and testing plant" },
               { value: 500, unit: "+ MWh", label: "Deployed globally" },
               { value: 25, unit: "+", label: "Countries" },
@@ -269,7 +278,7 @@ export default function DesignSystemPage() {
               tone="dark"
               stats={[
                 { value: 10, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
-                { value: 6000, unit: "+ cycles", label: "At 88–90% depth of discharge" },
+                { value: 8000, unit: "+ cycles", label: "C&I, at 88–90% depth of discharge" },
                 { value: 10, unit: "years", label: "Manufacturer warranty" },
               ]}
             />
@@ -331,19 +340,19 @@ export default function DesignSystemPage() {
             chapters={[
               { id: "story-dg", title: "Replace diesel generators", body: "Zero-tailpipe operation through CAQM GRAP Stage II–IV restrictions in Delhi-NCR.", image: { src: "/images/industries/commercial-sector.webp", alt: "Commercial building with BESS enclosures", illustrative: true } },
               { id: "story-peak", title: "Cut peak demand charges", body: "Discharge during demand spikes so the facility stays under its contracted load.", image: { src: "/images/industries/industrial-sector.webp", alt: "Factory with BESS enclosures", illustrative: true } },
-              { id: "story-ups", title: "Switch over in under 10 ms", body: "Elevators keep moving and servers keep running when the grid drops.", image: { src: "/images/industries/hospital-sector.webp", alt: "Hospital with BESS", illustrative: true } },
+              { id: "story-ups", title: "Switch over in under 20 ms", body: "Elevators keep moving and servers keep running when the grid drops.", image: { src: "/images/industries/hospital-sector.webp", alt: "Hospital with BESS", illustrative: true } },
               { id: "story-solar", title: "Store midday solar", body: "Shift rooftop solar surplus into expensive evening tariff hours.", image: { src: "/images/industries/campus-sector.webp", alt: "Campus with BESS", illustrative: true } },
             ]}
           />
         </div>
       </Block>
 
-      <Block id="Hotspots" title="HotspotFigure" note="A genuine product photo with numbered markers; the notes carry the content. Hover, focus or press a marker to highlight its note. Markers scale in once (M7). Copy here comes from the Magna-C&I product record.">
+      <Block id="Hotspots" title="HotspotFigure" note="A genuine product photo with numbered markers; the notes carry the content. Hover, focus or press a marker to highlight its note. Markers scale in once (M7). Copy here comes from the C&I product record.">
         <div className="container-site pb-20">
           <HotspotFigure
             cutout
-            image={{ src: MAGNA.image ?? "", alt: "Magna-C&I 260 kWh outdoor cabinet, front and right side", width: 709, height: 1044 }}
-            caption="Magna-C&I 260 kWh (LO-MC-260)"
+            image={{ src: MAGNA.image ?? "", alt: "C&I 261 kWh outdoor cabinet, front and right side", width: 709, height: 1044 }}
+            caption="C&I 261 kWh (LO-MC-260)"
             points={[
               { id: "cooling", x: 10, y: 29, title: "Cooling", text: MAGNA.coolingMethod },
               { id: "enclosure", x: 19, y: 46, title: "Enclosure", text: MAGNA.enclosureRating },
@@ -408,14 +417,14 @@ export default function DesignSystemPage() {
 
       <Block id="Placeholders" title="PhotoNeeded: photo and screenshot" note="Visible reminders for material still owed. Screenshot slots mark where real EMS, SCADA or BMS screens belong; none exist yet (owner decision 29 Nov 2026).">
         <div className="container-site grid gap-6 pb-20 md:grid-cols-2">
-          <PhotoNeeded subject="Noida assembly line, wide shot" size="2400 × 1500 px, landscape" ratio="16/10" />
+          <PhotoNeeded subject="Ghaziabad assembly line, wide shot" size="2400 × 1500 px, landscape" ratio="16/10" />
           <PhotoNeeded kind="screenshot" subject="Cloud SCADA, rack view with an active alarm" size="2400 × 1500 px, landscape, PNG" ratio="16/10" />
         </div>
       </Block>
 
       <Block id="Closing" title="ClosingCTA: three variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages.">
         <ClosingCTA variant="statement" title={["Size your system", "with our Noida engineers"]} lead="Share your load profile and generator hours; we return a sizing and payback model." primary={{ label: "Request sizing", href: "/contact" }} secondary={{ label: "Call +91-7000013009", href: "tel:+917000013009" }} />
-        <ClosingCTA variant="split" title={["Visit the plant in Noida"]} lead="See cell grading, assembly and testing on the floor." primary={{ label: "Book a visit", href: "/contact" }} image={{ src: "/images/factory/noida-facility-bench-photo.jpg", alt: "Lith-On products on the Noida facility bench" }} />
+        <ClosingCTA variant="split" title={["Visit the plant in Ghaziabad"]} lead="See cell grading, assembly and testing on the floor." primary={{ label: "Book a visit", href: "/contact" }} image={{ src: "/images/factory/noida-facility-bench-photo.jpg", alt: "Lith-On products on the plant test bench" }} />
         <ClosingCTA variant="inline" title={["Need a custom pack or skid?"]} lead="Our engineers design for your site." primary={{ label: "Talk to an engineer", href: "/contact" }} />
       </Block>
 

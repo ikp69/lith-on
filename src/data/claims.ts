@@ -23,11 +23,11 @@ export interface ClaimRecord {
 export const CLAIMS_REGISTRY: Record<string, ClaimRecord> = {
   noida_capacity: {
     id: "noida_capacity",
-    claim: "250 MWh annual manufacturing throughput at Sector 136, Noida",
+    claim: "250 MWh annual manufacturing throughput at the Ghaziabad plant",
     status: "verified",
     category: "capacity",
-    approvedPublicWording: "250 MWh annual production capacity (50 MWh complete containerized BESS + 200 MWh high-voltage battery packs) at our 20,000 sq. ft. Sector 136, Noida plant.",
-    supportingEvidence: "Noida facility equipment audit: multi-axis CNC laser welding line, automated cell sorting/grading stations, and high-voltage burn-in test benches.",
+    approvedPublicWording: "250 MWh annual production capacity (50 MWh complete containerized BESS + 200 MWh high-voltage battery packs) at our 20,000 sq. ft. Ghaziabad plant.",
+    supportingEvidence: "Ghaziabad plant equipment audit: multi-axis CNC laser welding line, automated cell sorting/grading stations, and high-voltage burn-in test benches.",
     owner: "Operations & Plant Director",
     lastReviewed: "2026-10-15",
     conditionsOrExclusions: "Reflects combined throughput of industrial packs and fully assembled BESS cabinets operating on standard multi-shift capacity.",
@@ -52,7 +52,7 @@ export const CLAIMS_REGISTRY: Record<string, ClaimRecord> = {
     category: "deployments",
     approvedPublicWording: "International deployment footprint spanning key markets across Asia, Africa, the Middle East, and Europe.",
     supportingEvidence: "Commercial shipment records across partner channel distributors.",
-    owner: "International Sourcing & Channel Hub (Foshan / Noida)",
+    owner: "Sourcing & Channel team (Noida)",
     lastReviewed: "2026-10-20",
     conditionsOrExclusions: "Pending consolidated customs and distributor consignment ledger verification.",
   },
@@ -90,6 +90,54 @@ export const CLAIMS_REGISTRY: Record<string, ClaimRecord> = {
     supportingEvidence: "BIS registration certificates and test laboratory compliance records.",
     owner: "Quality Assurance & Compliance Manager",
     lastReviewed: "2026-10-10",
+  },
+
+  iec_62619: {
+    id: "iec_62619",
+    claim: "IEC 62619 safety of secondary lithium cells and batteries for industrial applications",
+    status: "pending",
+    category: "certifications",
+    approvedPublicWording: "IEC 62619: safety of secondary lithium cells and batteries for industrial applications, including stationary storage.",
+    supportingEvidence: "Owner instruction, 5 Dec 2026. Certificate number, issuing body and validity to be filed.",
+    owner: "Quality Assurance & Compliance Manager",
+    lastReviewed: "2026-12-05",
+    conditionsOrExclusions: "Products covered to be confirmed.",
+  },
+
+  iec_61439_1: {
+    id: "iec_61439_1",
+    claim: "IEC 61439-1:2020 low-voltage switchgear and controlgear assemblies",
+    status: "pending",
+    category: "certifications",
+    approvedPublicWording: "IEC 61439-1:2020: general rules for low-voltage switchgear and controlgear assemblies.",
+    supportingEvidence: "Owner instruction, 5 Dec 2026. Certificate number, issuing body and validity to be filed.",
+    owner: "Quality Assurance & Compliance Manager",
+    lastReviewed: "2026-12-05",
+    conditionsOrExclusions: "Assemblies covered to be confirmed.",
+  },
+
+  iso_9001: {
+    id: "iso_9001",
+    claim: "ISO 9001:2015 quality management system",
+    status: "pending",
+    category: "certifications",
+    approvedPublicWording: "ISO 9001:2015 quality management system.",
+    supportingEvidence: "Owner instruction, 5 Dec 2026. Certificate number, certifying body and validity to be filed.",
+    owner: "Quality Assurance & Compliance Manager",
+    lastReviewed: "2026-12-05",
+    conditionsOrExclusions: "Sites covered to be confirmed.",
+  },
+
+  iso_14001: {
+    id: "iso_14001",
+    claim: "ISO 14001:2015 environmental management system",
+    status: "pending",
+    category: "certifications",
+    approvedPublicWording: "ISO 14001:2015 environmental management system.",
+    supportingEvidence: "Owner instruction, 5 Dec 2026. Certificate number, certifying body and validity to be filed.",
+    owner: "Quality Assurance & Compliance Manager",
+    lastReviewed: "2026-12-05",
+    conditionsOrExclusions: "Sites covered to be confirmed.",
   },
 
   icebattery_reflectance: {

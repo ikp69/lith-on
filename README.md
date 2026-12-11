@@ -40,17 +40,17 @@ Detailed design tokens, typography rules, component patterns, and explicit anti-
 
 All 12 primary routes are pre-rendered statically:
 - `/` — Homepage: Architectural hero, live metrics, 7 Moats stack, IceBattery physics, waveform oscilloscope, India map, and DG vs BESS Savings Calculator.
-- `/solutions` — BESS product catalog: Magna-C&I 260 kWh, LT215 Container 215 kWh, Lith-On-50 48 kWh, Max-20HC-5000 5.0 MWh.
+- `/solutions` — BESS product catalog: C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh Container, Max-20HC-5000 5.0 MWh.
 - `/applications` — Sector blueprints: High-Rise Residential (CAQM GRAP), Hospitals, Commercial Parks, EV Charging Hubs, Defense microgrids.
 - `/case-studies` — Audited financial case studies: Kashmir Defense, Bareilly University (Invertis), 500-Flat Society, Hyundai Dealership.
-- `/technology` — Proprietary technology: IceBattery® 300–400µm ceramic coating, sub-10ms UPS switchover, in-house 3-tier BMS/EMS/PCS stack.
-- `/capabilities` — Noida 20,000 sq. ft. plant, 250 MWh annual throughput, 6-step testing workflow.
+- `/technology` — Proprietary technology: IceBattery® 300–400µm ceramic coating, sub-20ms UPS switchover, in-house 3-tier BMS/EMS/PCS stack.
+- `/capabilities` — Ghaziabad 20,000 sq. ft. plant, 250 MWh annual throughput, 6-step testing workflow.
 - `/why-lith-on` — The 7 Moats, Trifecta Certifications (`IEC 61508 + IEC 61850 + BIS`), Diesel vs BESS TCO matrix.
-- `/about` — Corporate history (est. 2022 as Neoclo Energy), IIT alumni leadership, Noida factory, and Foshan R&D hub.
+- `/about` — Corporate history (est. 2022), IIT alumni leadership, Ghaziabad plant, and Noida corporate office.
 - `/sustainability` — Scope 1 & 2 emissions reduction, 2,800+ MT CO2 offset, circular hydrometallurgical recycling.
-- `/warranty-and-support` — 10-year / 6,000-cycle warranty terms, 24/7 cloud SCADA monitoring, Noida rapid dispatch SLAs.
+- `/warranty-and-support` — 10-year / 8,000-cycle (C&I) or 6,000-cycle (residential) warranty terms, 24/7 cloud SCADA monitoring, Noida rapid dispatch SLAs.
 - `/faqs` — Searchable, categorized technical accordion covering chemistry, safety, economics, and delivery.
-- `/contact` — Technical sizing RFQ inquiry form, Noida & Foshan coordinates, official phone (`+91-7000013009`), recruitment fraud warning.
+- `/contact` — Technical sizing RFQ inquiry form, Ghaziabad and Noida office addresses, official phone (`+91-7000013009`), recruitment fraud warning.
 - Dynamic SEO: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
 
 ---

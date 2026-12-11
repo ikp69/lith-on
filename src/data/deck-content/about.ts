@@ -40,7 +40,7 @@ export const ABOUT_BLOCKS: readonly DeckBlock[] = [
     figures: [
       { value: "50 MWh", label: "In-house BESS production capacity a year", source: SHARED.intro[0] },
       { value: "200 MWh", label: "Battery pack production capacity a year", source: SHARED.intro[0] },
-      { value: "20,000 sq ft", label: "Production facility, Noida", source: src("corporate", 2) },
+      { value: "20,000 sq ft", label: "Production facility, Ghaziabad", source: src("corporate", 2) },
       { value: "500+ MWh", label: "Installed base", source: SHARED.intro[0] },
       { value: "25+", label: "Countries", source: SHARED.best[0] },
     ],
@@ -56,7 +56,7 @@ export const ABOUT_BLOCKS: readonly DeckBlock[] = [
     component: "HorizontalRail (TIMELINE)",
     heading: "Company timeline: milestones not yet shown",
     points: [
-      { title: "2022", text: "Founded as Neoclo Energy; BESS production started." },
+      { title: "2022", text: "Lith-On founded; BESS production started." },
       { title: "2023", text: "White-label supply for established battery brands began; first industrial BESS of 100 kWh delivered; 200 kWh BESS production started." },
       { title: "2024", text: "Systems delivered to NTPC, the Indian Army, fuel stations and hospitals; products for homes launched." },
       { title: "2025", text: "BESS with liquid cooling and integrated PCS introduced." },

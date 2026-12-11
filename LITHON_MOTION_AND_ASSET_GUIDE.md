@@ -43,7 +43,7 @@ We do not scatter arbitrary animation libraries across components. Instead, the 
 
 ### Deferred Libraries (Rules of Engagement)
 1. **Three.js & React Three Fiber (`@react-three/fiber`, `@react-three/drei`):**
-   - **Status:** **Deferred** until authentic 3D CAD/GLB models (`magna-ci-exploded.glb`, `lt215-model.glb`) are supplied by Lith-On's Noida engineering team.
+   - **Status:** **Deferred** until authentic 3D CAD/GLB models (`magna-ci-exploded.glb`, `lt215-model.glb`) are supplied by Lith-On's engineering team.
    - **React 19 Compatibility Note:** R3F must be selected to match React 19 peer dependencies when installed. Do not install speculative 3D packages without models.
 2. **Lenis (`lenis`):**
    - **Status:** **Deferred**. Native browser scrolling remains fast, accessible, and compliant with accessibility guidelines. Lenis will only be evaluated if multi-layer smooth scrub coordination is specifically required after all page sections are complete.
@@ -93,7 +93,7 @@ public/
 │   │   └── max-20hc/
 │   ├── technology/            # Internal subsystems (BMS, PCS, IceBattery®, Liquid Chillers)
 │   ├── industries/            # High-resolution architectural photography of 6 target sectors
-│   ├── factory/               # Noida Sector 136 clean plant, laser welding, and FAT benches
+│   ├── factory/               # Ghaziabad plant, laser welding, and FAT benches
 │   └── case-studies/          # Real customer deployments (Invertis University, Housing Society)
 │       ├── invertis/
 │       ├── residential/
@@ -107,8 +107,8 @@ public/
 ## 5. Asset Authenticity Rules
 
 1. **Mandatory Authentic Photography:**
-   - All product cabinet renders and photos (`Magna-C&I`, `LT215`, `Lith-On-50`, `Max-20HC`).
-   - Noida Sector 136 factory floor, machinery, laser welding benches, and testing equipment.
+   - All product cabinet renders and photos (`C&I`, `Lith-On 1 MWh`, `Lith-On-50`, `Max-20HC`).
+   - Ghaziabad plant factory floor, machinery, laser welding benches, and testing equipment.
    - Customer case study installations (Invertis University yard, Gurugram high-rise society).
    - *Never substitute third-party or generic battery containers for Lith-On hardware.*
 2. **Permitted Licensed Environmental Photography:**

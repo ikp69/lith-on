@@ -9,7 +9,7 @@ export interface SpecGroup {
 
 export interface SpecModel {
   slug: string;
-  /** Short label for the switcher, e.g. "Magna-C&I 260 kWh". */
+  /** Short label for the switcher, e.g. "C&I 261 kWh". */
   name: string;
 }
 
@@ -37,8 +37,9 @@ interface SpecSheetProps {
  *   group; rows tint on hover so a long row stays easy to follow.
  * - Phones: the same data as stacked definition lists (label above value),
  *   so nothing scrolls sideways at 320px.
- * - Model switcher: plain links to each model's specification anchor, sticky
- *   under the header from 1024px. Works without JavaScript.
+ * - Model switcher: plain links to each model's specification anchor. Phones
+ *   and tablets: a swipeable row above the table. From 1024px: a sticky
+ *   sidebar to the right of the table. Works without JavaScript.
  */
 export function SpecSheet({ headingId, heading, productName, groups, models, currentSlug, action, footnote, className }: SpecSheetProps) {
   return (
@@ -50,71 +51,82 @@ export function SpecSheet({ headingId, heading, productName, groups, models, cur
         {action}
       </div>
 
-      {models && models.length > 1 && (
-        <nav aria-label="Specifications for another model" className="-mx-4 mb-10 bg-canvas px-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-20 lg:z-10 lg:mx-0 lg:px-0">
-          {/* Phones swipe through the models; from 1024px they wrap so none is cut off. */}
-          <ul className="flex gap-2 overflow-x-auto border-b border-line py-3 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden">
-            {models.map((m) => {
-              const current = m.slug === currentSlug;
-              return (
-                <li key={m.slug} className="shrink-0">
-                  <Link
-                    href={`/products/${m.slug}#specifications`}
-                    aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "inline-flex min-h-10 items-center rounded-full px-4 text-small whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue motion-reduce:transition-none",
-                      current ? "bg-ink text-on-dark" : "text-ink-2 hover:bg-surface hover:text-ink"
-                    )}
-                  >
-                    {m.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
+      <div className="lg:grid lg:grid-cols-12 lg:gap-x-6">
+        {models && models.length > 1 && (
+          <nav
+            aria-label="Specifications for another model"
+            className="-mx-4 mb-10 px-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-28 lg:order-last lg:col-span-3 lg:col-start-10 lg:mx-0 lg:mb-0 lg:self-start lg:px-0"
+          >
+            <p className="mb-3 hidden text-small font-[500] text-ink-3 lg:block">Compare another model</p>
+            {/* Phones and tablets swipe through the models; from 1024px they stack in a sidebar beside the table. */}
+            <ul className="flex gap-2 overflow-x-auto border-b border-line py-3 [scrollbar-width:none] lg:flex-col lg:gap-0 lg:overflow-visible lg:border-b-0 lg:border-l lg:py-0 [&::-webkit-scrollbar]:hidden">
+              {models.map((m) => {
+                const current = m.slug === currentSlug;
+                return (
+                  <li key={m.slug} className="shrink-0">
+                    <Link
+                      href={`/products/${m.slug}#specifications`}
+                      aria-current={current ? "page" : undefined}
+                      className={cn(
+                        "inline-flex min-h-10 items-center rounded-full px-4 text-small whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue motion-reduce:transition-none",
+                        "lg:-ml-px lg:flex lg:min-h-9 lg:rounded-none lg:border-l-2 lg:whitespace-normal",
+                        current
+                          ? "bg-ink text-on-dark lg:border-lithon-blue lg:bg-transparent lg:font-[500] lg:text-ink"
+                          : "text-ink-2 hover:bg-surface hover:text-ink lg:border-transparent lg:hover:border-line-strong lg:hover:bg-transparent"
+                      )}
+                    >
+                      {m.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
 
-      {/* 768px and up: one grouped table */}
-      <table className="hidden w-full border-collapse text-left md:table">
-        <caption className="sr-only">Specifications for {productName}</caption>
-        {groups.map((g, gi) => (
-          <tbody key={g.title}>
-            <tr>
-              <th scope="colgroup" colSpan={2} className={cn(gi === 0 ? "pt-0" : "pt-10", "pb-2 text-small font-[500] text-ink-3")}>
-                {g.title}
-              </th>
-            </tr>
-            {g.rows.map(([label, value]) => (
-              <tr key={label} className="border-t border-line align-top transition-colors hover:bg-canvas-warm motion-reduce:transition-none">
-                <th scope="row" className="w-[30%] py-3.5 pr-6 text-small font-[500] text-ink">
-                  {label}
-                </th>
-                <td className="tabular py-3.5 text-small text-ink-2">{value}</td>
-              </tr>
+        <div className={cn(models && models.length > 1 ? "lg:col-span-9" : "lg:col-span-12")}>
+          {/* 768px and up: one grouped table */}
+          <table className="hidden w-full border-collapse text-left md:table">
+            <caption className="sr-only">Specifications for {productName}</caption>
+            {groups.map((g, gi) => (
+              <tbody key={g.title}>
+                <tr>
+                  <th scope="colgroup" colSpan={2} className={cn(gi === 0 ? "pt-0" : "pt-10", "pb-2 text-small font-[500] text-ink-3")}>
+                    {g.title}
+                  </th>
+                </tr>
+                {g.rows.map(([label, value]) => (
+                  <tr key={label} className="border-t border-line align-top transition-colors hover:bg-canvas-warm motion-reduce:transition-none">
+                    <th scope="row" className="w-[30%] py-3.5 pr-6 text-small font-[500] text-ink">
+                      {label}
+                    </th>
+                    <td className="tabular py-3.5 text-small text-ink-2">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
             ))}
-          </tbody>
-        ))}
-      </table>
+          </table>
 
-      {/* Phones: stacked definition lists */}
-      <div className="space-y-10 md:hidden">
-        {groups.map((g) => (
-          <section key={g.title} aria-label={`${g.title} specifications`}>
-            <h3 className="pb-2 text-small font-[500] text-ink-3">{g.title}</h3>
-            <dl>
-              {g.rows.map(([label, value]) => (
-                <div key={label} className="border-t border-line py-3">
-                  <dt className="text-small font-[500] text-ink">{label}</dt>
-                  <dd className="tabular mt-0.5 text-small text-ink-2">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
+          {/* Phones: stacked definition lists */}
+          <div className="space-y-10 md:hidden">
+            {groups.map((g) => (
+              <section key={g.title} aria-label={`${g.title} specifications`}>
+                <h3 className="pb-2 text-small font-[500] text-ink-3">{g.title}</h3>
+                <dl>
+                  {g.rows.map(([label, value]) => (
+                    <div key={label} className="border-t border-line py-3">
+                      <dt className="text-small font-[500] text-ink">{label}</dt>
+                      <dd className="tabular mt-0.5 text-small text-ink-2">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+
+          {footnote && <p className="mt-6 text-small text-ink-3">{footnote}</p>}
+        </div>
       </div>
-
-      {footnote && <p className="mt-6 text-small text-ink-3">{footnote}</p>}
     </div>
   );
 }

@@ -44,7 +44,7 @@ const LIFECYCLE = [
   },
   {
     title: "A second life",
-    text: "Cells retired after 6,000 cycles still hold about 70–75% of their capacity. Lith-On supports reusing them in low-rate applications such as rural microgrids, solar water pumping and street lighting before recycling.",
+    text: "Cells retired after their rated life (8,000+ cycles for C&I, 6,000+ for residential) still hold about 70–75% of their capacity. Lith-On supports reusing them in low-rate applications such as rural microgrids, solar water pumping and street lighting before recycling.",
   },
 ];
 
@@ -149,7 +149,7 @@ export default function SustainabilityPage() {
       {/* SUS-06 */}
       <section id="lifecycle" aria-labelledby="lifecycle-title" className="section scroll-mt-24">
         <div className="container-site">
-          <SectionIntro title={<span id="lifecycle-title">Over the whole lifecycle</span>} lead="From cell chemistry to what happens after 6,000 cycles." split className="mb-8 lg:mb-10" />
+          <SectionIntro title={<span id="lifecycle-title">Over the whole lifecycle</span>} lead="From cell chemistry to what happens after 8,000+ cycles (C&I) / 6,000+ (residential)." split className="mb-8 lg:mb-10" />
           <ol className="grid gap-x-6 lg:grid-cols-3">
             {LIFECYCLE.map((l, i) => (
               <li key={l.title} className="border-t border-line py-6">

@@ -17,7 +17,7 @@ type Stage = "wait" | "landing" | "idle";
 
 /**
  * VOLTY dives into the panel header from above (the sky-landing clip), then
- * hands off to his idle loop. Used when the roaming VOLTY has just flown off
+ * crossfades into his hands-on-hips loop (owner, 8 Dec 2026). Used when the roaming VOLTY has just flown off
  * the top of the screen. Only mounted on the client, without reduced motion.
  */
 export function VoltyPanelArrival() {
@@ -47,7 +47,7 @@ export function VoltyPanelArrival() {
     const onEnded = () => {
       const idle = idleRef.current;
       if (idle) {
-        idle.currentTime = LAND_HANDOFF;
+        idle.currentTime = 0;
         idle.play().catch(() => null);
       }
       setStage("idle");
@@ -57,7 +57,7 @@ export function VoltyPanelArrival() {
     return () => land.removeEventListener("ended", onEnded);
   }, [stage, safari]);
 
-  const base = "pointer-events-none absolute left-1/2 max-w-none -translate-x-1/2";
+  const base = "pointer-events-none absolute left-1/2 max-w-none -translate-x-1/2 transition-opacity duration-300";
   const landStyle = { top: TOP + IDLE_H - LAND_H, width: IDLE_W, height: LAND_H };
   const idleStyle = { top: TOP, width: IDLE_W, height: IDLE_H };
 
@@ -65,7 +65,7 @@ export function VoltyPanelArrival() {
     return (
       <>
         {stage === "landing" && <Image src="/images/volty/volty-sky-landing.webp" alt="" width={480} height={754} unoptimized priority className={base} style={landStyle} />}
-        {stage === "idle" && <Image src="/images/volty/volty-idle.webp" alt="" width={261} height={280} unoptimized className={base} style={idleStyle} />}
+        {stage === "idle" && <Image src="/images/volty/volty-stance-loop.webp" alt="" width={261} height={280} unoptimized className={base} style={idleStyle} />}
       </>
     );
   }
@@ -76,7 +76,7 @@ export function VoltyPanelArrival() {
         <source src="/videos/volty/volty-sky-landing.webm" type="video/webm" />
       </video>
       <video ref={idleRef} muted playsInline loop preload="auto" aria-hidden="true" className={base} style={{ ...idleStyle, opacity: stage === "idle" ? 1 : 0 }}>
-        <source src="/videos/volty/volty-idle.webm" type="video/webm" />
+        <source src="/videos/volty/volty-stance-loop.webm" type="video/webm" />
       </video>
     </>
   );

@@ -18,7 +18,7 @@ const MODES: { id: string; name: string; text: string; flows: Flow[]; gridState?
   { id: "tod", name: "Time-of-day tariffs", text: "Charges from the grid when tariffs are low and supplies the site when they are high.", flows: [{ edge: "grid", dir: "in", note: "Off-peak" }, { edge: "load", dir: "out", note: "Peak hours" }] },
   { id: "diesel", name: "Diesel minimisation", text: "The battery carries the load so a generator, where kept, runs only for long outages.", flows: [{ edge: "load", dir: "out" }], dgState: "standby" },
   { id: "solar", name: "Solar self-consumption", text: "Midday solar is stored and released in the evening instead of being exported cheaply.", flows: [{ edge: "solar", dir: "in" }, { edge: "load", dir: "out", note: "Evening" }] },
-  { id: "ups", name: "Critical backup", text: "When the grid fails the system takes over in under 10 milliseconds.", flows: [{ edge: "load", dir: "out" }], gridState: "off" },
+  { id: "ups", name: "Critical backup", text: "When the grid fails the system takes over in under 20 milliseconds.", flows: [{ edge: "load", dir: "out" }], gridState: "off" },
   { id: "zero", name: "Zero feed-in", text: "Solar is used on site and stored, and never exported where export is not allowed.", flows: [{ edge: "solar", dir: "in" }, { edge: "load", dir: "out" }], gridState: "noexport" },
 ];
 
@@ -181,10 +181,10 @@ export function ModeDiagram() {
               </text>
             )}
             {/* hub */}
-            {/* hub: the real Magna-C&I cabinet (catalogue render) on a card */}
+            {/* hub: the real C&I cabinet (catalogue render) on a card */}
             <rect x={HUB.x - 62} y={HUB.y - 78} width="124" height="156" rx="14" className="fill-white stroke-lithon-blue" strokeWidth="2" />
             <image
-              href="/images/products/catalogue/magna-ci-260.webp"
+              href="/images/products/catalogue/lt215.webp"
               x={HUB.x - 40}
               y={HUB.y - 68}
               width="80"

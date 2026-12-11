@@ -11,9 +11,9 @@ import { MOAT_LAYERS, MoatStack } from "@/components/why/MoatStack";
 import { ReplicateChart } from "@/components/why/ReplicateChart";
 
 export const metadata: Metadata = {
-  title: "Why Lith-On | In-House Engineering, Built in Noida",
+  title: "Why Lith-On | In-House Engineering, Built in Ghaziabad",
   description:
-    "Seven reasons to choose Lith-On: a Noida plant, IEC 61508, IEC 61850 and BIS, product warranties, an in-house control stack and 40+ years of grid experience.",
+    "Seven reasons to choose Lith-On: a Ghaziabad plant, IEC, ISO and BIS standards, product warranties, an in-house control stack and 40+ years of grid experience.",
 };
 
 /**
@@ -59,16 +59,6 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
   {
     id: "tie-ups",
     body: "Global supply relationships and engineering collaboration keep our systems on current LFP cell technology.",
-    aside: (
-      <Evidence
-        value="Foshan"
-        label="International innovation and supply hub"
-        points={[
-          "The Foshan hub, at Foshan Innovation Torchpark in Guangdong, China, is our international supply chain interface and component testing centre.",
-          "It gives Lith-On access to Tier-1 cell supply channels.",
-        ]}
-      />
-    ),
   },
   {
     id: "service",
@@ -79,7 +69,7 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
         label="Cloud SCADA monitoring"
         points={[
           "Cloud SCADA with 24/7 predictive anomaly detection, cell-level state-of-health tracking and automated alarms.",
-          "Factory-trained field engineers for on-site service across India, with spare parts direct from our Noida plant.",
+          "Factory-trained field engineers for on-site service across India, with spare parts direct from our Ghaziabad plant.",
         ]}
         link={{ href: "/warranty-and-support", label: "Warranty and support" }}
       />
@@ -90,11 +80,11 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
     body: "Every system carries a 10-year manufacturer warranty backed by documented cycle-life testing, the security long-term project finance needs.",
     aside: (
       <Evidence
-        value="6,000+"
-        label="Cycles at 88–90% depth of discharge"
+        value="8,000+"
+        label="Cycles at 88–90% depth of discharge (C&I); 6,000+ residential"
         points={[
           "A 10-year manufacturer warranty on every system.",
-          "Cells are rated for more than 6,000 cycles at 88–90% depth of discharge, with a 15–20 year design life.",
+          "Cells are rated for 8,000+ cycles (C&I) / 6,000+ (residential) at 88–90% depth of discharge, with a 15–20 year design life.",
         ]}
       />
     ),
@@ -125,7 +115,7 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
   },
   {
     id: "manufacturing",
-    body: "A 20,000 sq. ft. plant in Sector 136, Noida, gives us control of cell sorting, laser welding, module framing and end-of-line testing.",
+    body: "A 20,000 sq. ft. plant in Ghaziabad gives us control of cell sorting, laser welding, module framing and end-of-line testing.",
     aside: (
       <Evidence
         value="250 MWh"
@@ -135,19 +125,19 @@ const MOATS: (Omit<StoryChapter, "title" | "visual"> & { body: string })[] = [
           "Every incoming cell is tested for internal resistance, open-circuit voltage and capacity.",
           "Complete systems go through capacity verification, insulation and dielectric testing before dispatch.",
         ]}
-        link={{ href: "/capabilities", label: "Inside the Noida plant" }}
+        link={{ href: "/capabilities", label: "Inside the Ghaziabad plant" }}
       />
     ),
   },
   {
     id: "architecture",
-    body: "Systems scale from 48 kWh cabinets to multi-MWh installations, with a thermal shield for Indian summers and instant cutover when the grid fails.",
+    body: "Systems scale from 50 kWh cabinets to multi-MWh installations, with a thermal shield for Indian summers and instant cutover when the grid fails.",
     aside: (
       <Evidence
-        value="< 10 ms"
+        value="< 20 ms"
         label="Grid-to-battery cutover"
         points={[
-          "The range runs from the Lith-On-50 (48 kWh) to the Max-20HC-5000 (5 MWh).",
+          "The range runs from the Lith-On-50 (50 kWh) to the Max-20HC-5000 (5 MWh).",
           "The IceBattery® ceramic coating keeps the cabinet 15–30 °C cooler inside and sustains full power up to 60 °C ambient.",
         ]}
         link={{ href: "/technology", label: "How the technology works" }}
@@ -177,7 +167,7 @@ export default function WhyLithOnPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Why Lith-On" }]}
         title={["Built in-house,", "hard to replicate"]}
         emphasisLine={1}
-        lead="Seven structural advantages, from our Noida plant to our certifications, that would take a new entrant years to match."
+        lead="Seven structural advantages, from our Ghaziabad plant to our certifications, that would take a new entrant years to match."
         index={MOATS.map((m, i) => ({ label: MOAT_LAYERS[i], href: `#${m.id}` }))}
       />
 
@@ -208,7 +198,7 @@ export default function WhyLithOnPage() {
             src="/images/deck/what-makes-lithon-best.webp"
             width={2800}
             height={1564}
-            alt="What makes Lith-On's storage best: native engineering for extreme heat, rated for ambient heat up to 60 °C; IceBattery® coating that lowers internal temperature by 15–30 °C and cuts cooling cost; a wall of seven international certifications including IEC 61850 and IEC 61508; proven global trust from exports to 25+ countries, with more than 6,000 cycles, over 98% efficiency and under 2.5% self-discharge a month; more than 6,000 charge cycles with a transparent 10-year warranty; and an in-house BMS, PCS, EMS and SCADA stack."
+            alt="What makes Lith-On's storage best: native engineering for extreme heat, rated for ambient heat up to 60 °C; IceBattery® coating that lowers internal temperature by 15–30 °C and cuts cooling cost; a wall of seven international certifications including IEC 61850 and IEC 61508; proven global trust from exports to 25+ countries, with 8,000+ cycles (C&I) / 6,000+ (residential), over 98% efficiency and under 2.5% self-discharge a month; 8,000+ charge cycles (C&I) / 6,000+ (residential) with a transparent 10-year warranty; and an in-house BMS, PCS, EMS and SCADA stack."
             caption="Heat engineering, IceBattery®, certifications, export record, cycle life and the in-house control stack"
             source="Lith-On BESS presentation for Investors, slide 5"
           />
@@ -236,6 +226,9 @@ export default function WhyLithOnPage() {
               </div>
             ))}
           </dl>
+          <p className="mt-8 max-w-3xl text-small text-on-dark-2">
+            The trifecta sits inside a seven-certification wall. Alongside the three: IEC 62619 (industrial lithium battery safety), IEC 61439-1:2020 (low-voltage switchgear assemblies), ISO 9001:2015 (quality management) and ISO 14001:2015 (environmental management).
+          </p>
           <div className="mt-6">
             <Button href="/certifications" variant="tertiary" tone="dark">
               Certifications

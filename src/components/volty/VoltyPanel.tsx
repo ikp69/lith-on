@@ -39,12 +39,12 @@ export function VoltyPanel({ tip, arrive = false, quiet, onToggleQuiet, muted, o
         className="fixed right-4 bottom-24 z-50 flex max-h-[calc(100dvh-8rem)] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-media border border-line bg-canvas shadow-popover transition-[opacity,transform] duration-300 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none sm:right-6 sm:bottom-28"
       >
         <div className="relative flex h-40 shrink-0 justify-center overflow-hidden bg-surface-blue-grey">
-          {/* Transparent idle loop (5 s, seamless). It only exists while the panel is open. */}
+          {/* Transparent hands-on-hips loop (12 s, seamless). It only exists while the panel is open. */}
           {arrive && !reducedMotion ? (
             <VoltyPanelArrival />
           ) : (
             <Image
-              src={reducedMotion ? "/images/volty/poses/volty-wave.webp" : "/images/volty/volty-idle.webp"}
+              src={reducedMotion ? "/images/volty/poses/volty-wave.webp" : "/images/volty/volty-stance-loop.webp"}
               alt=""
               width={reducedMotion ? 425 : 261}
               height={reducedMotion ? 800 : 280}

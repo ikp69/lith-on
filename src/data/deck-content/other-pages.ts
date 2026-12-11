@@ -45,7 +45,7 @@ export const OTHER_PAGE_BLOCKS: readonly DeckBlock[] = [
     heading: "Substation and microgrid hub",
     points: [
       { text: "A Max-20HC-5000 at a site substation stabilises the 33/11 kV supply, runs energy arbitrage and anchors a closed-loop microgrid." },
-      { text: "Installed for utilities including RVUNL (Jaipur) and NTPC (Lucknow, Shravasti, Jammu & Kashmir).", source: src("corporate", 10) },
+      { text: "Installed for utilities including RVUNL (Jodhpur) and NTPC (Lucknow, Shravasti, Jammu & Kashmir).", source: src("corporate", 10) },
     ],
     sources: [src("universities", 4), src("corporate", 10)],
     status: "ready",
@@ -56,12 +56,15 @@ export const OTHER_PAGE_BLOCKS: readonly DeckBlock[] = [
     id: "contact-address",
     route: "/contact",
     alsoOn: ["/about", "/privacy-policy", "/terms-and-conditions"],
-    placement: "Noida address everywhere it appears (SitesSplit, contact, footer, legal pages, JSON-LD)",
+    placement: "Office and plant addresses everywhere they appear (SitesSplit, contact, footer, legal pages, JSON-LD); single source src/data/offices.ts",
     component: "SitesSplit, Footer, LegalAddress, layout JSON-LD",
     heading: "Addresses",
     points: [
-      { title: "Corporate office and plant, India", text: "A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida, Uttar Pradesh 201304", source: src("catalogue", 33) },
-      { title: "International hub, China", text: "C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan", source: src("corporate", 11) },
+      { title: "Corporate office", text: "A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida, Uttar Pradesh 201304", source: src("catalogue", 33) },
+      /* Registered office: owner instruction, 4 Dec 2026 (address as on lith-on.com). */
+      { title: "Registered office", text: "Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad, Uttar Pradesh 201003" },
+      /* Manufacturing unit: owner, 8 Dec 2026. */
+      { title: "Manufacturing unit", text: "Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad, Uttar Pradesh 201001" },
       { title: "Phone", text: "+91 70000 13009, +91 70000 17005", source: src("corporate", 11) },
       { title: "Email", text: "tech@lith-onbharat.com", source: src("corporate", 11) },
     ],

@@ -29,14 +29,14 @@ Do not invent technical specifications, pricing, warranty periods, certification
 
 ## Verified Technical Details & Corporate Facts
 All verified facts extracted from authentic project presentations and data files are cataloged in `LITHON_DATA_VAULT.md`:
-- Legal Entity: LITH-ON BHARAT ENERGY PRIVATE LIMITED (est. 2022 as Neoclo Energy).
-- Manufacturing Facility: 20,000 sq. ft. in Sector 136, Noida (UP) with 250 MWh annual production capacity (50 MWh BESS + 200 MWh Battery pack).
-- Global Hub: C11-6, Foshan Innovation Torchpark, Chancheng, Foshan, China.
+- Legal Entity: LITH-ON BHARAT ENERGY PRIVATE LIMITED (est. 2022). Former company name is not used in site copy (owner, 4 Dec 2026).
+- Manufacturing Facility: 20,000 sq. ft. in Ghaziabad (UP), at the manufacturing unit (Khasra No. 65, Khata No. 285, Pargana Jalalabad, Village Morta, Ghaziabad 201001; owner, 8 Dec 2026). 250 MWh annual production capacity (50 MWh BESS + 200 MWh Battery pack). The registered office is a separate address: Khasra No. 1204, Delhi Meerut Road, Morta, Ghaziabad 201003.
+- Corporate Office: A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida 201304. No overseas office is listed on the site.
 - Deployment Scale: 500+ MWh deployed globally across 25+ countries.
-- Core Products: Magna-C&I (260 kWh / 125 kW), Lith-On-50 (48 kWh / 48 kW), LT215 Container (215 kWh / 110 kW), Max-20HC-5000 (5.0 MWh / 1.25 MW).
-- Technology: LFP chemistry (>6,000 cycles at 88-90% DoD, 10-year warranty, >98% efficiency), IceBattery® ceramic coating (reduces internal temp by 15-30°C, operates up to 60°C ambient), Sub-10ms UPS switchover, In-House BMS/EMS/PCS/SCADA stack.
+- Core Products: C&I (261 kWh / 125 kW), Lith-On-50 (50 kWh / 48 kW), Lith-On 1 MWh Container (1 MWh / 500 kW), Max-20HC-5000 (5.0 MWh / 1.25 MW).
+- Technology: LFP chemistry (8,000+ cycles C&I / 6,000+ residential at 88-90% DoD, 10-year warranty, >98% efficiency), IceBattery® ceramic coating (reduces internal temp by 15-30°C, operates up to 60°C ambient), Sub-20ms UPS switchover, In-House BMS/EMS/PCS/SCADA stack.
 - Certification Trifecta: IEC 61508 + IEC 61850 + BIS.
-- Verified Deployments: Indian Army (Srinagar & J&K), NTPC (Lucknow, Shravasti, J&K), RVUNL (Jaipur), PwC (New Delhi), Invertis University (1 MWh BESS + 900 kW Solar), Fuel retail networks (Lucknow, Ghaziabad, Patna).
+- Verified Deployments: Indian Army (Srinagar & J&K), NTPC (Lucknow, Shravasti, J&K), RVUNL (Jodhpur), PwC (New Delhi), Invertis University (1 MWh BESS + 900 kW Solar), Fuel retail networks (Lucknow, Ghaziabad, Patna).
 - Official Contacts: Phones: +91-7000013009, +91-7000017005; Email: tech@lith-onbharat.com; Web: www.lith-on.com.
 - Authoritative Design Direction (v2.0): Light-first, premium, minimal, editorial, architectural, and technology-focused. Documented authoritatively in `design.md`.
   - Brand Accent Colours: Lith-On Red (`#F74530`) and Lith-On Blue (`#0B3388`).
@@ -58,16 +58,16 @@ All verified facts extracted from authentic project presentations and data files
 
 ## Implementation Milestones (Completed 2026-10-30)
 - **Phase 1 (Setup & Tooling)**: Next.js 16 (Turbopack) App Router + React 19 + TypeScript + Tailwind CSS v4 environment initialized in root. Dependencies: `@radix-ui/react-accordion`, `@radix-ui/react-dialog`, `motion`, `lucide-react`, `clsx`, `tailwind-merge`.
-- **Phase 2 (Layout & Interactive Graphics)**: Built Header, Footer (with Trifecta badges & fraud modal), floating WhatsApp button, and rich technical graphics: `IceBatteryThermal`, `Sub10msWaveform`, `PanIndiaMap`, `SavingsCalculator`, `SevenMoatsStack`, and `ProductCard`.
+- **Phase 2 (Layout & Interactive Graphics)**: Built Header, Footer (with Trifecta badges & fraud modal), floating WhatsApp button, and rich technical graphics: `IceBatteryThermal`, `Sub20msWaveform`, `PanIndiaMap`, `SavingsCalculator`, `SevenMoatsStack`, and `ProductCard`.
 - **Phase 3 (Dedicated Route Pages)**: All 12 primary routes built and pre-rendered:
   - `/` — Homepage assembling all sections and live metrics
   - `/solutions` — Technical specs table and BESS product line
   - `/applications` — Priority sector matrix and deep-dive blueprints
   - `/case-studies` — Audited financial models (Invertis, 500-Flat, Hyundai, Army, NTPC)
-  - `/technology` — IceBattery® physics, sub-10ms switchover, 6-mode in-house stack
-  - `/capabilities` — Noida 20,000 sq. ft. plant, 250 MWh throughput, 6-step stepper
+  - `/technology` — IceBattery® physics, sub-20ms switchover, 6-mode in-house stack
+  - `/capabilities` — Ghaziabad 20,000 sq. ft. plant, 250 MWh throughput, 6-step stepper
   - `/why-lith-on` — The 7 Moats, Trifecta Certifications, and competitor matrix
-  - `/about` — Entity evolution, IIT leadership, Noida and Foshan hubs
+  - `/about` — Company story, IIT leadership, Ghaziabad plant and Noida corporate office
   - `/sustainability` — Emissions comparison table, GRAP compliance, cobalt-free recycling
   - `/warranty-and-support` — 10-year warranty terms, cloud SCADA, and SLAs
   - `/faqs` — 35+ searchable categorized accordion questions

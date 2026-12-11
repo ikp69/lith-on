@@ -13,6 +13,8 @@ interface BaseCTAProps {
   primary: HeroAction;
   secondary?: HeroAction;
   className?: string;
+  /** Section-ground v2 trial mapping (globals.css); only applies while the trial is on. */
+  ground?: string;
 }
 
 interface StatementCTAProps extends BaseCTAProps {
@@ -40,11 +42,11 @@ export function ClosingCTA(props: ClosingCTAProps) {
 
   const actions = (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <Button href={primary.href} arrow>
+      <Button href={primary.href} external={primary.external} arrow>
         {primary.label}
       </Button>
       {secondary && (
-        <Button href={secondary.href} variant="tertiary">
+        <Button href={secondary.href} external={secondary.external} variant="tertiary">
           {secondary.label}
         </Button>
       )}
@@ -55,7 +57,7 @@ export function ClosingCTA(props: ClosingCTAProps) {
     // Light and editorial (design.md §11): a large statement over a hairline, never a coloured band.
     // Restored from 7ea5430 on owner decision, 29 Nov 2026 (the blue panel from fb3887c is retired).
     return (
-      <section className={cn("section-loose bg-canvas", className)}>
+      <section data-ground-v2={props.ground} className={cn("section-loose bg-canvas", className)}>
         <div className="container-site">
           <div className="border-t border-ink pt-10 lg:pt-14">
             <LineReveal as="h2" lines={title} className="text-display-l text-ink max-w-[16ch] lg:max-w-none [overflow-wrap:break-word] min-w-0" />
@@ -85,7 +87,7 @@ export function ClosingCTA(props: ClosingCTAProps) {
 
   if (props.variant === "split") {
     return (
-      <section className={cn("section bg-canvas-warm", className)}>
+      <section data-ground-v2={props.ground} className={cn("section bg-canvas-warm", className)}>
         <div className="container-site grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6 lg:pr-10">
             <Reveal>
@@ -108,7 +110,7 @@ export function ClosingCTA(props: ClosingCTAProps) {
 
   // inline
   return (
-    <section className={cn("section-tight bg-canvas", className)}>
+    <section data-ground-v2={props.ground} className={cn("section-tight bg-canvas", className)}>
       <div className="container-site">
         <div className="flex flex-col gap-6 border-y border-line py-8 lg:flex-row lg:items-center lg:justify-between">
           <div>

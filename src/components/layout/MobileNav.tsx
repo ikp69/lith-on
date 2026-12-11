@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, MessageCircle, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { MAIN_NAVIGATION, MORE_PRODUCTS } from "@/data/navigation";
+import { HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -75,7 +75,14 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
                 const isOpen = expanded === item.label;
                 const panelId = `sheet-${item.label.toLowerCase()}`;
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href)) || (item.children?.some((c) => pathname === c.href.split("#")[0]) ?? false);
-                const links = [...(item.children ?? []), ...(item.label === "Products" ? MORE_PRODUCTS : []), ...(item.more ?? [])];
+                const groups: { heading?: string; links: NavChild[] }[] =
+                  item.label === "Products"
+                    ? [
+                        { heading: "For business & utilities", links: [...(item.children ?? []), ...MORE_PRODUCTS] },
+                        { heading: "For homes & shops", links: [{ label: "Home & small business range", href: HOME_RANGE_HREF }, ...HOME_NAV] },
+                        { links: item.more ?? [] },
+                      ]
+                    : [{ links: [...(item.children ?? []), ...(item.more ?? [])] }];
                 return (
                   <li key={item.label} data-nav-row="" style={{ animationDelay: `${80 + i * 40}ms` }} className="border-b border-line">
                     <div className="flex items-center">
@@ -110,16 +117,23 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
                     >
                       <div className="overflow-hidden" inert={!isOpen}>
                         <ul className="pb-5">
-                          {links.map((c) => (
-                            <li key={c.href}>
-                              <Link
-                                href={c.href}
-                                onClick={close}
-                                className="flex min-h-11 items-baseline justify-between gap-4 py-1.5 focus-visible:outline-2 focus-visible:outline-lithon-blue"
-                              >
-                                <span className="text-body text-ink-2">{c.label}</span>
-                                {c.meta && <span className="tabular shrink-0 text-small text-ink-3">{c.meta}</span>}
-                              </Link>
+                          {groups.map((g) => (
+                            <li key={g.heading ?? "more"} className={cn(g.heading && "pt-2", !g.heading && groups.length > 1 && "mt-2 border-t border-line pt-2")}>
+                              {g.heading && <p className="pb-1 text-label text-ink-3">{g.heading}</p>}
+                              <ul>
+                                {g.links.map((c) => (
+                                  <li key={c.href}>
+                                    <Link
+                                      href={c.href}
+                                      onClick={close}
+                                      className="flex min-h-11 items-baseline justify-between gap-4 py-1.5 focus-visible:outline-2 focus-visible:outline-lithon-blue"
+                                    >
+                                      <span className="text-body text-ink-2">{c.label}</span>
+                                      {c.meta && <span className="tabular shrink-0 text-small text-ink-3">{c.meta}</span>}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
                             </li>
                           ))}
                           <li className="pt-2">

@@ -5,6 +5,7 @@
  */
 
 const INTRO_KEY = "volty:intro";
+const POWER_KEY = "volty:power";
 const TIPS_KEY = "volty:tips";
 const QUIET_KEY = "volty:quiet";
 
@@ -32,6 +33,10 @@ function write(store: "local" | "session", key: string, value: string | null) {
 /** Has VOLTY made his full entrance in this browser session? */
 export const hasIntroduced = () => read("session", INTRO_KEY) === "1";
 export const markIntroduced = () => write("session", INTRO_KEY, "1");
+
+/** Has he raised his fist after a drop this session? Once per visit (owner, 8 Dec 2026). */
+export const hasPowered = () => read("session", POWER_KEY) === "1";
+export const markPowered = () => write("session", POWER_KEY, "1");
 
 function seenTips(): string[] {
   const raw = read("session", TIPS_KEY);

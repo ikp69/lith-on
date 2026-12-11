@@ -15,7 +15,7 @@ export const MOAT_LAYERS = [
   "Product warranties",
   "40+ years of grid experience",
   "Certification trifecta",
-  "Noida manufacturing",
+  "Ghaziabad manufacturing",
   "Modular, built for India",
 ] as const;
 

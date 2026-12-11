@@ -1,6 +1,6 @@
 ---
 title: "Proprietary Technology & Engineering Architecture | Lith-On BESS"
-description: "Discover Lith-On's core engineering technologies: IceBattery® ceramic thermal management, sub-10ms UPS transfer, in-house BMS/PCS/EMS, and LiFePO4 cell longevity."
+description: "Discover Lith-On's core engineering technologies: IceBattery® ceramic thermal management, sub-20ms UPS transfer, in-house BMS/PCS/EMS, and LiFePO4 cell longevity."
 slug: "technology"
 ---
 
@@ -42,7 +42,7 @@ Lith-On integrates **IceBattery® Inorganic Ceramic Advanced Coating**, an ultra
 
 ---
 
-## 2. Instantaneous Sub-10ms UPS Power Switchover
+## 2. Instantaneous Sub-20ms UPS Power Switchover
 
 ### The Mechanical Generator Flaw
 Traditional diesel generators require 10 to 30 seconds to crank, start, stabilize engine frequency, and engage automated transfer switches (ATS). During this 30-second blackout gap:
@@ -53,7 +53,7 @@ Traditional diesel generators require 10 to 30 seconds to crank, start, stabiliz
 
 ### Lith-On Solid-State Power Conversion (PCS)
 Lith-On utilizes ultra-high-speed digital signal processors (DSP) within our bi-directional Power Conversion System. The PCS continuously samples the grid voltage and frequency thousands of times per second.
-- When an anomaly or grid failure occurs, the PCS disconnects from the grid and transitions into islanded voltage-source mode in **less than 10 milliseconds (<0.010 s)**.
+- When an anomaly or grid failure occurs, the PCS disconnects from the grid and transitions into islanded voltage-source mode in **less than 20 milliseconds (<0.020 s)**.
 - Because typical power supply capacitors hold voltage for 16–20 ms, connected computers, elevator drives, routers, and industrial PLCs experience zero voltage drop and operate seamlessly through the transition.
 
 ---
@@ -64,7 +64,7 @@ Lith-On exclusively deploys Tier-1 Lithium Iron Phosphate (LFP) cells:
 - **Intrinsic Thermal Stability**: LFP’s olivine crystal structure features strong covalent P-O bonds that resist thermal runaway up to 270°C, compared to nickel-manganese-cobalt (NMC) chemistries which can become unstable at 150°C.
 - **Cobalt & Nickel-Free**: Completely avoids conflict minerals, toxic heavy metals, and supply chain volatility.
 - **Non-Flammable Behavior**: Passes extreme nail penetration, mechanical crush, overcharge, and external short-circuit testing without fire or explosion.
-- **Superior Cycle Life**: Delivers **>6,000 full charge-discharge cycles** at 88%–90% Depth of Discharge (DoD) under 25°C baseline conditions, translating to 15–20 years of daily operation with >70% end-of-life residual capacity.
+- **Superior Cycle Life**: Delivers **8,000+ full charge-discharge cycles (C&I) / 6,000+ (residential)** at 88%–90% Depth of Discharge (DoD) under 25°C baseline conditions, translating to 15–20 years of daily operation with >70% end-of-life residual capacity.
 
 ---
 
@@ -84,7 +84,7 @@ Lith-On exclusively deploys Tier-1 Lithium Iron Phosphate (LFP) cells:
             v (CAN / Modbus)                             v (CAN / Modbus)
    +--------------------------------+   +--------------------------------+
    |      Bi-Directional PCS        |   |       Cell-Level BMS           |
-   |  (Sub-10ms Cutover | 4-Quad)   |   | (Active Balancing | SIL Rated) |
+   |  (Sub-20ms Cutover | 4-Quad)   |   | (Active Balancing | SIL Rated) |
    +--------------------------------+   +--------------------------------+
 ```
 
@@ -103,7 +103,7 @@ Autonomous edge controller executing six proprietary operating modes:
 2. **Time-of-Day (ToD) Tariff Arbitrage**: Charges battery storage during low-cost night tariffs and discharges during expensive peak hours.
 3. **Diesel Minimization**: Works in tandem with or replaces diesel generators, ensuring zero diesel consumption during short outages.
 4. **Renewable Self-Consumption Firming**: Captures surplus midday solar or wind generation and stores it for evening/nighttime utilization.
-5. **Sub-10ms Critical UPS Backup**: Automatically maintains uninterrupted power for high-priority emergency circuits.
+5. **Sub-20ms Critical UPS Backup**: Automatically maintains uninterrupted power for high-priority emergency circuits.
 6. **Zero-Feed-in Protection**: Ensures zero backfeed into the utility grid for sites operating under non-export regulatory permits.
 
 ### 24/7 Cloud SCADA Telemetry

@@ -4,9 +4,19 @@ import Image from "next/image";
 import { type CSSProperties, type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { gsap } from "@/animations/gsap-register";
 import { prefersReducedMotion } from "@/components/motion/motion-env";
-import { VoltyBubble } from "./VoltyBubble";
-import { hasHeroLeft, summonVolty, VOLTY_HERO_LEFT_EVENT, VOLTY_PANEL_EVENT, type VoltyPanelDetail } from "./volty-events";
+import { VoltyBubble, type VoltyBubbleTail } from "./VoltyBubble";
+import {
+  hasHeroLeft,
+  summonVolty,
+  VOLTY_HERO_LEFT_EVENT,
+  VOLTY_PANEL_EVENT,
+  type VoltyHeroExit,
+  type VoltyHeroLeftDetail,
+  type VoltyPanelDetail,
+} from "./volty-events";
 import { isSafari, LAND_HANDOFF } from "./volty-media";
+import { onPageVoltiesChange, pageVoltyElement, pickPageVolty, showPageVolty } from "./volty-stage";
+import { hasPowered, markPowered } from "./volty-storage";
 import type { VoltyTip } from "./volty-script";
 
 /** A place on the page VOLTY can fly to and point at. */
@@ -36,16 +46,26 @@ type Props = {
   onSayDone?: () => void;
   /** Wander and point on his own every few seconds (off under reduced motion). */
   autoRoam?: boolean;
+  /**
+   * Stand still at the bottom-right corner (owner, 8 Dec 2026): no wandering, no hops to
+   * page poses or out of the homepage hero, no sky landing, no dragging. He fades in and out
+   * in place; a click still opens the panel.
+   */
+  stationary?: boolean;
   onGone?: () => void;
   ref?: Ref<VoltyRoamerHandle>;
 };
 
-type Look = "landing" | "idle" | "power" | "point-left" | "point-right" | "thinking" | "standing";
+type Look = "landing" | "idle" | "flight" | "power" | "point-left" | "point-right" | "thinking" | "standing";
 type Point = { x: number; y: number };
-type BubbleState = { tip: VoltyTip; style: CSSProperties };
+type BubbleState = { tip: VoltyTip; style: CSSProperties; tail: VoltyBubbleTail };
 
 // Source canvases (data-sources/VOLTY/VOLTY-web-assets). Landing and idle share a width and
-// bottom edge, and the landing ends 2.6 s into the idle cycle, so the hand-off is seamless.
+// bottom edge. "idle" is the hands-on-hips stance (owner, 8 Dec 2026: volty-stance-loop, made
+// from VOLTY-hero-stance.mp4, eased forward and back like a pendulum so it loops without a jump), drawn
+// on the same 840×900 canvas with the same head, feet and face centre as the old fist-raise loop.
+// The landing crossfades into it. "flight" is the old fist-raise loop, kept only for the hop out
+// of the homepage hero, which starts on the hero's exact frame of that clip.
 const IDLE = { w: 840, h: 900 };
 const LAND = { w: 840, h: 1320 };
 // Power pose (fist raised), keyed from VOLTY-MP4.mp4. Drawn at the idle clip's scale with the
@@ -59,12 +79,22 @@ const POSES = {
 } as const;
 /** Pose cut-outs are cropped tight; the video canvas has headroom. Tune if the swap looks off. */
 const POSE_SCALE = 0.86;
+// Where his figure sits inside the idle clip's 840×900 canvas (alpha bounds across the loop),
+// and where heads sit in the page pose cut-outs. The hand-off lines up heads and body centres.
+const IDLE_FIGURE_TOP = 64 / 900;
+const IDLE_FIGURE_CX = 456 / 840;
+const POSE_FIGURE_TOP = 0.05;
+/** Hand-back from a page pose: the drop to the bottom edge, with a small hop off the perch first. */
+const DROP_S = 0.6;
+const DROP_ARC = 40;
 /** The pointing hand sits about 30% down from the top of the pose. */
 const HAND_FROM_TOP = 0.3;
 const HEADER_CLEARANCE = 96;
 const DOCK_CLEARANCE = 96;
 const EDGE = 16;
-const BUBBLE_W = 280;
+const BUBBLE_W = 300;
+/** Space between the bubble and his head, room for the tail. */
+const BUBBLE_GAP = 16;
 const POINT_MS = 9000;
 const THINK_MS = 2400;
 
@@ -90,6 +120,17 @@ function contentRect(el: Element): DOMRect {
 
 function onScreen(r: DOMRect) {
   return r.top >= HEADER_CLEARANCE && r.bottom <= window.innerHeight - 40 && r.width > 0;
+}
+
+/** A page hero marked data-volty-hero (the homepage city hero) is still on screen: tips wait until it has scrolled past. */
+function heroOnScreen() {
+  for (const el of document.querySelectorAll("[data-volty-hero]")) {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > HEADER_CLEARANCE && r.top < window.innerHeight) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Where his feet rest: the bottom edge, above a mobile bottom bar when one shows (globals.css lifts the dock by 76px). */
@@ -122,16 +163,29 @@ function standPoint(r: DOMRect, h: number): { at: Point; side: "left" | "right" 
   return { at: { x, y }, side };
 }
 
-/** Bubble above his head, or beside him (away from the target) when there is no room above. */
-function bubbleStyle(at: Point, h: number, side: "left" | "right" | null): CSSProperties {
+/**
+ * Bubble above his head, or beside him (away from the target) when there is no room above,
+ * with its tail pointing at his head. `side` is set while he points at something (a cut-out
+ * pose); null while he idles (the idle clip, whose head sits higher and slightly right).
+ */
+function bubbleStyle(at: Point, h: number, side: "left" | "right" | null): Omit<BubbleState, "tip"> {
   const vw = window.innerWidth;
-  const top = at.y - h * POSE_SCALE;
+  const bw = Math.min(BUBBLE_W, vw - 2 * EDGE);
+  const top = side ? at.y - h * POSE_SCALE : at.y - h * (1 - IDLE_FIGURE_TOP);
+  const headX = side ? at.x : at.x + (IDLE_FIGURE_CX - 0.5) * ((h * IDLE.w) / IDLE.h);
   if (top > 220 || !side) {
-    return { left: clamp(at.x - BUBBLE_W / 2, EDGE, vw - BUBBLE_W - EDGE), bottom: window.innerHeight - top + 8 };
+    const left = clamp(headX - bw / 2, EDGE, vw - bw - EDGE);
+    return {
+      style: { left, bottom: window.innerHeight - top + BUBBLE_GAP },
+      tail: { edge: "bottom", at: clamp(headX - left, 28, bw - 28) },
+    };
   }
   const poseHalf = (h * POSE_SCALE * POSES["point-left"].w) / POSES["point-left"].h / 2;
-  const left = side === "right" ? at.x + poseHalf + 8 : at.x - poseHalf - BUBBLE_W - 8;
-  return { left: clamp(left, EDGE, vw - BUBBLE_W - EDGE), top: clamp(top, HEADER_CLEARANCE, window.innerHeight - 200) };
+  const left = side === "right" ? at.x + poseHalf + BUBBLE_GAP : at.x - poseHalf - bw - BUBBLE_GAP;
+  return {
+    style: { left: clamp(left, EDGE, vw - bw - EDGE), top: clamp(top, HEADER_CLEARANCE, window.innerHeight - 200) },
+    tail: { edge: side === "right" ? "left" : "right", at: 30 },
+  };
 }
 
 /**
@@ -144,12 +198,13 @@ function bubbleStyle(at: Point, h: number, side: "left" | "right" | null): CSSPr
  * Live on every page via VoltyCompanion (owner, 30 Nov 2026); design.md §18. With no spots
  * (the live default) he stays on the bottom edge of the screen.
  */
-export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = false, say = null, onSayDone, onGone, ref }: Props) {
+export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = false, waitForHero = false, say = null, onSayDone, onGone, ref }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
   const landRef = useRef<HTMLVideoElement>(null);
   const idleRef = useRef<HTMLVideoElement>(null);
+  const flightRef = useRef<HTMLVideoElement>(null);
   const powerRef = useRef<HTMLVideoElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const posRef = useRef<Point>({ x: 0, y: 0 });
@@ -168,15 +223,28 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
   const [reduced] = useState(() => typeof window === "undefined" || prefersReducedMotion());
   const [landKey, setLandKey] = useState(0);
   const [powerKey, setPowerKey] = useState(0);
-  /** He is inside the open panel; the roaming figure is hidden until it closes. */
-  const [away, setAway] = useState(false);
-  const awayRef = useRef(false);
+  /**
+   * The roaming figure is off screen: inside the open panel, waiting for the homepage
+   * hero, or handed over to a page pose (one VOLTY on screen, volty-stage.ts).
+   */
+  const [away, setAway] = useState(true);
+  const hereRef = useRef(false);
+  /** Mid-flight to the panel or to a page pose; the stage is settled again when it ends. */
+  const busyRef = useRef(false);
+  const panelOpenRef = useRef(false);
+  const heroWaitRef = useRef(false);
+  /** The page pose that holds the screen. */
+  const pageRef = useRef<string | null>(null);
   const bubbleRef = useRef<BubbleState | null>(null);
   useEffect(() => {
     bubbleRef.current = bubble;
   }, [bubble]);
 
   const boxW = (h * IDLE.w) / IDLE.h;
+  const stationaryRef = useRef(stationary);
+  useEffect(() => {
+    stationaryRef.current = stationary;
+  }, [stationary]);
 
   const clearTimer = (timer: { current: number | null }) => {
     if (timer.current !== null) {
@@ -249,7 +317,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
   /** Raise a fist once (5 s clip), then back to idle. Skipped under reduced motion. */
   const powerUp = useCallback(() => {
     clearTimer(poseTimer);
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || busyRef.current || !hereRef.current) {
       return;
     }
     setBubble(null);
@@ -283,7 +351,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
       lastSpot.current = spot.id;
       hop(stand.at, () => {
         setLook(stand.side === "right" ? "point-left" : "point-right");
-        setBubble({ tip: spot.tip, style: bubbleStyle(stand.at, h, stand.side) });
+        setBubble({ tip: spot.tip, ...bubbleStyle(stand.at, h, stand.side) });
         clearTimer(poseTimer);
         poseTimer.current = window.setTimeout(() => {
           if (!holdRef.current) {
@@ -315,7 +383,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
       }
       const tick = () => {
         // Busy (hovered, dragged, tab hidden): check again shortly.
-        if (holdRef.current || drag.current || awayRef.current || document.hidden) {
+        if (holdRef.current || drag.current || !hereRef.current || busyRef.current || document.hidden) {
           roamTimer.current = window.setTimeout(tick, 3000);
           return;
         }
@@ -338,10 +406,16 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
       setLook("standing");
       return;
     }
+    // Stationary: fade in where he stands instead of dropping from the sky.
+    if (stationary) {
+      setLook("idle");
+      tlRef.current = gsap.timeline().fromTo(bodyRef.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" });
+      return;
+    }
     setLook("landing");
     setLandKey((k) => k + 1);
     scheduleRoam(LAND_HANDOFF * 1000 + 2500);
-  }, [boxW, place, scheduleRoam]);
+  }, [boxW, place, scheduleRoam, stationary]);
 
   const leave = useCallback(() => {
     clearTimer(roamTimer);
@@ -373,8 +447,15 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
   }, [h, onGone, place]);
 
   const goAway = useCallback(() => {
-    awayRef.current = true;
+    hereRef.current = false;
     setAway(true);
+  }, []);
+
+  /** Clear any flight in progress and put the body back to its resting shape. */
+  const stopFlight = useCallback(() => {
+    tlRef.current?.kill();
+    busyRef.current = false;
+    gsap.set(bodyRef.current, { rotation: 0, scaleX: 1, scaleY: 1, opacity: 1 });
   }, []);
 
   /** Click: launch up off the top of the screen above the panel, then dive into its header. */
@@ -382,12 +463,13 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
     clearTimer(roamTimer);
     clearTimer(poseTimer);
     setBubble(null);
-    tlRef.current?.kill();
-    if (prefersReducedMotion()) {
+    stopFlight();
+    if (prefersReducedMotion() || stationary) {
       goAway();
       summonVolty({ open: true });
       return;
     }
+    busyRef.current = true;
     setLook("idle");
     const vw = window.innerWidth;
     const panelW = Math.min(360, vw - 32);
@@ -398,6 +480,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
     tlRef.current = gsap
       .timeline({
         onComplete: () => {
+          busyRef.current = false;
           goAway();
           summonVolty({ open: true, arrive: true });
         },
@@ -415,48 +498,394 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
         },
         "up"
       );
-  }, [goAway, place]);
+  }, [goAway, place, stopFlight, stationary]);
 
   const comeBack = useCallback(() => {
-    awayRef.current = false;
+    hereRef.current = true;
     setAway(false);
     land();
   }, [land]);
 
-  // Panel closed: he comes back down from the sky. Opened some other way: step aside.
-  const panelOpenRef = useRef(false);
+  const settleRef = useRef<() => void>(() => undefined);
+
+  /**
+   * How to stand on a page pose: his scale at its size, and where his feet go so his
+   * head and body centre land on the pose's, so a cross-fade reads as one figure.
+   * feet() is measured live, so it follows the pose while the page scrolls.
+   */
+  const alignTo = useCallback(
+    (el: Element) => {
+      // The idle clip has headroom; POSE_SCALE maps his drawn height onto a tight cut-out.
+      const size = clamp(el.getBoundingClientRect().height / (h * POSE_SCALE), 0.4, 1.4);
+      const boxH = h * size;
+      const poseCx = Number((el as HTMLElement).dataset.voltyCx ?? 0.5);
+      const feet = (): Point => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left + r.width * poseCx - (IDLE_FIGURE_CX - 0.5) * boxW * size,
+          y: r.top + r.height * POSE_FIGURE_TOP + boxH * (1 - IDLE_FIGURE_TOP),
+        };
+      };
+      return { size, boxH, feet };
+    },
+    [h, boxW]
+  );
+
+  /**
+   * A page pose came on screen: hop toward it, shrinking to its size, and fade out
+   * as it fades in, so it reads as VOLTY moving there. The pose is tracked while he
+   * flies, so scrolling mid-hop still lands him on it.
+   */
+  const handOff = useCallback(
+    (id: string, el: Element) => {
+      clearTimer(roamTimer);
+      clearTimer(poseTimer);
+      setBubble(null);
+      stopFlight();
+      const finish = () => {
+        busyRef.current = false;
+        pageRef.current = id;
+        // Stay faded out: "invisible" only applies on the next render, so resetting opacity here
+        // flashed him back for a frame. land() / slideFrom() restore his shape when he returns.
+        goAway();
+        settleRef.current();
+      };
+      const body = bodyRef.current;
+      if (prefersReducedMotion() || !body) {
+        showPageVolty(id);
+        finish();
+        return;
+      }
+      busyRef.current = true;
+      setLook("idle");
+      const { size, feet } = alignTo(el);
+      const from = { ...posRef.current };
+      const start = feet();
+      const dist = Math.hypot(start.x - from.x, start.y - from.y);
+      const dur = clamp(dist / 1000, 0.7, 1.3);
+      const arc = Math.min(200, 80 + dist * 0.2);
+      const lean = (Math.sign(start.x - from.x) || 1) * 9;
+      const p = { t: 0 };
+      tlRef.current = gsap
+        .timeline({ onComplete: finish })
+        .to(body, { scaleX: 1.06, scaleY: 0.9, duration: 0.14, ease: "power2.out" })
+        .to(shadowRef.current, { opacity: 0, scale: 0.4, duration: 0.2 }, "launch")
+        .to(body, { scaleX: 0.96, scaleY: 1.05, rotation: lean, duration: 0.2, ease: "power2.out" }, "launch")
+        .to(
+          p,
+          {
+            t: 1,
+            duration: dur,
+            ease: "power1.inOut",
+            onUpdate: () => {
+              const t = p.t;
+              const to = feet();
+              place({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t - arc * 4 * t * (1 - t) });
+            },
+          },
+          "launch"
+        )
+        // Settle at full size before the fade, so nothing is still moving while the two overlap.
+        .to(body, { scaleX: size, scaleY: size, rotation: 0, duration: dur * 0.55, ease: "sine.inOut" }, `launch+=${dur * 0.3}`)
+        // Short cross-fade as he arrives, over the same spot, so it reads as one VOLTY sitting down.
+        .call(() => showPageVolty(id), [], `launch+=${dur * 0.88}`)
+        .to(body, { opacity: 0, duration: 0.22, ease: "power1.inOut" }, `launch+=${dur * 0.9}`);
+    },
+    [alignTo, goAway, place, stopFlight]
+  );
+
+  /**
+   * The page pose is scrolling away: the reverse of handOff. He fades in over the pose
+   * in the same spot as it fades out, then hops off it and drops to the bottom edge,
+   * growing back to his own size, and lands with a squash. Returns false when the pose
+   * is already fully below the screen; the caller then uses the sky landing instead.
+   */
+  const slideFrom = useCallback(
+    (el: Element) => {
+      const body = bodyRef.current;
+      const { size, boxH, feet } = alignTo(el);
+      const start = feet();
+      if (prefersReducedMotion() || !body || start.y - boxH > window.innerHeight) {
+        return false;
+      }
+      clearTimer(roamTimer);
+      clearTimer(poseTimer);
+      tlRef.current?.kill();
+      busyRef.current = true;
+      pageRef.current = null;
+      hereRef.current = true;
+      setAway(false);
+      setBubble(null);
+      setLook("idle");
+      gsap.set(body, { rotation: 0, scaleX: size, scaleY: size, opacity: 0 });
+      gsap.set(shadowRef.current, { opacity: 0, scale: 0.4 });
+      place(start);
+      const p = { t: 0 };
+      // Where the drop starts and ends, measured as he crouches (the page may have scrolled during the cross-fade).
+      const fall = { from: start, to: start, arc: DROP_ARC };
+      tlRef.current = gsap
+        .timeline({
+          onComplete: () => {
+            busyRef.current = false;
+            toIdle();
+            scheduleRoam(6000);
+            settleRef.current();
+          },
+        })
+        // Cross-fade in place while crouching, following the pose as the page scrolls; the fade
+        // overlaps the start of the drop so a fast scroll doesn't carry the spot away first.
+        .to(body, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0)
+        .call(() => showPageVolty(null), [], 0.02)
+        .to(body, { scaleX: size * 1.05, scaleY: size * 0.92, duration: 0.12, ease: "power2.out", onUpdate: () => place(feet()) }, 0)
+        // Then a small hop up off the perch and a gravity drop to the ground.
+        .call(
+          () => {
+            const from = { ...posRef.current };
+            fall.from = from;
+            fall.to = { x: clamp(from.x, boxW / 2 + EDGE, window.innerWidth - boxW / 2 - DOCK_CLEARANCE), y: groundY() };
+            // Right under the header there is no room to hop up; he just drops.
+            fall.arc = from.y - boxH < HEADER_CLEARANCE + DROP_ARC ? 0 : DROP_ARC;
+          },
+          [],
+          0.12
+        )
+        .addLabel("drop", 0.12)
+        .to(
+          p,
+          {
+            t: 1,
+            duration: DROP_S,
+            ease: "power2.in",
+            onUpdate: () => {
+              const t = p.t;
+              place({
+                x: fall.from.x + (fall.to.x - fall.from.x) * t,
+                y: fall.from.y + (fall.to.y - fall.from.y) * t - fall.arc * 4 * t * (1 - t),
+              });
+            },
+          },
+          "drop"
+        )
+        .to(body, { scaleX: 1, scaleY: 1, duration: DROP_S - 0.05, ease: "sine.inOut" }, "drop")
+        .to(shadowRef.current, { opacity: 1, scale: 1, duration: 0.2 }, `drop+=${DROP_S - 0.12}`)
+        // Landing squash, as his feet touch the ground.
+        .to(body, { scaleX: 1.07, scaleY: 0.9, duration: 0.09, ease: "power2.in" }, `drop+=${DROP_S - 0.05}`)
+        .to(body, { scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(3)" }, `drop+=${DROP_S + 0.04}`);
+      return true;
+    },
+    [alignTo, boxW, place, scheduleRoam, toIdle]
+  );
+
+  /**
+   * Homepage hero: he was standing on the city plaza when the visitor scrolled on. Start
+   * exactly where the hero's VOLTY stands, at its size and idle frame, then hop in an arc
+   * down to his corner, growing to his own size, and land with a squash.
+   * His idle video needs a moment to seek to the hero's frame; until it has, he stays
+   * invisible and follows the hero's spot, and the hero stays on screen (release()).
+   */
+  const hopFromHero = useCallback(
+    (from: VoltyHeroExit) => {
+      const body = bodyRef.current;
+      const first = from.measure();
+      if (prefersReducedMotion() || !body || !first) {
+        return false;
+      }
+      clearTimer(roamTimer);
+      clearTimer(poseTimer);
+      tlRef.current?.kill();
+      busyRef.current = true;
+      hereRef.current = true;
+      setAway(false);
+      setBubble(null);
+      setLook("flight");
+      const size = clamp(first.height / h, 0.4, 2);
+      const start = { x: first.feetX, y: first.feetY };
+      const follow = () => {
+        const m = from.measure();
+        if (m) {
+          start.x = m.feetX;
+          start.y = m.feetY;
+        }
+        place(start);
+      };
+      gsap.set(body, { rotation: 0, scaleX: size, scaleY: size, opacity: 0 });
+      gsap.set(shadowRef.current, { opacity: 0, scale: 0.4 });
+      place(start);
+      const to = homePoint(boxW);
+      const dist = Math.hypot(to.x - start.x, to.y - start.y);
+      const dur = clamp(dist / 900, 0.8, 1.3);
+      const arc = Math.min(160, 60 + dist * 0.2);
+      const lean = (Math.sign(to.x - start.x) || 1) * 9;
+      const p = { t: 0 };
+      const tl = gsap
+        .timeline({
+          paused: true,
+          onComplete: () => {
+            busyRef.current = false;
+            toIdle();
+            scheduleRoam(6000);
+            settleRef.current();
+          },
+        })
+        .to(body, { scaleX: size * 1.06, scaleY: size * 0.9, duration: 0.14, ease: "power2.out" })
+        .to(body, { scaleX: size * 0.96, scaleY: size * 1.05, rotation: lean, duration: 0.2, ease: "power2.out" }, "launch")
+        .to(
+          p,
+          {
+            t: 1,
+            duration: dur,
+            ease: "power1.inOut",
+            onUpdate: () => {
+              const t = p.t;
+              place({ x: start.x + (to.x - start.x) * t, y: start.y + (to.y - start.y) * t - arc * 4 * t * (1 - t) });
+            },
+          },
+          "launch"
+        )
+        .to(body, { rotation: 0, scaleX: 1, scaleY: 1, duration: dur * 0.6, ease: "sine.inOut" }, `launch+=${dur * 0.35}`)
+        .to(shadowRef.current, { opacity: 1, scale: 1, duration: 0.2 }, `launch+=${dur - 0.1}`)
+        .to(body, { scaleX: 1.07, scaleY: 0.9, duration: 0.09, ease: "power2.in" }, `launch+=${dur}`)
+        .to(body, { scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(3)" }, `launch+=${dur + 0.09}`);
+      tlRef.current = tl;
+
+      // Swap once his video shows the hero's frame (seeks can take a few hundred ms).
+      let done = false;
+      let frame = 0;
+      const track = () => {
+        follow();
+        frame = window.requestAnimationFrame(track);
+      };
+      const go = () => {
+        if (done) {
+          return;
+        }
+        done = true;
+        window.cancelAnimationFrame(frame);
+        from.release();
+        // Stopped meanwhile (panel opened, dragged): the hero still hands over, nothing plays.
+        if (tlRef.current !== tl) {
+          return;
+        }
+        follow();
+        gsap.set(body, { opacity: 1 });
+        tl.play();
+      };
+      const flight = flightRef.current;
+      if (flight && !safari) {
+        flight.addEventListener("seeked", go, { once: true });
+        flight.currentTime = from.idleTime;
+        window.setTimeout(go, 500);
+        track();
+      } else {
+        go();
+      }
+      return true;
+    },
+    [boxW, h, place, safari, scheduleRoam, toIdle]
+  );
+
+  /**
+   * Decide who is on screen: the roaming VOLTY, a page pose, or neither (panel open,
+   * homepage hero still holding him). Runs whenever any of those change.
+   */
+  const settle = useCallback(() => {
+    if (drag.current || busyRef.current) {
+      return;
+    }
+    const target = pickPageVolty(pageRef.current);
+    const blocked = panelOpenRef.current || heroWaitRef.current;
+    // Stationary: no hop onto a page pose or slide off it; he just steps aside while it shows.
+    if (target !== pageRef.current && stationaryRef.current) {
+      pageRef.current = target;
+    } else if (target !== pageRef.current) {
+      const el = target ? pageVoltyElement(target) : null;
+      if (target && el && hereRef.current && !blocked) {
+        handOff(target, el);
+        return;
+      }
+      // The pose he was sitting as is scrolling away: slide down from its spot, not from the sky.
+      const prevEl = pageRef.current ? pageVoltyElement(pageRef.current) : null;
+      if (!target && prevEl && !hereRef.current && !blocked && slideFrom(prevEl)) {
+        return;
+      }
+      pageRef.current = target;
+    }
+    // Also restores the claim after a route change remounts a pose under the same id.
+    showPageVolty(pageRef.current);
+    const belongsHere = !(blocked || pageRef.current);
+    if (belongsHere && !hereRef.current) {
+      comeBack();
+    } else if (!belongsHere && hereRef.current) {
+      clearTimer(poseTimer);
+      setBubble(null);
+      stopFlight();
+      goAway();
+    }
+  }, [handOff, slideFrom, comeBack, goAway, stopFlight]);
+
+  const hopFromHeroRef = useRef(hopFromHero);
+  useEffect(() => {
+    settleRef.current = settle;
+    hopFromHeroRef.current = hopFromHero;
+  }, [settle, hopFromHero]);
+
+  // Panel opened or closed, the homepage hero let him go, or a page pose scrolled in or out.
   useEffect(() => {
     const onPanel = (event: Event) => {
-      const { open } = (event as CustomEvent<VoltyPanelDetail>).detail;
-      panelOpenRef.current = open;
-      if (open && !awayRef.current) {
-        tlRef.current?.kill();
-        clearTimer(poseTimer);
-        setBubble(null);
-        goAway();
-      } else if (!open && awayRef.current) {
-        comeBack();
+      panelOpenRef.current = (event as CustomEvent<VoltyPanelDetail>).detail.open;
+      // Opened some other way mid-hop: drop the hop, he steps aside.
+      if (panelOpenRef.current && busyRef.current && hereRef.current) {
+        stopFlight();
       }
+      settleRef.current();
     };
-    // Homepage: VOLTY jumped out of the city image, so he lands at the bottom
-    // (unless he went into the panel, which brings him back when it closes).
-    const onHeroLeft = () => {
-      if (awayRef.current && !panelOpenRef.current) {
-        comeBack();
+    const onHeroLeft = (event: Event) => {
+      heroWaitRef.current = false;
+      const from = (event as CustomEvent<VoltyHeroLeftDetail>).detail?.from;
+      const free = !(panelOpenRef.current || hereRef.current || busyRef.current || drag.current || pageRef.current);
+      // Standing on the plaza: hop down from there instead of landing from the sky.
+      if (from && free && !stationaryRef.current && !pickPageVolty(null) && hopFromHeroRef.current(from)) {
+        return;
       }
+      from?.release();
+      settleRef.current();
     };
+    // Short wait before moving onto a pose, so a fast scroll past one doesn't send him back and forth.
+    // Leaving one reacts at once, so he can slide down from its spot while it is still on screen.
+    let t: number | null = null;
+    const onStage = () => {
+      if (t !== null) {
+        window.clearTimeout(t);
+        t = null;
+      }
+      const leaving = pageRef.current !== null && pickPageVolty(pageRef.current) !== pageRef.current;
+      if (leaving) {
+        settleRef.current();
+        return;
+      }
+      t = window.setTimeout(() => settleRef.current(), 200);
+    };
+    const offStage = onPageVoltiesChange(onStage);
     window.addEventListener(VOLTY_PANEL_EVENT, onPanel);
     window.addEventListener(VOLTY_HERO_LEFT_EVENT, onHeroLeft);
+    window.addEventListener("resize", onStage);
     return () => {
+      offStage();
       window.removeEventListener(VOLTY_PANEL_EVENT, onPanel);
       window.removeEventListener(VOLTY_HERO_LEFT_EVENT, onHeroLeft);
+      window.removeEventListener("resize", onStage);
+      if (t !== null) {
+        window.clearTimeout(t);
+      }
+      // Leaving the page: give the screen back, no pose stays claimed.
+      showPageVolty(null);
     };
-  }, [goAway, comeBack]);
+  }, [stopFlight]);
 
   useImperativeHandle(ref, () => ({ next, land, leave }), [next, land, leave]);
 
-  // First arrival: land, or on the homepage hero wait for VOLTY to leave the image.
-  // Again whenever the figure size changes, unless he is away.
+  // First arrival: land, unless the homepage hero holds him or a page pose already has the screen.
+  // Again whenever the figure size changes, if he is on screen.
   const landRefFn = useRef(land);
   const firstRef = useRef(true);
   useEffect(() => {
@@ -464,35 +893,43 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
   }, [land]);
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const first = firstRef.current;
-      firstRef.current = false;
-      if (first && waitForHero && !hasHeroLeft()) {
-        goAway();
-      } else if (!awayRef.current) {
+      if (firstRef.current) {
+        firstRef.current = false;
+        heroWaitRef.current = waitForHero && !hasHeroLeft();
+        settleRef.current();
+      } else if (hereRef.current && !busyRef.current) {
         landRefFn.current();
       }
     });
     return () => window.cancelAnimationFrame(frame);
     // waitForHero only matters on the very first frame.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [h, goAway]);
+  }, [h]);
 
   // Page tip: a bubble above his head once he is on screen and idle.
   useEffect(() => {
     if (!say || away || (look !== "idle" && look !== "standing") || bubbleRef.current) {
       return;
     }
-    const show = window.setTimeout(() => {
-      setBubble({ tip: say, style: bubbleStyle(posRef.current, h, null) });
+    let show = 0;
+    const tryShow = () => {
+      // Mid-hop (from the hero, off a page pose or wandering): wait until he has landed.
+      // Homepage: wait until the hero has scrolled off the screen.
+      if (busyRef.current || tlRef.current?.isActive() || heroOnScreen()) {
+        show = window.setTimeout(tryShow, 300);
+        return;
+      }
+      setBubble({ tip: say, ...bubbleStyle(posRef.current, h, null) });
       clearTimer(poseTimer);
       poseTimer.current = window.setTimeout(toIdle, SAY_MS);
       scheduleRoam(SAY_MS + 3000);
       onSayDone?.();
-    }, 600);
+    };
+    show = window.setTimeout(tryShow, 600);
     return () => window.clearTimeout(show);
   }, [say, away, look, h, toIdle, scheduleRoam, onSayDone]);
 
-  // Landing clip → idle loop.
+  // Landing clip → stance loop (a 300 ms crossfade; the landing ends in the old fist-raise pose).
   useEffect(() => {
     if (look !== "landing") {
       return;
@@ -508,7 +945,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
     const onEnded = () => {
       const idle = idleRef.current;
       if (idle) {
-        idle.currentTime = LAND_HANDOFF;
+        idle.currentTime = 0;
       }
       setLook("idle");
     };
@@ -548,6 +985,12 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
       idle.play().catch(() => setLook("standing"));
     } else if (look !== "landing") {
       idle.pause();
+    }
+    const flight = flightRef.current;
+    if (look === "flight") {
+      flight?.play().catch(() => null);
+    } else {
+      flight?.pause();
     }
   }, [look, safari]);
 
@@ -616,7 +1059,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
 
   // Drag him anywhere, like Clippy. A press without movement is a click.
   const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0) {
+    if (e.button !== 0 || stationary) {
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -635,7 +1078,9 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
     }
     if (!d.moved) {
       d.moved = true;
-      tlRef.current?.kill();
+      // Grabbed mid-hop toward a page pose: cancel the hand-off; the drop decides again.
+      stopFlight();
+      showPageVolty(pageRef.current);
       clearTimer(roamTimer);
       toIdle();
       gsap.to(shadowRef.current, { opacity: 0, duration: 0.15 });
@@ -664,7 +1109,17 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
         .to(bodyRef.current, { rotation: 0, scaleX: 1.06, scaleY: 0.92, duration: 0.1 })
         .to(bodyRef.current, { scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(3)" })
         .to(shadowRef.current, { opacity: 1, duration: 0.2 }, 0)
-        .call(powerUp);
+        // A page pose on screen takes over now (powerUp then skips); otherwise the fist raise,
+        // only on the first drop of the visit (owner, 8 Dec 2026). Later drops go straight to the stance.
+        .call(() => {
+          settleRef.current();
+          if (!hasPowered()) {
+            markPowered();
+            powerUp();
+          }
+        });
+    } else {
+      settleRef.current();
     }
     scheduleRoam(12_000);
   };
@@ -694,12 +1149,12 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
     },
   };
 
-  const pose = look === "landing" || look === "idle" || look === "power" ? null : POSES[look];
+  const pose = look === "landing" || look === "idle" || look === "flight" || look === "power" ? null : POSES[look];
   const poseH = h * POSE_SCALE;
   const landH = (boxW * LAND.h) / LAND.w;
   const powerH = (h * POWER.h) / IDLE.h;
   const powerW = (powerH * POWER.w) / POWER.h;
-  const videoClass = "pointer-events-none absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 transition-opacity duration-150";
+  const videoClass = "pointer-events-none absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 transition-opacity duration-300";
 
   return (
     <>
@@ -716,8 +1171,9 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
             onPointerUp={onPointerUp}
             onPointerCancel={() => {
               drag.current = null;
+              settleRef.current();
             }}
-            className="pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 cursor-grab touch-none rounded-control active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            className={`pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue ${stationary ? "cursor-pointer" : "cursor-grab touch-none active:cursor-grabbing"}`}
             {...holdProps}
           />
           {!reduced &&
@@ -727,7 +1183,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
                   <Image key={landKey} src="/images/volty/volty-sky-landing.webp" alt="" width={480} height={754} unoptimized priority className={videoClass} style={{ width: boxW, height: landH }} />
                 )}
                 <Image
-                  src="/images/volty/volty-idle-480.webp"
+                  src="/images/volty/volty-stance-loop-480.webp"
                   alt=""
                   width={480}
                   height={514}
@@ -735,6 +1191,9 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
                   className={videoClass}
                   style={{ width: boxW, height: h, opacity: look === "idle" ? 1 : 0 }}
                 />
+                {look === "flight" && (
+                  <Image src="/images/volty/volty-idle-480.webp" alt="" width={480} height={514} unoptimized className={videoClass} style={{ width: boxW, height: h }} />
+                )}
                 {look === "power" && (
                   <Image key={powerKey} src="/images/volty/volty-power-pose.webp" alt="" width={420} height={452} unoptimized className={videoClass} style={{ width: powerW, height: powerH }} />
                 )}
@@ -753,8 +1212,14 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
                   <source src="/videos/volty/volty-sky-landing.webm" type="video/webm" />
                 </video>
                 <video ref={idleRef} muted playsInline loop preload="auto" aria-hidden="true" className={videoClass} style={{ width: boxW, height: h, opacity: look === "idle" ? 1 : 0 }}>
-                  <source src="/videos/volty/volty-idle.webm" type="video/webm" />
+                  <source src="/videos/volty/volty-stance-loop.webm" type="video/webm" />
                 </video>
+                {/* Only the homepage hands over from the hero, so only it loads the old clip. */}
+                {waitForHero && (
+                  <video ref={flightRef} muted playsInline loop preload="auto" aria-hidden="true" className={videoClass} style={{ width: boxW, height: h, opacity: look === "flight" ? 1 : 0 }}>
+                    <source src="/videos/volty/volty-idle.webm" type="video/webm" />
+                  </video>
+                )}
                 <video
                   ref={powerRef}
                   muted
@@ -787,7 +1252,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, waitForHero = f
       <div aria-live="polite">
         {bubble && (
           <div className="fixed z-40" style={bubble.style} {...holdProps}>
-            <VoltyBubble tip={bubble.tip} onDismiss={toIdle} onOpenPanel={flyToPanel} />
+            <VoltyBubble key={bubble.tip.id} tip={bubble.tip} tail={bubble.tail} onDismiss={toIdle} onOpenPanel={flyToPanel} />
           </div>
         )}
       </div>

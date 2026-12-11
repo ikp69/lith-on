@@ -3,16 +3,7 @@ import Image from "next/image";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import Link from "next/link";
 import type { ProductDetail } from "@/data/products";
-
-/** Split "48 kWh (Scalable to 192 kWh)" into a headline figure and a note. */
-function splitCapacity(capacity: string) {
-  const at = capacity.indexOf(" @ ");
-  if (at !== -1) {
-    return { main: capacity.slice(0, at), note: `Rated at ${capacity.slice(at + 3)}` };
-  }
-  const i = capacity.indexOf(" (");
-  return i === -1 ? { main: capacity, note: "" } : { main: capacity.slice(0, i), note: capacity.slice(i + 2, -1) };
-}
+import { splitCapacity } from "@/lib/capacity";
 
 /**
  * PRD-02 product card (design.md §16): large image on a light stage, the

@@ -6,24 +6,28 @@ import { ContactIntake } from "@/components/contact/ContactIntake";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Button } from "@/components/system/Button";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { CORPORATE_OFFICE, MANUFACTURING_UNIT, mapsLink, oneLine, PLANT_FACT, REGISTERED_OFFICE } from "@/data/offices";
 
 export const metadata: Metadata = {
   title: "Contact Lith-On | Technical Sizing, Distributor Enquiries and Support",
   description:
-    "Contact Lith-On Bharat Energy for battery storage sizing, distributor partnerships or support for an installed system. Noida plant and Foshan international hub.",
+    "Contact Lith-On Bharat Energy for battery storage sizing, distributor partnerships or support for an installed system. Corporate office in Noida, registered office and manufacturing unit in Ghaziabad.",
 };
 
 /**
  * /contact (audit §6.13). Split intake (CON-01): intro, three intents and
  * direct contacts on the left; the form on the right (ContactIntake, client).
- * Then the two offices (CON-02) and the recruitment fraud notice (CON-03,
+ * Then the three sites (CON-02: manufacturing unit and registered office in
+ * Ghaziabad, corporate office in Noida; owner, 8 Dec 2026; src/data/offices.ts) and the recruitment fraud notice (CON-03,
  * mandatory per AGENTS.md). Facts from content/contact.md,
  * content/warranty-and-support.md (support hours) and LITHON_DATA_VAULT.md §1.
  */
 
-const NOIDA = "A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida 201304, Uttar Pradesh, India";
-const FOSHAN = "C11-6, Foshan Innovation Torchpark, Jihua 2 Road, Chancheng, Foshan, Guangdong, China";
-const mapsLink = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+const SITES = [
+  { office: MANUFACTURING_UNIT, note: PLANT_FACT },
+  { office: REGISTERED_OFFICE, note: undefined },
+  { office: CORPORATE_OFFICE, note: undefined },
+];
 
 const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm";
 
@@ -112,34 +116,21 @@ export default function ContactPage() {
       {/* CON-02 */}
       <section id="offices" aria-labelledby="offices-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="offices-title">Our offices</span>} lead="Our plant and headquarters in Noida, and an international hub in Foshan." split className="mb-8 lg:mb-10" />
-          <div className="grid gap-10 md:grid-cols-2 md:gap-6">
-            <div className="border-t border-ink pt-6">
-              <p className="text-small text-ink-3">India · Headquarters and plant</p>
-              <h3 className="mt-2 text-heading-2 text-ink">Noida</h3>
-              <address className="mt-4 text-body not-italic text-ink-2">
-                Lith-On Bharat Energy Private Limited
-                <br />
-                {NOIDA}
-              </address>
-              <p className="mt-4 text-small text-ink-3">20,000 sq. ft. assembly and testing plant, 250 MWh annual capacity.</p>
-              <div className="mt-4">
-                <Button href={mapsLink(NOIDA)} external variant="tertiary">
-                  Get directions
-                </Button>
+          <SectionIntro title={<span id="offices-title">Our offices</span>} lead="Our manufacturing unit and registered office in Ghaziabad, and our corporate office in Noida." split className="mb-8 lg:mb-10" />
+          <div className="grid gap-10 md:grid-cols-3 md:gap-6">
+            {SITES.map(({ office, note }) => (
+              <div key={office.id} className="border-t border-ink pt-6">
+                <p className="text-small text-ink-3">{office.title}</p>
+                <h3 className="mt-2 text-heading-2 text-ink">{office.city}</h3>
+                <address className="mt-4 text-body not-italic text-ink-2">{oneLine(office)}</address>
+                {note && <p className="mt-4 text-small text-ink-3">{note}</p>}
+                <div className="mt-4">
+                  <Button href={mapsLink(office)} external variant="tertiary">
+                    Get directions
+                  </Button>
+                </div>
               </div>
-            </div>
-            <div className="border-t border-ink pt-6">
-              <p className="text-small text-ink-3">China · International hub</p>
-              <h3 className="mt-2 text-heading-2 text-ink">Foshan</h3>
-              <address className="mt-4 text-body not-italic text-ink-2">{FOSHAN}</address>
-              <p className="mt-4 text-small text-ink-3">Component procurement, cell technology research and international supply chain coordination.</p>
-              <div className="mt-4">
-                <Button href={mapsLink(FOSHAN)} external variant="tertiary">
-                  View on map
-                </Button>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -153,7 +144,7 @@ export default function ContactPage() {
               Recruitment fraud warning
             </h2>
             <p className="mt-4 text-body text-ink-2">
-              Some individuals and agencies falsely claim to represent Lith-On Bharat Energy Private Limited (formerly Neoclo Energy), offering fictitious jobs and asking
+              Some individuals and agencies falsely claim to represent Lith-On Bharat Energy Private Limited, offering fictitious jobs and asking
               for money, application fees or security deposits.
             </p>
             <ul className="mt-6 space-y-3 border-l-2 border-lithon-red-ink pl-5 text-body text-ink-2">

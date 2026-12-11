@@ -17,6 +17,8 @@ All files have transparent backgrounds. Each still pose comes in three versions:
 | Sky landing | `animations/volty-sky-landing.webm` + `.webp` | Chatbot entrance, plays once (2.6 s) |
 | Idle loop | `animations/volty-idle.webm` + `.webp` | Plays after the landing; seamless 5 s loop |
 | Power pose (animated) | `animations/volty-power-pose.webm` + `.webp` (made from `../VOLTY-MP4.mp4`, white background removed) | Fist raised, 5 s, plays once as a reaction (design.md §18); not a loop |
+| Hero stance (animated) | `public/videos/volty/volty-hero-stance.webm` + `.webp` (made from `../VOLTY-hero-stance.mp4`) | Hands on hips, cape moving, 5 s; not a seamless loop. Not yet placed on the site or in design.md §18 |
+| Stance loop (animated) | `public/videos/volty/volty-stance-loop.webm` + `public/images/volty/volty-stance-loop-480.webp` / `volty-stance-loop.webp` (the hero stance eased forward and back like a pendulum, in-between frames blended, on the idle clip's 840×900 canvas) | His standing loop at the bottom-right and in the panel (design.md §18, 8 Dec 2026); seamless 12 s loop |
 | Standing | `poses/volty-standing*` | General use |
 
 The `.webm` files are transparent VP9 and work in Chrome, Edge and Firefox. Safari can't show transparent WebM, so it needs the matching animated `.webp` instead.

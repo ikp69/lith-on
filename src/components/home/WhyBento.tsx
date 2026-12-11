@@ -20,17 +20,17 @@ import { cn } from "@/lib/utils";
  */
 
 const FAMILY = [
-  { src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, name: "Lith-On-50", cap: "48 kWh", height: "clamp(170px, 17vw, 250px)" },
-  { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, name: "Magna-C&I 260", cap: "260 kWh", height: "clamp(190px, 19.5vw, 285px)" },
-  { src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, name: "LT215", cap: "215 kWh", height: "clamp(210px, 22vw, 320px)" },
+  { src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, name: "Lith-On-50", cap: "50 kWh", height: "clamp(170px, 17vw, 250px)" },
+  { src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, name: "C&I", cap: "261 kWh", height: "clamp(190px, 19.5vw, 285px)" },
+  { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, name: "Lith-On 1 MWh", cap: "1 MWh", height: "clamp(210px, 22vw, 320px)" },
   { src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(120px, 12.5vw, 180px)" },
 ];
 
-/* LITHON_DATA_VAULT.md §1 (Foshan R&D hub) and §2 (LFP, >6,000 cycles at 88–90% DoD). */
+/* Offices per owner instruction (4 Dec 2026); LITHON_DATA_VAULT.md §2 (LFP, 8,000+ cycles C&I / 6,000+ residential at 88–90% DoD). */
 const GLANCE = [
-  { k: "Manufacturing", v: "Sector 136, Noida" },
-  { k: "R&D hub", v: "Foshan, China" },
-  { k: "Cell chemistry", v: "LiFePO4, 6,000+ cycles" },
+  { k: "Corporate office", v: "Sector 136, Noida" },
+  { k: "Registered office", v: "Ghaziabad, Uttar Pradesh" },
+  { k: "Cell chemistry", v: "LiFePO4, 8,000+ cycles (C&I) / 6,000+ (residential)" },
 ];
 
 const STACK = [
@@ -39,11 +39,24 @@ const STACK = [
   { k: "BMS", v: "Battery management" },
 ];
 
+/* The seven-certification wall (owner, 5 Dec 2026): six in a two-column grid, BIS full width below. */
 const CERTS = [
   { k: "IEC 61508", v: "Functional safety" },
-  { k: "IEC 61850", v: "Utility communication" },
+  { k: "IEC 61850", v: "Grid communication" },
+  { k: "IEC 62619", v: "Battery safety" },
+  { k: "IEC 61439-1", v: "LV switchgear, 2020" },
+  { k: "ISO 9001", v: "Quality, 2015" },
+  { k: "ISO 14001", v: "Environment, 2015" },
   { k: "BIS", v: "Indian standards compliance" },
 ];
+
+/** Left column gets the dividing rule; the last item (BIS) spans both columns. */
+const certCell = (i: number) => {
+  if (i === CERTS.length - 1) {
+    return "sm:col-span-2";
+  }
+  return i % 2 === 0 ? "sm:border-r sm:pr-4" : "sm:pl-4";
+};
 
 const tile = "flex flex-col rounded-media p-7 sm:p-8";
 const tileHead = "mt-5 text-heading-3";
@@ -112,10 +125,10 @@ export function WhyBento() {
         <div>
           <p className="text-pretty text-lead text-ink">
             Lith-On Bharat Energy is an Indian manufacturer and integrator of lithium battery packs and turnkey battery energy
-            storage systems, designed and built in Noida.
+            storage systems, designed in Noida and built in Ghaziabad.
           </p>
           <p className="mt-4 text-pretty text-body text-ink-2">
-            Founded in 2022 as Neoclo Energy, we deliver safe, scalable LiFePO4 storage that helps commercial and industrial sites cut
+            Founded in 2022, we deliver safe, scalable LiFePO4 storage that helps commercial and industrial sites cut
             diesel use, manage peak demand and keep power continuous.
           </p>
           <div className="mt-8">
@@ -155,7 +168,7 @@ export function WhyBento() {
               </li>
             ))}
           </ul>
-          <figcaption className="sr-only">The Lith-On product family, from a 48 kWh cabinet to a 5.0 MWh container.</figcaption>
+          <figcaption className="sr-only">The Lith-On product family, from a 50 kWh cabinet to a 5.0 MWh container.</figcaption>
         </figure>
       </Reveal>
 
@@ -195,11 +208,18 @@ export function WhyBento() {
         <article className={cn(tile, "h-full border border-line bg-canvas")}>
           <ShieldCheck aria-hidden="true" className="size-6 text-lithon-blue" strokeWidth={1.5} />
           <h3 className={cn(tileHead, "text-ink")}>Certified for critical sites</h3>
-          <ul className="mt-auto pt-8">
-            {CERTS.map((c) => (
-              <li key={c.k} className="border-line border-t py-3">
-                <p className="tabular text-heading-2 text-ink">{c.k}</p>
-                <p className="text-small text-ink-3">{c.v}</p>
+          <p className="mt-1 text-small text-ink-3">Seven international and Indian standards</p>
+          <ul className="mt-auto grid pt-6 sm:grid-cols-2">
+            {CERTS.map((c, i) => (
+              <li
+                key={c.k}
+                className={cn(
+                  "border-line border-t py-2.5",
+                  certCell(i),
+                )}
+              >
+                <p className="tabular text-[18px] leading-snug font-[500] tracking-[-0.01em] text-ink">{c.k}</p>
+                <p className="text-label text-ink-3">{c.v}</p>
               </li>
             ))}
           </ul>

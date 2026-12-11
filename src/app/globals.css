@@ -294,6 +294,75 @@
   }
 }
 
+/* ── Section grounds v2 (PREVIEW, 4 Dec 2026, not yet in design.md) ─────────
+   Richer section backgrounds to lower the site's overall lightness. Each
+   ground is a class (`ground-steel` …) and also a trial mapping: sections
+   marked data-ground-v2="steel" take it only while <html data-grounds="v2">
+   is set, which the "Try on the site" switch on /design-system#GroundsV2 does
+   for the current browser. Unlayered so the trial beats the bg-* utilities.
+   Light grounds darken ink-2 / ink-3 locally so muted text keeps 4.5:1. */
+.ground-steel,
+.ground-wash-blue,
+.ground-wash-warm,
+.ground-mist,
+.ground-studio,
+html[data-grounds="v2"] [data-ground-v2="steel"],
+html[data-grounds="v2"] [data-ground-v2="wash-blue"],
+html[data-grounds="v2"] [data-ground-v2="wash-warm"],
+html[data-grounds="v2"] [data-ground-v2="mist"],
+html[data-grounds="v2"] [data-ground-v2="studio"] {
+  --color-ink-2: #3f4754;
+  --color-ink-3: #555c68;
+  --color-line: #c9d0db;
+}
+/* Flat blue-grey, a clear step below canvas-warm. */
+.ground-steel,
+html[data-grounds="v2"] [data-ground-v2="steel"] {
+  background: #dfe4ec;
+}
+/* Pale Lith-On blue fading down to a cool off-white. */
+.ground-wash-blue,
+html[data-grounds="v2"] [data-ground-v2="wash-blue"] {
+  background: linear-gradient(180deg, #dce5f4 0%, #e7edf7 55%, #eff2f8 100%);
+}
+/* Faint warm light at the top left, settling into the cool grey. */
+.ground-wash-warm,
+html[data-grounds="v2"] [data-ground-v2="wash-warm"] {
+  background: linear-gradient(160deg, #f6e9e4 0%, #f1ecea 40%, #e8ecf2 100%);
+}
+/* Cool grey with a soft blue glow from the top right. */
+.ground-mist,
+html[data-grounds="v2"] [data-ground-v2="mist"] {
+  background:
+    radial-gradient(ellipse 70% 60% at 88% 0%, rgb(11 51 136 / 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgb(11 51 136 / 0.06), transparent 70%),
+    #eaedf3;
+}
+/* Lit studio sweep: one soft light behind product cut-outs. */
+.ground-studio,
+html[data-grounds="v2"] [data-ground-v2="studio"] {
+  background: radial-gradient(ellipse 60% 55% at 50% 40%, #ffffff 0%, #f1f4f8 35%, #e2e7ee 75%, #d8dee8 100%);
+}
+/* Deep Lith-On blue. Re-points the text and line tokens so components inside
+   read white-on-blue without changes (white 11:1, ink-3 6.3:1 on #0B3388). */
+.ground-blue-deep,
+html[data-grounds="v2"] [data-ground-v2="blue-deep"] {
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 0%, rgb(255 255 255 / 0.07), transparent 65%),
+    linear-gradient(135deg, #0b3388 0%, #0a2a70 50%, #071d4f 100%);
+  color: #ffffff;
+  --color-ink: #ffffff;
+  --color-ink-2: #d3dbee;
+  --color-ink-3: #b4c0de;
+  --color-line: rgb(255 255 255 / 0.18);
+  --color-line-strong: rgb(255 255 255 / 0.32);
+  --color-surface: rgb(255 255 255 / 0.08);
+  --color-lithon-blue: #b9cbf5;
+  --color-lithon-red-ink: #ff8a78;
+  --pattern-colour: var(--color-on-dark);
+  --pattern-opacity: var(--pattern-opacity-dark);
+}
+
 /* Lenis smooth scroll (see src/components/motion/SmoothScroll.tsx) */
 html.lenis,
 html.lenis body {
@@ -525,6 +594,15 @@ b {
 }
 @keyframes nav-row-in {
   from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: none; }
+}
+/* VOLTY bubble: typing dots, shown for under a second before his tip (VoltyBubble.tsx). */
+@keyframes volty-typing {
+  0%, 60%, 100% { opacity: 0.35; transform: none; }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes volty-say-in {
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 /* CON-01 contact form: each step slides in 24px (applied with motion-safe:). */

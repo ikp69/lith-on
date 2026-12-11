@@ -5,7 +5,7 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { cn } from "@/lib/utils";
 
 /**
- * HOME-06 Made in Noida (audit §5). Interim layout while plant photography is
+ * HOME-06 Made in Ghaziabad (audit §5). Interim layout while plant photography is
  * outstanding (ASSET_BRIEF priority 1): the documented six-step process beside
  * an overlapping collage of three photo slots. The deck crops that filled them
  * (200–444 px wide) were too small; each slot now shows PhotoNeeded until new
@@ -25,7 +25,7 @@ const STEPS = [
 const PHOTOS = [
   {
     id: "pack-assembly",
-    subject: "Battery pack assembly: a technician wiring cell connections on the Noida line",
+    subject: "Battery pack assembly: a technician wiring cell connections on the Ghaziabad line",
     size: "2400 × 1250 px, landscape",
     ratio: "444 / 230",
     frame: "col-span-2 lg:absolute lg:top-0 lg:left-0 lg:w-[72%]",
@@ -48,11 +48,11 @@ const PHOTOS = [
 
 export function HomeManufacturing() {
   return (
-    <section aria-labelledby="home-manufacturing-title" className="section bg-canvas">
+    <section aria-labelledby="home-manufacturing-title" data-ground-v2="wash-warm" className="section bg-canvas">
       <div className="container-site">
         <SectionIntro
-          title={<span id="home-manufacturing-title">Assembled and tested in Noida</span>}
-          lead="Every system is built to a documented six-step process at our 20,000 sq. ft. plant in Sector 136."
+          title={<span id="home-manufacturing-title">Assembled and tested in Ghaziabad</span>}
+          lead="Every system is built to a documented six-step process at our 20,000 sq. ft. plant in Ghaziabad."
           split
         />
 
@@ -66,7 +66,7 @@ export function HomeManufacturing() {
                 </Reveal>
               ))}
             </div>
-            <figcaption className="mt-4 text-small text-ink-3">Pack assembly, cabinet integration and testing at the Noida plant.</figcaption>
+            <figcaption className="mt-4 text-small text-ink-3">Pack assembly, cabinet integration and testing at the Ghaziabad plant.</figcaption>
           </figure>
 
           {/* Process */}

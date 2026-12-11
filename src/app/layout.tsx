@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { NavigationFeedback } from "@/components/layout/NavigationFeedback";
 import { Footer } from "@/components/layout/Footer";
 import { VoltyCompanion } from "@/components/volty/VoltyCompanion";
+import { CORPORATE_OFFICE, MANUFACTURING_UNIT, REGISTERED_OFFICE } from "@/data/offices";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -18,7 +19,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "Lith-On Bharat Energy | Industrial BESS & Lithium Battery Systems",
   description:
-    "Commercial and utility battery energy storage made in Noida, with IceBattery® thermal management and under-10 ms switchover.",
+    "Commercial and utility battery energy storage made in Ghaziabad, with IceBattery® thermal management and under-20 ms switchover.",
   keywords: [
     "BESS",
     "Battery Energy Storage System",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     "IceBattery",
     "DG Replacement BESS",
     "GRAP Compliance Gurugram",
-    "Sub-10ms UPS BESS",
+    "Sub-20ms UPS BESS",
   ],
   authors: [{ name: "Lith-On Bharat Energy Private Limited" }],
   openGraph: {
@@ -71,30 +72,47 @@ export default function RootLayout({
             availableLanguage: ["English", "Hindi"],
           },
         ],
+        // Addresses: src/data/offices.ts (owner, 8 Dec 2026).
         address: {
           "@type": "PostalAddress",
-          streetAddress: "A-162, Arihant Business Centre, 7th Floor, Sector 136",
-          addressLocality: "Noida",
+          streetAddress: REGISTERED_OFFICE.street,
+          addressLocality: REGISTERED_OFFICE.locality,
           addressRegion: "Uttar Pradesh",
-          postalCode: "201304",
+          postalCode: REGISTERED_OFFICE.postalCode,
+          addressCountry: "IN",
+        },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://www.lith-on.com/#corporate-office",
+        name: "Lith-On Bharat Energy Corporate Office",
+        description: "Corporate office of Lith-On Bharat Energy Private Limited, manufacturer of battery energy storage systems and lithium battery packs.",
+        url: "https://www.lith-on.com/contact",
+        telephone: "+91-7000013009",
+        email: "tech@lith-onbharat.com",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: CORPORATE_OFFICE.street,
+          addressLocality: CORPORATE_OFFICE.locality,
+          addressRegion: "Uttar Pradesh",
+          postalCode: CORPORATE_OFFICE.postalCode,
           addressCountry: "IN",
         },
       },
       {
         "@type": "LocalBusiness",
         "@id": "https://www.lith-on.com/#plant",
-        name: "Lith-On Manufacturing Plant",
-        description:
-          "20,000 sq. ft. automated BESS manufacturing and pack assembly facility with 250 MWh annual production capacity.",
+        name: "Lith-On Manufacturing Unit",
+        description: "20,000 sq. ft. BESS manufacturing and pack assembly facility with 250 MWh annual production capacity.",
         url: "https://www.lith-on.com/capabilities",
         telephone: "+91-7000013009",
         email: "tech@lith-onbharat.com",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "A-162, Arihant Business Centre, 7th Floor, Sector 136",
-          addressLocality: "Noida",
+          streetAddress: MANUFACTURING_UNIT.street,
+          addressLocality: MANUFACTURING_UNIT.locality,
           addressRegion: "Uttar Pradesh",
-          postalCode: "201304",
+          postalCode: MANUFACTURING_UNIT.postalCode,
           addressCountry: "IN",
         },
       },

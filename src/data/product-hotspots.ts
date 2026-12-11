@@ -8,7 +8,7 @@ import type { ProductDetail } from "./products";
  *
  * REVIEW: marker positions were placed by eye from the photographs
  * (29 Nov 2026). Lith-On engineering should confirm each one points at the
- * part it names (e.g. that LT215's front grille is the cooling intake).
+ * part it names (e.g. that Lith-On 1 MWh's front grille is the cooling intake).
  * Products whose photo is shared with another model, or whose fields are
  * unpublished, get no markers.
  */
@@ -32,20 +32,20 @@ interface ProductHotspots {
 }
 
 export const PRODUCT_HOTSPOTS: Record<string, ProductHotspots> = {
-  "magna-ci": {
+  "ci-261": {
     width: 709,
     height: 1044,
-    alt: "Magna-C&I 260 kWh outdoor cabinet, front and right side",
+    alt: "C&I 261 kWh outdoor cabinet, front and right side",
     markers: [
       { id: "cooling", x: 10, y: 29, title: "Cooling", field: "coolingMethod" },
       { id: "enclosure", x: 19, y: 46, title: "Enclosure", field: "enclosureRating" },
       { id: "thermal", x: 89, y: 42, title: "Thermal shield", field: "thermalTech" },
     ],
   },
-  lt215: {
+  "lithon-1mwh": {
     width: 947,
     height: 1600,
-    alt: "LT215 industrial cabinet, front and left side",
+    alt: "Lith-On 1 MWh industrial cabinet, front and left side",
     markers: [
       { id: "cooling", x: 64, y: 74, title: "Cooling", field: "coolingMethod" },
       { id: "enclosure", x: 35, y: 43, title: "Enclosure", field: "enclosureRating" },

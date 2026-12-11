@@ -11,9 +11,9 @@ import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Capabilities | Noida Battery Plant | Lith-On",
+  title: "Manufacturing Capabilities | Ghaziabad Battery Plant | Lith-On",
   description:
-    "Inside Lith-On's 20,000 sq. ft. Noida plant: a six-step assembly process, an in-house testing laboratory and turnkey EPC delivery, with 250 MWh of annual capacity.",
+    "Inside Lith-On's 20,000 sq. ft. Ghaziabad plant: a six-step assembly process, an in-house testing laboratory and turnkey EPC delivery, with 250 MWh of annual capacity.",
 };
 
 /**
@@ -61,7 +61,7 @@ const STAGES = [
 const TESTS = [
   { figure: "3,000 V DC", title: "Insulation and dielectric", text: "High-voltage isolation between live circuits and chassis ground." },
   { figure: "−20 to +60 °C", title: "Thermal chamber cycling", text: "Rapid temperature shifts verify BMS trip points and heat dissipation." },
-  { figure: "< 10 ms", title: "Grid simulation and islanding", text: "UPS transfer switching on a live bi-directional AC test bench." },
+  { figure: "< 20 ms", title: "Grid simulation and islanding", text: "UPS transfer switching on a live bi-directional AC test bench." },
   { figure: "< 3% THD", title: "Harmonic distortion", text: "Power quality checked on the same grid-simulation bench." },
   { figure: null, title: "Vibration and mechanical stress", text: "Busbar weld integrity and harness retention under transport and earthquake load simulation." },
 ];
@@ -81,7 +81,7 @@ export default function CapabilitiesPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Company", href: "/about" }, { label: "Capabilities" }]}
-        title={["Built and tested", "in Noida"]}
+        title={["Built and tested", "in Ghaziabad"]}
         emphasisLine={1}
         lead="Every Lith-On system is assembled to a documented six-step process and validated in our own laboratory before it ships."
         primary={{ label: "Book a plant visit", href: "/contact?type=factory-visit" }}
@@ -100,7 +100,7 @@ export default function CapabilitiesPage() {
       {/* CAP-02 */}
       <section aria-labelledby="sites-title" className="section-tight">
         <div className="container-site">
-          <SectionIntro title={<span id="sites-title">Two sites</span>} lead="Manufacturing in Noida; cell sourcing and logistics through Foshan." split className="mb-8 lg:mb-10" />
+          <SectionIntro title={<span id="sites-title">Our offices</span>} lead="Our manufacturing unit and registered office in Ghaziabad, and our corporate office in Noida." split className="mb-8 lg:mb-10" />
           <SitesSplit detail />
         </div>
       </section>
@@ -116,7 +116,7 @@ export default function CapabilitiesPage() {
             {STAGES.map((s, i) => (
               <RailItem key={s.title} className="w-[min(80vw,340px)] lg:w-[360px]">
                 <article>
-                  <PhotoNeeded subject={`${s.title}, on the Noida line`} size="1600 × 1200 px" ratio="4/3" />
+                  <PhotoNeeded subject={`${s.title}, on the Ghaziabad line`} size="1600 × 1200 px" ratio="4/3" />
                   <p className="tabular mt-5 text-small text-ink-3">Step {i + 1} of 6</p>
                   <h3 className="mt-1 text-heading-3 text-ink">{s.title}</h3>
                   <p className="mt-2 text-small text-ink-2">{s.text}</p>
@@ -158,11 +158,11 @@ export default function CapabilitiesPage() {
       {/* CAP-06 (interim image) */}
       <ClosingCTA
         variant="split"
-        title={["Visit the plant in Noida"]}
+        title={["Visit the plant in Ghaziabad"]}
         lead="See cell grading, assembly and testing on the floor, and meet the engineers who will build your system."
         primary={{ label: "Book a plant visit", href: "/contact?type=factory-visit" }}
         secondary={{ label: "Certifications", href: "/certifications" }}
-        image={{ needed: "Noida plant: exterior or assembly floor", size: "2000 × 1500 px" }}
+        image={{ needed: "Ghaziabad plant: exterior or assembly floor", size: "2000 × 1500 px" }}
       />
     </div>
   );

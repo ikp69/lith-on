@@ -102,7 +102,7 @@ export const TECHNOLOGY_BLOCKS: readonly DeckBlock[] = [
     component: "StatBand",
     heading: "LFP cells, by the numbers",
     figures: [
-      { value: ">6,000", label: "Cycles at 88% depth of discharge" },
+      { value: "8,000+", label: "Cycles at 88% depth of discharge (C&I); 6,000+ residential" },
       { value: "90%", label: "Depth of discharge supported" },
       { value: "<2.5%", label: "Self-discharge a month" },
       { value: "60 °C", label: "Ambient temperature the system is designed for" },
@@ -127,6 +127,6 @@ export const TECHNOLOGY_BLOCKS: readonly DeckBlock[] = [
     sources: [src("corporate", 8)],
     status: "confirm",
     onSite: false,
-    note: "CONFLICT (owner review R19): the table on the site already has a charging row from catalogue p.30, 'Full charge in 5–6 hours'; the Corporate Deck says 2–4 hours. Not changed until the owner picks one. Take only the charging row. The same slide gives lifespan as '10+ years, 3,000–6,000 cycles', which conflicts with the vault (>6,000 cycles, 15–20 years); don't copy it.",
+    note: "CONFLICT (owner review R19): the table on the site already has a charging row from catalogue p.30, 'Full charge in 5–6 hours'; the Corporate Deck says 2–4 hours. Not changed until the owner picks one. Take only the charging row. The same slide gives lifespan as '10+ years, 3,000–6,000 cycles', which conflicts with the vault (8,000+ cycles C&I / 6,000+ residential, 15–20 years); don't copy it.",
   },
 ];

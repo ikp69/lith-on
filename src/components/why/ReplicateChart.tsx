@@ -26,7 +26,7 @@ interface Row {
 }
 
 const ROWS: Row[] = [
-  { label: "Manufacturing plant", display: "~18 months", months: 18, note: "Set up and calibrate a plant like our 20,000 sq. ft. Noida facility" },
+  { label: "Manufacturing plant", display: "~18 months", months: 18, note: "Set up and calibrate a plant like our 20,000 sq. ft. Ghaziabad facility" },
   { label: "Certification trifecta", display: "24–36 months", months: 24, upTo: 36, note: "Attain IEC 61508, IEC 61850 and BIS at the same time" },
   { label: "Grid engineering experience", display: "Decades", months: AXIS_MAX, offScale: true, note: "Our team brings 40+ years of combined Indian grid experience; off this scale" },
 ];
