@@ -14,6 +14,10 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Public origin baked into prerendered pages (canonical, sitemap, JSON-LD).
+# Coolify passes it as a build arg when the variable is "Available at Buildtime".
+ARG SITE_URL=https://lith-on.com
+ENV SITE_URL=$SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 RUN npm run build

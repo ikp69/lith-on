@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { ProductDetail } from "@/data/products";
 
 interface Props {
@@ -18,12 +19,12 @@ export function ProductJsonLd({ product }: Props) {
     manufacturer: {
       "@type": "Organization",
       name: "Lith-On Bharat Energy Private Limited",
-      url: "https://www.lith-on.com",
+      url: SITE_URL,
     },
     category: "Battery Energy Storage System",
     model: product.modelCode,
-    ...(product.image ? { image: `https://www.lith-on.com${product.image}` } : {}),
-    url: `https://www.lith-on.com/products/${product.slug}`,
+    ...(product.image ? { image: `${SITE_URL}${product.image}` } : {}),
+    url: `${SITE_URL}/products/${product.slug}`,
     additionalProperty: [
       {
         "@type": "PropertyValue",

@@ -8,6 +8,7 @@ import { NavigationFeedback } from "@/components/layout/NavigationFeedback";
 import { Footer } from "@/components/layout/Footer";
 import { VoltyCompanion } from "@/components/volty/VoltyCompanion";
 import { CORPORATE_OFFICE, MANUFACTURING_UNIT, REGISTERED_OFFICE } from "@/data/offices";
+import { SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -17,6 +18,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Lith-On Bharat Energy | Industrial BESS & Lithium Battery Systems",
   description:
     "Commercial and utility battery energy storage made in Ghaziabad, with IceBattery® thermal management and under-20 ms switchover.",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
     title: "Lith-On Bharat Energy | Advanced Industrial BESS Solutions",
     description:
       "250 MWh annual capacity, 500+ MWh deployed globally. Engineered for 60°C ambient tolerance with IceBattery® thermal management.",
-    url: "https://www.lith-on.com",
+    url: SITE_URL,
     siteName: "Lith-On Bharat Energy",
     locale: "en_IN",
     type: "website",
@@ -52,10 +54,10 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://www.lith-on.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "Lith-On Bharat Energy Private Limited",
-        url: "https://www.lith-on.com",
-        logo: "https://www.lith-on.com/images/logo/logo-dark.png",
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/logo/logo-dark.png`,
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -84,10 +86,10 @@ export default function RootLayout({
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.lith-on.com/#corporate-office",
+        "@id": `${SITE_URL}/#corporate-office`,
         name: "Lith-On Bharat Energy Corporate Office",
         description: "Corporate office of Lith-On Bharat Energy Private Limited, manufacturer of battery energy storage systems and lithium battery packs.",
-        url: "https://www.lith-on.com/contact",
+        url: `${SITE_URL}/contact`,
         telephone: "+91-7000013009",
         email: "tech@lith-onbharat.com",
         address: {
@@ -101,10 +103,10 @@ export default function RootLayout({
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://www.lith-on.com/#plant",
+        "@id": `${SITE_URL}/#plant`,
         name: "Lith-On Manufacturing Unit",
         description: "20,000 sq. ft. BESS manufacturing and pack assembly facility with 250 MWh annual production capacity.",
-        url: "https://www.lith-on.com/capabilities",
+        url: `${SITE_URL}/capabilities`,
         telephone: "+91-7000013009",
         email: "tech@lith-onbharat.com",
         address: {

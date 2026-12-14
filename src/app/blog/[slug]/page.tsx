@@ -6,6 +6,7 @@ import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { BLOG_POSTS, type BlogSection, getPost } from "@/data/blog";
+import { SITE_URL } from "@/lib/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | Lith-On`,
     description: post.description,
-    alternates: { canonical: `https://www.lith-on.com/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, url: `https://www.lith-on.com/blog/${post.slug}` },
+    alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
+    openGraph: { type: "article", title: post.title, description: post.description, url: `${SITE_URL}/blog/${post.slug}` },
   };
 }
 

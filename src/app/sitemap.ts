@@ -1,9 +1,10 @@
+import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blog";
 import { PRODUCTS_DATA } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.lith-on.com";
+  const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString();
 
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/data/blog";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://www.lith-on.com";
+const SITE = SITE_URL;
 
 /**
  * Article structured data for an Insights post (docs/REDESIGN_PLAN.md Phase 3).
