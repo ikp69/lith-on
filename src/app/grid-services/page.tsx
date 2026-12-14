@@ -102,7 +102,7 @@ export default function GridServicesPage() {
             title={<span id="services-title">Five services, one system</span>}
             lead="The same PCS, EMS and SCADA stack delivers each service; the EMS decides which one runs."
             split
-            className="mb-10 lg:mb-14"
+            className="mb-8 lg:mb-10"
           />
           <BentoGrid>
             {SERVICES.map((s, i) => (

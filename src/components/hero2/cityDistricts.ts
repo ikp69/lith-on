@@ -36,7 +36,7 @@ export const DISTRICTS: District[] = [
     id: "campus",
     sector: "Universities",
     title: "Solar by day, storage after dark",
-    body: "At Invertis University, 1 MWh of Lith-On storage works with 900 kWp of rooftop solar, cutting the campus reliance on diesel generators.",
+    body: "At Invertis University, a 1.04 MW Lith-On BESS works with 900 kWp of rooftop solar, cutting the campus reliance on diesel generators.",
     stat: { value: "₹2.26 Cr", label: "Saved a year: ₹4.14 Cr on diesel to ₹1.88 Cr" },
     href: "/solutions#solar-shifting",
     cta: "Solar shifting",

@@ -2,7 +2,7 @@ import { ChevronDown, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { type HomeProduct, productWhatsappLink } from "@/data/home-products";
-import { cn } from "@/lib/utils";
+import { cn, lowerFirst } from "@/lib/utils";
 
 /**
  * Building blocks for home-range products, shared by the list view, the grid
@@ -34,7 +34,7 @@ export function ProductFacts({ p }: { p: HomeProduct }) {
           <ul className="mt-2 flex flex-wrap gap-2">
             {p.powers.map(([what, count]) => (
               <li key={what} className="rounded-full border border-line px-3 py-1 text-small text-ink-2">
-                <span className="tabular font-[500] text-ink">{what === "Extra load" ? `+${count}` : `${count} ×`}</span> {what === "Extra load" ? "other load" : what.toLowerCase()}
+                <span className="tabular font-[500] text-ink">{what === "Extra load" ? `+${count}` : `${count} ×`}</span> {what === "Extra load" ? "other load" : lowerFirst(what)}
               </li>
             ))}
           </ul>
@@ -49,7 +49,7 @@ export function ProductFacts({ p }: { p: HomeProduct }) {
       {p.idealFor && (
         <p className="mt-4 text-small text-ink-2">
           <span className="text-ink-3">Ideal for </span>
-          {p.idealFor.toLowerCase()}
+          {lowerFirst(p.idealFor)}
         </p>
       )}
     </>

@@ -217,6 +217,17 @@ export function Header() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-4 shrink-0">
+            {/* Direct line for B2B buyers (design.md §9), xl+ so the nav keeps room at 1024px */}
+            <a
+              href="tel:+917000013009"
+              className="hidden xl:flex flex-col items-end leading-tight rounded-control px-1 transition-colors hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            >
+              <span className="text-[12px] text-ink-3">Talk to an engineer</span>
+              <span className="tabular flex items-center gap-1.5 text-small font-[500] text-ink">
+                <Phone className="h-3.5 w-3.5 text-lithon-blue" aria-hidden="true" />
+                +91 70000 13009
+              </span>
+            </a>
             <Button href="/contact" size="sm" arrow>
               Get quote
             </Button>

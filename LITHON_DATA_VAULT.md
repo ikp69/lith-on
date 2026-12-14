@@ -68,7 +68,7 @@
 
 ### Case Study A: Invertis University (Bareilly, U.P.) — Hybrid Solar + BESS Microgrid
 - **Baseline Challenge**: 2,500 kVA Diesel Generator infrastructure consuming massive fuel, generating severe pollution, and subject to NCR/UP pollution bans.
-- **Lith-On Solution**: 1,000 kWh (1 MWh) Lith-On BESS coupled with 900 kWp rooftop solar PV.
+- **Lith-On Solution**: 1.04 MW Lith-On BESS coupled with 900 kWp rooftop solar PV (BESS size: owner decision, 14 Dec 2026; source: Project Reference List).
 - **Operational facts (Corporate Deck p.9, added 25 Nov 2026)**: 500 kW backup support for up to 2 hours during outages; powers 700+ hostel rooms, 140 classrooms and 8 offices; direct green energy export to the grid.
 - **Financial Return Metrics**:
   - Baseline Annual DG Diesel Expense: **₹4.14 Crore / year**.

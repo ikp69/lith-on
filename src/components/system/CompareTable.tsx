@@ -34,18 +34,18 @@ export function CompareTable({ data, className }: { data: Comparison; className?
             <Fragment key={g.title ?? "rows"}>
               {g.title && (
                 <tr>
-                  <th scope="colgroup" colSpan={3} className="pt-8 pb-2 text-small font-[500] text-ink-3">
+                  <th scope="colgroup" colSpan={3} className="pt-4 pb-1.5 text-small font-[500] text-ink-3">
                     {g.title}
                   </th>
                 </tr>
               )}
               {g.rows.map((r) => (
                 <tr key={r.parameter} className="border-t border-line align-top">
-                  <th scope="row" className="py-4 pr-6 text-small font-[500] text-ink">
+                  <th scope="row" className="py-2.5 pr-6 text-small font-[500] text-ink">
                     {r.parameter}
                   </th>
-                  <td className="py-4 pr-6 text-small text-ink">{r.ours}</td>
-                  <td className="py-4 text-small text-ink-2">{r.theirs}</td>
+                  <td className="py-2.5 pr-6 text-small text-ink">{r.ours}</td>
+                  <td className="py-2.5 text-small text-ink-2">{r.theirs}</td>
                 </tr>
               ))}
             </Fragment>
@@ -75,7 +75,7 @@ export function CompareTable({ data, className }: { data: Comparison; className?
         ))}
       </div>
 
-      <p className="mt-5 max-w-3xl text-small text-ink-3">{data.note}</p>
+      <p className="mt-4 max-w-3xl text-small text-ink-3">{data.note}</p>
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function CompareSection({ data }: { data: Comparison }) {
   return (
     <section id={data.id} aria-labelledby={`${data.id}-title`} className="scroll-mt-24">
       <div className="container-site">
-        <div className="mb-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-6">
+        <div className="mb-6 lg:grid lg:grid-cols-12 lg:items-end lg:gap-6">
           <h2 id={`${data.id}-title`} className="text-heading-1 text-ink lg:col-span-7">
             {data.title}
           </h2>

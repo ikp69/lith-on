@@ -1,4 +1,4 @@
-import { ImagePlus, MonitorSmartphone } from "lucide-react";
+import { ImagePlus, MonitorSmartphone, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface PhotoNeededProps {
@@ -9,8 +9,9 @@ interface PhotoNeededProps {
   /**
    * `photo` (default): a photograph is owed. `screenshot`: a capture of Lith-On's
    * own software (EMS, SCADA, BMS) is owed; owner decision 29 Nov 2026, none exist yet.
+   * `video`: a video is owed (customer and partner testimonials, 11 Dec 2026).
    */
-  kind?: "photo" | "screenshot";
+  kind?: "photo" | "screenshot" | "video";
   /** CSS aspect ratio such as "16/9". Omit it to size the slot with `className` (e.g. responsive `aspect-*` classes) or `fill`. */
   ratio?: string;
   /** Fill a positioned parent instead of setting its own aspect ratio. */
@@ -23,6 +24,7 @@ interface PhotoNeededProps {
 const COPY = {
   photo: { title: "Photo needed", label: "Photograph to be supplied", Icon: ImagePlus },
   screenshot: { title: "Screenshot needed", label: "Software screenshot to be supplied", Icon: MonitorSmartphone },
+  video: { title: "Video needed", label: "Video to be supplied", Icon: Video },
 } as const;
 
 /**

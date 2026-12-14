@@ -18,11 +18,24 @@ import {
   SpecSheet,
   StatBand,
 } from "@/components/system";
+import { ContainerExplode } from "@/components/figures/bess-container/figure";
+import { BmsChain } from "@/components/figures/bms-chain/figure";
+import { ContainerSafety } from "@/components/figures/container-safety/figure";
+import { CutoverFigure } from "@/components/figures/cutover/figure";
+import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
+import { HomeLadder } from "@/components/home-range/HomeLadder";
+import { IceBatteryShield } from "@/components/figures/icebattery/figure";
+import { LfpCell } from "@/components/figures/lfp-cell/figure";
+import { CutoverVisual, CyclesVisual, StackVisual, ThermalVisual } from "@/components/home/EngineeringVisuals";
+import { ActiveOnView } from "@/components/motion/ActiveOnView";
+import { CutoverCompare } from "@/components/technology/CutoverCompare";
 import { EmsConsole } from "@/components/technology/EmsConsole";
+import { ModeConsole } from "@/components/technology/ModeConsole";
 import { PRODUCTS_DATA } from "@/data/products";
 import { GroundsPreview } from "./GroundsPreview";
 import { GroundsV2 } from "./GroundsV2";
 import { PatternGrounds } from "./PatternGrounds";
+import { StackedCardsDemo } from "./StackedCardsDemo";
 import { VoltyRoamDemo } from "./VoltyRoamDemo";
 
 // Preview data comes from the product record, never typed in here.
@@ -93,7 +106,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Rails", "Story", "Closing", "Motion", "Volty"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -277,7 +290,7 @@ export default function DesignSystemPage() {
             <StatBand
               tone="dark"
               stats={[
-                { value: 10, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
+                { value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
                 { value: 8000, unit: "+ cycles", label: "C&I, at 88–90% depth of discharge" },
                 { value: 10, unit: "years", label: "Manufacturer warranty" },
               ]}
@@ -303,6 +316,221 @@ export default function DesignSystemPage() {
             </BentoTile>
           </BentoGrid>
         </div>
+      </Block>
+
+      <Block id="Anatomy" title="Anatomy figure: container explode" note="On /technology#cutaway and the homepage engineering tabs since 12 Dec 2026. Isometric explode built with the Anatomy kit (src/components/iso): container, rack, module, cell, with a zoom per level and an idle tour. Counts and energy are computed from the BESS.engineer reference container (CC BY 4.0); the CC BY credit always shows. Full-width and bento previews on /design-system/anatomy.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <ContainerExplode credit="short" />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">Inside the container</p>
+              <div>
+                <p className="tabular text-stat-l">4,992</p>
+                <p className="mt-2 text-body text-white/80">LFP cells in 12 racks, from 5.02 MWh down to one 1 kWh cell in four steps.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="BMS" title="Anatomy figure: BMS chain" note="On /technology#bms since 12 Dec 2026. One rack and the container controller: module boards (BMU) report to the rack controller (BCU), which reports to the container controller (BAU), the only layer that talks to EMS, PCS, HVAC and fire. Since 14 Dec 2026 the EMS terminal feeds an EMS controller with a cellular antenna up to cloud SCADA, so all four in-house control layers (BMS, PCS, EMS, SCADA) and fire appear (content/technology.md §4). 'Hot cell' plays the fault path: BMU flags it, BCU opens the rack contactor, BAU alerts EMS and PCS, EMS raises a SCADA cloud alarm (content/faqs.md). BMS roles and counts from BESS.engineer (CC BY 4.0). Balancing follows our technology page (three-tier active), not BESS.engineer (passive), by owner decision 12 Dec 2026.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <BmsChain credit="short" />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">Who owns cell safety</p>
+              <div>
+                <p className="tabular text-stat-l">3 tiers</p>
+                <p className="mt-2 text-body text-white/80">48 module boards, 12 rack controllers and one container controller watch 4,992 cells. The BMS, not the PCS or EMS, opens the rack.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#bms" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="IceBattery" title="Anatomy figure: IceBattery® shield" note="On /technology#icebattery since 12 Dec 2026, in place of the ThermalStep scroll story. One cabinet, front cut away, bare steel against coated. Figures from LITHON_DATA_VAULT.md §2: 300–400 µm coating, emissivity above 0.92 in the 8–13 µm window, 15–30 °C cooler inside, full power to 60 °C, more than 20% less cooling energy. Warm tints only show heat.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <IceBatteryShield />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">IceBattery®</p>
+              <div>
+                <p className="tabular text-stat-l">15–30 °C</p>
+                <p className="mt-2 text-body text-white/80">Cooler inside the cabinet, from a 300–400 µm ceramic coating that reflects sunlight and radiates heat to the sky.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#ice" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="Cutover" title="Anatomy figure: grid-to-battery cutover" note="On the homepage engineering tabs and /technology#waveform since 14 Dec 2026 (owner decision), replacing CutoverVisual and CutoverCompare. A schematic site on one plinth: grid supply kiosk, PCS with a grid contactor on its roof, battery cabinet and a server rack, joined by floor cables, with a display board tracing the supply voltage at the load. 'Grid fails': the grid lamp turns red, the contactor lifts, power runs from the battery, and the trace turns from grey to blue across a one-cycle band marked &lt; 20 ms; the server lights never go out. Only figure: &lt; 20 ms (LITHON_DATA_VAULT.md §2); one 50 Hz cycle is 20 ms. The trace is slowed down and labelled so.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <CutoverFigure />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">Grid-to-battery cutover</p>
+              <div>
+                <p className="tabular text-stat-l">&lt;20 ms</p>
+                <p className="mt-2 text-body text-white/80">Within one 50 Hz cycle, so lifts, servers and pumps keep running.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#cutover" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="Cell" title="Anatomy figure: LFP cell layers" note="On /technology#lifepo4 since 12 Dec 2026. Exploded layer stack: LFP cathode, separator in electrolyte, graphite anode, with lithium ions crossing and electrons going round the outside circuit; Charge and Discharge. Layers, ≈3.2 V and the thermal-runaway onsets (≈270 °C LFP, 150–210 °C NMC) from BESS.engineer (CC BY 4.0); no cobalt or nickel and 8,000+ cycles from LITHON_DATA_VAULT.md. Cell format (prismatic, pouch) is not shown because no source states it.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <LfpCell credit="short" />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">LFP chemistry</p>
+              <div>
+                <p className="tabular text-stat-l">≈ 270 °C</p>
+                <p className="mt-2 text-body text-white/80">Thermal-runaway onset of an LFP cell, against 150–210 °C for NMC (BESS.engineer).</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#cell" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="Safety" title="Anatomy figure: container safety" note="On /technology#safety since 12 Dec 2026, labelled as a typical BESS container (owner decision). One container, front wall cut away: side-mounted HVAC (15–35 °C), fire and gas detection, alarm, fire panel, E-stop, exhaust fan and flame-arrested inlet (NFPA 69), deflagration panels (NFPA 68). Three states shown separately: BESS.engineer gives no order of operation and few positions, so positions are schematic. Lith-On's own fire system (aerosol or clean agent, multi-gas detection) is not drawn: no source shows its layout.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <ContainerSafety credit="short" />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">Container safety</p>
+              <div>
+                <p className="tabular text-stat-l">15–35 °C</p>
+                <p className="mt-2 text-body text-white/80">The HVAC band for the cells. Detection, purge and deflagration venting handle the abnormal cases.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#safety" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="HomeBattery" title="Anatomy figure: typical home battery" note="On /products/home since 14 Dec 2026 (owner decision), with the typical LFP cell lab, before How to buy. A typical wall-mounted LFP home battery (AGENTS.md 'typical' figures): assembled, cover off (BMS board, DC breaker, terminals), cell modules out. No dimensions or ratings beyond Lith-On's own 6,000+ residential cycles.">
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={8} rows={2} surface="plain" wide>
+              <HomeBatteryTeardown />
+            </BentoTile>
+            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+              <p className="text-label text-white/70">Home battery</p>
+              <div>
+                <p className="tabular text-stat-l">6,000+</p>
+                <p className="mt-2 text-body text-white/80">Cycles for Lith-On residential units, at 88–90% depth of discharge.</p>
+              </div>
+              <p className="text-body">
+                <Link href="/design-system/anatomy#home" className="text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  Open the full-width preview
+                </Link>
+              </p>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="Retired" title="Retired: homepage engineering diagrams (reference)" note="Used in the homepage engineering tabs (HOME-05) until 14 Dec 2026, when Anatomy figures replaced them (IceBattery shield, cutover, LFP cell layers, BMS chain). CutoverCompare was the /technology#waveform figure until the same day. Kept for reference only; not on any live page. Each draws once when it scrolls into view (M7). Sources: src/components/home/EngineeringVisuals.tsx, src/components/technology/CutoverCompare.tsx.">
+        <div className="container-site grid gap-6 pb-16 md:grid-cols-2">
+          <figure>
+            <ActiveOnView className="relative flex aspect-[480/300] flex-col justify-center rounded-media bg-stage-dark p-6 text-on-dark">
+              <ThermalVisual />
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">ThermalVisual: IceBattery® tab, the homepage&rsquo;s dark stage</figcaption>
+          </figure>
+          <figure>
+            <ActiveOnView className="flex aspect-[480/300] flex-col justify-center rounded-media bg-white p-6">
+              <div className="aspect-[400/150] w-full">
+                <CutoverVisual />
+              </div>
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">CutoverVisual: grid-to-battery tab</figcaption>
+          </figure>
+          <figure>
+            <ActiveOnView className="flex flex-col justify-center rounded-media bg-white p-6">
+              <CyclesVisual />
+              <p className="mt-3 text-[13px] text-ink-3">Each mark is 100 cycles</p>
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">CyclesVisual: LFP cells tab, 8,000+ cycles</figcaption>
+          </figure>
+          <figure className="md:col-span-2">
+            <ActiveOnView className="rounded-media bg-white p-6 lg:p-8">
+              <StackVisual />
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">StackVisual: control and safety tab, four in-house layers plus fire suppression</figcaption>
+          </figure>
+          <figure className="md:col-span-2">
+            <div className="rounded-media bg-white p-6 lg:p-8">
+              <CutoverCompare />
+            </div>
+            <figcaption className="mt-3 text-small text-ink-3">CutoverCompare: /technology#waveform, Lith-On against a diesel generator</figcaption>
+          </figure>
+        </div>
+      </Block>
+
+      <Block id="Factory" title="Factory sketch: Ghaziabad line (internal, assumed cycle times)" note="Internal only, 12 Dec 2026. A Factory Skill simulation (three.js, about 1 MB, loads only when you scroll here). Only the 250 MWh a year is a Lith-On figure. Stations, cycle times, 300 working days, 2 shifts, 52 kWh modules and 261 kWh cabinets are assumptions in tools/factory/ghaziabad-spec.js, to replace with real production data. Sized by the skill's rule, the line forecasts about 24 modules a day against 16 needed; the constraint is the cabinet commissioning test. Not for any live page.">
+        <div className="container-site space-y-3 pb-16">
+          <iframe
+            src="/sketches/ghaziabad-line.html?assemble=0"
+            title="Ghaziabad line simulation with assumed cycle times, for internal review"
+            loading="lazy"
+            className="aspect-[16/9] w-full rounded-media border border-line bg-surface"
+          />
+          <p className="text-small text-ink-3">
+            <a href="/sketches/ghaziabad-line.html" className="text-lithon-blue underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue">
+              Open the simulation full screen
+            </a>{" "}
+            (click a station to change machines or cycle time).
+          </p>
+        </div>
+      </Block>
+
+      <Block id="HomeLadder" title="House ladder: home range, small to large (proposed, review)" note="Proposed 14 Dec 2026 for /products/home, right after the hero. The home-audience version of the homepage product rail: instead of a kWh axis, a two-storey cutaway of a typical home at night during a power cut. It opens on the 'Power cut' pill: no inverter, every room dark, no Lith-On unit on the wall. Each stop then lights the rooms the system backs up (lamp light) and turns the appliances it runs blue; rooms without backup stay dark. Axis: Power cut → 1 → 2 → 3 → 5 → 7.5 → 10 kVA → Solar. 7.5 and 10 kVA light the upper floor ('for large homes', catalogue) and add no appliance; they show photo placeholders until photos arrive. The solar stop turns to daytime: panels working, grid line exporting. Arched cards on off-white; native swipe rail, never pinned; axis and rail stay in step. Facts from src/data/home-products.ts only. Colours: design.md §3a (home-range illustration colours).">
+        <section aria-labelledby="ladder-title" className="container-site pb-20">
+          <HomeLadder />
+        </section>
       </Block>
 
       <Block id="Rails" title="HorizontalRail" note="First rail: native swipe with snap and previous/next buttons. Second rail: scroll-driven on desktop (M5), pinned while vertical scroll moves the track; native swipe on phones and with reduced motion.">
@@ -332,6 +560,22 @@ export default function DesignSystemPage() {
             ))}
           </HorizontalRail>
         </div>
+      </Block>
+
+      <Block id="Modes" title="ModeConsole" note="Approved and live on /technology#stack since 14 Dec 2026, replacing chips + diagram + side text. Heading, lead and a numbered list of the six EMS modes in a side rail (the active row's rule turns blue and its description opens); the same flow drawing on a white stage beside it with a 01 / 06 readout, step bar, previous / next buttons and a legend. The intro sits beside the drawing, not above it, so the drawing stays about 810px wide even on 800px-tall screens. Phones: intro, stage, list. Uses section-tight padding so it fits 1280 × 800.">
+        <div className="section-tight bg-canvas-warm">
+          <div className="container-site">
+            <ModeConsole
+              titleId="ds-modes-title"
+              title="One control stack, six modes"
+              lead="The battery management, power conversion, energy management and SCADA software are all developed by Lith-On."
+            />
+          </div>
+        </div>
+      </Block>
+
+      <Block id="Stacked" title="StackedCards (proposed, review)" note="Proposed 14 Dec 2026 (design.md §6, docs/SCREEN_FIT_PLAN.md). After razorpay.com's product stack: on desktop each card sticks under the chip bar, 24px lower than the one before, and is sized from the screen height so one card always fits at 1280 × 800 and 1440 × 900. The chips mark the card on top and jump to any card. Phones, short screens and reduced motion get a plain list. Content from /industries; candidate pages: /industries, /capabilities, /grid-services, /case-studies.">
+        <StackedCardsDemo />
       </Block>
 
       <Block id="Story" title="ScrollStory" note="Desktop: media stays while chapters scroll past and crossfades per chapter (M4). Phones: stacked chapters, each with its own image.">

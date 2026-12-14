@@ -3,7 +3,9 @@ import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { DeploymentMap } from "@/components/case-studies/DeploymentMap";
+import { ReferenceList } from "@/components/case-studies/ReferenceList";
 import { Testimonials } from "@/components/case-studies/Testimonials";
+import { VideoTestimonials } from "@/components/case-studies/VideoTestimonials";
 import { DieselVisual, PeakVisual } from "@/components/home/ChallengeVisuals";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
 import { Reveal } from "@/components/motion/Reveal";
@@ -19,7 +21,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Case Studies | Documented Savings from Lith-On Battery Storage",
   description:
-    "Documented results from Lith-On battery storage: Invertis University, a 500-flat Gurugram society and an EV charging hub, plus NTPC and Indian Army sites.",
+    "Documented results from Lith-On battery storage, and a reference list of installed sites for NTPC, the Indian Army, NHAI, Indian Railways, Jio-bp, RSPL and Invertis University.",
 };
 
 /**
@@ -27,7 +29,9 @@ export const metadata: Metadata = {
  * (CS-01) → three case features (CS-02–04) → real installation photographs
  * (CS-05/07 merged; the old schematic map and render-based gallery are
  * removed) → institutional deployments (CS-06) → split closing (CS-08).
- * Figures from LITHON_DATA_VAULT.md §3 cases A–D only.
+ * Case figures from LITHON_DATA_VAULT.md §3 cases A–D only. The reference
+ * list and its map sites come from src/data/project-references.ts
+ * (data-sources/LITH-ON Project Reference List.docx).
  */
 
 interface Feature {
@@ -56,7 +60,7 @@ const FEATURES: Feature[] = [
     metrics: [
       ["Before", "₹4.14 Cr a year on diesel generators"],
       ["After", "₹1.88 Cr a year with storage and solar"],
-      ["System", "1 MWh of storage, 900 kWp of rooftop solar"],
+      ["System", "1.04 MW BESS, 900 kWp of rooftop solar"],
     ],
   },
   {
@@ -119,7 +123,7 @@ export default function CaseStudiesPage() {
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Case studies" }]}
         title={["Documented results", "from real sites"]}
-        lead="Three projects with full financial models, and installations across India."
+        lead="Three projects with full financial models, and a reference list of installed and commissioned sites across India."
         visual={
           <dl className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
             {[
@@ -177,6 +181,27 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
+      {/* CS-06 Project reference list + deployments map */}
+      <section id="references" aria-labelledby="references-title" className="section scroll-mt-24">
+        <div className="container-site">
+          <SectionIntro
+            title={<span id="references-title">Installed and commissioned</span>}
+            lead="Lith-On has designed, supplied and commissioned lithium battery storage at sites across India: government hospitals, defence posts, highways, railways, fuel retail and a university campus."
+            split
+            className="mb-10 lg:mb-14"
+          />
+          <ReferenceList />
+
+          <div className="mt-20 lg:mt-28">
+            <h3 id="deploy-title" className="text-heading-2 text-ink">
+              Where the systems are
+            </h3>
+            <p className="mt-3 mb-8 max-w-2xl text-body text-ink-2 lg:mb-10">Reference-list sites and other deployments across six states and union territories. Hover over or select a marker to highlight its sites.</p>
+            <DeploymentMap />
+          </div>
+        </div>
+      </section>
+
       {/* CS-05/07 Installations */}
       <section id="deployment-map" aria-labelledby="installs-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
@@ -207,19 +232,6 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      {/* CS-06 Deployments map (deck content: cs-deployment-map) */}
-      <section aria-labelledby="deploy-title" className="section">
-        <div className="container-site">
-          <SectionIntro
-            title={<span id="deploy-title">Deployed for</span>}
-            lead="Government, utility and enterprise sites across five states."
-            split
-            className="mb-10 lg:mb-14"
-          />
-          <DeploymentMap />
-        </div>
-      </section>
-
       <div className="container-site pb-4">
         <p id="method" className="max-w-3xl border-t border-line pt-5 text-small text-ink-3">
           How these figures are calculated: each case uses the project&apos;s financial model. Annual savings compare operating cost with diesel generators or demand charges against operating cost with Lith-On storage.
@@ -228,6 +240,9 @@ export default function CaseStudiesPage() {
 
       {/* Customer quotes tied to the installed system; hidden until approved quotes exist (src/data/testimonials.ts) */}
       <Testimonials />
+
+      {/* CS-09: customer and partner videos (microtek.in "Smiles & Stories"; demo slots) */}
+      <VideoTestimonials />
 
       {/* CS-08 */}
       <ClosingCTA

@@ -1,0 +1,522 @@
+/* Inside a typical LFP cell: cross-section explorer. Shares the Anatomy card (container.css); Lith-On blue for ions
+   and charging, Lith-On red only for discharge shading and the load light (design.md colour roles). */
+
+.cl {
+  --cl-ink: #0b1f4d;
+  --cl-ink-2: #4f5b70;
+  --cl-ink-3: #646b78;
+  --cl-line: #bccae3;
+  --cl-ion: #2f6fd6;
+  --cl-ion-deep: #1b4fa8;
+  --cl-electron: #0b1f4d;
+  --cl-plate: #a3a8b3;
+  --cl-charge: rgba(47, 111, 214, 0.22);
+  --cl-discharge: rgba(247, 69, 48, 0.2);
+}
+
+.cl .bx-plate {
+  padding: 48px 0 0;
+}
+
+.cl-stage {
+  position: relative;
+}
+
+/* Controls */
+.cl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 16px 0;
+}
+.cl .bx-level svg {
+  flex: none;
+}
+
+.cl-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 12px 16px 4px;
+  font-size: 13px;
+  color: var(--cl-ink-2);
+}
+.cl-slider,
+.cl-meter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cl-slider input[type="range"] {
+  width: 110px;
+  accent-color: #0b3388;
+}
+.cl-slider input[type="range"]:focus-visible {
+  outline: 2px solid #0b3388;
+  outline-offset: 3px;
+}
+.cl-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cl-ink-3);
+}
+.cl-value {
+  min-width: 36px;
+  font-weight: 600;
+  color: var(--cl-ink);
+  font-variant-numeric: tabular-nums;
+}
+.cl-volts {
+  min-width: 52px;
+}
+.cl-spacer {
+  flex: 1;
+}
+.cl-meter {
+  display: inline-flex;
+  gap: 2px;
+}
+.cl-meter span {
+  width: 5px;
+  height: 12px;
+  border-radius: 1.5px;
+  background: #d1dbef;
+}
+.cl-meter span[data-on] {
+  background: var(--cl-ion);
+}
+
+/* Drawing */
+.cl-drawing {
+  position: relative;
+  padding: 4px 8px 0;
+}
+.cl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+.cl-svg [data-info] {
+  cursor: pointer;
+}
+.cl-wire {
+  fill: none;
+  stroke: #4f6694;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.cl-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+.cl-box {
+  fill: #ffffff;
+  stroke: #4f6694;
+  stroke-width: 1.4;
+}
+.cl-led {
+  fill: var(--cl-ion);
+}
+.cl-svg[data-flow="discharge"] .cl-led {
+  fill: #f74530;
+}
+.cl-box-text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--cl-ink);
+}
+.cl-note {
+  font-size: 13px;
+  fill: var(--cl-ink-2);
+}
+.cl-strong {
+  font-weight: 600;
+  fill: var(--cl-ink);
+}
+.cl-tiny {
+  font-size: 11px;
+  fill: var(--cl-ink-3);
+}
+.cl-sign-text {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--cl-ink);
+}
+.cl-eq {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #0b3388;
+}
+
+.cl-electrolyte {
+  fill: #eaf2ff;
+}
+.cl-anode {
+  fill: #5a6170;
+  fill-opacity: 0.12;
+}
+.cl-graphite {
+  stroke: #474d5a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.cl-cathode {
+  fill: #0b3388;
+  fill-opacity: 0.08;
+}
+.cl-lattice {
+  fill: none;
+  stroke: #4f6694;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+.cl-separator {
+  fill: #ffffff;
+  fill-opacity: 0.85;
+}
+.cl-pores {
+  stroke: #8c9fc6;
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+.cl-copper {
+  fill: #c8794a;
+  fill-opacity: 0.6;
+}
+.cl-aluminium {
+  fill: #b9c0cc;
+}
+
+.cl-site {
+  fill: #ffffff;
+  stroke: #8c9fc6;
+  stroke-width: 1;
+  transition: fill 240ms ease, stroke 240ms ease;
+}
+.cl-site[data-full="true"] {
+  fill: var(--cl-ion);
+  stroke: var(--cl-ion-deep);
+}
+.cl-svg g[data-info="dock"] g,
+.cl-svg g[data-info="plate"] g {
+  transition: opacity 300ms ease;
+}
+.cl-plate {
+  fill: var(--cl-plate);
+  stroke: #7c8494;
+  stroke-width: 0.6;
+}
+
+.cl-flows {
+  pointer-events: none;
+}
+.cl-ion .cl-body {
+  fill: var(--cl-ion);
+  stroke: var(--cl-ion-deep);
+  stroke-width: 1;
+}
+.cl-ion .cl-tail {
+  fill: var(--cl-ion);
+  opacity: 0.3;
+}
+.cl-ion .cl-ring {
+  fill: none;
+  stroke: var(--cl-ion-deep);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.cl-electron .cl-body {
+  fill: var(--cl-electron);
+}
+.cl-electron .cl-tail {
+  fill: var(--cl-electron);
+  opacity: 0.25;
+}
+.cl-electron .cl-ring {
+  fill: none;
+  stroke: var(--cl-electron);
+  stroke-width: 2;
+  opacity: 0.5;
+}
+.cl-sign {
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cl-callout line {
+  stroke: #8c9fc6;
+  stroke-width: 1;
+}
+.cl-callout circle {
+  fill: #4f6694;
+}
+.cl-callout text {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--cl-ink);
+}
+.cl-callout:hover text {
+  fill: #0b3388;
+  text-decoration: underline;
+}
+
+/* Part story */
+.cl-info {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  z-index: 2;
+  max-width: 300px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--cl-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 18px rgba(11, 31, 77, 0.1);
+}
+.cl-info h3 {
+  margin: 0 22px 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b3388;
+}
+.cl-info p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #374151;
+}
+.cl-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cl-ink-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cl-close:hover {
+  color: var(--cl-ink);
+}
+.cl-close:focus-visible,
+.cl-chip:focus-visible,
+.cl-chart-title:focus-visible {
+  outline: 2px solid #0b3388;
+  outline-offset: 2px;
+}
+
+/* Legend */
+.cl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 4px 16px 8px;
+  font-size: 13px;
+  color: var(--cl-ink-2);
+}
+.cl-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl-key {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.cl-key-ion {
+  background: var(--cl-ion);
+}
+.cl-key-electron {
+  width: 8px;
+  height: 8px;
+  background: var(--cl-electron);
+}
+.cl-key-dock {
+  background: var(--cl-ion);
+  box-shadow: 0 0 0 1px var(--cl-ion-deep);
+}
+.cl-key-plate {
+  background: var(--cl-plate);
+}
+
+/* Charts */
+.cl-charts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 16px 4px;
+}
+.cl-charts figure {
+  flex: 1 1 280px;
+  margin: 0;
+  padding: 10px 12px 6px;
+  border: 1px solid #d1dbef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.cl-charts svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+.cl-chart-title {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cl-ink-2);
+  cursor: pointer;
+}
+.cl-chart-title:hover {
+  color: #0b3388;
+}
+.cl-grid {
+  stroke: #e3e9f4;
+  stroke-width: 1;
+}
+.cl-tick {
+  font-size: 10.5px;
+  fill: #646b78;
+  font-variant-numeric: tabular-nums;
+}
+.cl-curve {
+  fill: none;
+  stroke: #8c93a1;
+  stroke-width: 1.6;
+}
+.cl-area-charge {
+  fill: var(--cl-charge);
+}
+.cl-area-discharge {
+  fill: var(--cl-discharge);
+}
+.cl-live-dot {
+  fill: var(--cl-ink);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+.cl-trace {
+  fill: none;
+  stroke: var(--cl-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.cl-band-charge {
+  fill: rgba(47, 111, 214, 0.1);
+}
+.cl-band-discharge {
+  fill: rgba(247, 69, 48, 0.08);
+}
+.cl-stamp {
+  stroke: #bccae3;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.cl-chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 2px 0 4px;
+  font-size: 12px;
+  color: var(--cl-ink-2);
+}
+.cl-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+.cl-swatch-charge {
+  background: var(--cl-charge);
+}
+.cl-swatch-discharge {
+  background: var(--cl-discharge);
+}
+
+/* Parts list and status */
+.cl-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 4px;
+}
+.cl-parts .cl-label {
+  margin-right: 4px;
+}
+.cl-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #d1dbef;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b3388;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.cl-chip:hover,
+.cl-chip[aria-expanded="true"] {
+  border-color: #0b3388;
+}
+.cl-status {
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 16px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #374151;
+}
+
+@media (max-width: 560px) {
+  .cl .bx-plate {
+    padding-top: 64px;
+  }
+  .cl-spacer {
+    display: none;
+  }
+  .cl-slider input[type="range"] {
+    width: 84px;
+  }
+  /* Keep the drawing's labels readable: below 600px wide it scrolls sideways instead of shrinking. */
+  .cl-drawing {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .cl-svg {
+    min-width: 600px;
+  }
+  .cl-info {
+    position: static;
+    max-width: none;
+    margin: 4px 8px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-site,
+  .cl-svg g[data-info="dock"] g {
+    transition: none;
+  }
+}

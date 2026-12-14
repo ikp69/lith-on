@@ -1,0 +1,150 @@
+/* Container explode figure: kit tokens tuned to the site's cool greys (design.md colour roles). */
+.iso.bx[data-theme="light"] {
+  /* Lith-On blue (#0B3388) tints; Lith-On red (#F74530) marks the part in focus. */
+  --anatomy-card: #edf2fa;
+  --anatomy-paper: #edf2fa;
+  --anatomy-face: #ffffff;
+  --anatomy-top: #ffffff;
+  --anatomy-shade-0: #c3cfe8;
+  --anatomy-shade-1: #d1dbef;
+  --anatomy-shade-2: #dee6f4;
+  --anatomy-shade-3: #e9eff9;
+  --anatomy-lit-top: #ffffff;
+  --anatomy-lit-shade: #fde3de;
+  --anatomy-hi: #0b1f4d;
+  --anatomy-mid: #4f6694;
+  --anatomy-lo: #8c9fc6;
+  --anatomy-faint: #bccae3;
+  --anatomy-lit: #f74530;
+  --anatomy-red: #f74530;
+  --anatomy-dot: #0b3388;
+  --anatomy-halo: #0b3388;
+  --anatomy-halo-opacity: 0.2;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+/* The drawing arrives as a separate static file; fade it in when it lands. */
+.bx .iso-svg > g {
+  transition: opacity 360ms ease;
+}
+.bx .iso-svg:not([data-ready]) > g {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx .iso-svg > g {
+    transition: none;
+  }
+}
+
+.bx .bx-plate {
+  position: relative;
+  padding: 44px 8px 8px;
+  border-radius: var(--radius-media, 12px);
+  background: var(--anatomy-card);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.bx .iso-svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.bx-corners {
+  position: absolute;
+  inset: 16px 20px auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.bx-corner {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #0b3388;
+  font-variant-numeric: tabular-nums;
+}
+
+.bx-corner[data-corner="fig"] {
+  font-weight: 600;
+  color: #0b1f4d;
+}
+
+.bx-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 12px 12px;
+}
+
+.bx-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #bccae3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b3388;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.bx-level:hover {
+  border-color: #0b3388;
+}
+
+.bx-level[aria-pressed="true"] {
+  border-color: #0b3388;
+  background: #0b3388;
+  color: #ffffff;
+}
+
+.bx-level:focus-visible {
+  outline: 2px solid #0b3388;
+  outline-offset: 2px;
+}
+
+.bx-level-index {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.bx-credit {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #646b78;
+}
+
+.bx-credit a {
+  color: #0b3388;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .bx .bx-plate {
+    padding-top: 56px;
+  }
+  .bx-corners {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* On a dark section the card stays light; only the caption below it turns light. */
+.bx.bx-on-dark .bx-credit,
+.bx.bx-on-dark .bx-credit .bc-keys {
+  color: var(--color-on-dark-2, #c9ced6);
+}
+.bx.bx-on-dark .bx-credit a {
+  color: var(--color-on-dark, #ffffff);
+}

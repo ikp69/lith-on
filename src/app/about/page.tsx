@@ -5,9 +5,12 @@ import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
 import { PageHero } from "@/components/system/PageHero";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
+import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
 import { getDeckBlock } from "@/data/deck-content";
+import { AWARDS, EXPORT_COUNTRIES, LEADERS, RND_STATS } from "@/data/demo-content";
 
 export const metadata: Metadata = {
   title: "About Lith-On Bharat Energy | Battery Storage Manufacturer in Uttar Pradesh",
@@ -22,7 +25,22 @@ export const metadata: Metadata = {
  * ABT-06 exports removed (projects live in Case Studies). Sources:
  * LITHON_DATA_VAULT.md §1–2, §5; timeline from the client corporate deck
  * (data-sources/Lith-On Corporate Deck, page 4).
+ *
+ * 11 Dec 2026 (microtek.in about-us and leadership audit): leadership strip
+ * linking to /leadership (ABT-11), engineered-in-house band with R&D figures
+ * and the plant (ABT-12), and presence and recognition (ABT-13). Names, R&D
+ * figures, countries and awards are demo content (src/data/demo-content.ts),
+ * each section tagged with SampleContent.
  */
+
+const IN_HOUSE = [
+  { title: "Battery management (BMS)", text: "Cell-level monitoring, active balancing and protection." },
+  { title: "Power conversion (PCS)", text: "Bi-directional inverters with sub-20 ms switchover." },
+  { title: "Energy management (EMS)", text: "Peak shaving, solar shifting and backup scheduling." },
+  { title: "Cloud SCADA", text: "24/7 cell-level telemetry, alarms and health tracking." },
+];
+
+const REGIONS = ["Asia", "Middle East", "Africa", "North America"];
 
 const TIMELINE = [
   { year: "2022", title: "Lith-On established", text: "Founded with a vision to redefine energy storage in India. BESS production started." },
@@ -127,6 +145,74 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ABT-11: leadership strip (microtek.in leadership pattern) */}
+      <section id="leadership" aria-labelledby="leadership-title" className="section-tight scroll-mt-24">
+        <div className="container-site">
+          <div className="mb-8 flex flex-col gap-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
+            <SectionIntro title={<span id="leadership-title">Leadership</span>} lead="IIT alumni and energy storage specialists with more than 40 years of combined Indian grid engineering experience." className="mb-0 lg:mb-0" />
+            <Button href="/leadership" variant="tertiary">
+              Meet the leadership
+            </Button>
+          </div>
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {LEADERS.map((l) => (
+              <li key={l.id} className="grid grid-cols-[6rem_1fr] items-center gap-5 border-t border-line pt-6">
+                <PhotoNeeded subject={`Portrait: ${l.role}`} ratio="4/5" compact />
+                <div>
+                  <h3 className="text-heading-3 text-ink">{l.name}</h3>
+                  <p className="mt-1 text-small text-ink-2">{l.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <SampleContent needed="leader names, roles and portraits" className="mt-8" />
+        </div>
+      </section>
+
+      {/* ABT-12: engineered in-house (microtek.in R&D and plant pattern) */}
+      <section id="in-house" aria-labelledby="in-house-title" className="section scroll-mt-24 bg-canvas-warm">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-6">
+            <SectionIntro title={<span id="in-house-title">Engineered and built in-house</span>} lead="The software that runs every system is developed by our own team, and every system is assembled and tested in Ghaziabad." />
+            <dl className="border-t border-line">
+              {IN_HOUSE.map((t) => (
+                <div key={t.title} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                  <dt className="text-body font-[500] text-ink">{t.title}</dt>
+                  <dd className="text-body text-ink-2">{t.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-10">
+              <StatBand stats={RND_STATS} leadFirst={false} className="md:grid-cols-3" />
+              <SampleContent needed="patent count and R&D headcount" className="mt-6" />
+            </div>
+          </div>
+          <figure className="lg:col-span-5 lg:col-start-8">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-media bg-surface">
+              <Image src="/images/factory/factory-cabinet-row.webp" alt="Four finished Lith-On outdoor battery cabinets standing in a row on the factory floor" fill sizes="(min-width: 1024px) 36vw, 100vw" quality={80} className="object-cover" />
+            </div>
+            <figcaption className="mt-4 grid grid-cols-2 gap-6 border-t border-line pt-4">
+              <span>
+                <span className="tabular block text-heading-2 text-ink">20,000 sq. ft.</span>
+                <span className="text-small text-ink-2">Assembly and testing plant, Ghaziabad</span>
+              </span>
+              <span>
+                <span className="tabular block text-heading-2 text-ink">250 MWh</span>
+                <span className="text-small text-ink-2">Annual manufacturing capacity</span>
+              </span>
+            </figcaption>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+              <Button href="/capabilities" variant="tertiary">
+                Manufacturing
+              </Button>
+              <Button href="/technology" variant="tertiary">
+                Technology
+              </Button>
+            </div>
+          </figure>
+        </div>
+      </section>
+
       {/* ABT-05 */}
       <section id="manufacturing" aria-labelledby="sites-title" className="section scroll-mt-24">
         <div className="container-site">
@@ -152,6 +238,46 @@ export default function AboutPage() {
               </RailItem>
             ))}
           </HorizontalRail>
+        </div>
+      </section>
+
+      {/* ABT-13: presence and recognition (microtek.in global presence and awards pattern) */}
+      <section id="presence" aria-labelledby="presence-title" className="section scroll-mt-24">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-6">
+            <SectionIntro title={<span id="presence-title">Where our systems run</span>} lead="Deployed in 25+ countries across four regions." />
+            <ul className="flex flex-wrap gap-2" aria-label="Regions">
+              {REGIONS.map((r) => (
+                <li key={r} className="rounded-full border border-lithon-blue px-4 py-1.5 text-small text-lithon-blue">
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-10 text-small font-[500] text-ink-3">Countries include</h3>
+            <ul className="mt-3 grid grid-cols-2 border-t border-line sm:grid-cols-3">
+              {EXPORT_COUNTRIES.map((c) => (
+                <li key={c} className="border-b border-line py-3 text-body text-ink">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <SampleContent needed="the country list (from the decks) and permission to name countries" className="mt-6" />
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h3 className="text-heading-2 text-ink">Recognition</h3>
+            <ol className="mt-6 border-t border-line">
+              {AWARDS.map((a) => (
+                <li key={`${a.year}-${a.title}-${a.body}`} className="grid grid-cols-[4rem_1fr] border-b border-line py-5">
+                  <span className="tabular text-small text-ink-3">{a.year}</span>
+                  <div>
+                    <p className="text-body font-[500] text-ink">{a.title}</p>
+                    <p className="mt-1 text-small text-ink-2">{a.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <SampleContent needed="awards, exhibitions and the awarding bodies" className="mt-6" />
+          </div>
         </div>
       </section>
 

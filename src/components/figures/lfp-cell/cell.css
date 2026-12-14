@@ -1,0 +1,63 @@
+/* LFP cell figure: shares the container figure's blue palette (container.css); each layer gets its own material tint. */
+
+/* Graphite anode: dark grey. */
+.lc [data-part="anode"] .iso-fill,
+.lc [data-part="anode"] .iso-top {
+  fill: #5a6170;
+}
+.lc [data-part="anode"] .iso-shade {
+  fill: #474d5a;
+}
+.lc [data-part="anode"] .iso-line {
+  stroke: #2a2f39;
+}
+
+/* LFP cathode: Lith-On blue tint. */
+.lc [data-part="cathode"] .iso-fill,
+.lc [data-part="cathode"] .iso-top {
+  fill: #c9d6f0;
+}
+.lc [data-part="cathode"] .iso-shade {
+  fill: #a9bce4;
+}
+
+/* Electrolyte: pale, glassy. Separator: white film. */
+.lc [data-part="electrolyte"] .iso-fill,
+.lc [data-part="electrolyte"] .iso-top {
+  fill: #eaf2ff;
+}
+.lc [data-part="electrolyte"] .iso-shade {
+  fill: #dbe7fb;
+}
+.lc [data-part="separator"] .iso-fill,
+.lc [data-part="separator"] .iso-top,
+.lc [data-part="separator"] .iso-shade {
+  fill: #ffffff;
+}
+
+.lc .iso-line.lc-cable {
+  stroke-width: 2.2px;
+}
+
+/* Lithium ions (Li⁺) and electrons. */
+.lc .lc-ions circle {
+  fill: #2f6fd6;
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+}
+.lc .lc-electrons circle {
+  fill: #0b1f4d;
+}
+.lc .lc-ions circle,
+.lc .lc-electrons circle {
+  pointer-events: none;
+}
+
+/* The box is a charger while charging (blue light) and the load while discharging (red light). */
+.lc [data-part="box-led"] circle {
+  fill: #2f6fd6;
+  opacity: 0.95;
+}
+.lc [data-mode="discharge"] [data-part="box-led"] circle {
+  fill: #f74530;
+}

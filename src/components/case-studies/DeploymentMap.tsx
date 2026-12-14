@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { formatKwh, getReference } from "@/data/project-references";
 import { cn } from "@/lib/utils";
 
 /**
@@ -12,7 +13,10 @@ import { cn } from "@/lib/utils";
  * projection, fitted to its calibration points:
  *   x = 27.381 × lon − 1767.12,  y = −1568.64 × ln(tan(45° + lat / 2)) + 1139.91
  * Sites: Corporate Deck p.10 and the installation slide shared by the sales
- * decks; clients from LITHON_DATA_VAULT.md §4D.
+ * decks; clients from LITHON_DATA_VAULT.md §4D; sites with a capacity come
+ * from the project reference list (src/data/project-references.ts). The
+ * deck's "NTPC Shravasti" entry is folded into the four NTPC hospital sites
+ * (Bhinga, Ikauna, Mallipur, Sirsiya); flagged for confirmation.
  *
  * Linked (docs/REDESIGN_PLAN.md Phase 1): pins are buttons described by their
  * row; hovering or focusing a pin highlights its row. The
@@ -33,19 +37,26 @@ interface Site {
   lon: number;
   /** Display offset in % of the map, only to keep neighbouring markers from overlapping. */
   nudge?: { x: number; y: number };
-  clients: { name: string; what: string }[];
+  clients: { name: string; what: string; system?: string }[];
 }
+
+/** A client line from the project reference list, with its capacity. */
+const ref = (id: string) => {
+  const r = getReference(id);
+  return { name: r.client, what: r.site, system: r.kwh === null ? r.capacity : `${r.capacity}, ${formatKwh(r.kwh)}` };
+};
 
 const SITES: Site[] = [
   {
-    place: "Jammu & Kashmir",
+    place: "Srinagar, Jammu & Kashmir",
     lat: 34.08,
     lon: 74.8,
     clients: [
-      { name: "Indian Army", what: "Power for border forward operational bases, Srinagar and J&K" },
+      { name: "Indian Army", what: "Power for border forward operational bases" },
       { name: "NTPC", what: "Installations in Jammu & Kashmir" },
     ],
   },
+  { place: "Jammu region, Jammu & Kashmir", lat: 32.73, lon: 74.86, nudge: { x: 0, y: 1 }, clients: [ref("army-kg-top"), ref("army-manjeet-post")] },
   { place: "Jodhpur, Rajasthan", lat: 26.24, lon: 73.02, clients: [{ name: "RVUNL", what: "Substation buffering" }] },
   {
     place: "Delhi-NCR",
@@ -55,6 +66,16 @@ const SITES: Site[] = [
       { name: "PwC", what: "Backup for the corporate headquarters, New Delhi" },
       { name: "Fuel retail", what: "Station power, Ghaziabad" },
     ],
+  },
+  { place: "Haldwani, Uttarakhand", lat: 29.22, lon: 79.51, nudge: { x: 0, y: -2.5 }, clients: [ref("nhai-haldwani")] },
+  { place: "Bareilly, Uttar Pradesh", lat: 28.37, lon: 79.43, nudge: { x: -1.5, y: 1.5 }, clients: [ref("invertis-bareilly")] },
+  { place: "Shahjahanpur, Uttar Pradesh", lat: 27.88, lon: 79.91, nudge: { x: 2.5, y: 0 }, clients: [ref("jio-bp-shahjahanpur")] },
+  {
+    place: "Bhinga, Ikauna, Mallipur and Sirsiya, Uttar Pradesh",
+    lat: 27.62,
+    lon: 82,
+    nudge: { x: 1.5, y: -1.5 },
+    clients: [ref("ntpc-bhinga"), ref("ntpc-ikauna"), ref("ntpc-mallipur"), ref("ntpc-sirsiya")],
   },
   {
     place: "Lucknow, Uttar Pradesh",
@@ -66,8 +87,8 @@ const SITES: Site[] = [
       { name: "Fuel retail", what: "Station power stabilisation" },
     ],
   },
-  { place: "Kanpur, Uttar Pradesh", lat: 26.45, lon: 80.33, nudge: { x: -2.4, y: 1 }, clients: [{ name: "RSPL", what: "Battery storage installation" }] },
-  { place: "Shravasti, Uttar Pradesh", lat: 27.51, lon: 82.05, clients: [{ name: "NTPC", what: "Installation at NTPC Shravasti" }] },
+  { place: "Kanpur, Uttar Pradesh", lat: 26.45, lon: 80.33, nudge: { x: -3, y: 1 }, clients: [ref("rspl-laxmi-devi")] },
+  { place: "Varanasi, Uttar Pradesh", lat: 25.32, lon: 82.97, clients: [ref("railways-varanasi")] },
   { place: "Patna, Bihar", lat: 25.59, lon: 85.14, clients: [{ name: "Fuel retail", what: "Station power stabilisation" }] },
 ];
 
@@ -77,7 +98,7 @@ export function DeploymentMap() {
   const rowId = (i: number) => `${uid}-site-${i}`;
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-6">
-      <figure className="lg:col-span-6">
+      <figure className="lg:sticky lg:top-28 lg:col-span-6">
         <div className="relative mx-auto aspect-[818/926] w-full max-w-[560px]">
           <Image src="/images/maps/india.svg" alt="" fill unoptimized className="select-none object-contain" />
           <ol>
@@ -97,7 +118,7 @@ export function DeploymentMap() {
                     onFocus={() => setActive(i)}
                     onBlur={() => setActive(null)}
                     className={cn(
-                      "tabular flex size-6 items-center justify-center rounded-full text-[11px] font-[600] text-on-dark ring-2 ring-canvas transition-[scale,background-color] duration-300 ease-out motion-reduce:transition-none sm:size-7 sm:text-[12px]",
+                      "tabular flex size-5 items-center justify-center rounded-full text-[10px] font-[600] text-on-dark ring-2 ring-canvas transition-[scale,background-color] duration-300 ease-out motion-reduce:transition-none sm:size-7 sm:text-[12px]",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue",
                       on ? "scale-125 bg-lithon-red-ink" : "bg-lithon-blue"
                     )}
@@ -138,6 +159,7 @@ export function DeploymentMap() {
                 {s.clients.map((c) => (
                   <li key={`${c.name}-${c.what}`}>
                     <span className="text-ink">{c.name}:</span> {c.what}
+                    {c.system && <span className="tabular block text-ink-3">{c.system}</span>}
                   </li>
                 ))}
               </ul>

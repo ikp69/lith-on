@@ -8,6 +8,7 @@ import { HomeProducts } from '@/components/home/HomeProducts';
 import { HomeEngineering } from '@/components/home/HomeEngineering';
 import { HomeManufacturing } from '@/components/home/HomeManufacturing';
 import { HomeResults } from '@/components/home/HomeResults';
+import { HomeSupport } from '@/components/home/HomeSupport';
 import { HomeClosing } from '@/components/home/HomeClosing';
 
 export const metadata: Metadata = {
@@ -58,6 +59,9 @@ export default function HomePage() {
 
       {/* 07 — RESULTS (HOME-07): Invertis feature, case rows, deployments */}
       <HomeResults />
+
+      {/* 07b — SUPPORT: warranty, diagnostics and the two direct routes (microtek.in-inspired support band) */}
+      <HomeSupport />
 
       {/* 08 — CLOSING (HOME-08): statement, primary action, text routes */}
       <HomeClosing />

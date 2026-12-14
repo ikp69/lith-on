@@ -1,0 +1,123 @@
+/* Cutover figure: shares the container figure's blue palette (container.css); adds cables, LEDs, pulses and the trace. */
+
+.co .iso-line.co-cable {
+  stroke-width: 2.6px;
+}
+.co .iso-line.co-cable-core {
+  stroke: #ffffff;
+  stroke-width: 0.9px;
+  opacity: 0.7;
+}
+.co [data-part="cable-grid"],
+.co [data-part="feed"] {
+  transition: opacity 300ms ease;
+}
+.co [data-part="cable-grid"][data-dead],
+.co [data-part="feed"][data-dead] {
+  opacity: 0.35;
+}
+
+/* Status LEDs: calm blue; the grid lamp turns Lith-On red when the grid fails. */
+.co [data-part^="led-"] circle {
+  fill: #2f6fd6;
+  opacity: 0.9;
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+.co [data-part="led-battery"] circle,
+.co [data-part="led-pcs-1"] circle {
+  opacity: 0.3;
+}
+.co [data-part="led-battery"][data-active] circle,
+.co [data-part="led-pcs-1"][data-active] circle {
+  fill: #0b3388;
+  opacity: 1;
+}
+.co [data-part="led-grid"][data-fault] circle {
+  fill: #f74530;
+  opacity: 1;
+  animation: co-blink 700ms steps(1, end) infinite;
+}
+
+@keyframes co-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The display board's trace: grey from the grid, Lith-On blue from the battery. */
+.co .co-trace {
+  fill: none;
+  stroke: #8c9fc6;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.co .co-trace[data-battery] {
+  stroke: #0b3388;
+  stroke-width: 2.4px;
+}
+.co .co-band,
+.co .co-cut,
+.co .co-tag {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.co .co-scope[data-cut] .co-band,
+.co .co-scope[data-cut] .co-cut,
+.co .co-scope[data-cut] .co-tag {
+  opacity: 1;
+}
+.co .co-band {
+  fill: #0b3388;
+  fill-opacity: 0.1;
+  stroke: none;
+}
+.co .co-cut {
+  fill: none;
+  stroke: #f74530;
+  stroke-width: 1.4px;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.co .co-tag {
+  fill: #0b3388;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.co .co-pen {
+  fill: #8c9fc6;
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+}
+.co .co-pen[data-battery] {
+  fill: #0b3388;
+}
+.co .co-pen[data-hidden] {
+  opacity: 0;
+}
+
+/* Power pulses running along the cables. */
+.co .co-pulses circle {
+  fill: #4f6694;
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+  pointer-events: none;
+}
+.co .co-pulses circle[data-battery] {
+  fill: #0b3388;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co [data-part="led-grid"][data-fault] circle {
+    animation: none;
+  }
+  .co [data-part="cable-grid"],
+  .co [data-part="feed"],
+  .co .co-band,
+  .co .co-cut,
+  .co .co-tag {
+    transition: none;
+  }
+}

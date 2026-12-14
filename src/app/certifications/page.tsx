@@ -152,7 +152,7 @@ export default function CertificationsPage() {
             title={<span id="standards-title">The seven-certification wall</span>}
             lead="Seven standards, held together, form our compliance framework. Enclosure ratings are set per product."
             split
-            className="mb-10 lg:mb-14"
+            className="mb-8 lg:mb-10"
           />
           <Reveal>
             <ul className="border-t border-ink">
@@ -186,7 +186,7 @@ export default function CertificationsPage() {
             title={<span id="documents-title">Testing and documentation</span>}
             lead="What our plant laboratory verifies, and what procurement teams can request for a project."
             split
-            className="mb-10 lg:mb-14"
+            className="mb-8 lg:mb-10"
           />
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <DocList id="testing-title" title="Tested in-house" items={TESTING} />

@@ -33,7 +33,7 @@ export function SectionIntro({
   const body = (
     <div
       className={cn(
-        "mb-12 lg:mb-16",
+        "mb-8 lg:mb-10",
         align === "center" && "mx-auto max-w-3xl text-center",
         split && "lg:grid lg:grid-cols-12 lg:items-end lg:gap-6",
         className

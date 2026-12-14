@@ -124,6 +124,60 @@ Related files: `docs/DECK_CONTENT_AUDIT.md` (the audit), `content/deck-content.m
 - **What the site shows for review:** 5–6 hours (unchanged).
 - **Answer:**
 
+### R20. Invertis University system size (added 14 Dec 2026)
+- Project Reference List (`data-sources/LITH-ON Project Reference List.docx`): "1.04 MW BESS", no energy figure. LITHON_DATA_VAULT.md and the Invertis case: "1 MWh of storage, 900 kWp of rooftop solar".
+- **Answer (owner, 14 Dec 2026):** use 1.04 MW for Invertis everywhere. Done on all pages, `content/` and LITHON_DATA_VAULT.md. Still open: the energy figure (MWh), and whether "500 kW of backup for up to 2 hours" still holds.
+
+### R21. NTPC sites on the deployment map (added 14 Dec 2026)
+- Corporate Deck lists an "NTPC Shravasti" installation; the reference list names four NTPC hospital sites at Bhinga, Ikauna, Mallipur and Sirsiya (Uttar Pradesh).
+- **What the site shows for review:** one map marker near Shravasti for the four hospitals, replacing the separate "NTPC Shravasti" line. Is the deck's Shravasti installation the same as these four sites? Is "Mallipur" the one in Shravasti district?
+- **Answer:**
+
+---
+
+## Demo content to replace (added 11 Dec 2026, microtek.in audit)
+
+On the owner's instruction, sections that need real data went live with **demo content**. All of it is in one file, `src/data/demo-content.ts`. Every section that shows it has a visible dashed "Sample content. To be confirmed: …" tag (`grep -rn "SampleContent" src` lists them). Photo and video slots use the existing `PhotoNeeded` frame. Send the details to tech@lith-onbharat.com, or write the answer under each item.
+
+### D1. Leadership (About → Leadership strip; `/leadership`)
+- **Needed:** names, roles, short biographies and portraits (1200 × 1500 px, portrait) for the founder and the team; one quote from the founder. Also confirm whether group companies may be named (the site currently shows the brand only).
+- **Answer:**
+
+### D2. R&D figures (About → Engineered and built in-house)
+- **Demo:** 3 patents filed, 30+ engineers in R&D. "4 software stacks built in-house" is real.
+- **Answer:**
+
+### D3. Countries (About → Where our systems run)
+- **Demo:** the deck list (India, South Africa, Kenya, Italy, Spain, Indonesia, Vietnam). Same open question as R2.
+- **Answer:**
+
+### D4. Awards and recognition (About)
+- **Demo:** three placeholder entries.
+- **Answer (award, awarding body, year):**
+
+### D5. Service coverage (Warranty and support → Spare parts)
+- **Demo:** 25+ field service engineers, 12+ states served. No turnaround time is shown (decision of 29 Nov 2026).
+- **Answer:**
+
+### D6. Open roles (Careers)
+- **Demo:** five roles titled "(sample role)". Applications go only to tech@lith-onbharat.com. **Risk:** sample vacancies on a page that warns about recruitment fraud; replace with real roles or empty the list before launch.
+- **Answer:**
+
+### D7. Events and press (Resources → Events and press)
+- **Demo:** three events and two press items, plus an exhibition photo slot.
+- **Answer (event, city, date, photos; article, publication, date, link):**
+
+### D8. Customer and partner videos (Case studies → On camera)
+- **Demo:** three "Video needed" slots. Videos need captions and permission for any names or sites shown.
+- **Answer:**
+
+### D9. Social profiles (Footer → Follow us)
+- **Demo:** LinkedIn, YouTube, Facebook and X links open each platform's search for "Lith-On Bharat Energy".
+- **Answer (official profile URLs):**
+
+### D10. Photos for Careers (Life at Lith-On)
+- **Needed:** three portrait photos: engineers at a BMS bench, the Ghaziabad assembly line, a commissioning team on site (1600 × 2000 px).
+
 ---
 
 ## Already decided (for the record)

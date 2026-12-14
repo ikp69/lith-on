@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/animations/gsap-register";
+import { gsap } from "@/animations/gsap-register";
 import { isDesktop, prefersReducedMotion } from "@/components/motion/motion-env";
 import { cn } from "@/lib/utils";
+import { HEADER_PINNED } from "@/components/layout/header-metrics";
+
+/** Viewport fraction a chapter's text must cross to become active (0 = top). */
+const ACTIVATE_AT = 0.8;
 
 export interface StoryChapter {
   id: string;
@@ -43,7 +47,7 @@ interface ScrollStoryProps {
 /**
  * M4 Scroll story (design.md §16).
  * Desktop: media stays put (CSS sticky) while chapters scroll past; the active
- * chapter, tracked with ScrollTrigger, crossfades the media.
+ * chapter (its text crossing 80% of the viewport) crossfades the media.
  * Phones: chapters stack, each with its own image. No pinning.
  * Reduced motion: same layout, instant swaps (motion-safe variants).
  * Budget: at most one or two per page.
@@ -57,12 +61,15 @@ export function ScrollStory({
   className,
 }: ScrollStoryProps) {
   const hasVisuals = chapters.some((c) => c.visual);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
+  // The chapter shown in the media frame (the first one before any is active).
+  const shown = Math.max(active, 0);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const markerRefs = useRef<(HTMLElement | null)[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
-  // Header (80px) + the pinned intro band; the media pins just below it.
-  const [layout, setLayout] = useState({ stickyTop: 112, introH: 0, track: 0 });
+  // Shrunk header + the pinned intro band; the media pins just below it.
+  const [layout, setLayout] = useState({ stickyTop: HEADER_PINNED + 32, introH: 0, track: 0 });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -77,7 +84,7 @@ export function ScrollStory({
       const track = lastChapter ? lastChapter.getBoundingClientRect().top - root.getBoundingClientRect().top : 0;
       const introH = el.offsetHeight;
       setLayout((prev) =>
-        prev.introH === introH && prev.track === track ? prev : { stickyTop: 80 + introH + 16, introH, track }
+        prev.introH === introH && prev.track === track ? prev : { stickyTop: HEADER_PINNED + introH + 16, introH, track }
       );
     };
     measure();
@@ -87,25 +94,36 @@ export function ScrollStory({
     return () => ro.disconnect();
   }, []);
 
+  // A chapter becomes active when the top of its text (the chapter counter)
+  // crosses ACTIVATE_AT of the viewport, so its diagram starts just before the
+  // visitor reads it. Measured live on every scroll frame (4–6 elements), so it
+  // never drifts when content above the section changes height after load.
+  // -1 until the first chapter's text arrives: the first diagram waits too.
   useEffect(() => {
-    const triggers = chapterRefs.current.map((el, i) =>
-      el
-        ? ScrollTrigger.create({
-            trigger: el,
-            start: "top 55%",
-            end: "bottom 55%",
-            onToggle: (self) => {
-              if (self.isActive) {
-                setActive(i);
-              }
-            },
-          })
-        : null
-    );
-    return () => {
-      for (const t of triggers) {
-        t?.kill();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * ACTIVATE_AT;
+      let next = -1;
+      for (const [i, el] of markerRefs.current.entries()) {
+        if (el && el.getBoundingClientRect().top < line) {
+          next = i;
+        }
       }
+      setActive(next);
+    };
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [chapters.length]);
 
@@ -131,7 +149,7 @@ export function ScrollStory({
   }, []);
 
   const lifted = layout.track > layout.introH && layout.introH > 0;
-  const fade = "motion-safe:transition-opacity motion-safe:duration-[800ms] motion-safe:ease-out";
+  const fade = "motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-out";
 
   return (
     <div
@@ -157,7 +175,7 @@ export function ScrollStory({
             )}
           >
             <div ref={introRef} className={cn("pointer-events-auto lg:pt-6 lg:pb-2", lifted &&
-                  "lg:sticky lg:top-20 lg:before:pointer-events-none lg:before:absolute lg:before:inset-x-0 lg:before:bottom-full lg:before:h-20 lg:before:bg-inherit lg:before:content-['']",
+                  "lg:sticky lg:top-(--header-pinned) lg:before:pointer-events-none lg:before:absolute lg:before:inset-x-0 lg:before:bottom-full lg:before:h-20 lg:before:bg-inherit lg:before:content-['']",
                 introBg
               )}
             >
@@ -178,11 +196,11 @@ export function ScrollStory({
             <div
               key={c.id}
               data-active={i === active}
-              className={cn("group absolute inset-0", fade, i === active ? "opacity-100" : "opacity-0")}
-              aria-hidden={i !== active}
+              className={cn("group absolute inset-0", fade, i === shown ? "opacity-100" : "opacity-0")}
+              aria-hidden={i !== shown}
             >
               {c.visual}
-              {c.image && <Image src={c.image.src} alt={i === active ? c.image.alt : ""} fill sizes="50vw" className="object-cover" />}
+              {c.image && <Image src={c.image.src} alt={i === shown ? c.image.alt : ""} fill sizes="50vw" className="object-cover" />}
               {c.image?.illustrative && (
                 <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">Illustrative scene</span>
               )}
@@ -195,7 +213,7 @@ export function ScrollStory({
                 className={cn(
                   "h-1 w-6 rounded-full",
                   fade,
-                  hasVisuals ? (i === active ? "bg-ink" : "bg-line-strong") : i === active ? "bg-white" : "bg-white/50"
+                  hasVisuals ? (i === shown ? "bg-ink" : "bg-line-strong") : i === shown ? "bg-white" : "bg-white/50"
                 )}
               />
             ))}
@@ -233,10 +251,15 @@ export function ScrollStory({
               </div>
             )}
             {/* Chapter counter (restored, owner decision 29 Nov 2026) */}
-            <p className="text-label text-ink-3 tabular">
+            <p
+              ref={(el) => {
+                markerRefs.current[i] = el;
+              }}
+              className="text-label text-ink-3 tabular"
+            >
               {String(i + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
             </p>
-            <h3 className={cn("mt-3 text-heading-2 text-ink lg:transition-colors lg:duration-500", i !== active && "lg:text-ink-3")}>{c.title}</h3>
+            <h3 className={cn("mt-3 text-heading-2 text-ink lg:transition-colors lg:duration-500", i !== shown && "lg:text-ink-3")}>{c.title}</h3>
             {c.body && <div className="mt-4 text-body text-ink-2 measure">{c.body}</div>}
             {c.aside && <div className="mt-6">{c.aside}</div>}
           </article>

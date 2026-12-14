@@ -130,7 +130,7 @@ export default function CapabilitiesPage() {
       {/* CAP-04 */}
       <section aria-labelledby="lab-title" className="section">
         <div className="container-site">
-          <SectionIntro title={<span id="lab-title">Our testing laboratory</span>} lead="Validation for harsh operating conditions, before a system reaches site." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="lab-title">Our testing laboratory</span>} lead="Validation for harsh operating conditions, before a system reaches site." split className="mb-8 lg:mb-10" />
           <Reveal>
             <BentoGrid>
               {TESTS.map((t, i) => (
@@ -150,7 +150,7 @@ export default function CapabilitiesPage() {
       {/* CAP-05 */}
       <section aria-labelledby="epc-title" className="section-tight bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="epc-title">From audit to commissioning</span>} lead="Turnkey delivery for commercial, industrial and institutional clients." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="epc-title">From audit to commissioning</span>} lead="Turnkey delivery for commercial, industrial and institutional clients." split className="mb-8 lg:mb-10" />
           <DeliverySteps steps={EPC} />
         </div>
       </section>

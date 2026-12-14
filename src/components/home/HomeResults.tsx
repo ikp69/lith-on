@@ -32,29 +32,25 @@ export function HomeResults() {
   return (
     <section aria-labelledby="home-results-title" data-ground-v2="steel" className="section bg-canvas-warm">
       <div className="container-site">
-        <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
-          <SectionIntro
-            title={<span id="home-results-title">Results from installed systems</span>}
-            lead="Documented savings from campuses, housing and EV charging."
-            className="mb-6 lg:mb-12"
-          />
-          <div className="mb-10 lg:mb-12 lg:shrink-0">
-            <Button href="/case-studies" variant="tertiary">
-              All case studies
-            </Button>
+        {/* Heading beside the feature, not above it, so the section fits one screen (design.md §6, 14 Dec 2026) */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-8">
+          <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1">
+            <SectionIntro
+              title={<span id="home-results-title">Results from installed systems</span>}
+              lead="Documented savings from campuses, housing and EV charging."
+              className="mb-0 lg:mb-0"
+            />
           </div>
-        </div>
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
           {/* Feature: Invertis University */}
-          <article aria-labelledby="result-invertis" className="lg:col-span-8">
+          <article aria-labelledby="result-invertis" className="lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <PhotoNeeded
               subject="Invertis University storage yard and solar array, wide landscape"
               size="2400 × 1000 px or larger"
-              className="aspect-[16/9] sm:aspect-[2/1] lg:aspect-[1070/420]"
+              className="aspect-[16/9] sm:aspect-[2/1] lg:aspect-[1070/230]"
             />
-            <div className="pt-6">
-              <p className="tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-xl text-ink">
+            <div className="pt-4">
+              <p className="tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-l text-ink">
                 <span>₹</span>
                 <CountUp value={2.26} decimals={2} />
                 <span className="ml-2 text-[0.3em] font-[500] tracking-normal">Cr a year saved</span>
@@ -63,7 +59,7 @@ export function HomeResults() {
                 Invertis University, Bareilly
               </h3>
             </div>
-            <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-3">
               <div>
                 <dt className="text-small text-ink-3">Diesel cost before</dt>
                 <dd className="tabular mt-1 text-body text-ink">₹4.14 Cr a year</dd>
@@ -74,30 +70,33 @@ export function HomeResults() {
               </div>
               <div>
                 <dt className="text-small text-ink-3">System</dt>
-                <dd className="tabular mt-1 text-body text-ink">1 MWh + 900 kWp solar</dd>
+                <dd className="tabular mt-1 text-body text-ink">1.04 MW BESS + 900 kWp solar</dd>
               </div>
             </dl>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               <Button href="/case-studies/invertis-university" variant="tertiary">
                 Read the Invertis case study
+              </Button>
+              <Button href="/case-studies" variant="tertiary">
+                All case studies
               </Button>
             </div>
           </article>
 
           {/* More results */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 lg:col-start-9 lg:row-start-2">
             <h3 className="text-small font-[500] text-ink-3">More results</h3>
             <ul className="mt-4 border-t border-line">
               {MORE.map((m) => (
                 <li key={m.href} className="border-b border-line">
                   <Link
                     href={m.href}
-                    className="group/row -mx-3 flex items-start justify-between gap-4 rounded-control px-3 py-5 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+                    className="group/row -mx-3 flex items-start justify-between gap-4 rounded-control px-3 py-4 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
                   >
                     <span className="min-w-0">
                       <span className="block text-body font-[500] text-ink">{m.title}</span>
                       <span className="mt-0.5 block text-small text-ink-3">{m.place}</span>
-                      <span className="tabular mt-4 block text-heading-3 text-ink">{m.figure}</span>
+                      <span className="tabular mt-3 block text-heading-3 text-ink">{m.figure}</span>
                       <span className="mt-1 block text-small text-ink-2">{m.note}</span>
                     </span>
                     <ArrowRight

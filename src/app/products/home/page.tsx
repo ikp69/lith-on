@@ -5,9 +5,12 @@ import { BackupFinder } from "@/components/home-range/BackupFinder";
 import { ClientNames } from "@/components/home-range/ClientNames";
 import { HeroLineup } from "@/components/home-range/HeroLineup";
 import { HomeRangeBrowser } from "@/components/home-range/HomeRangeBrowser";
+import { CellLab } from "@/components/figures/cell-lab/figure";
+import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
 import { LeadAcidBand } from "@/components/home-range/LeadAcidBand";
 import { Reveal } from "@/components/motion/Reveal";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { FigureSplit } from "@/components/system/FigureSplit";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_PRODUCTS, HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
@@ -72,7 +75,7 @@ export default function HomeRangePage() {
       {/* Which one do I need? */}
       <section aria-labelledby="guide-title" className="section">
         <div className="container-site">
-          <SectionIntro title={<span id="guide-title">Which one do I need?</span>} lead="Start from where you are today." split className="mb-8 lg:mb-12" />
+          <SectionIntro title={<span id="guide-title">Which one do I need?</span>} lead="Start from where you are today." split className="mb-8 lg:mb-10" />
           <Reveal>
             <ol className="border-t border-line">
               {GUIDE.map((g) => (
@@ -99,7 +102,7 @@ export default function HomeRangePage() {
             title={<span id="finder-title">What do you want to run in a power cut?</span>}
             lead="Add your appliances and choose how many hours of backup you need. We will suggest a system."
             split
-            className="mb-10 lg:mb-14"
+            className="mb-8 lg:mb-10"
           />
           <BackupFinder />
         </div>
@@ -116,6 +119,36 @@ export default function HomeRangePage() {
 
       {/* Lithium vs lead-acid: the page's one dark band (design.md §11) */}
       <LeadAcidBand />
+
+      {/* Inside a home battery, then inside its cells: two "typical" Anatomy figures (AGENTS.md, Asset Authenticity), 14 Dec 2026 */}
+      <section aria-labelledby="inside-title" className="section-tight">
+        <div className="container-site">
+          <FigureSplit
+            fit={{ ratio: 1.52, reserve: 340 }}
+            intro={
+              <SectionIntro
+                title={<span id="inside-title">What is inside a home battery</span>}
+                lead="Open the cover of a typical wall-mounted lithium battery: a battery management board, a DC breaker and stacked LFP cell modules."
+              />
+            }
+            figure={<HomeBatteryTeardown />}
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="cell-title" className="section-tight bg-canvas-warm">
+        <div className="container-site">
+          <SectionIntro
+            title={<span id="cell-title">What happens inside an LFP cell</span>}
+            lead="Charge and discharge a typical lithium iron phosphate cell and watch lithium move between the electrodes."
+            split
+            className="mb-8 lg:mb-10"
+          />
+          <div className="mx-auto max-w-[1040px]">
+            <CellLab />
+          </div>
+        </div>
+      </section>
 
       {/* How to buy */}
       <section aria-labelledby="buy-title" className="section-tight">

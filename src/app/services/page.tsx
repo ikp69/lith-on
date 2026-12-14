@@ -4,6 +4,7 @@ import { DeliverySteps } from "@/components/services/DeliverySteps";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
+import { SectionNav } from "@/components/system/SectionNav";
 import { SectionIntro } from "@/components/system/SectionIntro";
 
 export const metadata: Metadata = {
@@ -82,10 +83,13 @@ export default function ServicesPage() {
         }
       />
 
+      {/* Sticky section bar (microtek.in customer-care pattern) */}
+      <SectionNav items={[{ id: "delivery", label: "How a project runs" }, { id: "support", label: "After commissioning" }, { id: "coverage", label: "Field service" }]} />
+
       {/* SRV-02 */}
-      <section id="delivery" aria-labelledby="delivery-title" className="section scroll-mt-24 bg-canvas-warm">
+      <section id="delivery" aria-labelledby="delivery-title" className="section scroll-mt-32 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="delivery-title">How a project runs</span>} lead="One team from the first site visit to a system that is monitored around the clock." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="delivery-title">How a project runs</span>} lead="One team from the first site visit to a system that is monitored around the clock." split className="mb-8 lg:mb-10" />
           <DeliverySteps steps={STEPS} />
 
           <div className="mt-16 grid gap-8 border-t border-line pt-10 lg:mt-20 lg:grid-cols-12 lg:gap-6">
@@ -106,7 +110,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SRV-03 */}
-      <section id="support" aria-labelledby="support-title" className="section scroll-mt-24">
+      <section id="support" aria-labelledby="support-title" className="section scroll-mt-32">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <h2 id="support-title" className="text-heading-1 text-ink">
@@ -138,7 +142,7 @@ export default function ServicesPage() {
       </section>
 
       {/* SRV-04: field service without response-time commitments (owner decision 29 Nov 2026, docs/REDESIGN_PLAN.md decision 4) */}
-      <section id="coverage" aria-labelledby="coverage-title" className="section-tight scroll-mt-24 bg-canvas-warm ground-pattern pattern-dots pattern-fade">
+      <section id="coverage" aria-labelledby="coverage-title" className="section-tight scroll-mt-32 bg-canvas-warm ground-pattern pattern-dots pattern-fade">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-6">
           <h2 id="coverage-title" className="text-heading-1 text-ink lg:col-span-5">
             Field service

@@ -56,7 +56,7 @@ const CHAPTERS: StoryChapter[] = [
     visual: <OutageVisual />,
     aside: (
       <Outcome
-        stat={{ value: 10, prefix: "<", unit: "ms", label: "Grid-to-island cutover", note: "A diesel generator leaves 10–30 seconds without power" }}
+        stat={{ value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover", note: "A diesel generator leaves 10–30 seconds without power" }}
         href="/solutions#backup-power"
         cta="Backup power"
       />
@@ -69,7 +69,7 @@ const CHAPTERS: StoryChapter[] = [
     visual: <SolarVisual />,
     aside: (
       <Outcome
-        stat={{ value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1 MWh of storage with 900 kWp of rooftop solar" }}
+        stat={{ value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" }}
         href="/solutions#solar-shifting"
         cta="Solar shifting"
       />

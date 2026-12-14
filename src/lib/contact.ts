@@ -13,10 +13,10 @@ export const INTENTS = ["assessment", "distributor", "support"] as const;
 export type Intent = (typeof INTENTS)[number];
 
 /** Everything /api/contact accepts: the three Contact page intents, the catalogue and document dialogs, and the quick callback. */
-export const API_INTENTS = [...INTENTS, "catalogue", "document", "callback"] as const;
+export const API_INTENTS = [...INTENTS, "catalogue", "document", "callback", "registration"] as const;
 export type ApiIntent = (typeof API_INTENTS)[number];
 
-export type FieldType = "text" | "email" | "tel" | "number" | "select" | "textarea";
+export type FieldType = "text" | "email" | "tel" | "number" | "date" | "select" | "textarea";
 
 export interface FieldDef {
   name: string;
@@ -200,7 +200,46 @@ export const CALLBACK_FIELDS: FieldDef[] = [
   { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
 ];
 
+/**
+ * System registration (Warranty and support page, 11 Dec 2026; after the
+ * stepped warranty registration on microtek.in). Three steps; the support
+ * form's product list (storage systems, then the home range) is reused.
+ */
+export const REGISTRATION_STEPS: StepDef[] = [
+  {
+    title: "Your system",
+    note: "The serial number is on the label inside the cabinet door or on the battery pack.",
+    fields: [
+      { name: "product", label: "Product", type: "select", required: true, options: [...PRODUCT_NAMES, "Battery pack or other"] },
+      { name: "serial", label: "Serial number", type: "text", required: true, autoComplete: "off", placeholder: "As printed on the label" },
+    ],
+  },
+  {
+    title: "Installation",
+    fields: [
+      { name: "site", label: "Site name", type: "text", required: true },
+      { name: "city", label: "City and state", type: "text", required: true, autoComplete: "address-level2", placeholder: "e.g. Noida, Uttar Pradesh" },
+      { name: "commissioned", label: "Commissioning or purchase date", type: "date", required: true, requiredMessage: "Enter the commissioning or purchase date" },
+      { name: "installer", label: "Installer or dealer (optional)", type: "text" },
+    ],
+  },
+  {
+    title: "Your details",
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true, autoComplete: "name" },
+      { name: "organisation", label: "Organisation (optional)", type: "text", autoComplete: "organization" },
+      { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", placeholder: "+91" },
+      { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
+    ],
+  },
+];
+
+export const REGISTRATION_FIELDS: FieldDef[] = REGISTRATION_STEPS.flatMap((s) => s.fields);
+
 export function fieldsFor(intent: ApiIntent): FieldDef[] {
+  if (intent === "registration") {
+    return REGISTRATION_FIELDS;
+  }
   if (intent === "catalogue") {
     return CATALOGUE_FIELDS;
   }
@@ -223,10 +262,12 @@ export const INTENT_LABEL: Record<ApiIntent, string> = {
   catalogue: "Catalogue download",
   document: "Document request",
   callback: "Callback request",
+  registration: "System registration",
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s()-]{6,19}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_TEXT = 200;
 const MAX_LONG = 3000;
 
@@ -251,6 +292,9 @@ export function validateField(field: FieldDef, raw: string | undefined): string 
   }
   if (field.type === "number" && !(Number.isFinite(Number(value)) && Number(value) >= 0)) {
     return "Enter a number";
+  }
+  if (field.type === "date" && !(DATE_RE.test(value) && Date.parse(value) <= Date.now())) {
+    return "Enter a valid date that is not in the future";
   }
   if (field.type === "select" && field.options && !field.options.includes(value)) {
     return "Choose an option from the list";

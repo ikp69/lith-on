@@ -2,7 +2,9 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
+import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { OPEN_ROLES } from "@/data/demo-content";
 
 export const metadata: Metadata = {
   title: "Careers | Work on Battery Storage in Noida | Lith-On",
@@ -24,15 +26,26 @@ export const metadata: Metadata = {
  * then lists the teams Lith-On's own work implies, without claiming vacancies.
  */
 
-interface Role {
-  id: string;
-  title: string;
-  team: string;
-  location: string;
-}
+/*
+ * 11 Dec 2026 (microtek.in careers audit; owner: "put demo data as of now"):
+ * OPEN_ROLES now comes from src/data/demo-content.ts and holds sample roles,
+ * each titled "(sample role)" and tagged SampleContent. Applications still go
+ * only to the official address. Empty the list to restore "Teams we hire for"
+ * as the only list. Added "Life at Lith-On" (CAR-05): photo slots and how we work.
+ */
 
-/** Add confirmed openings here; the list renders when it is not empty. */
-const OPEN_ROLES: Role[] = [];
+const HOW_WE_WORK = [
+  { title: "Build the whole stack", text: "BMS, PCS, EMS and SCADA are written here, so engineers see their work run in a finished system." },
+  { title: "Test before it ships", text: "Every system is assembled and validated at the Ghaziabad plant before it leaves." },
+  { title: "Engineer for India", text: "Summer heat up to 60 °C ambient, unstable grids and diesel restrictions shape every design." },
+  { title: "Stay with the customer", text: "Teams follow systems through commissioning and 24/7 monitoring, not just the sale." },
+];
+
+const LIFE_PHOTOS = [
+  { subject: "Engineers at a BMS test bench, Noida", ratio: "4/5" },
+  { subject: "Assembly line at the Ghaziabad plant, wide shot", ratio: "4/5" },
+  { subject: "Commissioning team on site beside a storage cabinet", ratio: "4/5" },
+];
 
 const TEAMS = [
   { title: "Battery management and firmware", text: "Cell-level BMS, active balancing, EMS algorithms and SCADA telemetry, all developed in-house." },
@@ -57,7 +70,7 @@ export default function CareersPage() {
         emphasisLine={1}
         lead="Lith-On designs its own BMS, PCS and EMS and builds every system at its Ghaziabad plant. We look for engineers and builders who want to work on the whole stack."
         primary={{ label: "Send your CV", href: APPLY }}
-        secondary={{ label: "Teams we hire for", href: "#teams" }}
+        secondary={{ label: OPEN_ROLES.length > 0 ? "Open roles" : "Teams we hire for", href: OPEN_ROLES.length > 0 ? "#roles" : "#teams" }}
         visual={
           <figure>
             <PhotoNeeded subject="Lith-On team at work on the Ghaziabad plant floor" size="2400 × 1600 px, landscape" ratio="3/2" />
@@ -92,53 +105,83 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* CAR-03 */}
+      {/* CAR-03 open roles (microtek.in featured jobs pattern) */}
+      {OPEN_ROLES.length > 0 && (
+        <section id="roles" aria-labelledby="open-roles-title" className="section scroll-mt-24">
+          <div className="container-site">
+            <SectionIntro title={<span id="open-roles-title">Open roles</span>} lead="Apply by email. We reply to every application." split />
+            <ul className="border-t border-ink">
+              {OPEN_ROLES.map((r) => (
+                <li key={r.id} className="border-b border-line">
+                  <a
+                    href={`mailto:tech@lith-onbharat.com?subject=${encodeURIComponent(`Application: ${r.title}`)}`}
+                    className="group grid gap-1 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  >
+                    <span className="text-heading-3 text-ink transition-colors group-hover:text-lithon-blue sm:col-span-5">{r.title}</span>
+                    <span className="text-body text-ink-2 sm:col-span-3">{r.team}</span>
+                    <span className="text-body text-ink-2 sm:col-span-3">
+                      {r.location} · {r.type}
+                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      strokeWidth={1.75}
+                      className="hidden size-5 justify-self-end text-lithon-blue transition-transform group-hover:translate-x-1 motion-reduce:transition-none sm:col-span-1 sm:block"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <SampleContent needed="current openings, with title, team and location" className="mt-8" />
+          </div>
+        </section>
+      )}
+
+      {/* CAR-05 life at Lith-On (microtek.in life-at and values pattern) */}
+      <section aria-labelledby="life-title" className="section bg-canvas-warm">
+        <div className="container-site">
+          <SectionIntro title={<span id="life-title">Life at Lith-On</span>} lead="A small team in Noida and Ghaziabad that designs, builds and supports its own systems." split />
+          <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
+            {LIFE_PHOTOS.map((p) => (
+              <li key={p.subject} className="w-[72vw] shrink-0 snap-start sm:w-auto">
+                <PhotoNeeded subject={p.subject} size="1600 × 2000 px, portrait" ratio={p.ratio} className="max-h-[calc(100svh-22rem)]" />
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-12 text-heading-3 text-ink">How we work</h3>
+          <ol className="mt-4 grid gap-x-6 md:grid-cols-2">
+            {HOW_WE_WORK.map((v, i) => (
+              <li key={v.title} className="grid grid-cols-[3rem_1fr] border-t border-line py-5">
+                <span className="tabular text-small text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="text-body font-[500] text-ink">{v.title}</p>
+                  <p className="mt-1 text-small text-ink-2">{v.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Teams */}
       <section id="teams" aria-labelledby="roles-title" className="section scroll-mt-24">
         <div className="container-site">
-          {OPEN_ROLES.length > 0 ? (
-            <>
-              <SectionIntro title={<span id="roles-title">Open roles</span>} className="mb-8 lg:mb-10" />
-              <ul className="border-t border-ink">
-                {OPEN_ROLES.map((r) => (
-                  <li key={r.id} className="border-b border-line">
-                    <a
-                      href={`mailto:tech@lith-onbharat.com?subject=${encodeURIComponent(`Application: ${r.title}`)}`}
-                      className="group grid gap-1 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                    >
-                      <span className="text-heading-3 text-ink transition-colors group-hover:text-lithon-blue sm:col-span-5">{r.title}</span>
-                      <span className="text-body text-ink-2 sm:col-span-3">{r.team}</span>
-                      <span className="text-body text-ink-2 sm:col-span-3">{r.location}</span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        strokeWidth={1.75}
-                        className="hidden size-5 justify-self-end text-lithon-blue transition-transform group-hover:translate-x-1 motion-reduce:transition-none sm:col-span-1 sm:block"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <>
-              <SectionIntro
-                title={<span id="roles-title">Teams we hire for</span>}
-                lead="There are no advertised openings right now. We still read every application, and contact people when a role opens in their field."
-                split
-                className="mb-10 lg:mb-12"
-              />
-              <ol className="grid gap-x-6 md:grid-cols-2">
-                {TEAMS.map((t, i) => (
-                  <li key={t.title} className="flex gap-5 border-t border-line py-6">
-                    <span className="tabular text-small text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="text-heading-3 text-ink">{t.title}</h3>
-                      <p className="mt-1 text-body text-ink-2">{t.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
+          <SectionIntro
+            title={<span id="roles-title">Teams we hire for</span>}
+            lead="We read every application, and contact people when a role opens in their field."
+            split
+            className="mb-8 lg:mb-10"
+          />
+          <ol className="grid gap-x-6 md:grid-cols-2">
+            {TEAMS.map((t, i) => (
+              <li key={t.title} className="flex gap-5 border-t border-line py-6">
+                <span className="tabular text-small text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-heading-3 text-ink">{t.title}</h3>
+                  <p className="mt-1 text-body text-ink-2">{t.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

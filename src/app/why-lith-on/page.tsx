@@ -213,7 +213,7 @@ export default function WhyLithOnPage() {
             lead="Functional safety, grid communication and Indian battery safety, held together."
             split
             tone="dark"
-            className="mb-8 lg:mb-12"
+            className="mb-8 lg:mb-10"
           />
           <dl className="grid gap-x-6 lg:grid-cols-3">
             {STANDARDS.map((s) => (

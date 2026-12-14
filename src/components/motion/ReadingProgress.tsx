@@ -43,7 +43,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
   }, [targetId]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-20 z-40 h-0.5">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-(--header-pinned) z-40 h-0.5">
       <span ref={bar} className="block h-full origin-left scale-x-0 bg-lithon-blue" />
     </div>
   );

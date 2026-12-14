@@ -100,7 +100,7 @@ const CHAPTERS: StoryChapter[] = [
     visual: <OutageVisual />,
     aside: (
       <Detail
-        stat={{ value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" }}
+        stat={{ value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" }}
         points={[
           "Wi-Fi routers do not reboot and IT servers run through the outage without a separate double-conversion UPS.",
           "A dedicated critical-backup mode in the energy management system reserves charge for outages.",
@@ -116,7 +116,7 @@ const CHAPTERS: StoryChapter[] = [
     visual: <SolarVisual />,
     aside: (
       <Detail
-        stat={{ value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1 MWh of storage with 900 kWp of rooftop solar" }}
+        stat={{ value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" }}
         points={[
           "Annual energy cost fell from ₹4.14 Cr with diesel generators to ₹1.88 Cr with storage and solar.",
           "Round-trip efficiency above 95%, so little of the stored solar is lost.",

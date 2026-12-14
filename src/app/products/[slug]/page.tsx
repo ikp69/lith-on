@@ -292,7 +292,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <SectionIntro
               title={<span id="pdp-closer">A closer look</span>}
               lead="Select a number to see what that part of the system does."
-              className="mb-8 lg:mb-12"
+              className="mb-8 lg:mb-10"
             />
             <HotspotFigure cutout image={hotspots.image} points={hotspots.points} caption={`${product.name} (${product.modelCode})`} />
           </div>

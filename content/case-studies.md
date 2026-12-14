@@ -11,7 +11,7 @@ Every Lith-On deployment is backed by rigorous empirical data, real electrical e
 ---
 
 ## Case Study 1: Invertis University (Bareilly, U.P.)
-### Flagship Clean Energy Campus Microgrid: 1 MWh BESS + 900 kWp Solar PV
+### Flagship Clean Energy Campus Microgrid: 1.04 MW BESS + 900 kWp Solar PV
 
 - **Customer Profile**: Premier educational institution with smart classrooms, advanced computer centers, engineering laboratories, and on-campus student housing.
 - **The Baseline Challenge**:
@@ -20,7 +20,7 @@ Every Lith-On deployment is backed by rigorous empirical data, real electrical e
   - Generator exhaust pollution and noise disrupted academic lectures.
   - Pollution control board directives imposed strict operating limitations on diesel engines.
 - **Lith-On Engineered Solution**:
-  - Turnkey EPC installation of a **1,000 kWh (1 MWh) Lith-On BESS** integrated directly with an existing **900 kWp rooftop solar PV array**.
+  - Turnkey EPC installation of a **1.04 MW Lith-On BESS** integrated directly with an existing **900 kWp rooftop solar PV array**.
   - Intelligent EMS programmed for automated solar self-consumption, grid peak-shaving, and seamless islanded backup.
 - **Financial & Operational Results**:
   - Baseline Annual DG OPEX: **₹4.14 Crore / year**

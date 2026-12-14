@@ -43,12 +43,12 @@ const CASES: CaseDetail[] = [
     title: "Invertis University campus microgrid",
     short: "Invertis University",
     place: "Bareilly, Uttar Pradesh",
-    lead: "1 MWh of Lith-On storage with 900 kWp of rooftop solar replaced a 2,500 kVA diesel generator setup.",
+    lead: "A 1.04 MW Lith-On BESS with 900 kWp of rooftop solar replaced a 2,500 kVA diesel generator setup.",
     hero: { kind: "needed", subject: "Invertis University storage yard, on site", size: "1600 × 1200 px or larger" },
     stats: [
       { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Net annual cash savings" },
       { value: 4.14, decimals: 2, prefix: "₹", unit: "Cr", label: "Annual diesel cost before" },
-      { value: 1, unit: "MWh", label: "Lith-On storage" },
+      { value: 1.04, decimals: 2, unit: "MW", label: "Lith-On BESS" },
       { value: 900, unit: "kWp", label: "Rooftop solar" },
     ],
     economics: {
@@ -58,13 +58,13 @@ const CASES: CaseDetail[] = [
     },
     facts: [
       { label: "Before", value: "2,500 kVA of diesel generators, with heavy fuel use, pollution and exposure to NCR/UP diesel restrictions" },
-      { label: "System", value: "1,000 kWh Lith-On battery storage coupled with 900 kWp of rooftop solar" },
+      { label: "System", value: "1.04 MW Lith-On BESS coupled with 900 kWp of rooftop solar" },
       { label: "Result", value: "Annual operating cost down from ₹4.14 Cr to ₹1.88 Cr" },
       { label: "Backup", value: "500 kW of backup for up to 2 hours during power outages" },
       { label: "Campus served", value: "More than 700 hostel rooms, 140 classrooms and 8 offices" },
       { label: "Solar export", value: "Surplus solar is exported directly to the grid, reducing electricity bills" },
     ],
-    description: "Invertis University in Bareilly cut its annual energy operating cost from ₹4.14 Cr to ₹1.88 Cr with 1 MWh of Lith-On storage and 900 kWp of rooftop solar.",
+    description: "Invertis University in Bareilly cut its annual energy operating cost from ₹4.14 Cr to ₹1.88 Cr with a 1.04 MW Lith-On BESS and 900 kWp of rooftop solar.",
   },
   {
     slug: "residential-society-500",

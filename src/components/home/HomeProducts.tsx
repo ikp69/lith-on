@@ -91,21 +91,43 @@ const TICKS = [
   { label: "10 MWh", at: 100 },
 ];
 
-function ProductMedia({ product }: { product: RailProduct }) {
+/**
+ * Concave corner that joins the white notch to the grey panel: canvas fills
+ * the square outside a quarter circle centred on its top-right corner.
+ */
+const NOTCH_CURVE = "radial-gradient(circle at 100% 0, transparent 23.5px, var(--color-canvas) 24px)";
+
+/**
+ * Grey media panel with the capacity and name tucked into a white notch cut
+ * from its bottom-left corner; the product render sits to the right.
+ */
+function ProductMedia({ product, active }: { product: RailProduct; active: boolean }) {
+  const landscape = product.image.width > product.image.height;
   return (
-    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media bg-surface lg:aspect-[16/11]">
-      <Image
-        src={product.image.src}
-        alt={product.image.alt}
-        width={product.image.width}
-        height={product.image.height}
-        sizes="(min-width: 1024px) 420px, 80vw"
-        quality={75}
-        className={cn(
-          "object-contain drop-shadow-product-lift",
-          product.image.width > product.image.height ? "h-auto w-[84%]" : "h-[80%] w-auto"
-        )}
-      />
+    <div className="relative aspect-[5/6] overflow-hidden rounded-media bg-surface sm:aspect-[4/5] lg:aspect-auto lg:h-[clamp(300px,calc(100svh-400px),460px)]">
+      <div className={cn("absolute inset-0 flex items-start justify-end pr-[5%]", landscape ? "pt-[14%]" : "pt-[7%]")}>
+        <Image
+          src={product.image.src}
+          alt={product.image.alt}
+          width={product.image.width}
+          height={product.image.height}
+          sizes="(min-width: 1024px) 480px, 82vw"
+          quality={75}
+          className={cn("object-contain drop-shadow-product-lift", landscape ? "h-auto w-[66%]" : "h-[78%] w-auto max-w-[38%]")}
+        />
+      </div>
+      <div className="absolute bottom-0 left-0 max-w-[55%] rounded-tr-[24px] bg-canvas pt-4 pr-6 pl-4 sm:pr-8 sm:pl-5">
+        <span aria-hidden="true" className="absolute bottom-full left-0 size-6" style={{ background: NOTCH_CURVE }} />
+        <span aria-hidden="true" className="absolute bottom-0 left-full size-6" style={{ background: NOTCH_CURVE }} />
+        <p className="tabular flex items-baseline gap-x-[0.12em] whitespace-nowrap text-stat-l text-ink" style={{ fontSize: "calc(var(--text-stat-l) * 0.85)" }}>
+          <span>{product.capacity}</span>
+          <span className="text-[0.32em] font-[500] tracking-normal">{product.capacityUnit}</span>
+          {product.capacityNote && <span className="ml-2 text-[0.28em] font-[500] tracking-normal text-ink-3">{product.capacityNote}</span>}
+        </p>
+        <h3 id={`rail-${product.slug}`} className={cn("mt-1 text-heading-3 transition-colors duration-300", active ? "text-ink" : "text-ink-2")}>
+          {product.name}
+        </h3>
+      </div>
     </div>
   );
 }
@@ -113,23 +135,15 @@ function ProductMedia({ product }: { product: RailProduct }) {
 function ProductItem({ product, active }: { product: RailProduct; active: boolean }) {
   return (
     <article aria-labelledby={`rail-${product.slug}`} className="flex h-full flex-col">
-      <ProductMedia product={product} />
-      <div className="mt-6 flex flex-1 flex-col">
-        <p className="tabular flex items-baseline gap-x-[0.12em] text-stat-l text-ink">
-          <span>{product.capacity}</span>
-          <span className="text-[0.32em] font-[500] tracking-normal">{product.capacityUnit}</span>
-          {product.capacityNote && <span className="ml-2 text-[0.28em] font-[500] tracking-normal text-ink-3">{product.capacityNote}</span>}
-        </p>
-        <h3 id={`rail-${product.slug}`} className={cn("mt-2 text-heading-3 transition-colors duration-300", active ? "text-ink" : "text-ink-2")}>
-          {product.name}
-        </h3>
-        <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-line pt-4 text-small">
+      <ProductMedia product={product} active={active} />
+      <div className="mt-5 flex flex-1 flex-col">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-line pt-4 pl-4 text-small sm:pl-5">
           <dt className="text-ink-3">Power</dt>
           <dd className="tabular text-ink">{product.power}</dd>
           <dt className="text-ink-3">Format</dt>
           <dd className="text-ink">{product.format}</dd>
         </dl>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto pt-5 pl-4 sm:pl-5">
           <Button href={`/products/${product.slug}`} variant="tertiary">
             View {product.name.split(" ")[0]}
           </Button>
@@ -255,7 +269,7 @@ function CapacityAxis({ progress, trackEnd, seekRef }: { progress: number; track
   const current = PRODUCTS[active];
 
   return (
-    <figure className="mt-10 lg:mt-12">
+    <figure className="mt-6 lg:mt-8">
       <div
         role="slider"
         tabIndex={0}
@@ -340,7 +354,7 @@ function CapacityAxis({ progress, trackEnd, seekRef }: { progress: number; track
         ))}
       </div>
       </div>
-      <figcaption className="mt-3 text-small text-ink-3">Capacity per unit, logarithmic scale</figcaption>
+      <figcaption className="mt-1 text-small text-ink-3">Capacity per unit, logarithmic scale</figcaption>
     </figure>
   );
 }
@@ -363,7 +377,7 @@ export function HomeProducts() {
           <SectionIntro
             title={<span id="home-products-title">Four product families, 50 kWh to 5 MWh</span>}
             lead="Cabinets and containers, each assembled and tested at our Ghaziabad plant. The full range runs from home batteries to 10 MWh containers."
-            className="mb-6 lg:mb-12"
+            className="mb-8 lg:mb-10"
           />
           <div className="mb-10 lg:mb-12 lg:shrink-0">
             <Button href="/products/battery-energy-storage-systems" variant="tertiary">

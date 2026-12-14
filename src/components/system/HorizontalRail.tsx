@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger } from "@/animations/gsap-register";
 import { isCoarsePointer, isDesktop, prefersReducedMotion } from "@/components/motion/motion-env";
 import { getLenis } from "@/components/motion/SmoothScroll";
 import { cn } from "@/lib/utils";
+import { HEADER_PINNED } from "@/components/layout/header-metrics";
 
 /**
  * Moves the rail to a progress value (0 = start, 1 = end). `smooth: false`
@@ -155,7 +156,8 @@ export function HorizontalRail({
     const tween = gsap.timeline({
       scrollTrigger: {
         trigger: section,
-        start: "top top+=96",
+        // 16px of air under the shrunk header (design.md §9)
+        start: `top top+=${HEADER_PINNED + 16}`,
         end: () => `+=${distance() * (1 + tail)}`,
         pin: true,
         // Lenis already smooths the scroll; a second scrub delay made the rail lag.

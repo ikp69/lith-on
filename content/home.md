@@ -67,7 +67,7 @@ Unlike domestic assemblers who rely on generic third-party parts, Lith-On manufa
 - **NTPC (National Thermal Power Corporation)**: Critical grid-tied storage across Lucknow, Shravasti, and J&K.
 - **RVUNL (Rajasthan Rajya Vidyut Utpadan Nigam Ltd.)**: Grid substation buffering in Jodhpur.
 - **PwC (PricewaterhouseCoopers)**: High-reliability corporate headquarters backup in New Delhi.
-- **Invertis University**: 1 MWh BESS + 900 kWp Solar hybrid microgrid saving ₹2.26 Cr/year.
+- **Invertis University**: 1.04 MW BESS + 900 kWp Solar hybrid microgrid saving ₹2.26 Cr/year.
 - **National Fuel Retail Networks**: Uninterrupted station power in Lucknow, Ghaziabad, and Patna.
 
 ---

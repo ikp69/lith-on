@@ -80,7 +80,7 @@ export function GroundsPreview() {
               tone="dark"
               countUp={false}
               stats={[
-                { value: 10, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
+                { value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
                 { value: 500, unit: "+ MWh", label: "Deployed globally" },
                 { value: 25, unit: "+", label: "Countries" },
               ]}

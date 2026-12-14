@@ -147,7 +147,7 @@ export default function DistributorPage() {
       {/* What you can sell */}
       <section aria-labelledby="sell-title" className="section">
         <div className="container-site">
-          <SectionIntro title={<span id="sell-title">What you can sell</span>} lead="Two ranges for two kinds of customer." split className="mb-8 lg:mb-12" />
+          <SectionIntro title={<span id="sell-title">What you can sell</span>} lead="Two ranges for two kinds of customer." split className="mb-8 lg:mb-10" />
           <div className="grid gap-12 md:grid-cols-2 md:gap-6">
             <div>
               <h3 className="text-label text-ink-3">For homes &amp; shops</h3>
@@ -190,11 +190,11 @@ export default function DistributorPage() {
       {/* DIS-02: support pillars (proposal slides 7–8) */}
       <section aria-labelledby="support-title" className="section bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="support-title">How we support you</span>} lead="From your first banner to your customer's warranty claim." split className="mb-8 lg:mb-12" />
+          <SectionIntro title={<span id="support-title">How we support you</span>} lead="From your first banner to your customer's warranty claim." split className="mb-8 lg:mb-10" />
           <Reveal>
             <ol className="border-t border-line">
               {SUPPORT.map((p, i) => (
-                <li key={p.title} className="grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-6">
+                <li key={p.title} className="grid gap-4 border-b border-line py-5 lg:grid-cols-12 lg:gap-6">
                   <div className="flex gap-5 lg:col-span-5">
                     <span className="tabular text-small text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <div>
@@ -204,8 +204,8 @@ export default function DistributorPage() {
                   </div>
                   <ul className="grid gap-x-6 gap-y-2 pl-10 sm:grid-cols-2 lg:col-span-7 lg:pl-0">
                     {p.points.map((pt) => (
-                      <li key={pt} className="flex gap-2.5 text-body text-ink-2">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-lithon-blue" aria-hidden="true" />
+                      <li key={pt} className="flex gap-2.5 text-small text-ink-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-lithon-blue" aria-hidden="true" />
                         {pt}
                       </li>
                     ))}
@@ -220,7 +220,7 @@ export default function DistributorPage() {
       {/* Why Lith-On */}
       <section aria-labelledby="why-title" className="section">
         <div className="container-site">
-          <SectionIntro title={<span id="why-title">Why partner with Lith-On</span>} className="mb-8 lg:mb-12" />
+          <SectionIntro title={<span id="why-title">Why partner with Lith-On</span>} className="mb-8 lg:mb-10" />
           <ul className="grid gap-x-6 md:grid-cols-2">
             {WHY.map((b) => (
               <li key={b.title} className="border-t border-line py-7">

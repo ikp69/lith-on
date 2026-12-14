@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { type HeroSector, IndustriesHero } from "@/components/industries/IndustriesHero";
@@ -35,8 +36,10 @@ interface Sector extends HeroSector {
   product: string;
   caseLink?: { href: string; label: string };
   caption: string;
-  /** Full-width detail under the chapter (tables, models, diagrams). */
+  /** Full-width detail under the chapter (tables, models, diagrams), behind a disclosure so the chapter fits one screen (design.md §6). */
   detail?: React.ReactNode;
+  /** Label for the detail disclosure. */
+  detailLabel?: string;
 }
 
 /* Deck content (src/data/deck-content): sources cited on each block. */
@@ -48,7 +51,7 @@ const otherSectors = getDeckBlock("ind-other-sectors");
 
 function EducationDetail() {
   return (
-    <div className="grid gap-12 border-t border-line pt-10 lg:grid-cols-12 lg:gap-6">
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-6">
         <h3 className="text-heading-3 text-ink">{campusZones.heading}</h3>
         {campusZones.table && <DeckTable table={campusZones.table} sources={campusZones.sources} className="mt-4" />}
@@ -65,7 +68,7 @@ function EducationDetail() {
 
 function EvDetail() {
   return (
-    <div className="grid gap-12 border-t border-line pt-10 lg:grid-cols-12 lg:gap-6">
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <SlideFigure
         className="lg:col-span-12"
         src="/images/deck/ev-hybrid-solution.webp"
@@ -102,7 +105,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Hostels, labs and computing centres need power around the clock, and diesel backup is noisy and costly to run.",
-    stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1 MWh of storage with 900 kWp of rooftop solar" },
+    stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" },
     outcomes: [
       "Annual energy cost down from ₹4.14 Cr to ₹1.88 Cr",
       "500 kW of backup for up to 2 hours across 700+ hostel rooms, 140 classrooms and 8 offices",
@@ -112,6 +115,7 @@ const SECTORS: Sector[] = [
     product: "ci-261",
     caseLink: { href: "/case-studies/invertis-university", label: "Invertis case study" },
     detail: <EducationDetail />,
+    detailLabel: "Campus loads and an illustrative campus model",
   },
   {
     id: "manufacturing",
@@ -121,7 +125,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "A short interruption can stop a production line, and motor start-ups push maximum demand charges up.",
-    stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lines keep running through grid failures" },
+    stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lines keep running through grid failures" },
     outcomes: ["Peak demand shaving keeps draw under the contracted limit", "Full power at ambient temperatures up to 60 °C", "In-house BMS, PCS and EMS, monitored over cloud SCADA"],
     product: "ci-261",
   },
@@ -133,7 +137,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Lifts, pumps and common areas need backup, air-conditioning drives up demand charges, and CAQM GRAP restricts diesel generators in Delhi-NCR.",
-    stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lifts keep moving and computers stay on" },
+    stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lifts keep moving and computers stay on" },
     outcomes: ["Daytime peak shaving of air-conditioning demand charges", "Compliant with CAQM GRAP Stages I–IV", "Installed for PwC, New Delhi"],
     product: "ci-261",
   },
@@ -165,7 +169,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Critical equipment cannot wait 10–30 seconds for a diesel generator to start.",
-    stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" },
+    stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" },
     outcomes: ["No exhaust near wards or entrances", "A critical-backup mode reserves charge for outages", "Full power at ambient temperatures up to 60 °C"],
     product: "ci-261",
   },
@@ -188,6 +192,7 @@ const SECTORS: Sector[] = [
     product: "lithon-1mwh",
     caseLink: { href: "/case-studies/ev-charging-hub", label: "EV hub case study" },
     detail: <EvDetail />,
+    detailLabel: "Grid connection sizing and why EV charging is growing",
   },
   {
     id: "data-centers",
@@ -197,7 +202,7 @@ const SECTORS: Sector[] = [
     illustrative: false,
     caption: "Photograph to be supplied",
     challenge: "Servers and network equipment must ride through outages without rebooting.",
-    stat: { value: 10, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Servers run without a separate double-conversion UPS" },
+    stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Servers run without a separate double-conversion UPS" },
     outcomes: ["Wi-Fi routers and IT servers keep running", "Lith-On-50 cabinets for telecom towers", "480 V telecom battery systems and rack modules"],
     product: "lithon-50",
   },
@@ -237,7 +242,7 @@ export default function IndustriesPage() {
 
       {/* IND-03 Sector chapters */}
       <div className="section">
-        <div className="container-site space-y-24 lg:space-y-32">
+        <div className="container-site space-y-16 lg:space-y-20">
           {SECTORS.map((s, i) => (
             <article key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="grid scroll-mt-28 gap-8 lg:grid-cols-12 lg:items-center lg:gap-6">
               <figure className={cn("lg:col-span-7", i % 2 === 1 && "lg:order-2 lg:col-start-6")}>
@@ -286,7 +291,15 @@ export default function IndustriesPage() {
                   </div>
                 )}
               </div>
-              {s.detail && <div className="lg:order-3 lg:col-span-12">{s.detail}</div>}
+              {s.detail && (
+                <details className="group lg:order-3 lg:col-span-12">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 border-t border-line pt-4 text-small font-[500] text-lithon-blue [&::-webkit-details-marker]:hidden">
+                    {s.detailLabel ?? "More detail"}
+                    <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                  </summary>
+                  <div className="mt-6">{s.detail}</div>
+                </details>
+              )}
             </article>
           ))}
         </div>
@@ -314,7 +327,7 @@ export default function IndustriesPage() {
 
       {/* IND-04 Defence band (the page's stage-dark use) */}
       <section id="defence" aria-labelledby="defence-title" className="scroll-mt-24 bg-stage-dark text-on-dark ground-pattern pattern-dots pattern-on-dark">
-        <div className="container-site grid gap-10 py-20 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-28">
+        <div className="container-site grid gap-10 py-14 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-20">
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-media">
               <Image

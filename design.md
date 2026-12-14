@@ -95,6 +95,36 @@ Lith-On's brand colours are precision accents, **not** full-page flood fills.
 9. Do not recolour or distort the official Lith-On logo.
 10. If a dark surface is required for a specific purpose (e.g., deep technical terminal, evening product photograph, or compact footer), treat it as an intentional exception, not the default theme.
 
+### 3a. Home-range illustration colours (owner decisions, 14 Dec 2026)
+
+Allowed **only inside home-range illustrations** (the house in the house ladder, `src/components/home-range/LadderHouse.tsx`, and later home-range figures), never for text, buttons, section grounds or business pages. They make a home drawing feel lived-in and show, at a glance, what has power. Brand red and blue keep their roles: **blue marks what a Lith-On system powers**, red is only the status dot on the Lith-On unit and the "Power cut" tag. The night scene is an illustration on its own card, not a dark section, so it does not count as the page's dark surface (§11).
+
+**The rule of contrast:** at night, a room the system backs up is the warmest, lightest thing in the picture; a room without backup is the darkest, darker than the sky outside. An appliance that is on is blue (pale blue body, Lith-On Blue line); one that is off is grey in a lit room and nearly invisible in a dark one.
+
+| Group | Name | Hex | Use |
+| :--- | :--- | :--- | :--- |
+| Light | Lamp light | `#FFF1D6` | Wall of a room the system keeps lit |
+| Light | Lamp | `#F2B544` | Lit bulb, its light cone (faded) and the sun |
+| Power | Appliance on | `#DCE6FA` + Lith-On Blue | Body and line of an appliance the system runs; TV screen on is Lith-On Blue |
+| Power | Appliance off (lit room) | `#FFFFFF` / `#AEB5C0` | Body and line of an appliance that is not running |
+| Power | TV off | `#2A303C` (`#262C38` in a dark room) | Blank screen |
+| Night | Night sky | `#6B7794` | Sky during a power cut: a muted dusk blue-grey, lighter than the dark rooms so the house carries the darkness (owner, 14 Dec 2026: not a deep blue) |
+| Night | Moon and stars | `#F4EEDB` | Moon, stars, moonlit window glint, icon on the night card |
+| Night | Dark room | `#323A4A` | Wall of a room without backup; also the "Power cut" pill and card |
+| Night | Dark furniture | `#3D4657` / `#586174` | Fill and line of furniture and appliances in a dark room |
+| Night | Dark cloth | `#4A5770` | Blankets and sofa in a dark room |
+| Night | Window at night | `#3A4661` | Window glass |
+| Night | Night roof / panels | `#454D5D` / `#5C6679` | Roof and idle solar panels |
+| Night | Night lawn | `#56635B` | Ground strip |
+| Night | Night trees | `#748B76` / `#637A66` | Trees and plants |
+| Night | Pole and railing | `#B4BBC8` (tree trunk `#4A5262`) | Grid pole, terrace railing |
+| Day | Day sky | `#EEF4FB` | Daytime sky, window glass by day |
+| Day | Day room | `#FAFAF8` | Room walls by day |
+| Day | Roof / idle panels | `#4B5563` / `#B7C0CC` | Roof; panels not shown working |
+| Day | Lawn | `#E3E8DD` | Ground strip |
+| Day | Sage / deep sage | `#A9BFA6` / `#8FA98C` | Trees and plants |
+| Day | Cloth | `#C9D6EE` | Blankets and soft furnishings |
+
 ---
 
 ## 4. Neutral Background & Typography Palette
@@ -149,8 +179,17 @@ Sizes scale fluidly between 375px and 1440px with `clamp()`.
 
 ## 6. Spacing, Grid & Containers
 
-- **Base scale (8px):** 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160.
-- **Section rhythm** (utilities `section`, `section-tight`, `section-loose`): default 128px desktop / 72px phone; tight 96px / 56px between closely related sections; loose 160px / 96px around a statement section. Vary the rhythm deliberately; never one gap everywhere.
+- **Base scale (8px):** 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112.
+- **Section rhythm** (utilities `section`, `section-tight`, `section-loose`): default 80px desktop / 56px phone; tight 64px / 48px between closely related sections; loose 112px / 72px around a statement section. Vary the rhythm deliberately; never one gap everywhere. (Reduced from 128 / 96 / 160 on 11 Dec 2026 so sections fit one screen; this also brings design.md in line with the 80–120px range in AGENTS.md.)
+- **Section opener spacing:** `SectionIntro` leaves 32px (phone) / 40px (desktop) between the heading block and the section's content.
+- **One section, one screen (desktop):** at 1440 × 900 and 1280 × 800, **what the visitor sees at one time** fits inside the usable screen under the header (`--screen`, about `100svh − 80px`): either the whole section (heading + main content), or the pinned or stacked frame of a section that scrolls through its content. References: microtek.in (every home section 55–85% of the screen) and razorpay.com (a 4,420px product block that shows one 624–656px sticky card at a time). Measured gaps and the rollout: `docs/SCREEN_FIT_PLAN.md`.
+  - **Long lists of parallel items** (product families, industries, process steps, services, case studies): never stack them all down the page. Use, in this order of preference: `TabbedPanels` (3–6 topics), `HorizontalRail` (one row, swipe or arrow), `StackedCards` (sticky cards that pile like a deck under a sticky chip bar, after razorpay.com), or `ScrollStory` (pinned media + chapters).
+  - **One row of cards on desktop.** A row of 3–4 cards may sit inside a section or card; more goes into a rail, tabs or a "View all" link, never into a second or third row (razorpay.com: tabs + one row + next arrow).
+  - **Heading beside, not above, a large figure.** When a figure or photo is taller than about half the screen, put the heading, lead and keys in a side column (4 of 12) and the figure in the other 8, so the heading block does not push the figure below the fold.
+  - **Size media to the screen, not only to the column:** cap tall figures with `max-h-[calc(var(--screen)-…)]` and cap a fixed-ratio figure's width from the screen height (as `SlideFigure fitScreen` does), rather than a fixed aspect ratio alone.
+  - **Height-aware padding:** on desktop, section padding may shrink on short screens (`clamp(56px, 9svh, 80px)` for the default rhythm) so the rhythm above stays true at 900px tall and gives back space at 800px.
+  - **Check it, don't eyeball it:** measure on a production build (`npm run build` + `next start`) at both sizes; a section passes if it fits, or if its sticky frame fits.
+  - Exempt: long-form reading pages (legal, blog articles, FAQs) and forms, which scroll by nature; the home hero's scroll-driven scene. Phones (< 1024px) stack normally.
 - **Grid:** 12 columns, 24px gutters (16px on phones).
 - **Container** (`container-site`): max 1360px, centred, 24px side padding (16px on phones). Reading measure (`measure`): 68ch. Full-bleed media breaks out of the container on purpose.
 - **Radii, one per level:** `radius-media` 20px (large media, panels), `radius-control` 12px (inputs, small cards), full round for buttons and tags only.
@@ -184,7 +223,7 @@ Every page uses one of four `PageHero` variants (`src/components/system/PageHero
 Rules:
 - Headline, one sentence and at most two actions (primary + secondary). No chip clusters.
 - The headline, sentence and primary action are visible at 1280 × 800 without scrolling.
-- **Rendered environments must carry the visible label "Illustrative scene"** (`MediaFrame` / `PageHero` `illustrative` prop) and must never be described as an installation.
+- Rendered environments and generated renders need no label (decided 12 Dec 2026, see §12 "Illustrative renders and explainer figures"). The `MediaFrame` / `PageHero` `illustrative` prop stays available but is optional. Never name a real customer, site or project under a render (anti-pattern 6).
 - Overlays: a black-to-transparent scrim of at most 60% only behind text.
 
 ---
@@ -192,7 +231,8 @@ Rules:
 ## 9. Navigation & Header
 
 - **Five primary items:** Products · Solutions · Industries · Technology · Company. Supporting pages live inside their groups: Company holds About, Capabilities, Why Lith-On, Case Studies, Certifications, Sustainability, Distributors, Careers and Contact; Products holds the business catalogue (`/products/battery-energy-storage-systems`), Resources, Calculator, Warranty and the Home & small business range (`/products/home`); Solutions holds Services, Grid Services and Financing; Technology holds Insights (`/blog`) and FAQs. Every public page sits in exactly one group, and a panel never lists its own overview page twice. The footer mirrors these groups (updated 26 Nov 2026).
-- **Header:** white, compact; becomes translucent (`bg-white/85` + blur) with a hairline after scrolling. Logo left, nav centre, one primary action right ("Get quote"). The phone number lives inside the menus, not in the bar.
+- **Header:** white, compact; becomes translucent (`bg-white/85` + blur) with a hairline after scrolling. Logo left, nav centre, one primary action right ("Get quote"). From the `xl` breakpoint (1280px) a quiet two-line phone link ("Talk to an engineer" over +91 70000 13009) sits just left of "Get quote", for B2B buyers who prefer to call (owner decision 11 Dec 2026, inspired by microtek.in's header contact). It is a text link, never a second button, and is hidden below `xl` so the nav keeps its room; phones keep the call icon in the bar. The number also appears inside the menus.
+- **Pinned and sticky elements sit under the shrunk header.** After scrolling, the header slides up 16px, so its visible edge is at 65px (80px + 1px border − 16px). Every pin and sticky offset (hero, `ScrollStory`, `HorizontalRail`, `SectionNav`, reading progress) uses `--header-pinned` in CSS or `HEADER_PINNED` (`src/components/layout/header-metrics.ts`) in JS, never a hard-coded 80px, so the gap above a pinned frame matches its side and bottom gaps (11 Dec 2026).
 - **Mega-menus:** full-width panels that can show product cut-outs or a featured image; open on hover and on keyboard focus; close on Escape. The Products panel has two labelled groups, "For business & utilities" (left, wider) and "For homes & shops" (right, after a hairline), with shared links and the phone number in a bottom row (§2a). The mobile sheet uses the same two subheadings.
 - **Mobile:** full-screen sheet with large rows and the primary action anchored at the bottom.
 - **Page transitions:** a subtle fade + rise via React `<ViewTransition>` (see `docs/MOTION_SYSTEM.md`). The header is anchored and never moves during a transition.
@@ -230,6 +270,7 @@ When a card is used: `radius-control` or `radius-media`, a 1px `line` border **o
 - Used for visual contrast and storytelling: a full-bleed photograph, a dramatic statistic, a defence or extreme-environment story.
 - **Never for closing calls to action**, and never simply as a replacement for the old blue banners.
 - Text on it uses white and `#C9CED6`; the red accent stays `#F74530` (it has more contrast on dark).
+- At most one also means none is fine. Anatomy figures always sit on their own light card (`bx-plate`, `data-theme="light"`) and never count as a page's dark surface. Since 14 Dec 2026 the homepage has no dark surface: the engineering tabs show Anatomy figures, which replaced the dark IceBattery diagram stage (owner decision 14 Dec 2026).
 
 ### Strong grounds (owner decision, 29 Nov 2026)
 - A page body carries **at most one strong ground**: `stage-dark`, `ink` (#111827) or Lith-On blue (#0B3388, standards and certification content only). An image hero's photograph does not count.
@@ -271,6 +312,7 @@ Each page ends with one of three light, editorial `ClosingCTA` variants: **State
   - Max-20HC-5000 5.0 MWh Utility Container.
   - Ghaziabad 20,000 sq. ft. manufacturing facility and testing bays.
   - Home range studio cut-outs in `public/images/products/home/` (from `data-sources/lith-on-reco/img`). Catalogue and proposal scenes with houses, people or air conditioners are renders: do not use them as product photos. Never show any image or label reading "Made in China", or the company's former name.
+- **Illustrative renders and explainer figures** (decided 12 Dec 2026): Exploded views, teardowns, cutaways and isometric figures of BESS hardware may be generated rather than photographed, including drawings of Lith-On equipment. No "Illustrative" or "Schematic" label is required (decided 12 Dec 2026). Numbers in a figure still come from a cited source, and third-party data (for example BESS.engineer, CC BY 4.0) keeps its credit line. New figures are reviewed on `/design-system` first; the Anatomy kit lives in `src/components/iso/` and figures in `src/components/figures/`. Where no source shows Lith-On's own design, a figure may show a "typical" example (title or caption says so) with no assumed numbers; simulations on assumed inputs stay on `/design-system`, marked "assumed" (AGENTS.md, Asset Authenticity). Once approved, one figure component serves every page it appears on (for example the homepage engineering tabs and `/technology`), so a change to a figure changes every page that shows it. Diagrams that a figure replaces stay on `/design-system#Retired` for reference, never on a live page.
 - **Image Processing**: Clean, natural color balance with true daylight tones. Avoid hyper-saturated cybernetic filters or artificial lens flares.
 - **Accessibility**: All images must include descriptive, informative `alt` text. Purely decorative elements must carry empty `alt=""`.
 - **Fit the frame to the photo**: Portrait photographs go in portrait frames (4:5 or taller). Never stretch a photo much past its native pixel size or crop a portrait into a wide frame.
@@ -338,7 +380,7 @@ Durations `fast` 250ms, `standard` 500ms, `relaxed` 800ms, `deliberate` 1200ms; 
 8. **NO Card-Everything Layouts**: Cards only where grouping genuinely helps (§11).
 9. **NO Maximum Motion**: Stay within the motion budget (§13).
 10. **NO Identical Page Openings or Endings**: Choose `PageHero` and `ClosingCTA` variants deliberately.
-11. **NO Renders Presented as Installations**: Label illustrative scenes.
+11. **NO Invented Installations**: Renders and explainer figures are allowed without a label (§12), but never caption one as a named customer, site or project that it does not show.
 12. **NO Mixed Audiences**: Do not put home-range products and business storage in one grid, table or sizing-form list (the support form may list both), and never show the C&I 10-year warranty next to home products (§2a).
 
 ---
@@ -354,11 +396,15 @@ Built once in `src/components/system/` and previewed at `/design-system` (intern
 | `SectionIntro` | Heading + optional one-sentence lead; no eyebrow pill |
 | `MediaFrame` | Image frame: aspect ratio, caption, optional parallax (M6), `illustrative` label, cut-out mode on `surface` |
 | `PhotoNeeded` | Visible placeholder for a photograph still owed (§12) |
-| `SlideFigure` | A deck slide or infographic with caption, source and full-size link (§12) |
+| `FigureSplit` | Heading and facts beside, not above, a large figure (§6): a 6/6 (or 5/7) split from 1024px with the side column centred on the figure; optional `fit` caps the figure from the screen height (`.fit-screen`). Phones: intro, figure, facts. Live on /technology since 14 Dec 2026 |
+| `SlideFigure` | A deck slide or infographic with caption, source and full-size link (§12); on desktop its width is capped from the screen height (`fitScreen`, §6) |
 | `Stat`, `StatBand` | Statistics with tabular figures and optional count-up (M3); the band is open, separated by hairlines |
 | `BentoGrid`, `BentoTile` | Asymmetric 12-column compositions |
 | `HorizontalRail` | Scroll-driven rail on desktop (M5), native swipe with snap on phones, keyboard-operable |
 | `ScrollStory` | Pinned media + scrolling chapters on desktop (M4); stacked chapters with their own images on phones |
+| `StackedCards` | **Proposed (14 Dec 2026), review on `/design-system` first.** Sticky cards, each sized to fit the screen, that pile like a deck (each sticks 20px lower than the last) under a sticky chip bar marking the card in view. For 4–8 parallel items that each need a photo or figure (product families, industries, process steps). Plain stacked list on phones and with reduced motion. After razorpay.com's product stack (§6) |
+| `TabbedPanels` | One panel at a time behind a row of chips (WAI-ARIA tabs); every panel stays in the HTML. Use when a section has 3–6 parallel topics that would stack past one screen (§6). Beside layout (`intro` prop, per-panel `aside`): heading, chips and the topic's words in a side column, the diagram beside them (home Engineering, 14 Dec 2026). Inspired by microtek.in's product filter chips |
+| `SectionNav` | Sticky in-page bar of anchor chips under the header, marking the section in view. For long utility pages (Warranty and support, Services). Never on a page with a `ScrollStory`, whose pinned intro also sticks under the header. Inspired by microtek.in's customer-care tabs |
 | `ClosingCTA` | Statement, Split, Inline (§11) |
 | `Reveal`, `LineReveal`, `CountUp`, `Parallax` | Motion primitives M1, M2, M3, M6 |
 
@@ -375,7 +421,7 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 
 **Global companion** (`src/components/volty/VoltyCompanion.tsx`, mounted in the root layout; the figure is `VoltyRoamer.tsx`). Approved by the owner, 30 Nov 2026; replaces the round launcher, slide-in and waving figure.
 - He lands from the sky (sky-landing clip, plays once) at the bottom-right of the screen, then crossfades into his **hands-on-hips stance** and stays there (owner, 8 Dec 2026). He does not wander along the bottom edge; he only moves when dragged, when he flies into the panel, or for the hand-off to a page pose below. Mobile bottom bars lift his ground line (`html[data-quote-bar]`).
-- **Stance loop** (owner, 8 Dec 2026): made from `data-sources/VOLTY/VOLTY-hero-stance.mp4` (white background removed), eased forward and back like a pendulum (the cape slows to rest at each end before swinging back, in-between frames blended), a seamless 12 s loop. Web copies: `public/videos/volty/volty-stance-loop.webm` (transparent VP9, on the same 840×900 canvas as the old idle loop with the same head, feet and face centre) and `public/images/volty/volty-stance-loop-480.webp` / `volty-stance-loop.webp` (animated, for Safari and the panel). The old fist-raise idle loop (`volty-idle`) stays only on the homepage city hero and for his hop out of it, which starts on the hero's exact frame; he switches to the stance as he lands in the corner.
+- **Stance loop** (owner, 8 Dec 2026): made from `data-sources/VOLTY/VOLTY-hero-stance.mp4` (white background removed), with its first 0.8 s dropped (owner, 12 Dec 2026: the opening frames, cape hanging straight down, are cut, leaving 4.2 s of the clip), eased forward and back like a pendulum (the cape slows to rest at each end before swinging back, in-between frames blended), a seamless 10 s loop. Web copies: `public/videos/volty/volty-stance-loop.webm` (transparent VP9, on the same 840×900 canvas as the old idle loop with the same head, feet and face centre) and `public/images/volty/volty-stance-loop-480.webp` / `volty-stance-loop.webp` (animated, for Safari and the panel). The old fist-raise idle loop (`volty-idle`) stays only on the homepage city hero and for his hop out of it, which starts on the hero's exact frame; he switches to the stance as he lands in the corner.
 - The WhatsApp button stays in the bottom-right dock; his home spot keeps clear of it.
 - Once per page type per session he says the page's tip in a bubble above his head (`VoltyBubble.tsx`): white card with a hairline border, 20px radius and a tail pointing at his head; "VOLTY · energy guide" header, the message in ink, the page's first action as a small Lith-On Red pill and "More options" (opens the panel) as a text button. It grows in once from the tail, shows three typing dots for 0.9 s, then the message fades in (no dots under reduced motion). On the homepage the tip waits until the city hero (`data-volty-hero`) has scrolled off the screen; it is marked as seen only once it has actually shown. Copy lives in `volty-script.ts` and follows the content rules in AGENTS.md (no new specs, prices or claims).
 - Visitors can drag him anywhere; he shows the stance while held. On the first drop of each visit he raises a fist once (power pose, 5 s), then stands again; later drops go straight back to the stance (owner, 8 Dec 2026). A click (or Enter) sends him flying off the top of the screen, and the non-modal panel opens with him diving into its header (`VoltyPanelArrival.tsx`). The panel holds next steps, WhatsApp and call, and is the slot for the future chatbot. When it closes he lands back on the page.

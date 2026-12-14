@@ -388,7 +388,7 @@ _Which Lith-On system suits each part of a campus_
 - **Component:** Industries sector block (education) figures
 - **Source:** Lith-On Corporate Deck p.9
 
-- **1 MWh**: LFP battery storage
+- **1.04 MW**: LFP BESS
 - **900 kW**: Rooftop solar
 - **500 kW**: Backup for up to 2 hours
 - **700+**: Hostel rooms, with 140 classrooms and 8 offices
@@ -547,7 +547,7 @@ _Illustrative station with three 150 kW fast chargers_
 - **Component:** Case study page (facts)
 - **Source:** Lith-On Corporate Deck p.9
 
-- **System:** 1 MWh LFP battery storage integrated with a 900 kW rooftop solar plant
+- **System:** 1.04 MW LFP BESS integrated with a 900 kW rooftop solar plant
 - **Backup:** 500 kW of backup for up to 2 hours during power outages
 - **Campus served:** More than 700 hostel rooms, 140 classrooms and 8 offices
 - **Solar export:** Surplus solar is exported directly to the grid, reducing electricity bills

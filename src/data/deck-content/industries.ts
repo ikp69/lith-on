@@ -58,7 +58,7 @@ export const INDUSTRIES_BLOCKS: readonly DeckBlock[] = [
     component: "Industries sector block (education) figures",
     heading: "Invertis University, Bareilly",
     figures: [
-      { value: "1 MWh", label: "LFP battery storage" },
+      { value: "1.04 MW", label: "LFP BESS" },
       { value: "900 kW", label: "Rooftop solar" },
       { value: "500 kW", label: "Backup for up to 2 hours" },
       { value: "700+", label: "Hostel rooms, with 140 classrooms and 8 offices" },

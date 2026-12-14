@@ -35,7 +35,8 @@ Treat `memory.md` as context, not as authority to override current instructions,
 5. **Authentic Imagery & Engineering Assets**:
    - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
    - Do not use generic residential solar stock imagery to represent commercial/utility BESS.
-   - Do not generate or present fictional product renderings as real Lith-On products.
+   - Generated renders, schematics and explainer animations of BESS and Lith-On hardware are allowed. Review new visuals on `/design-system` before they go live.
+   - Where no source shows Lith-On's own design, a figure may show a "typical" example (say so in its title or caption), with no assumed numbers. Simulations with assumed inputs stay on `/design-system`, marked "assumed".
 6. **Animation & Motion Restraint**:
    - Keep motion subtle, purposeful, and hardware-accelerated (smooth hovers, gentle fade-in on enter).
    - Prohibited: Aggressive parallax, continuous floating elements, decorative WebGL scenes, or slow loading animations that impede readability.

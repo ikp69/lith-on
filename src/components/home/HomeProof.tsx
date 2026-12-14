@@ -19,7 +19,7 @@ export function HomeProof() {
             { value: 20000, label: "Sq. ft. assembly and testing plant", note: "Ghaziabad, Uttar Pradesh" },
             { value: 500, unit: "+ MWh", label: "Deployed globally" },
             { value: 25, unit: "+", label: "Countries", note: "Asia, Middle East, Africa, N. America" },
-            { value: 10, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
+            { value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
           ]}
         />
         <div className="mt-12 flex justify-start border-t border-line pt-6 xl:justify-end">

@@ -171,23 +171,23 @@
 }
 
 @utility section {
-  padding-block: 72px;
+  padding-block: 56px;
   @media (width >= 1024px) {
-    padding-block: 128px;
+    padding-block: 80px;
   }
 }
 
 @utility section-tight {
-  padding-block: 56px;
+  padding-block: 48px;
   @media (width >= 1024px) {
-    padding-block: 96px;
+    padding-block: 64px;
   }
 }
 
 @utility section-loose {
-  padding-block: 96px;
+  padding-block: 72px;
   @media (width >= 1024px) {
-    padding-block: 160px;
+    padding-block: 112px;
   }
 }
 
@@ -552,6 +552,62 @@ b {
   }
 }
 
+/* ModeFlow (/technology#stack): the energy-mode diagram. Continuous motion is allowed because the visitor is
+   driving the diagram (design.md §13). Packets ride straight paths via translate (px = SVG user units); paths and
+   the grid cross draw in through pathLength="1"; two-step modes alternate on a 6 s cycle. All still under reduced motion. */
+@keyframes mf-packet {
+  0% { transform: translate(var(--x0), var(--y0)); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate(var(--x1), var(--y1)); opacity: 0; }
+}
+@keyframes mf-packet-blocked {
+  0% { transform: translate(var(--x0), var(--y0)); opacity: 0; }
+  15% { opacity: 1; }
+  80% { transform: translate(var(--x1), var(--y1)); opacity: 1; }
+  100% { transform: translate(var(--x1), var(--y1)) scale(0.2); opacity: 0; }
+}
+@keyframes mf-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mf-ripple {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes mf-pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes mf-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes mf-phase-a {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0.12; }
+  100% { opacity: 1; }
+}
+@keyframes mf-phase-b {
+  0%, 42% { opacity: 0.12; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+.mf-packet { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mf-packet { animation: mf-packet 1.8s linear infinite; }
+  .mf-packet-blocked { animation-name: mf-packet-blocked; animation-timing-function: ease-out; }
+  .mf-draw { stroke-dasharray: 1; animation: mf-draw 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .mf-ripple { transform-box: fill-box; transform-origin: center; animation: mf-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .mf-pop { transform-box: fill-box; transform-origin: center; animation: mf-pop 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .mf-spin { transform-box: fill-box; transform-origin: center; animation: mf-spin 14s linear infinite; }
+  .mf-phase-a { animation: mf-phase-a 6s ease-in-out infinite; }
+  .mf-phase-b { animation: mf-phase-b 6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-ripple { display: none; }
+}
+
 /* Horizontal drift, used by the footer cityscape */
 @keyframes tickerScroll {
   0% {
@@ -661,13 +717,20 @@ html[data-nav-pending], html[data-nav-pending] * { cursor: progress !important; 
 }
 
 /* Homepage hero (formerly the /hero-2 prototype): pinned city stage (src/components/hero2/CityHero.tsx) */
+/* Visible header height once scrolled (header slides up 16px). Pinned and
+   sticky elements sit under this edge; mirrors HEADER_PINNED in
+   src/components/layout/header-metrics.ts. */
+:root {
+  --header-pinned: 65px; /* 80px header + 1px border, slid up 16px */
+}
+
 .city-hero {
   --city-aspect: 1.7918;
   --city-gap: 16px;
   /* Frame fills the stage, leaving the same gap on all four sides */
   --city-frame-w: calc(100% - 2 * var(--city-gap));
-  --city-frame-h: calc(100svh - 80px - 2 * var(--city-gap));
-  height: calc(100svh - 80px);
+  --city-frame-h: calc(100svh - var(--header-pinned) - 2 * var(--city-gap));
+  height: calc(100svh - var(--header-pinned));
 }
 @media (min-width: 1280px) {
   .city-hero {
@@ -735,4 +798,75 @@ html[data-nav-pending], html[data-nav-pending] * { cursor: progress !important; 
   .city-marker__dot,
   .city-marker__dot::before,
   .city-marker__dot::after { animation: none; }
+}
+
+/* StackedCards (src/components/system/StackedCards.tsx, design.md §6): sticky cards that pile like a deck under a
+   sticky chip bar, after razorpay.com's product stack. Each card sticks --stack-step lower than the one before
+   (at most --stack-depth steps), and is sized from the screen height so one card always fits. */
+.stack {
+  --stack-bar: 64px;
+  --stack-step: 24px;
+  --stack-depth: 3;
+  --stack-gap: 24px;
+  --stack-card-h: calc(100svh - var(--header-pinned) - var(--stack-bar) - var(--stack-depth) * var(--stack-step) - 24px);
+}
+.stack-bar {
+  height: var(--stack-bar);
+  margin-bottom: 16px;
+  background: color-mix(in srgb, var(--color-canvas) 95%, transparent);
+  backdrop-filter: blur(4px);
+}
+/* Each card's sticky offset: worked out on the card and its mark, where --i (its index) is set. */
+.stack-mark,
+.stack-card {
+  --stack-top: calc(var(--header-pinned) + var(--stack-bar) + min(var(--i, 0), var(--stack-depth)) * var(--stack-step));
+}
+.stack-mark {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header-pinned) + 16px);
+}
+.stack-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-card);
+}
+.stack-card + .stack-mark {
+  margin-top: var(--stack-gap);
+}
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .stack-bar {
+    position: sticky;
+    top: var(--header-pinned);
+    z-index: 20;
+    margin-bottom: 0;
+  }
+  .stack-mark {
+    scroll-margin-top: var(--stack-top);
+  }
+  .stack-card {
+    position: sticky;
+    top: var(--stack-top);
+    height: var(--stack-card-h);
+    /* An upward shadow separates a card from the one it slides over. */
+    box-shadow: 0 -10px 28px -16px rgb(17 24 39 / 0.18), var(--shadow-card);
+  }
+}
+
+/* Screen-fit (design.md §6, docs/SCREEN_FIT_PLAN.md). --screen is the usable height under the full 80px header.
+   .fit-screen caps a fixed-ratio figure's width from the screen height on desktop: set --fit-ratio (width / height of
+   the part that scales) and --fit-reserve (everything else in the section's height: padding, captions, controls). */
+:root {
+  --header-h: 80px;
+  --screen: calc(100svh - var(--header-h));
+}
+@media (min-width: 1024px) {
+  .fit-screen {
+    width: 100%;
+    max-width: calc((var(--screen) - var(--fit-reserve, 320px)) * var(--fit-ratio, 1.6));
+    margin-inline: auto;
+  }
 }

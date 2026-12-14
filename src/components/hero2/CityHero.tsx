@@ -10,6 +10,7 @@ import { Button } from "@/components/system/Button";
 import { cn } from "@/lib/utils";
 import { CITY_OVERVIEW, DISTRICTS, type District } from "./cityDistricts";
 import { CityVolty } from "./CityVolty";
+import { HEADER_PINNED } from "@/components/layout/header-metrics";
 
 gsap.registerPlugin(useGSAP);
 
@@ -319,7 +320,7 @@ function CinematicStage() {
         triggerRef.current = ScrollTrigger.create({
           trigger: rootRef.current,
           animation: tl,
-          start: "top 80px",
+          start: `top ${HEADER_PINNED}px`,
           end: () => `+=${window.innerHeight * (short ? SHORT_PIN : FULL_PIN)}`,
           pin: true,
           scrub: 0.8,

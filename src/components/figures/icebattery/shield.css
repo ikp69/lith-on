@@ -1,0 +1,77 @@
+/* IceBattery® figure: shares the container figure's blue palette (container.css). Heat is the subject here, so warm tints are allowed. */
+
+.ib-stage [data-part] {
+  transition: opacity 600ms ease;
+}
+.ib-stage .iso-solid > path {
+  transition: fill 700ms ease, stroke 700ms ease;
+}
+
+/* Bare steel: no coating, sunlight absorbed, the steel and the modules run warm. */
+.ib-stage[data-mode="bare"] [data-part="coating"],
+.ib-stage[data-mode="bare"] [data-part="ray-out"],
+.ib-stage[data-mode="bare"] [data-part="fir"] {
+  opacity: 0;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-fill,
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-top {
+  fill: #fff3ef;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-shade[data-shade="0"] {
+  fill: #f6c3b6;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-shade[data-shade="1"] {
+  fill: #f8d0c5;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-shade[data-shade="2"] {
+  fill: #fadcd3;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-shade[data-shade="3"] {
+  fill: #fce7e1;
+}
+.ib-stage[data-mode="bare"] [data-part="hot"] .iso-edge {
+  stroke: #c4523f;
+}
+
+/* IceBattery®: the coating layer, drawn thick so it reads. */
+.ib-stage[data-mode="coated"] [data-part="absorb"] {
+  opacity: 0;
+}
+.ib-stage [data-part="coating"] .iso-fill,
+.ib-stage [data-part="coating"] .iso-top {
+  fill: #f7faff;
+}
+.ib-stage [data-part="coating"] .iso-shade {
+  fill: #dbe6f8;
+}
+.ib-stage [data-part="coating"] .iso-edge {
+  stroke: #0b3388;
+}
+
+.ib-stage [data-part="absorb"] circle {
+  fill: #f74530;
+  opacity: 0.85;
+}
+
+.ib-stage .iso-line.ib-ray {
+  stroke: #f74530;
+  stroke-width: 1.6px;
+}
+.ib-stage .iso-line.ib-wave {
+  stroke: #0b3388;
+  stroke-width: 1.4px;
+}
+.ib-stage .iso-line.ib-sun {
+  stroke: #f74530;
+  stroke-width: 1.4px;
+}
+
+.ib-stage:not([data-running]) .iso-line[data-flow] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ib-stage [data-part],
+  .ib-stage .iso-solid > path {
+    transition: none;
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Calculator } from "@/components/calculator/Calculator";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
  * removed) → two-pane calculator with methodology disclosure and inline
  * proposal action (CAL-02/03/04 merged). Formulas and defaults from
  * content/calculator-data.json via src/lib/savings.ts.
+ * 11 Dec 2026 (microtek.in load-calculator audit): a one-line pointer to the
+ * home backup finder (appliance-by-appliance load sizing), which already
+ * implements that pattern on /products/home (design.md §2a: one-line cross-link).
  */
 export default function CalculatorPage() {
   return (
@@ -25,6 +29,14 @@ export default function CalculatorPage() {
         title={["Diesel vs battery", "savings calculator"]}
         emphasisLine={1}
         lead="Compare what your diesel generator costs to run for backup with a Lith-On battery system charged from the grid."
+        extra={
+          <p className="text-small text-ink-2">
+            Sizing backup for a home or shop?{" "}
+            <Link href="/products/home#finder" className="font-[500] text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue">
+              Add your appliances in the backup finder
+            </Link>
+          </p>
+        }
       />
 
       {/* CAL-02–04 */}

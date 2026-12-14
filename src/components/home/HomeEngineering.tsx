@@ -1,142 +1,170 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { ContainerExplode } from "@/components/figures/bess-container/figure";
+import { BmsChain } from "@/components/figures/bms-chain/figure";
+import { CutoverFigure } from "@/components/figures/cutover/figure";
+import { IceBatteryShield } from "@/components/figures/icebattery/figure";
+import { LfpCell } from "@/components/figures/lfp-cell/figure";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
-import { BentoGrid, BentoTile } from "@/components/system/BentoGrid";
 import { Button } from "@/components/system/Button";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { cn } from "@/lib/utils";
-import { CutoverVisual, CyclesVisual, StackVisual, ThermalVisual } from "./EngineeringVisuals";
+import { type TabbedPanel, TabbedPanels } from "@/components/system/TabbedPanels";
 
 /**
- * HOME-05 Engineering (audit §5). A bento of four tiles, each with one figure,
- * one line and one link to the matching Technology section. Diagrams draw
- * once on entering view (M7). The IceBattery tile is the homepage's single
- * dark surface (design.md §11). Every figure from LITHON_DATA_VAULT.md §2.
+ * HOME-05 Engineering (audit §5). Five topics, one at a time behind chips, so
+ * the section fits one desktop screen (design.md §6, "One section, one
+ * screen"; replaces the stacked four-tile bento, 11 Dec 2026). Each panel:
+ * one figure, one line and one link to the matching Technology section, with
+ * its diagram beside it. Since 14 Dec 2026 the heading and chips sit in the
+ * side column with the panel's words (TabbedPanels beside layout), so the
+ * diagram can be larger and the section still fits 1280x800. Since 14 Dec 2026
+ * every topic shows a live Anatomy figure, the same components as /technology
+ * (reviewed on /design-system/anatomy); the old drawn diagrams are kept on
+ * /design-system#Retired. The homepage has no dark surface since then (design.md §11), and this section
+ * carries no pattern: patterns never sit behind interactive diagrams (§11).
+ * Every figure from LITHON_DATA_VAULT.md §2, except the container, BMS and cell
+ * figures, which follow BESS.engineer (CC BY 4.0).
  */
 
-function TileHead({ label, schematic, dark }: { label: string; schematic?: boolean; dark?: boolean }) {
+function Figure({ value, unit, caption }: { value: string; unit?: string; caption: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
-      <h3 className={cn("text-body font-[500]", dark ? "text-on-dark" : "text-ink")}>{label}</h3>
-      {schematic && <p className={cn("text-[13px]", dark ? "text-on-dark-2" : "text-ink-3")}>Schematic</p>}
-    </div>
-  );
-}
-
-function Figure({ value, unit, caption, dark }: { value: string; unit?: string; caption: ReactNode; dark?: boolean }) {
-  return (
-    <div className="mt-6">
-      <p className={cn("tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-l", dark ? "text-on-dark" : "text-ink")}>
+    <div className="mt-4">
+      <p className="tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-l text-ink">
         <span>{value}</span>
         {unit && <span className="text-[0.32em] font-[500] tracking-normal whitespace-nowrap">{unit}</span>}
       </p>
-      <p className={cn("mt-2 text-body", dark ? "text-on-dark-2" : "text-ink-2")}>{caption}</p>
+      <p className="mt-2 text-body text-ink-2">{caption}</p>
     </div>
   );
 }
 
+interface Topic {
+  id: string;
+  label: string;
+  title: string;
+  figure?: ReactNode;
+  extra?: ReactNode;
+  link: { href: string; label: string };
+  /** An Anatomy figure, which brings its own card. */
+  visual: ReactNode;
+  /** Width / height of the figure's drawing, for the fit-screen cap. */
+  ratio?: number;
+}
+
+/** The panel's words, in the side column under the chips (TabbedPanels beside layout). */
+function TopicText({ title, figure, extra, link }: Topic) {
+  return (
+    <div>
+      <h3 className="text-heading-2 text-ink">{title}</h3>
+      {figure}
+      {extra}
+      {/* The topic's own link, then the section's link to the whole Technology page */}
+      <div className="flex flex-wrap gap-x-8 gap-y-3 pt-6">
+        <Button href={link.href} variant="tertiary">
+          {link.label}
+        </Button>
+        <Button href="/technology" variant="tertiary">
+          Our technology
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** The panel's figure, capped from the screen height so the section fits one screen (design.md §6). */
+function TopicStage({ visual, ratio = 1.6 }: Topic) {
+  return (
+    <div className="fit-screen" style={{ "--fit-ratio": ratio, "--fit-reserve": "300px" } as CSSProperties}>
+      <ActiveOnView>{visual}</ActiveOnView>
+    </div>
+  );
+}
+
+const TOPICS: Topic[] = [
+  {
+    id: "inside",
+    label: "Inside the container",
+    title: "From container to cell",
+    figure: <Figure value="4,992" unit="cells" caption="12 racks of 4 modules, 104 LFP cells each, in one 20 ft container of about 5 MWh." />,
+    link: { href: "/technology#cutaway", label: "Inside the system" },
+    visual: <ContainerExplode credit="short" />,
+  },
+  {
+    id: "icebattery",
+    label: "IceBattery® cooling",
+    title: "IceBattery® thermal shield",
+    figure: <Figure value="15–30" unit="°C" caption="Lower internal cabinet temperature" />,
+    extra: (
+      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-line border-t pt-5 text-small">
+        <div>
+          <dt className="text-ink-3">Ambient limit at full power</dt>
+          <dd className="tabular mt-0.5 text-ink">60 °C</dd>
+        </div>
+        <div>
+          <dt className="text-ink-3">Cooling energy</dt>
+          <dd className="tabular mt-0.5 text-ink">More than 20% lower</dd>
+        </div>
+      </dl>
+    ),
+    link: { href: "/technology#icebattery", label: "How IceBattery works" },
+    ratio: 640 / 420,
+    visual: <IceBatteryShield />,
+  },
+  {
+    id: "cutover",
+    label: "Grid-to-battery cutover",
+    title: "Grid-to-battery cutover",
+    figure: <Figure value="<20" unit="ms" caption="Lifts, servers and pumps keep running." />,
+    link: { href: "/technology#waveform", label: "Cutover explained" },
+    ratio: 640 / 420,
+    visual: <CutoverFigure />,
+  },
+  {
+    id: "lfp",
+    label: "LFP cells",
+    title: "Lithium iron phosphate cells",
+    figure: <Figure value="8,000+" unit="cycles" caption="C&I systems at 88–90% depth of discharge (6,000+ residential), for a 15–20 year design life." />,
+    link: { href: "/technology#lifepo4", label: "About LFP chemistry" },
+    ratio: 640 / 420,
+    visual: <LfpCell credit="short" />,
+  },
+  {
+    id: "stack",
+    label: "Control and safety",
+    title: "Control and safety, built in",
+    extra: (
+      <p className="mt-4 text-body text-ink-2">
+        Lith-On develops all four control layers itself, so they are designed to work together. Fire suppression is integrated into the
+        system.
+      </p>
+    ),
+    link: { href: "/technology#stack", label: "The control stack" },
+    ratio: 640 / 420,
+    visual: <BmsChain credit="short" />,
+  },
+];
+
+const PANELS: TabbedPanel[] = TOPICS.map((topic) => ({
+  id: topic.id,
+  label: topic.label,
+  aside: <TopicText {...topic} />,
+  panel: <TopicStage {...topic} />,
+}));
+
 export function HomeEngineering() {
   return (
-    <section aria-labelledby="home-engineering-title" data-ground-v2="wash-blue" className="section bg-canvas-warm ground-pattern pattern-hex pattern-fade">
+    <section aria-labelledby="home-engineering-title" data-ground-v2="wash-blue" className="section bg-canvas-warm">
       <div className="container-site">
-        <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
-          <SectionIntro
-            title={<span id="home-engineering-title">The engineering inside each cabinet</span>}
-            lead="How Lith-On systems stay cool, switch over instantly and keep working for years."
-            className="mb-6 lg:mb-12"
-          />
-          <div className="mb-10 lg:mb-12 lg:shrink-0">
-            <Button href="/technology" variant="tertiary">
-              Our technology
-            </Button>
-          </div>
-        </div>
-
-        <BentoGrid className="lg:auto-rows-auto">
-          {/* IceBattery: the large tile */}
-          <BentoTile cols={7} rows={2} wide surface="dark">
-            <ActiveOnView className="flex h-full flex-col">
-              <TileHead label="IceBattery® thermal shield" schematic dark />
-              <Figure value="15–30" unit="°C" caption="Lower internal cabinet temperature" dark />
-              <div className="relative mt-8 aspect-[480/300] w-full lg:aspect-auto lg:min-h-[260px] lg:flex-1">
-                <div className="absolute inset-0">
-                  <ThermalVisual />
-                </div>
-              </div>
-              <ul className="mt-4 grid gap-1.5 text-small text-on-dark-2 sm:hidden">
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-0.5 w-4 bg-lithon-red" />Sunlight in</li>
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-px w-4 bg-on-dark-2" />Sunlight reflected</li>
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="h-0.5 w-4 bg-diagram-on-dark" />Heat radiated at 8–13 µm</li>
-                <li className="flex items-center gap-2.5"><span aria-hidden="true" className="size-3 rounded-[3px] border-2 border-diagram-on-dark" />Ceramic coating, 300–400 µm</li>
-              </ul>
-              <dl className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-small sm:grid-cols-2">
-                <div>
-                  <dt className="text-on-dark-2">Ambient limit at full power</dt>
-                  <dd className="tabular mt-0.5 text-on-dark">60 °C</dd>
-                </div>
-                <div>
-                  <dt className="text-on-dark-2">Cooling energy</dt>
-                  <dd className="tabular mt-0.5 text-on-dark">More than 20% lower</dd>
-                </div>
-              </dl>
-              <div className="mt-6">
-                <Button href="/technology#icebattery" variant="tertiary" tone="dark">
-                  How IceBattery works
-                </Button>
-              </div>
-            </ActiveOnView>
-          </BentoTile>
-
-          {/* Cutover */}
-          <BentoTile cols={5} surface="plain" className="rounded-media bg-white p-6 lg:p-8">
-            <ActiveOnView className="flex h-full flex-col">
-              <TileHead label="Grid-to-battery cutover" schematic />
-              <Figure value="<10" unit="ms" caption="Lifts, servers and pumps keep running." />
-              <div className="mt-6 aspect-[400/150] w-full">
-                <CutoverVisual />
-              </div>
-              <div className="mt-auto pt-6">
-                <Button href="/technology#waveform" variant="tertiary">
-                  Cutover explained
-                </Button>
-              </div>
-            </ActiveOnView>
-          </BentoTile>
-
-          {/* LFP cycles */}
-          <BentoTile cols={5} surface="plain" className="rounded-media bg-white p-6 lg:p-8">
-            <ActiveOnView className="flex h-full flex-col">
-              <TileHead label="Lithium iron phosphate cells" />
-              <Figure value="8,000+" unit="cycles" caption="C&I systems at 88–90% depth of discharge (6,000+ residential), for a 15–20 year design life." />
-              <div className="mt-6">
-                <CyclesVisual />
-                <p className="mt-2 text-[13px] text-ink-3">Each mark is 100 cycles</p>
-              </div>
-              <div className="mt-auto pt-6">
-                <Button href="/technology#lifepo4" variant="tertiary">
-                  About LFP chemistry
-                </Button>
-              </div>
-            </ActiveOnView>
-          </BentoTile>
-
-          {/* In-house stack */}
-          <BentoTile cols={12} wide surface="plain" className="rounded-media bg-white p-6 lg:p-8">
-            <ActiveOnView className="flex flex-col gap-8 xl:flex-row xl:gap-12">
-              <div className="max-w-xl xl:w-[28%] xl:shrink-0">
-                <h3 className="text-body font-[500] text-ink">Control and safety, built in</h3>
-                <p className="mt-2 text-small text-ink-2">Lith-On develops all four control layers itself, so they are designed to work together. Fire suppression is integrated into the system.</p>
-                <div className="mt-5">
-                  <Button href="/technology#stack" variant="tertiary">
-                    The control stack
-                  </Button>
-                </div>
-              </div>
-              <div className="min-w-0 flex-1">
-                <StackVisual />
-              </div>
-            </ActiveOnView>
-          </BentoTile>
-        </BentoGrid>
+        <TabbedPanels
+          label="Engineering topics"
+          panels={PANELS}
+          intro={
+            <SectionIntro
+              title={<span id="home-engineering-title">The engineering inside each cabinet</span>}
+              lead="How Lith-On systems stay cool, switch over instantly and keep working for years."
+              className="mb-5 lg:mb-5"
+            />
+          }
+        />
       </div>
     </section>
   );

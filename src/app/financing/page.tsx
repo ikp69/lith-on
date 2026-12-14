@@ -121,7 +121,7 @@ export default function FinancingPage() {
       {/* FIN-02 */}
       <section aria-labelledby="models-title" className="section bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="models-title">Three ways to pay</span>} lead="The system, warranty and monitoring are the same in each; only the payment changes." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="models-title">Three ways to pay</span>} lead="The system, warranty and monitoring are the same in each; only the payment changes." split className="mb-8 lg:mb-10" />
           <div className="hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <caption className="sr-only">Rent, EMI and purchase compared</caption>
@@ -202,7 +202,7 @@ export default function FinancingPage() {
       {/* FIN-03 */}
       <section id="estimate" aria-labelledby="estimate-title" className="section scroll-mt-24 bg-canvas-warm ground-pattern pattern-grid pattern-fade">
         <div className="container-site">
-          <SectionIntro title={<span id="estimate-title">Estimate rent or EMI</span>} lead="Choose rent or EMI, then move the sliders to see the monthly payment and what you pay upfront." split className="mb-10 lg:mb-12" />
+          <SectionIntro title={<span id="estimate-title">Estimate rent or EMI</span>} lead="Choose rent or EMI, then move the sliders to see the monthly payment and what you pay upfront." split className="mb-8 lg:mb-10" />
           <FinanceEstimator />
         </div>
       </section>
@@ -210,7 +210,7 @@ export default function FinancingPage() {
       {/* FIN-04 */}
       <section aria-labelledby="steps-title" className="section-tight">
         <div className="container-site">
-          <SectionIntro title={<span id="steps-title">From audit to commissioning</span>} className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="steps-title">From audit to commissioning</span>} className="mb-8 lg:mb-10" />
           <DeliverySteps steps={STEPS} />
         </div>
       </section>

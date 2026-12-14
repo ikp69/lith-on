@@ -14,6 +14,12 @@ interface SlideFigureProps {
   sizes?: string;
   /** Show the "Illustrative render" label (design.md §8) when the slide pictures rendered hardware. */
   illustrative?: boolean;
+  /**
+   * Desktop: cap the width from the screen height so the slide, its caption and
+   * the section heading fit one screen (design.md §6). Default true; set false
+   * when the slide sits in a narrow column that already keeps it short.
+   */
+  fitScreen?: boolean;
   className?: string;
 }
 
@@ -23,9 +29,12 @@ interface SlideFigureProps {
  * Slides carry their own text, which gets small on phones, so the figure always
  * links to the full-size file.
  */
-export function SlideFigure({ src, alt, width, height, caption, sizes = "(min-width: 1360px) 1200px, 100vw", illustrative = false, className }: SlideFigureProps) {
+export function SlideFigure({ src, alt, width, height, caption, sizes = "(min-width: 1360px) 1200px, 100vw", illustrative = false, fitScreen = true, className }: SlideFigureProps) {
   return (
-    <figure className={cn("min-w-0", className)}>
+    <figure
+      className={cn("min-w-0", fitScreen && "lg:mx-auto lg:max-w-[calc((100svh-340px)*var(--slide-ratio))]", className)}
+      style={fitScreen ? ({ "--slide-ratio": width / height } as React.CSSProperties) : undefined}
+    >
       <a
         href={src}
         target="_blank"

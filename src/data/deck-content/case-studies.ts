@@ -54,7 +54,7 @@ export const CASE_STUDY_BLOCKS: readonly DeckBlock[] = [
     component: "Case study page (facts)",
     heading: "Invertis University: operating facts",
     points: [
-      { title: "System", text: "1 MWh LFP battery storage integrated with a 900 kW rooftop solar plant" },
+      { title: "System", text: "1.04 MW LFP BESS integrated with a 900 kW rooftop solar plant" },
       { title: "Backup", text: "500 kW of backup for up to 2 hours during power outages" },
       { title: "Campus served", text: "More than 700 hostel rooms, 140 classrooms and 8 offices" },
       { title: "Solar export", text: "Surplus solar is exported directly to the grid, reducing electricity bills" },

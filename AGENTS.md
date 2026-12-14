@@ -22,12 +22,14 @@ Every coding agent working on the UI **must read `design.md`** before implementi
 - **Asset Authenticity**:
   - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
   - Do NOT substitute generic residential rooftop solar imagery when discussing commercial or utility BESS.
-  - Do NOT generate fictional product renderings and represent them as real Lith-On hardware.
+  - Generated renders, schematics and explainer animations of BESS and Lith-On hardware (exploded views, teardowns, cutaways, isometric figures) are allowed.
+  - "Typical" figures (decided 12 Dec 2026): where no source describes Lith-On's own design, a figure may show a typical example built from general industry layouts (for example a typical home battery or a typical BESS container). It must say "typical" in its title or caption and must not present itself as a specific Lith-On product, site or system. It carries no assumed numbers: every figure, dimension or rating shown still comes from a cited source. Simulations built on assumed inputs (for example a production line with assumed cycle times) stay on `/design-system`, marked "assumed", until real inputs replace them.
+  - Every new visual or component is reviewed on `/design-system` (or a sub-page such as `/design-system/anatomy`) before it goes on a live page.
 
 ## Source of Truth
 - Use the existing Markdown files in `content/` and `LITHON_DATA_VAULT.md` as the approved starting point for website copy.
 - Preserve product names, company terminology, and verified metrics (250 MWh annual throughput, 500+ MWh deployed, 25+ countries, 300–400µm IceBattery® coating, sub-20ms UPS switchover, IEC 61508 + IEC 61850 + BIS).
-- Do not invent or assume technical specifications, performance figures, product availability, prices, warranty periods, certifications, compliance claims, customer names, case studies, or service commitments.
+- Do not invent or assume technical specifications (typical figures and assumed-input simulations follow the rule under Asset Authenticity), performance figures, product availability, prices, warranty periods, certifications, compliance claims, customer names, case studies, or service commitments.
 - If information is missing, leave it out or mark it clearly for confirmation rather than filling the gap with a guess.
 - If two source files conflict, flag the conflict for human review instead of silently choosing one.
 

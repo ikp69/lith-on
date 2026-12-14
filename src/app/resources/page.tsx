@@ -6,12 +6,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { DatasheetLibrary } from "@/components/resources/DatasheetLibrary";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
+import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { EVENTS, PRESS } from "@/data/demo-content";
 
 export const metadata: Metadata = {
-  title: "Resources | Product Catalogue and Datasheets | Lith-On",
+  title: "Resources and Media | Catalogue, Datasheets, Events and Press | Lith-On",
   description:
-    "Request the Lith-On battery energy storage product catalogue and individual datasheets for every commercial, industrial, modular and utility system.",
+    "Request the Lith-On battery energy storage product catalogue and datasheets for every system, and see the exhibitions and press coverage Lith-On has been part of.",
 };
 
 /**
@@ -21,6 +24,8 @@ export const metadata: Metadata = {
  * "whitepapers" had no source and only linked to a request form). The
  * catalogue PDF downloads after a short name, email and phone form
  * (CatalogueDownload, owner 20 Nov 2026); datasheets are sent on request.
+ * 11 Dec 2026 (microtek.in media audit): events and press (RES-06). Entries
+ * and photos are demo content (src/data/demo-content.ts), tagged SampleContent.
  */
 
 
@@ -77,9 +82,53 @@ export default function ResourcesPage() {
             title={<span id="datasheets-title">Datasheets</span>}
             lead="One sheet per system, for EPC engineers, consultants and facility teams. We send each on request."
             split
-            className="mb-10 lg:mb-12"
+            className="mb-8 lg:mb-10"
           />
           <DatasheetLibrary />
+        </div>
+      </section>
+
+      {/* RES-06: events and press (microtek.in media pattern) */}
+      <section id="media" aria-labelledby="media-title" className="section scroll-mt-24 bg-canvas-warm">
+        <div className="container-site">
+          <SectionIntro title={<span id="media-title">Events and press</span>} lead="Where to meet the team, and what has been written about Lith-On." split />
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-7">
+              <PhotoNeeded subject="Lith-On stand at an exhibition, with a storage cabinet on display" size="2400 × 1500 px, landscape" ratio="16/10" className="max-h-[calc(100svh-16rem)]" />
+              <h3 className="mt-8 text-heading-3 text-ink">Events and exhibitions</h3>
+              <ol className="mt-4 border-t border-line">
+                {EVENTS.map((e) => (
+                  <li key={e.id} className="grid grid-cols-[4rem_1fr] border-b border-line py-4">
+                    <span className="tabular text-small text-ink-3">{e.date}</span>
+                    <div>
+                      <p className="text-body font-[500] text-ink">{e.title}</p>
+                      <p className="mt-1 text-small text-ink-2">{e.place}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <h3 className="text-heading-3 text-ink">In the press</h3>
+              <ol className="mt-4 border-t border-line">
+                {PRESS.map((p) => (
+                  <li key={p.id} className="border-b border-line py-5">
+                    <p className="text-small text-ink-3">
+                      {p.outlet} · <span className="tabular">{p.date}</span>
+                    </p>
+                    <p className="mt-1 text-body font-[500] text-ink">{p.title}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 text-small text-ink-2">
+                Media enquiries:{" "}
+                <a href="mailto:tech@lith-onbharat.com" className="text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue">
+                  tech@lith-onbharat.com
+                </a>
+              </p>
+            </div>
+          </div>
+          <SampleContent needed="event names, dates, photos and press articles with links" className="mt-10" />
         </div>
       </section>
 

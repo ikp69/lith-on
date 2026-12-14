@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 /**
  * G2 mega-menu panels (audit §4). Full-width, light, one composition per
  * group: Products splits into "For business & utilities" (the four families
- * as catalogue cut-outs, then every other system as a compact list,
- * MORE_PRODUCTS) and "For homes & shops" (HOME_NAV); Industries
+ * as catalogue cut-outs, then one line counting MORE_PRODUCTS and a link to
+ * the full catalogue, compacted 11 Dec 2026 to match the homes side) and "For homes & shops" (HOME_NAV); Industries
  * crossfades an illustrative scene on hover; Solutions, Technology and
  * Company pair a list with one real proof point.
  */
@@ -97,28 +97,23 @@ function ProductsPanel({ item }: { item: NavItem }) {
             <ProductCard key={p.href} p={p} />
           ))}
         </ul>
+        {/* Compact footer row, matching the homes side: one line, then links (the full list lives on the catalogue page and in the footer) */}
         <div className="mt-5 border-t border-line pt-3">
-          <p className="text-label text-ink-3">More systems</p>
-          <ul className="mt-1 grid grid-cols-2 gap-x-6">
-            {MORE_PRODUCTS.map((p) => (
-              <li key={p.href}>
-                <Link
-                  href={p.href}
-                  className="group/m flex min-h-9 items-baseline justify-between gap-3 border-b border-line py-1.5 text-small focus-visible:outline-2 focus-visible:outline-lithon-blue"
-                >
-                  <span className="font-[500] text-ink group-hover/m:text-lithon-blue">{p.label}</span>
-                  <span className="tabular whitespace-nowrap text-ink-3">{p.meta}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/products/battery-energy-storage-systems"
-            className="group/ov mt-2 inline-flex min-h-9 items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
-          >
-            See all storage systems
-            <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-          </Link>
+          <p className="text-label text-ink-3">
+            {MORE_PRODUCTS.length} more systems, from {MORE_PRODUCTS[0]?.meta} racks to {MORE_PRODUCTS.at(-1)?.meta} containers
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link
+              href="/products/battery-energy-storage-systems"
+              className="group/ov inline-flex min-h-9 items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+            >
+              See all storage systems
+              <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            </Link>
+            <Link href="/contact?type=assessment" className="inline-flex min-h-9 items-center text-small text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue">
+              Request sizing
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -266,7 +261,7 @@ export function MegaPanelContent({ item }: { item: NavItem }) {
               height={295}
               alt="Lith-On storage cabinets at Invertis University"
               title="₹2.26 Cr a year saved"
-              note="Invertis University, with 1 MWh of storage and 900 kWp of solar"
+              note="Invertis University, with a 1.04 MW BESS and 900 kWp of solar"
             />
           }
         />

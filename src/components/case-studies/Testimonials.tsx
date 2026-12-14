@@ -14,7 +14,7 @@ export function Testimonials({ className = "section" }: { className?: string }) 
   return (
     <section aria-labelledby="testimonials-title" className={className}>
       <div className="container-site">
-        <SectionIntro title={<span id="testimonials-title">From our customers</span>} split className="mb-8 lg:mb-12" />
+        <SectionIntro title={<span id="testimonials-title">From our customers</span>} split className="mb-8 lg:mb-10" />
         <ul className="border-b border-line">
           {TESTIMONIALS.map((t) => (
             <li key={`${t.name}-${t.organisation}`} className="border-t border-line py-10 lg:py-12">

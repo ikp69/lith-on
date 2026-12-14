@@ -83,7 +83,7 @@ export default function SustainabilityPage() {
       {/* SUS-03 */}
       <section id="cost-of-diesel" aria-labelledby="diesel-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="diesel-title">What a diesel generator puts out</span>} lead="Backup generators burn fuel next to the buildings they serve." split className="mb-10 lg:mb-14" />
+          <SectionIntro title={<span id="diesel-title">What a diesel generator puts out</span>} lead="Backup generators burn fuel next to the buildings they serve." split className="mb-8 lg:mb-10" />
           <dl className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {DIESEL_COSTS.map((d) => (
               <div key={d.label} className="border-t border-ink pt-6">
@@ -104,7 +104,7 @@ export default function SustainabilityPage() {
       {/* SUS-04 */}
       <section id="comparison" aria-labelledby="compare-title" className="section scroll-mt-24">
         <div className="container-site">
-          <SectionIntro title={<span id="compare-title">Diesel or Lith-On</span>} lead="The same 500-flat housing society, before and after." split className="mb-8 lg:mb-12" />
+          <SectionIntro title={<span id="compare-title">Diesel or Lith-On</span>} lead="The same 500-flat housing society, before and after." split className="mb-8 lg:mb-10" />
           <ImpactCompare />
           <p className="mt-6 max-w-3xl text-small text-ink-3">
             Figures are direct emissions at the site. Charging from the grid carries the emissions of the grid&apos;s own generation; charging from on-site solar avoids

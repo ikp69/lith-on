@@ -1,0 +1,61 @@
+/* BMS chain figure: shares the container figure's blue palette (container.css); adds cables, LEDs and pulses. */
+
+.bc .iso-line.bc-cable {
+  stroke-width: 2.6px;
+}
+.bc .iso-line.bc-cable-core {
+  stroke: #ffffff;
+  stroke-width: 0.9px;
+  opacity: 0.7;
+}
+
+/* Status LEDs: calm blue, Lith-On red when they report a fault. */
+.bc [data-part^="led-"] circle {
+  fill: #2f6fd6;
+  opacity: 0.9;
+  transition: fill 200ms ease;
+}
+.bc [data-part^="led-"][data-state="fault"] circle {
+  fill: #f74530;
+  opacity: 1;
+  animation: bc-blink 700ms steps(1, end) infinite;
+}
+
+@keyframes bc-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Signal pulses running along the cables. */
+.bc .bc-pulses circle {
+  fill: #0b3388;
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+  pointer-events: none;
+}
+.bc .bc-pulses circle[data-fault] {
+  fill: #f74530;
+}
+
+/* Uplink waves from the EMS antenna to cloud SCADA. */
+.bc .bc-waves path {
+  fill: none;
+  stroke: #0b3388;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.bc .bc-waves path[data-fault] {
+  stroke: #f74530;
+}
+
+.bc .bc-keys {
+  color: #0b1f4d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc [data-part^="led-"][data-state="fault"] circle {
+    animation: none;
+  }
+}
