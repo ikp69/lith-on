@@ -1,9 +1,18 @@
+# Not needed to build or run the site (keeps the build context small)
 node_modules
 .next
 .git
 .agents
+.claude
+.hallmark
 scratch
+tools
 data-sources
 docs-data
 *.log
+*.tsbuildinfo
 .DS_Store
+
+# Never bake secrets into the image: set them in Coolify instead
+.env*
+!.env.example
