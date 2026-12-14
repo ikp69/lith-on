@@ -194,6 +194,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/sitemap" className={`inline-flex min-h-11 items-center hover:text-ink ${focusCls}`}>
+                Sitemap
+              </Link>
+            </li>
+            <li>
               <FraudAdvisory />
             </li>
           </ul>
