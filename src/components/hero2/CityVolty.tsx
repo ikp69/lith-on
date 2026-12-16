@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "@/animations/gsap-register";
+import { preloadChat } from "@/components/volty/volty-chat";
 import { announceHeroLeft, CITY_CINEMATIC_QUERY, claimHero, summonVolty } from "@/components/volty/volty-events";
 import { isSafari, LAND_HANDOFF } from "@/components/volty/volty-media";
 import { playThud } from "@/components/volty/volty-sound";
@@ -186,8 +187,9 @@ export function CityVolty() {
     };
   }, [stage, safari]);
 
-  /** Click: leap up out of the image and dive into the VOLTY panel. */
+  /** Click: leap up out of the image and open the Lith-On chat. */
   const openPanel = () => {
+    preloadChat();
     gsap.to(figureRef.current, {
       yPercent: -70,
       autoAlpha: 0,
@@ -195,7 +197,7 @@ export function CityVolty() {
       ease: "power2.in",
       onComplete: () => {
         setStage("gone");
-        summonVolty({ open: true, arrive: true });
+        summonVolty({ open: true, arrive: true, chat: true });
       },
     });
   };
@@ -246,7 +248,7 @@ export function CityVolty() {
           <button
             type="button"
             onClick={openPanel}
-            aria-label="VOLTY, Lith-On's energy guide. Open next steps"
+            aria-label="VOLTY, Lith-On's energy guide. Chat with Lith-On"
             className="absolute inset-x-[22%] top-[8%] bottom-0 cursor-pointer rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
           />
         )}

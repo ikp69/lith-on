@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { openChat } from "./volty-chat";
 import { VoltyPanel } from "./VoltyPanel";
 import { VoltyRoamer } from "./VoltyRoamer";
 import { announcePanel, CITY_CINEMATIC_QUERY, VOLTY_SUMMON_EVENT, type VoltySummonDetail } from "./volty-events";
@@ -29,8 +29,9 @@ const useIsClient = () =>
  *   first drop of a visit he raises a fist once, then stands again.
  *   He hops over to a page pose of him when one comes on screen (volty-stage.ts).
  * - Once per page type per session he says the page's tip in a bubble.
- * - Click him: he flies off the top and dives into the panel (next steps,
- *   WhatsApp, call; the future chatbot slot). He lands back when it closes.
+ * - Click him: he flies off the top and the Lith-On chatbot opens (volty-chat.ts).
+ *   If it cannot load, the panel opens instead (next steps, WhatsApp, call).
+ *   His bubble's "More options" opens the panel. He lands back when either closes.
  * - Homepage cinematic hero: he first lands inside the city image (CityVolty)
  *   and only appears down here once he jumps out of it.
  * - Visitors can silence tips and sounds; reduced motion gets a still pose.
@@ -42,6 +43,7 @@ export function VoltyCompanion() {
   const tip = tipForPath(pathname);
   const [say, setSay] = useState<{ path: string; tip: VoltyTip } | null>(null);
   const [open, setOpen] = useState(false);
+  const [chatting, setChatting] = useState(false);
   const [arrive, setArrive] = useState(false);
   const [quiet, setQuiet] = useState(() => typeof window !== "undefined" && isQuiet());
   const [muted, setMuted] = useState(() => typeof window !== "undefined" && isMuted());
@@ -54,6 +56,7 @@ export function VoltyCompanion() {
     announcePanel(next);
     if (!next) {
       setArrive(false);
+      setChatting(false);
     }
   }, []);
 
@@ -76,6 +79,13 @@ export function VoltyCompanion() {
         return;
       }
       setArrive(Boolean(detail?.arrive));
+      if (detail?.chat) {
+        // VOLTY stays away while the chat is open; it closes from its own header or Escape.
+        setChatting(true);
+        setPanelOpen(true);
+        openChat(Boolean(detail?.arrive), () => setPanelOpen(false)).catch(() => setChatting(false));
+        return;
+      }
       setPanelOpen(true);
     };
     window.addEventListener(VOLTY_SUMMON_EVENT, onSummon);
@@ -110,14 +120,6 @@ export function VoltyCompanion() {
 
   return (
     <Dialog.Root open={open} onOpenChange={setPanelOpen} modal={false}>
-      {/* html[data-quote-bar] lifts the dock above mobile bottom bars (globals.css). */}
-      <div
-        data-float-dock=""
-        className="fixed right-4 bottom-4 z-40 flex flex-col items-center gap-3 transition-transform duration-[250ms] ease-out motion-reduce:transition-none sm:right-6 sm:bottom-6"
-      >
-        <WhatsAppButton suppressed={open} />
-      </div>
-
       {isClient && (
         <VoltyRoamer
           // Remount between the homepage and other pages, so he waits for the hero on "/" and lands fresh elsewhere.
@@ -130,7 +132,7 @@ export function VoltyCompanion() {
         />
       )}
 
-      {open && (
+      {open && !chatting && (
         <VoltyPanel
           tip={tip}
           arrive={arrive}

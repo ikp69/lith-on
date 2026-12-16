@@ -13,6 +13,8 @@ export type VoltySummonDetail = {
   open?: boolean;
   /** VOLTY dives into the panel header from above (roaming VOLTY flew off-screen first). */
   arrive?: boolean;
+  /** Open the Lith-On chatbot instead of the panel (VOLTY's click). Falls back to the panel if the chat cannot load. */
+  chat?: boolean;
 };
 
 export type VoltyPanelDetail = { open: boolean };

@@ -14,6 +14,7 @@ import {
   type VoltyHeroLeftDetail,
   type VoltyPanelDetail,
 } from "./volty-events";
+import { preloadChat } from "./volty-chat";
 import { isSafari, LAND_HANDOFF } from "./volty-media";
 import { onPageVoltiesChange, pageVoltyElement, pickPageVolty, showPageVolty } from "./volty-stage";
 import { hasPowered, markPowered } from "./volty-storage";
@@ -90,7 +91,8 @@ const DROP_ARC = 40;
 /** The pointing hand sits about 30% down from the top of the pose. */
 const HAND_FROM_TOP = 0.3;
 const HEADER_CLEARANCE = 96;
-const DOCK_CLEARANCE = 96;
+/** Space kept clear at the right edge for his home spot (owner, 16 Dec 2026: no WhatsApp button there any more, so he stands closer to the corner). */
+const DOCK_CLEARANCE = 40;
 const EDGE = 16;
 const BUBBLE_W = 300;
 /** Space between the bubble and his head, room for the tail. */
@@ -101,7 +103,7 @@ const THINK_MS = 2400;
 const NO_SPOTS: RoamSpot[] = [];
 const SAY_MS = 9000;
 
-const LABEL = "VOLTY, Lith-On's energy guide. Open next steps";
+const LABEL = "VOLTY, Lith-On's energy guide. Chat with Lith-On";
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
 const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
@@ -133,7 +135,7 @@ function heroOnScreen() {
   return false;
 }
 
-/** Where his feet rest: the bottom edge, above a mobile bottom bar when one shows (globals.css lifts the dock by 76px). */
+/** Where his feet rest: the bottom edge, 76px up while a mobile bottom bar (html[data-quote-bar]) shows. */
 function groundY() {
   const lifted = document.documentElement.hasAttribute("data-quote-bar") && window.innerWidth < 1024;
   return window.innerHeight - 8 - (lifted ? 76 : 0);
@@ -460,13 +462,15 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
 
   /** Click: launch up off the top of the screen above the panel, then dive into its header. */
   const flyToPanel = useCallback(() => {
+    // The chat widget loads during his flight, so it is ready when he arrives.
+    preloadChat();
     clearTimer(roamTimer);
     clearTimer(poseTimer);
     setBubble(null);
     stopFlight();
     if (prefersReducedMotion() || stationary) {
       goAway();
-      summonVolty({ open: true });
+      summonVolty({ open: true, chat: true });
       return;
     }
     busyRef.current = true;
@@ -482,7 +486,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
         onComplete: () => {
           busyRef.current = false;
           goAway();
-          summonVolty({ open: true, arrive: true });
+          summonVolty({ open: true, arrive: true, chat: true });
         },
       })
       .to(bodyRef.current, { scaleX: 1.08, scaleY: 0.88, duration: 0.16, ease: "power2.out" })
@@ -1165,6 +1169,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
           <button
             type="button"
             aria-label={LABEL}
+            data-volty-button=""
             onClick={onClick}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

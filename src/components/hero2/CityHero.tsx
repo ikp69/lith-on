@@ -568,19 +568,18 @@ function CinematicStage() {
           data-outro
           className="invisible absolute top-[60%] left-1/2 w-[min(640px,calc(100%-48px))] -translate-x-1/2 -translate-y-1/2 rounded-media bg-white/95 px-8 py-7 opacity-0 shadow-popover backdrop-blur-md"
         >
+          {/* Heading and button share one row; the three figures get a full-width row of their own, so they never wrap under a divider. */}
           <div className="flex items-center justify-between gap-8">
-            <div>
-              <p className="text-heading-3 text-ink">Size a system for your site</p>
-              <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-small text-ink-3">
-                <li>500+ MWh deployed</li>
-                <li className="border-l border-line pl-4">25+ countries</li>
-                <li className="border-l border-line pl-4">250 MWh made a year</li>
-              </ul>
-            </div>
-            <Button href="/contact" variant="primary" arrow>
+            <p className="text-heading-3 text-ink">Size a system for your site</p>
+            <Button href="/contact" variant="primary" arrow className="shrink-0">
               Request sizing
             </Button>
           </div>
+          <ul className="mt-5 flex divide-x divide-line border-line border-t pt-4 text-small text-ink-3">
+            <li className="whitespace-nowrap pr-5">500+ MWh deployed</li>
+            <li className="whitespace-nowrap px-5">25+ countries</li>
+            <li className="whitespace-nowrap pl-5">250 MWh made a year</li>
+          </ul>
         </div>
 
         {/* Skip the pinned intro */}
