@@ -566,20 +566,25 @@ function CinematicStage() {
         {/* Closing line once the camera is back out */}
         <div
           data-outro
-          className="invisible absolute top-[60%] left-1/2 w-[min(640px,calc(100%-48px))] -translate-x-1/2 -translate-y-1/2 rounded-media bg-white/95 px-8 py-7 opacity-0 shadow-popover backdrop-blur-md"
+          className="invisible absolute top-[60%] left-1/2 w-[min(640px,calc(100%-48px))] -translate-x-1/2 -translate-y-1/2 rounded-media bg-white/95 px-8 py-6 opacity-0 shadow-popover backdrop-blur-md"
         >
-          {/* Heading and button share one row; the three figures get a full-width row of their own, so they never wrap under a divider. */}
-          <div className="flex items-center justify-between gap-8">
-            <p className="text-heading-3 text-ink">Size a system for your site</p>
+          {/* One slim row: heading with the three figures on a quiet line under it, the one action on the right. */}
+          <div className="flex items-center justify-between gap-6">
+            <div className="min-w-0">
+              <p className="text-heading-3 text-ink">Size a system for your site</p>
+              <ul className="mt-1 flex items-center gap-2 whitespace-nowrap text-[13px] text-ink-3">
+                {["500+ MWh deployed", "25+ countries", "250 MWh made a year"].map((fact, i) => (
+                  <li key={fact} className="flex items-center gap-2">
+                    {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-line-strong" />}
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Button href="/contact" variant="primary" arrow className="shrink-0">
               Request sizing
             </Button>
           </div>
-          <ul className="mt-5 flex divide-x divide-line border-line border-t pt-4 text-small text-ink-3">
-            <li className="whitespace-nowrap pr-5">500+ MWh deployed</li>
-            <li className="whitespace-nowrap px-5">25+ countries</li>
-            <li className="whitespace-nowrap pl-5">250 MWh made a year</li>
-          </ul>
         </div>
 
         {/* Skip the pinned intro */}
