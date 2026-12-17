@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { CityHero } from '@/components/hero2/CityHero';
 import { HomeProof } from '@/components/home/HomeProof';
 import { HomeAudienceSplit } from '@/components/home/HomeAudienceSplit';
+import { HomeAudienceDoors } from '@/components/home/HomeAudienceDoors';
+import { HomeActionBar } from '@/components/home/HomeActionBar';
 import { HomeAbout } from '@/components/home/HomeAbout';
 import { HomeChallenges } from '@/components/home/HomeChallenges';
 import { HomeProducts } from '@/components/home/HomeProducts';
@@ -36,22 +38,27 @@ export default function HomePage() {
           src/components/home for now. */}
       <CityHero />
 
+      {/* 01a — "WHICH ARE YOU?" (phones and tablets): the two audience doors right under the hero */}
+      <HomeAudienceDoors />
+
       {/* 02 — PROOF (HOME-02): open stat band */}
       <HomeProof />
 
-      {/* 02a — TWO DOORS: business & utilities vs homes & shops (design.md, "Two audiences") */}
-      <HomeAudienceSplit />
+      {/* 02a — TWO DOORS (desktop): business & utilities vs homes & shops (design.md, "Two audiences") */}
+      <div className="hidden lg:block">
+        <HomeAudienceSplit />
+      </div>
 
       {/* 02b — ABOUT: who Lith-On is, why Lith-On, route to /about */}
       <HomeAbout />
 
-      {/* 03 — CHALLENGES (HOME-03): scroll story with live diagrams */}
+      {/* 03 — CHALLENGES (HOME-03): scroll story with live diagrams (phones: swipe cards) */}
       <HomeChallenges />
 
-      {/* 04 — PRODUCTS (HOME-04): pinned product rail with capacity axis */}
+      {/* 04 — PRODUCTS (HOME-04): pinned product rail with capacity axis (phones: capacity ladder) */}
       <HomeProducts />
 
-      {/* 05 — ENGINEERING (HOME-05): bento of four technology tiles */}
+      {/* 05 — ENGINEERING (HOME-05): tabbed technology panels (phones: swipe cards) */}
       <HomeEngineering />
 
       {/* 06 — MADE IN GHAZIABAD (HOME-06): process beside factory photographs */}
@@ -65,6 +72,9 @@ export default function HomePage() {
 
       {/* 08 — CLOSING (HOME-08): statement, primary action, text routes */}
       <HomeClosing />
+
+      {/* Phones and tablets: "Get sizing" / WhatsApp bar once the hero's actions scroll away */}
+      <HomeActionBar watchId="home-hero-actions" />
     </div>
   );
 }

@@ -1,11 +1,52 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ChevronDown, MessageCircle, Phone, X } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  BatteryFull,
+  BatteryMedium,
+  Briefcase,
+  Building,
+  Building2,
+  Calculator,
+  ChevronDown,
+  ChevronLeft,
+  CircleHelp,
+  ClipboardCheck,
+  Cpu,
+  Factory,
+  FileDown,
+  Fuel,
+  GraduationCap,
+  Handshake,
+  Hospital,
+  House,
+  Leaf,
+  type LucideIcon,
+  Mail,
+  MessageCircle,
+  Network,
+  Newspaper,
+  Phone,
+  PlugZap,
+  Server,
+  ShieldCheck,
+  Snowflake,
+  Sun,
+  Timer,
+  TrendingDown,
+  UtilityPole,
+  Wallet,
+  Wrench,
+  X,
+  Zap,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild } from "@/data/navigation";
+import { HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,8 +60,179 @@ const WHATSAPP = `https://wa.me/917000013009?text=${encodeURIComponent(
   "Hello Lith-On Bharat Energy team, I would like to inquire about your BESS and lithium battery systems for my facility."
 )}`;
 
+/** The two audience doors at the top of the sheet (design.md §2a). */
+const SHEET_DOORS = [
+  { label: "For business & utilities", text: "Factories, campuses, hospitals, societies", href: "/products/battery-energy-storage-systems", Icon: Building2 },
+  { label: "For homes & shops", text: "Batteries and inverters for power cuts", href: HOME_RANGE_HREF, Icon: House },
+];
+
+/** An icon for each sub-link, shown in two-column tiles. */
+const LINK_ICONS: Record<string, LucideIcon> = {
+  "/resources": FileDown,
+  "/calculator": Calculator,
+  "/warranty-and-support": ShieldCheck,
+  "/solutions#dg-reduction": Fuel,
+  "/solutions#peak-shaving": TrendingDown,
+  "/solutions#solar-shifting": Sun,
+  "/solutions#backup-power": Zap,
+  "/solutions#microgrids": Network,
+  "/services": Wrench,
+  "/grid-services": UtilityPole,
+  "/financing": Wallet,
+  "/industries#education": GraduationCap,
+  "/industries#manufacturing": Factory,
+  "/industries#commercial": Building,
+  "/industries#residential": Building2,
+  "/industries#healthcare": Hospital,
+  "/industries#ev-infrastructure": PlugZap,
+  "/industries#data-centers": Server,
+  "/technology#icebattery": Snowflake,
+  "/technology#waveform": Timer,
+  "/technology#stack": Cpu,
+  "/technology#lifepo4": BatteryFull,
+  "/blog": Newspaper,
+  "/faqs": CircleHelp,
+  "/capabilities": Factory,
+  "/case-studies": ClipboardCheck,
+  "/certifications": BadgeCheck,
+  "/why-lith-on": Award,
+  "/sustainability": Leaf,
+  "/distributor": Handshake,
+  "/careers": Briefcase,
+  "/contact": Mail,
+};
+
+type ProductView = "business" | "home";
+
+const PRODUCT_DOORS: { view: ProductView; label: string; text: string; Icon: LucideIcon }[] = [
+  { view: "business", label: "For business & utilities", text: "50 kWh to 10 MWh", Icon: Building2 },
+  { view: "home", label: "For homes & shops", text: "Batteries and inverters", Icon: House },
+];
+
+/**
+ * One size scale for every menu tile: a 40px white well holding a 20px icon or
+ * the product cut-out, a 16px medium label and a 13px description.
+ */
+const WELL = "flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white";
+const ICON = "size-5 text-lithon-blue";
+const LABEL = "block text-body leading-snug font-[500] text-ink";
+const SUB = "mt-0.5 block text-[13px] leading-snug text-ink-3";
+
+function Well({ Icon, image }: { Icon?: LucideIcon; image?: string }) {
+  return (
+    <span className={WELL} aria-hidden="true">
+      {image ? <Image src={image} alt="" width={64} height={64} sizes="32px" className="size-8 object-contain" /> : Icon && <Icon className={ICON} strokeWidth={1.75} />}
+    </span>
+  );
+}
+
+const TILE = "flex h-full min-h-[4.75rem] flex-col gap-3 rounded-control bg-surface p-3 transition-colors active:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue";
+
+/** A sub-link as a tile: icon (or, for products, the cut-out), label and figure. Two to a row. */
+function LinkTile({ link, onNavigate }: { link: NavChild; onNavigate: () => void }) {
+  // Page links get an icon; products their cut-out, or a battery when there is none.
+  const pageIcon: LucideIcon | undefined = LINK_ICONS[link.href];
+  const image = pageIcon === undefined ? link.image : undefined;
+  return (
+    <li>
+      <Link href={link.href} onClick={onNavigate} className={TILE}>
+        <Well Icon={pageIcon ?? BatteryMedium} image={image} />
+        <span>
+          <span className={LABEL}>{link.label}</span>
+          {link.meta && <span className={cn(SUB, "tabular")}>{link.meta}</span>}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function TileGrid({ links, onNavigate }: { links: NavChild[]; onNavigate: () => void }) {
+  return (
+    <ul className="grid grid-cols-2 gap-2">
+      {links.map((c) => (
+        <LinkTile key={c.href} link={c} onNavigate={onNavigate} />
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * A group's links as two-column tiles with icons. Products
+ * first asks business or home, then shows only that category's products.
+ */
+function GroupPanel({ item, view, onView, onNavigate }: { item: NavItem; view: ProductView | null; onView: (v: ProductView | null) => void; onNavigate: () => void }) {
+  if (item.label !== "Products") {
+    return (
+      <div className="space-y-2 pb-5">
+        <TileGrid links={[...(item.children ?? []), ...(item.more ?? [])]} onNavigate={onNavigate} />
+        <Link href={item.href} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
+          {item.overview}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    );
+  }
+  if (view === null) {
+    return (
+      <div className="space-y-2 pb-5">
+        <ul className="grid grid-cols-2 gap-2">
+          {PRODUCT_DOORS.map((d) => (
+            <li key={d.view}>
+              <button type="button" onClick={() => onView(d.view)} className={cn(TILE, "w-full text-left")}>
+                <Well Icon={d.Icon} />
+                <span>
+                  <span className={LABEL}>{d.label}</span>
+                  <span className={SUB}>{d.text}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <TileGrid links={item.more ?? []} onNavigate={onNavigate} />
+        <Link href={item.href} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
+          {item.overview}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    );
+  }
+  const business = view === "business";
+  return (
+    <div className="space-y-3 pb-5">
+      <button
+        type="button"
+        onClick={() => onView(null)}
+        className="-ml-1 inline-flex min-h-11 items-center gap-1 rounded-sm pr-2 text-small font-[500] text-ink-2 focus-visible:outline-2 focus-visible:outline-lithon-blue"
+      >
+        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        {business ? "For business & utilities" : "For homes & shops"}
+      </button>
+      {business ? (
+        <>
+          <TileGrid links={item.children ?? []} onNavigate={onNavigate} />
+          <p className="pt-2 text-label text-ink-3">More systems</p>
+          <TileGrid links={MORE_PRODUCTS} onNavigate={onNavigate} />
+          <Link href="/products/battery-energy-storage-systems" onClick={onNavigate} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
+            All storage systems
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </>
+      ) : (
+        <>
+          <TileGrid links={HOME_NAV} onNavigate={onNavigate} />
+          <Link href={HOME_RANGE_HREF} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
+            Home & small business range
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onOpenChange: (open: boolean) => void; pathname: string }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [productView, setProductView] = useState<ProductView | null>(null);
   const close = () => onOpenChange(false);
 
   return (
@@ -70,19 +282,31 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
 
           {/* Groups */}
           <nav aria-label="Main" className="flex-1 overflow-y-auto overscroll-contain px-4 pb-8 sm:px-6" data-lenis-prevent="">
+            <ul data-nav-row="" style={{ animationDelay: "40ms" }} className="grid grid-cols-2 gap-3 pt-4 pb-2">
+                {SHEET_DOORS.map((d) => (
+                  <li key={d.href}>
+                    <Link
+                      href={d.href}
+                      onClick={close}
+                      className={cn(TILE, "group")}
+                    >
+                      <span className="flex items-start justify-between">
+                        <Well Icon={d.Icon} />
+                        <ArrowRight className="mt-1 h-4 w-4 text-lithon-blue transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className={LABEL}>{d.label}</span>
+                        <span className={SUB}>{d.text}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             <ul>
               {MAIN_NAVIGATION.map((item, i) => {
                 const isOpen = expanded === item.label;
                 const panelId = `sheet-${item.label.toLowerCase()}`;
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href)) || (item.children?.some((c) => pathname === c.href.split("#")[0]) ?? false);
-                const groups: { heading?: string; links: NavChild[] }[] =
-                  item.label === "Products"
-                    ? [
-                        { heading: "For business & utilities", links: [...(item.children ?? []), ...MORE_PRODUCTS] },
-                        { heading: "For homes & shops", links: [{ label: "Home & small business range", href: HOME_RANGE_HREF }, ...HOME_NAV] },
-                        { links: item.more ?? [] },
-                      ]
-                    : [{ links: [...(item.children ?? []), ...(item.more ?? [])] }];
                 return (
                   <li key={item.label} data-nav-row="" style={{ animationDelay: `${80 + i * 40}ms` }} className="border-b border-line">
                     <div className="flex items-center">
@@ -102,7 +326,10 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         aria-label={`${item.label} links`}
-                        onClick={() => setExpanded(isOpen ? null : item.label)}
+                        onClick={() => {
+                          setExpanded(isOpen ? null : item.label);
+                          setProductView(null);
+                        }}
                         className="flex h-12 w-12 items-center justify-center rounded-full text-ink-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
                       >
                         <ChevronDown className={cn("h-5 w-5 transition-transform duration-300 motion-reduce:transition-none", isOpen && "rotate-180")} aria-hidden="true" />
@@ -116,33 +343,7 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
                       )}
                     >
                       <div className="overflow-hidden" inert={!isOpen}>
-                        <ul className="pb-5">
-                          {groups.map((g) => (
-                            <li key={g.heading ?? "more"} className={cn(g.heading && "pt-2", !g.heading && groups.length > 1 && "mt-2 border-t border-line pt-2")}>
-                              {g.heading && <p className="pb-1 text-label text-ink-3">{g.heading}</p>}
-                              <ul>
-                                {g.links.map((c) => (
-                                  <li key={c.href}>
-                                    <Link
-                                      href={c.href}
-                                      onClick={close}
-                                      className="flex min-h-11 items-baseline justify-between gap-4 py-1.5 focus-visible:outline-2 focus-visible:outline-lithon-blue"
-                                    >
-                                      <span className="text-body text-ink-2">{c.label}</span>
-                                      {c.meta && <span className="tabular shrink-0 text-small text-ink-3">{c.meta}</span>}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </li>
-                          ))}
-                          <li className="pt-2">
-                            <Link href={item.href} onClick={close} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
-                              {item.overview}
-                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        </ul>
+                        <GroupPanel item={item} view={productView} onView={setProductView} onNavigate={close} />
                       </div>
                     </div>
                   </li>

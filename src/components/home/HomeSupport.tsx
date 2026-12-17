@@ -10,8 +10,13 @@ import { whatsappLink } from "@/data/home-products";
  * warranty, 24/7 remote diagnostics, spares from Ghaziabad, support hours.
  */
 
-const FACTS = [
-  { k: "10-year", v: "Manufacturer warranty on every system" },
+const FACTS: { k: string; v: string; phone?: string }[] = [
+  {
+    k: "10-year",
+    v: "Manufacturer warranty on every system",
+    // Mobile preview: the home range carries 5 years (design.md §2a; wording from /distributor).
+    phone: "Manufacturer warranty on storage systems. The home range carries a 5-year standard warranty.",
+  },
   { k: "24/7", v: "Emergency remote diagnostics" },
   { k: "Ghaziabad", v: "Spare modules, BMS boards and contactors ship from our plant" },
 ];
@@ -33,7 +38,16 @@ export function HomeSupport() {
           {FACTS.map((f) => (
             <div key={f.k} className="border-t border-line py-4">
               <dt className="tabular text-heading-3 text-ink">{f.k}</dt>
-              <dd className="mt-1 text-small text-ink-2">{f.v}</dd>
+              <dd className="mt-1 text-small text-ink-2">
+                {f.phone ? (
+                  <>
+                    <span className="lg:hidden">{f.phone}</span>
+                    <span className="hidden lg:inline">{f.v}</span>
+                  </>
+                ) : (
+                  f.v
+                )}
+              </dd>
             </div>
           ))}
         </dl>

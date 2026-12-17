@@ -3,7 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import { ArrowDown, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import Image from "next/image";
-import { type CSSProperties, useRef, useState } from "react";
+import Link from "next/link";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/animations/gsap-register";
 import { getLenis } from "@/components/motion/SmoothScroll";
 import { Button } from "@/components/system/Button";
@@ -103,9 +104,9 @@ function Headline({ className }: { className?: string }) {
   );
 }
 
-function Actions({ className }: { className?: string }) {
+function Actions({ className, id }: { className?: string; id?: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div id={id} className={cn("flex flex-wrap items-center gap-3", className)}>
       <Button href="/contact" variant="primary" arrow>
         Request technical sizing
       </Button>
@@ -683,6 +684,27 @@ function StackedHero() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const last = DISTRICTS.length - 1;
+  /**
+   * The track takes the height of the slide in view, so a short caption leaves
+   * no blank band above the controls.
+   */
+  const [trackH, setTrackH] = useState<number | null>(null);
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) {
+      return;
+    }
+    const measure = () => {
+      const slide = el.children[index] as HTMLElement | undefined;
+      setTrackH(slide ? slide.offsetHeight : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    for (const child of el.children) {
+      ro.observe(child);
+    }
+    return () => ro.disconnect();
+  }, [index]);
 
   const onScroll = () => {
     const el = trackRef.current;
@@ -706,17 +728,30 @@ function StackedHero() {
 
   return (
     <section aria-label="Where Lith-On storage works" data-volty-hero="" className="bg-canvas lg:pointer-fine:motion-safe:hidden">
-      <div className="container-site pt-12 pb-10 sm:pt-16">
+      <div className="container-site pt-12 pb-8 sm:pt-16 lg:pb-10">
         <Headline />
         <p className="mt-5 max-w-[56ch] text-ink-2 text-lead">{LEAD}</p>
-        <Actions className="mt-7" />
+        {/* id: HomeActionBar shows once these actions scroll away (phones) */}
+        <Actions className="mt-7" id="home-hero-actions" />
+        {/* Phones and tablets: the one-line door to the home range (design.md §2a) */}
+        <Link
+            href="/products/home"
+            className="group mt-4 inline-flex min-h-11 items-center gap-2 lg:hidden text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+          >
+            Power backup for your home or shop
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
       </div>
 
-      <div className="container-site pb-16">
+      <div className="container-site pb-14 lg:pb-16">
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={cn(
+            "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "items-start overflow-y-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none"
+          )}
+          style={trackH ? { height: trackH } : undefined}
         >
           {DISTRICTS.map((d, i) => (
             <div

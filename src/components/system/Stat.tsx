@@ -20,17 +20,21 @@ interface StatProps extends StatData {
   tone?: "light" | "dark";
   /** Colour the number with the red accent (one key figure per section at most). */
   accent?: boolean;
+  /** Seconds to wait after the number enters view before counting. */
+  countDelay?: number;
+  /** Count again each time it comes back into view (swipe cards). */
+  countReplay?: boolean;
   className?: string;
 }
 
 /** A single statistic: Manrope tabular figures, never monospace (design.md §5). */
-export function Stat({ value, decimals = 0, prefix, unit, label, note, size = "l", countUp = true, tone = "light", accent = false, className }: StatProps) {
+export function Stat({ value, decimals = 0, prefix, unit, label, note, size = "l", countUp = true, tone = "light", accent = false, countDelay, countReplay, className }: StatProps) {
   const numberColour = accent ? (tone === "dark" ? "text-lithon-red" : "text-lithon-red-ink") : tone === "dark" ? "text-on-dark" : "text-ink";
   return (
     <div className={cn("min-w-0", className)}>
       <p className={cn("tabular flex flex-wrap items-baseline gap-x-[0.06em]", size === "xl" ? "text-stat-xl" : "text-stat-l", numberColour)}>
         {prefix && <span>{prefix}</span>}
-        {countUp ? <CountUp value={value} decimals={decimals} /> : <span>{value.toLocaleString("en-IN", { minimumFractionDigits: decimals })}</span>}
+        {countUp ? <CountUp value={value} decimals={decimals} delay={countDelay} replay={countReplay} /> : <span>{value.toLocaleString("en-IN", { minimumFractionDigits: decimals })}</span>}
         {unit && <span className="text-[0.32em] font-[500] tracking-normal whitespace-nowrap">{unit}</span>}
       </p>
       <p className={cn("mt-3 text-body font-[500]", tone === "dark" ? "text-on-dark" : "text-ink")}>{label}</p>

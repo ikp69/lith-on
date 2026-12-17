@@ -8,6 +8,7 @@ import { ActiveOnView } from "@/components/motion/ActiveOnView";
 import { Button } from "@/components/system/Button";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { type TabbedPanel, TabbedPanels } from "@/components/system/TabbedPanels";
+import { type SwipeCard, SwipeCards } from "./SwipeCards";
 
 /**
  * HOME-05 Engineering (audit §5). Five topics, one at a time behind chips, so
@@ -48,6 +49,11 @@ interface Topic {
   visual: ReactNode;
   /** Width / height of the figure's drawing, for the fit-screen cap. */
   ratio?: number;
+  /**
+   * Phone swipe cards: one figure and a caption of near-equal length per
+   * topic, so the five cards come out the same height. Same facts as above.
+   */
+  card: { title: string; value: string; unit: string; caption: string };
 }
 
 /** The panel's words, in the side column under the chips (TabbedPanels beside layout). */
@@ -57,14 +63,8 @@ function TopicText({ title, figure, extra, link }: Topic) {
       <h3 className="text-heading-2 text-ink">{title}</h3>
       {figure}
       {extra}
-      {/* The topic's own link, then the section's link to the whole Technology page */}
-      <div className="flex flex-wrap gap-x-8 gap-y-3 pt-6">
-        <Button href={link.href} variant="tertiary">
-          {link.label}
-        </Button>
-        <Button href="/technology" variant="tertiary">
-          Our technology
-        </Button>
+      <div className="pt-6">
+        <TopicLinks link={link} />
       </div>
     </div>
   );
@@ -87,6 +87,7 @@ const TOPICS: Topic[] = [
     figure: <Figure value="4,992" unit="cells" caption="12 racks of 4 modules, 104 LFP cells each, in one 20 ft container of about 5 MWh." />,
     link: { href: "/technology#cutaway", label: "Inside the system" },
     visual: <ContainerExplode credit="short" />,
+    card: { title: "From container to cell", value: "4,992", unit: "cells", caption: "12 racks × 4 modules × 104 cells: about 5 MWh in one 20 ft container." },
   },
   {
     id: "icebattery",
@@ -108,6 +109,7 @@ const TOPICS: Topic[] = [
     link: { href: "/technology#icebattery", label: "How IceBattery works" },
     ratio: 640 / 420,
     visual: <IceBatteryShield />,
+    card: { title: "IceBattery® thermal shield", value: "15–30", unit: "°C", caption: "Lower cabinet temperature, with full power up to 60 °C ambient." },
   },
   {
     id: "cutover",
@@ -117,6 +119,7 @@ const TOPICS: Topic[] = [
     link: { href: "/technology#waveform", label: "Cutover explained" },
     ratio: 640 / 420,
     visual: <CutoverFigure />,
+    card: { title: "Grid-to-battery cutover", value: "<20", unit: "ms", caption: "Within one 50 Hz cycle, so lifts, servers and pumps keep running." },
   },
   {
     id: "lfp",
@@ -126,6 +129,7 @@ const TOPICS: Topic[] = [
     link: { href: "/technology#lifepo4", label: "About LFP chemistry" },
     ratio: 640 / 420,
     visual: <LfpCell credit="short" />,
+    card: { title: "Lithium iron phosphate", value: "8,000+", unit: "cycles", caption: "C&I systems at 88–90% depth of discharge; 15–20 year design life." },
   },
   {
     id: "stack",
@@ -140,6 +144,7 @@ const TOPICS: Topic[] = [
     link: { href: "/technology#stack", label: "The control stack" },
     ratio: 640 / 420,
     visual: <BmsChain credit="short" />,
+    card: { title: "Control and safety", value: "4", unit: "control layers", caption: "BMS, PCS, EMS and SCADA built in-house; fire suppression integrated." },
   },
 ];
 
@@ -150,17 +155,79 @@ const PANELS: TabbedPanel[] = TOPICS.map((topic) => ({
   panel: <TopicStage {...topic} />,
 }));
 
+/** The topic's own link, then the section's link to the whole Technology page. */
+function TopicLinks({ link }: { link: Topic["link"] }) {
+  return (
+    <div className="flex flex-wrap gap-x-8 gap-y-3">
+      <Button href={link.href} variant="tertiary">
+        {link.label}
+      </Button>
+      <Button href="/technology" variant="tertiary">
+        Our technology
+      </Button>
+    </div>
+  );
+}
+
+/**
+ * Phones and tablets: one card per topic in a swipe rail (SwipeCards):
+ * the live figure on top (it brings its own panel), then the words and links.
+ */
+const CARDS: SwipeCard[] = TOPICS.map((topic) => ({
+  id: `engineering-${topic.id}-card`,
+  chip: topic.label,
+  title: topic.card.title,
+  media: (
+    // The level buttons and the long caption stay off phone cards: the figure
+    // cycles through its levels on its own. Credits sit under the rail. The
+    // figure's panel runs edge to edge so the drawing gets the card's full width.
+    <div className="[&_.bx-credit]:hidden! [&_.bx-levels]:hidden! [&_.bx-plate]:rounded-none! [&_.bx-plate]:px-0!">
+      <ActiveOnView amount={0.5} delay={500} replay>
+        {topic.visual}
+      </ActiveOnView>
+    </div>
+  ),
+  text: <Figure value={topic.card.value} unit={topic.card.unit} caption={topic.card.caption} />,
+  // "Our technology" is the same for every topic, so it sits once under the rail.
+  foot: (
+    <Button href={topic.link.href} variant="tertiary">
+      {topic.link.label}
+    </Button>
+  ),
+}));
+
+const LEAD = "How Lith-On systems stay cool, switch over instantly and keep working for years.";
+
+/** Phones and tablets: swipe cards (CARDS). Desktop: tabbed panels. */
 export function HomeEngineering() {
   return (
     <section aria-labelledby="home-engineering-title" data-ground-v2="wash-blue" className="section bg-canvas-warm">
-      <div className="container-site">
+      <div className="container-site lg:hidden">
+          <SectionIntro title="The engineering inside each cabinet" lead={LEAD} className="mb-6" />
+          <SwipeCards label="Engineering topics" cards={CARDS} wide />
+          <Button href="/technology" variant="tertiary">
+            Our technology
+          </Button>
+          <p className="mt-6 text-[13px] text-ink-3">
+            Figures not to scale. Container, cell and control figures redrawn from{" "}
+            <a href="https://bess.engineer/visuals/bms-architecture" target="_blank" rel="noopener noreferrer" className="relative text-lithon-blue underline underline-offset-2 after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']">
+              BESS.engineer
+            </a>
+            ,{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="relative text-lithon-blue underline underline-offset-2 after:absolute after:inset-x-0 after:-inset-y-3 after:content-['']">
+              CC BY 4.0
+            </a>
+            .
+          </p>
+      </div>
+      <div className="container-site hidden lg:block">
         <TabbedPanels
           label="Engineering topics"
           panels={PANELS}
           intro={
             <SectionIntro
               title={<span id="home-engineering-title">The engineering inside each cabinet</span>}
-              lead="How Lith-On systems stay cool, switch over instantly and keep working for years."
+              lead={LEAD}
               className="mb-5 lg:mb-5"
             />
           }

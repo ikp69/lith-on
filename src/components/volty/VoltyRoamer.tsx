@@ -53,6 +53,19 @@ type Props = {
    * in place; a click still opens the panel.
    */
   stationary?: boolean;
+  /**
+   * Stay where he stands (owner, 17 Dec 2026): bottom right, or wherever the visitor last
+   * dropped him. No hops onto page poses or off them; while a pose is on screen he fades out
+   * in place and fades back in at the same spot. Dragging still works.
+   */
+  stayPut?: boolean;
+  /**
+   * Homepage on phones: he rests small and upright, tucked into
+   * the bottom-right corner. A tap opens the chat straight away; he grows to his
+   * usual size only to say a tip, and shrinks back after a few idle seconds.
+   * Use with `stationary`; unlike plain stationary, he still hops onto page poses and back.
+   */
+  peek?: boolean;
   onGone?: () => void;
   ref?: Ref<VoltyRoamerHandle>;
 };
@@ -85,9 +98,13 @@ const POSE_SCALE = 0.86;
 const IDLE_FIGURE_TOP = 64 / 900;
 const IDLE_FIGURE_CX = 456 / 840;
 const POSE_FIGURE_TOP = 0.05;
-/** Hand-back from a page pose: the drop to the bottom edge, with a small hop off the perch first. */
-const DROP_S = 0.6;
-const DROP_ARC = 40;
+/**
+ * Hand-back from a page pose: an arcing hop from the perch to his bottom-right corner.
+ * Duration and arc height grow with the distance, within these bounds.
+ */
+const HOP_HOME_MIN_S = 0.7;
+const HOP_HOME_MAX_S = 1.1;
+const HOP_HOME_MAX_ARC = 140;
 /** The pointing hand sits about 30% down from the top of the pose. */
 const HAND_FROM_TOP = 0.3;
 const HEADER_CLEARANCE = 96;
@@ -104,6 +121,12 @@ const NO_SPOTS: RoamSpot[] = [];
 const SAY_MS = 9000;
 
 const LABEL = "VOLTY, Lith-On's energy guide. Chat with Lith-On";
+/** Peek: how long he stays grown after a tip before tucking back to the edge. */
+const PEEK_GROWN_MS = 5000;
+/** Peek: his resting size in the corner. */
+const PEEK_SCALE = 0.62;
+/** Peek: how far right the small figure sits from his usual spot, so it stands 12px from the corner. */
+const peekShiftFor = (boxW: number) => DOCK_CLEARANCE + boxW / 2 - 12 - (boxW * PEEK_SCALE) / 2;
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
 const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
@@ -200,7 +223,7 @@ function bubbleStyle(at: Point, h: number, side: "left" | "right" | null): Omit<
  * Live on every page via VoltyCompanion (owner, 30 Nov 2026); design.md §18. With no spots
  * (the live default) he stays on the bottom edge of the screen.
  */
-export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = false, waitForHero = false, say = null, onSayDone, onGone, ref }: Props) {
+export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = false, stayPut = false, peek = false, waitForHero = false, say = null, onSayDone, onGone, ref }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
@@ -224,6 +247,8 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
   const [safari] = useState(() => typeof window !== "undefined" && isSafari());
   const [reduced] = useState(() => typeof window === "undefined" || prefersReducedMotion());
   const [landKey, setLandKey] = useState(0);
+  /** Peek mode: grown to his usual size (saying a tip). */
+  const [grown, setGrown] = useState(false);
   const [powerKey, setPowerKey] = useState(0);
   /**
    * The roaming figure is off screen: inside the open panel, waiting for the homepage
@@ -247,6 +272,23 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
   useEffect(() => {
     stationaryRef.current = stationary;
   }, [stationary]);
+  const stayPutRef = useRef(stayPut);
+  useEffect(() => {
+    stayPutRef.current = stayPut;
+  }, [stayPut]);
+  const peekRef = useRef(peek);
+  useEffect(() => {
+    peekRef.current = peek;
+  }, [peek]);
+  // Peek: he is drawn inside a wrapper shifted right and scaled to PEEK_SCALE (peekStyle). Hops to and
+  // from page poses work in his own coordinates, so they divide sizes by `k` and offsets by `off`.
+  const peeking = peek && !grown;
+  const peekK = peeking ? PEEK_SCALE : 1;
+  const peekOff = peeking ? peekShiftFor(boxW) : 0;
+  /** stayPut: where the visitor last dropped him (null: the bottom-right corner). */
+  const restRef = useRef<Point | null>(null);
+  /** stayPut: he has landed once this visit, so later arrivals fade in where he rests. */
+  const landedRef = useRef(false);
 
   const clearTimer = (timer: { current: number | null }) => {
     if (timer.current !== null) {
@@ -257,8 +299,21 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
 
   const place = useCallback((p: Point) => {
     posRef.current = p;
-    gsap.set(rootRef.current, { x: p.x, y: p.y });
+    // A timeline can still tick for a frame after he unmounts (the companion remounts him when
+    // the phone layout switches on): skip the write instead of tweening a null target.
+    if (rootRef.current) {
+      gsap.set(rootRef.current, { x: p.x, y: p.y });
+    }
   }, []);
+
+  // Unmounting: stop any hop or flight so its callbacks never reach the detached figure.
+  useEffect(
+    () => () => {
+      tlRef.current?.kill();
+      tlRef.current = null;
+    },
+    []
+  );
 
   const toIdle = useCallback(() => {
     clearTimer(poseTimer);
@@ -399,17 +454,27 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
 
   const land = useCallback(() => {
     tlRef.current?.kill();
+    if (!(bodyRef.current && shadowRef.current)) {
+      return;
+    }
     clearTimer(poseTimer);
     setBubble(null);
     gsap.set(bodyRef.current, { rotation: 0, scaleX: 1, scaleY: 1, opacity: 1 });
     gsap.set(shadowRef.current, { opacity: 1, scale: 1 });
-    place(homePoint(boxW));
+    const rest = stayPut ? restRef.current : null;
+    place(
+      rest
+        ? { x: clamp(rest.x, boxW / 2, window.innerWidth - boxW / 2), y: clamp(rest.y, h * 0.9, window.innerHeight - 8) }
+        : homePoint(boxW)
+    );
+    const again = stayPut && landedRef.current;
+    landedRef.current = true;
     if (prefersReducedMotion()) {
       setLook("standing");
       return;
     }
-    // Stationary: fade in where he stands instead of dropping from the sky.
-    if (stationary) {
+    // Stationary, or stayPut after his first landing: fade in where he stands instead of dropping from the sky.
+    if (stationary || again) {
       setLook("idle");
       tlRef.current = gsap.timeline().fromTo(bodyRef.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" });
       return;
@@ -417,7 +482,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     setLook("landing");
     setLandKey((k) => k + 1);
     scheduleRoam(LAND_HANDOFF * 1000 + 2500);
-  }, [boxW, place, scheduleRoam, stationary]);
+  }, [boxW, h, place, scheduleRoam, stationary, stayPut]);
 
   const leave = useCallback(() => {
     clearTimer(roamTimer);
@@ -552,6 +617,8 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
         // Stay faded out: "invisible" only applies on the next render, so resetting opacity here
         // flashed him back for a frame. land() / slideFrom() restore his shape when he returns.
         goAway();
+        // Peek: tuck back to the small size while he is off screen, so he returns from the pose to the corner.
+        setGrown(false);
         settleRef.current();
       };
       const body = bodyRef.current;
@@ -564,7 +631,12 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       setLook("idle");
       const { size, feet } = alignTo(el);
       const from = { ...posRef.current };
-      const start = feet();
+      // Where his feet go, in his own coordinates (peek: undo the wrapper's shift).
+      const target = (): Point => {
+        const f = feet();
+        return { x: f.x - peekOff, y: f.y };
+      };
+      const start = target();
       const dist = Math.hypot(start.x - from.x, start.y - from.y);
       const dur = clamp(dist / 1000, 0.7, 1.3);
       const arc = Math.min(200, 80 + dist * 0.2);
@@ -583,31 +655,36 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
             ease: "power1.inOut",
             onUpdate: () => {
               const t = p.t;
-              const to = feet();
+              const to = target();
               place({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t - arc * 4 * t * (1 - t) });
             },
           },
           "launch"
         )
         // Settle at full size before the fade, so nothing is still moving while the two overlap.
-        .to(body, { scaleX: size, scaleY: size, rotation: 0, duration: dur * 0.55, ease: "sine.inOut" }, `launch+=${dur * 0.3}`)
+        .to(body, { scaleX: size / peekK, scaleY: size / peekK, rotation: 0, duration: dur * 0.55, ease: "sine.inOut" }, `launch+=${dur * 0.3}`)
         // Short cross-fade as he arrives, over the same spot, so it reads as one VOLTY sitting down.
         .call(() => showPageVolty(id), [], `launch+=${dur * 0.88}`)
         .to(body, { opacity: 0, duration: 0.22, ease: "power1.inOut" }, `launch+=${dur * 0.9}`);
     },
-    [alignTo, goAway, place, stopFlight]
+    [alignTo, goAway, place, stopFlight, peekK, peekOff]
   );
 
   /**
    * The page pose is scrolling away: the reverse of handOff. He fades in over the pose
-   * in the same spot as it fades out, then hops off it and drops to the bottom edge,
-   * growing back to his own size, and lands with a squash. Returns false when the pose
+   * in the same spot as it fades out, then hops off it in an arc back to his bottom-right
+   * corner, growing back to his own size, and lands with a squash. Returns false when the pose
    * is already fully below the screen; the caller then uses the sky landing instead.
    */
   const slideFrom = useCallback(
     (el: Element) => {
       const body = bodyRef.current;
-      const { size, boxH, feet } = alignTo(el);
+      const { size, boxH, feet: poseFeet } = alignTo(el);
+      // In his own coordinates (peek: undo the wrapper's shift; sizes below divide by peekK).
+      const feet = (): Point => {
+        const f = poseFeet();
+        return { x: f.x - peekOff, y: f.y };
+      };
       const start = feet();
       if (prefersReducedMotion() || !body || start.y - boxH > window.innerHeight) {
         return false;
@@ -621,12 +698,16 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       setAway(false);
       setBubble(null);
       setLook("idle");
-      gsap.set(body, { rotation: 0, scaleX: size, scaleY: size, opacity: 0 });
+      gsap.set(body, { rotation: 0, scaleX: size / peekK, scaleY: size / peekK, opacity: 0 });
       gsap.set(shadowRef.current, { opacity: 0, scale: 0.4 });
       place(start);
       const p = { t: 0 };
-      // Where the drop starts and ends, measured as he crouches (the page may have scrolled during the cross-fade).
-      const fall = { from: start, to: start, arc: DROP_ARC };
+      // Where the hop starts and ends, re-measured as he crouches (the page may have scrolled during the cross-fade).
+      const home = homePoint(boxW);
+      const dist = Math.hypot(home.x - start.x, home.y - start.y);
+      const hopS = clamp(dist / 1100, HOP_HOME_MIN_S, HOP_HOME_MAX_S);
+      const lean = (Math.sign(home.x - start.x) || 1) * 8;
+      const fall = { from: start, to: home, arc: 0 };
       tlRef.current = gsap
         .timeline({
           onComplete: () => {
@@ -640,15 +721,16 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
         // overlaps the start of the drop so a fast scroll doesn't carry the spot away first.
         .to(body, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0)
         .call(() => showPageVolty(null), [], 0.02)
-        .to(body, { scaleX: size * 1.05, scaleY: size * 0.92, duration: 0.12, ease: "power2.out", onUpdate: () => place(feet()) }, 0)
-        // Then a small hop up off the perch and a gravity drop to the ground.
+        .to(body, { scaleX: (size * 1.05) / peekK, scaleY: (size * 0.92) / peekK, duration: 0.12, ease: "power2.out", onUpdate: () => place(feet()) }, 0)
+        // Then an arcing hop off the perch, over to his corner (owner, 17 Dec 2026).
         .call(
           () => {
             const from = { ...posRef.current };
             fall.from = from;
-            fall.to = { x: clamp(from.x, boxW / 2 + EDGE, window.innerWidth - boxW / 2 - DOCK_CLEARANCE), y: groundY() };
-            // Right under the header there is no room to hop up; he just drops.
-            fall.arc = from.y - boxH < HEADER_CLEARANCE + DROP_ARC ? 0 : DROP_ARC;
+            fall.to = homePoint(boxW);
+            // As high as the distance calls for, but never up under the header.
+            const room = from.y - boxH - HEADER_CLEARANCE;
+            fall.arc = clamp(Math.min(HOP_HOME_MAX_ARC, 50 + Math.hypot(fall.to.x - from.x, fall.to.y - from.y) * 0.15), 0, room);
           },
           [],
           0.12
@@ -658,8 +740,8 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
           p,
           {
             t: 1,
-            duration: DROP_S,
-            ease: "power2.in",
+            duration: hopS,
+            ease: "power1.inOut",
             onUpdate: () => {
               const t = p.t;
               place({
@@ -670,14 +752,17 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
           },
           "drop"
         )
-        .to(body, { scaleX: 1, scaleY: 1, duration: DROP_S - 0.05, ease: "sine.inOut" }, "drop")
-        .to(shadowRef.current, { opacity: 1, scale: 1, duration: 0.2 }, `drop+=${DROP_S - 0.12}`)
+        // Grow back to his own size on the way, leaning into the hop and straightening before he lands.
+        .to(body, { scaleX: 1, scaleY: 1, duration: hopS * 0.7, ease: "sine.inOut" }, "drop")
+        .to(body, { rotation: lean, duration: hopS * 0.3, ease: "power2.out" }, "drop")
+        .to(body, { rotation: 0, duration: hopS * 0.35, ease: "sine.inOut" }, `drop+=${hopS * 0.6}`)
+        .to(shadowRef.current, { opacity: 1, scale: 1, duration: 0.2 }, `drop+=${hopS - 0.12}`)
         // Landing squash, as his feet touch the ground.
-        .to(body, { scaleX: 1.07, scaleY: 0.9, duration: 0.09, ease: "power2.in" }, `drop+=${DROP_S - 0.05}`)
-        .to(body, { scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(3)" }, `drop+=${DROP_S + 0.04}`);
+        .to(body, { scaleX: 1.07, scaleY: 0.9, duration: 0.09, ease: "power2.in" }, `drop+=${hopS - 0.05}`)
+        .to(body, { scaleX: 1, scaleY: 1, duration: 0.4, ease: "back.out(3)" }, `drop+=${hopS + 0.04}`);
       return true;
     },
-    [alignTo, boxW, place, scheduleRoam, toIdle]
+    [alignTo, boxW, place, scheduleRoam, toIdle, peekK, peekOff]
   );
 
   /**
@@ -798,8 +883,10 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     }
     const target = pickPageVolty(pageRef.current);
     const blocked = panelOpenRef.current || heroWaitRef.current;
-    // Stationary: no hop onto a page pose or slide off it; he just steps aside while it shows.
-    if (target !== pageRef.current && stationaryRef.current) {
+    // Stationary or stayPut: no hop onto a page pose or slide off it; he just steps aside while it shows.
+    // Peek (homepage on phones) is stationary but still hops onto poses and back (owner, 17 Dec 2026).
+    const holdStill = (stationaryRef.current && !peekRef.current) || stayPutRef.current;
+    if (target !== pageRef.current && holdStill) {
       pageRef.current = target;
     } else if (target !== pageRef.current) {
       const el = target ? pageVoltyElement(target) : null;
@@ -923,6 +1010,9 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
         show = window.setTimeout(tryShow, 300);
         return;
       }
+      if (peek) {
+        setGrown(true);
+      }
       setBubble({ tip: say, ...bubbleStyle(posRef.current, h, null) });
       clearTimer(poseTimer);
       poseTimer.current = window.setTimeout(toIdle, SAY_MS);
@@ -931,7 +1021,38 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     };
     show = window.setTimeout(tryShow, 600);
     return () => window.clearTimeout(show);
-  }, [say, away, look, h, toIdle, scheduleRoam, onSayDone]);
+  }, [say, away, look, h, toIdle, scheduleRoam, onSayDone, peek]);
+
+  // Peek: tuck back to the edge a few seconds after the last tap or tip.
+  useEffect(() => {
+    if (!(peek && grown) || bubble) {
+      return;
+    }
+    // Not mid-hop: the wrapper's resize would pull him off his arc (handOff tucks him back once he is off screen).
+    const t = window.setTimeout(() => {
+      if (!busyRef.current) {
+        setGrown(false);
+      }
+    }, PEEK_GROWN_MS);
+    return () => window.clearTimeout(t);
+  }, [peek, grown, bubble]);
+
+  // Peek: follow a mobile bottom bar (html[data-quote-bar]) up and down.
+  useEffect(() => {
+    if (!peek) {
+      return;
+    }
+    const mo = new MutationObserver(() => {
+      if (!hereRef.current || busyRef.current) {
+        return;
+      }
+      const y = groundY();
+      posRef.current = { ...posRef.current, y };
+      gsap.to(rootRef.current, { y, duration: prefersReducedMotion() ? 0 : 0.25, ease: "power2.out" });
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-quote-bar"] });
+    return () => mo.disconnect();
+  }, [peek]);
 
   // Landing clip → stance loop (a 300 ms crossfade; the landing ends in the old fist-raise pose).
   useEffect(() => {
@@ -1107,6 +1228,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     }
     e.currentTarget.releasePointerCapture(e.pointerId);
     suppressClick.current = true;
+    restRef.current = { ...posRef.current };
     if (!reduced) {
       gsap
         .timeline()
@@ -1133,7 +1255,15 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       suppressClick.current = false;
       return;
     }
+    // Peek (phones) too: one tap opens the chat straight away (owner, 17 Dec 2026).
     flyToPanel();
+  };
+
+  // Pivot at his feet: shrink and slide right, so his small figure stands 12px from the corner.
+  const peekStyle: CSSProperties = {
+    transform: peeking ? `translate(${peekOff}px, 0) scale(${PEEK_SCALE})` : "none",
+    transformOrigin: "0 0",
+    transition: reduced ? undefined : "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)",
   };
 
   const holdProps = {
@@ -1163,6 +1293,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
   return (
     <>
       <div ref={rootRef} className={`pointer-events-none fixed top-0 left-0 z-40 ${away ? "invisible" : ""}`} style={{ transform: "translate(-9999px, -9999px)" }}>
+        <div className="absolute top-0 left-0" style={peekStyle}>
         {/* Contact shadow on whatever he is standing on. */}
         <div ref={shadowRef} aria-hidden="true" className="absolute top-[-6px] left-[-34px] h-3 w-[68px] rounded-full bg-[radial-gradient(closest-side,rgb(15_23_42/0.22),transparent)]" />
         <div ref={bodyRef} className="absolute -translate-x-1/2 -translate-y-full" style={{ width: boxW, height: h, transformOrigin: "50% 100%" }}>
@@ -1178,7 +1309,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
               drag.current = null;
               settleRef.current();
             }}
-            className={`pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue ${stationary ? "cursor-pointer" : "cursor-grab touch-none active:cursor-grabbing"}`}
+            className={`pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue ${stationary ? "cursor-pointer" : "cursor-grab touch-none active:cursor-grabbing"} ${peeking ? "before:absolute before:-inset-8 before:content-['']" : ""}`}
             {...holdProps}
           />
           {!reduced &&
@@ -1252,12 +1383,13 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
             />
           )}
         </div>
+        </div>
       </div>
 
       <div aria-live="polite">
         {bubble && (
           <div className="fixed z-40" style={bubble.style} {...holdProps}>
-            <VoltyBubble key={bubble.tip.id} tip={bubble.tip} tail={bubble.tail} onDismiss={toIdle} onOpenPanel={flyToPanel} />
+            <VoltyBubble key={bubble.tip.id} tip={bubble.tip} tail={bubble.tail} onDismiss={toIdle} onOpenPanel={flyToPanel} compact={peek} />
           </div>
         )}
       </div>

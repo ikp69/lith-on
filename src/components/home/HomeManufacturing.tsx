@@ -46,6 +46,10 @@ const PHOTOS = [
   },
 ];
 
+/**
+ * Phones and tablets skip the photo collage while its slots still say "Photo
+ * needed" (AGENTS.md: no placeholders on live pages).
+ */
 export function HomeManufacturing() {
   return (
     <section aria-labelledby="home-manufacturing-title" data-ground-v2="wash-warm" className="section bg-canvas">
@@ -59,7 +63,7 @@ export function HomeManufacturing() {
               className="mb-8 lg:mb-6"
             />
           {/* Collage: three photo slots awaiting plant photography */}
-          <figure className="max-w-[560px] lg:max-w-none">
+          <figure className="hidden max-w-[560px] lg:block lg:max-w-none">
             <div className="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:relative lg:block lg:aspect-[760/490]">
               {PHOTOS.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.12} className={cn("min-w-0", p.frame)}>

@@ -28,6 +28,7 @@ const MORE = [
   },
 ];
 
+/** Phones and tablets skip the "Photo needed" slot (AGENTS.md: no placeholders on live pages). */
 export function HomeResults() {
   return (
     <section aria-labelledby="home-results-title" data-ground-v2="steel" className="section bg-canvas-warm">
@@ -47,7 +48,7 @@ export function HomeResults() {
             <PhotoNeeded
               subject="Invertis University storage yard and solar array, wide landscape"
               size="2400 × 1000 px or larger"
-              className="aspect-[16/9] sm:aspect-[2/1] lg:aspect-[1070/230]"
+              className="hidden aspect-[16/9] sm:aspect-[2/1] lg:flex lg:aspect-[1070/230]"
             />
             <div className="pt-4">
               <p className="tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-l text-ink">

@@ -24,6 +24,8 @@ import { ContainerSafety } from "@/components/figures/container-safety/figure";
 import { CutoverFigure } from "@/components/figures/cutover/figure";
 import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
 import { HomeLadder } from "@/components/home-range/HomeLadder";
+import { WhyExpandingBento } from "@/components/home/WhyExpandingBento";
+import { WhyLithOnTabs } from "@/components/home/WhyLithOnTabs";
 import { IceBatteryShield } from "@/components/figures/icebattery/figure";
 import { LfpCell } from "@/components/figures/lfp-cell/figure";
 import { CutoverVisual, CyclesVisual, StackVisual, ThermalVisual } from "@/components/home/EngineeringVisuals";
@@ -106,7 +108,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -531,6 +533,110 @@ export default function DesignSystemPage() {
         <section aria-labelledby="ladder-title" className="container-site pb-20">
           <HomeLadder />
         </section>
+      </Block>
+
+      <Block
+        id="WhyTabs"
+        title="Why Lith-On: business and home tabs (approved 17 Dec 2026, replaced the same day by WhyBento2)"
+        note="Approved 17 Dec 2026; replaced the homepage 'Why Lith-On' section (WhyBento) so it serves both audiences. One heading, two tabs using the design.md §2a labels. 'For business & utilities' is today's section unchanged. 'For homes & shops' fills the same four slots from the home range: facts list, a short paragraph with 'See the home range', the four home cut-outs with their ranges, and a lithium-against-lead-acid strip in place of the certifications. Facts only from src/data/home-products.ts and src/data/comparisons.ts."
+      >
+        <div className="container-site pb-6">
+          <p className="text-label text-ink-3">Desktop view (this window at 1024px or wider)</p>
+        </div>
+        <div className="bg-canvas py-12 lg:py-20">
+          <div className="container-site">
+            <WhyLithOnTabs />
+          </div>
+        </div>
+
+        <div className="container-site pt-12 pb-20">
+          <p className="text-label text-ink-3">Phone view, 390px (scroll inside each frame)</p>
+          <div className="mt-4 flex flex-wrap gap-8">
+            {[
+              { tab: "business", label: "Opens on: For business & utilities" },
+              { tab: "home", label: "Opens on: For homes & shops" },
+            ].map((f) => (
+              <figure key={f.tab} className="m-0">
+                <iframe
+                  title={`Why Lith-On section on a phone, ${f.tab} tab`}
+                  src={`/design-system/why${f.tab === "home" ? "?tab=home" : ""}#why-lithon-title`}
+                  loading="lazy"
+                  className="h-[760px] w-[390px] max-w-full rounded-[28px] border-8 border-ink bg-canvas"
+                />
+                <figcaption className="mt-2 text-small text-ink-2">{f.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <h3 className="mt-14 text-heading-3 text-ink">How it works</h3>
+          <dl className="mt-4 grid max-w-[880px] gap-x-10 gap-y-5 text-body sm:grid-cols-2">
+            <div>
+              <dt className="font-[500] text-ink">Desktop</dt>
+              <dd className="mt-1 text-ink-2">
+                The tab switch sits on the heading line, at the right. Below it the 6/6 split stays: facts and words left, product frame and proof
+                strip right. Both panels share one grid cell, so the section keeps the taller panel&apos;s height and the page never jumps when the
+                tab changes. The swap is a 300 ms fade (none with reduced motion).
+              </dd>
+            </div>
+            <div>
+              <dt className="font-[500] text-ink">Phone</dt>
+              <dd className="mt-1 text-ink-2">
+                The switch drops under the heading as a full-width two-half control (44px tall). The panel stacks: facts, words, product frame
+                (two by two), proof strip. Only the chosen panel takes space, so the shorter home tab leaves no gap; the page below moves up
+                by that difference, which is fine because the visitor is looking at the switch when it happens. VOLTY is one pose for the whole section, moved onto the
+                active tab&apos;s frame, so a tab switch never sends him away and back.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-[500] text-ink">Which tab opens first</dt>
+              <dd className="mt-1 text-ink-2">
+                Business, as today. Once live it can follow the visitor&apos;s choice: the hero&apos;s &quot;Power backup for your home or
+                shop&quot; link, the homepage doors and VOLTY&apos;s &quot;Business or home?&quot; pills could open the home tab.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-[500] text-ink">Access and search</dt>
+              <dd className="mt-1 text-ink-2">
+                Real ARIA tabs: arrow keys, Home and End move between them; only the selected tab is in the tab order. Both panels are in the
+                HTML, so search engines read both; the hidden one is inert and invisible to screen readers.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </Block>
+
+      <Block
+        id="WhyBento2"
+        title="Why Lith-On as an expanding bento (approved 17 Dec 2026, live on the homepage)"
+        note="Proposed 17 Dec 2026 as the next version of the homepage 'Why Lith-On'. Same two audience tabs; each tab is a bento of five tiles with one always open. Tap a small tile and it moves to the top-left and grows to 2×2 with its full detail, while the open one shrinks and the rest slide into place (spring, no bounce; instant with reduced motion). Desktop: 4 columns, open tile 2×2. Phone: 2 columns, open tile full width at the top; if it lands above the screen the page scrolls to it. All tile text is in the HTML. Tile grounds: surface, pale blue-grey and white with a hairline, no pastel rainbow. Facts as in WhyTabs plus the typical lead-acid values in src/data/comparisons.ts."
+      >
+        <div className="container-site pb-6">
+          <p className="text-label text-ink-3">Desktop view (this window at 1024px or wider). Tap any small tile.</p>
+        </div>
+        <section aria-labelledby="why-bento2-title" className="bg-canvas py-12 lg:py-20">
+          <div className="container-site">
+            <WhyExpandingBento headingId="why-bento2-title" />
+          </div>
+        </section>
+        <div className="container-site pt-12 pb-20">
+          <p className="text-label text-ink-3">Phone view, 390px (scroll inside each frame)</p>
+          <div className="mt-4 flex flex-wrap gap-8">
+            {[
+              { q: "?v=bento", label: "Opens on: For business & utilities" },
+              { q: "?v=bento&tab=home", label: "Opens on: For homes & shops" },
+            ].map((f) => (
+              <figure key={f.q} className="m-0">
+                <iframe
+                  title={`Expanding bento on a phone, ${f.label}`}
+                  src={`/design-system/why${f.q}#why-lithon-title`}
+                  loading="lazy"
+                  className="h-[760px] w-[390px] max-w-full rounded-[28px] border-8 border-ink bg-canvas"
+                />
+                <figcaption className="mt-2 text-small text-ink-2">{f.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </Block>
 
       <Block id="Rails" title="HorizontalRail" note="First rail: native swipe with snap and previous/next buttons. Second rail: scroll-driven on desktop (M5), pinned while vertical scroll moves the track; native swipe on phones and with reduced motion.">

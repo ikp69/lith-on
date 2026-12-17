@@ -1,7 +1,10 @@
+import { ActiveOnView } from "@/components/motion/ActiveOnView";
+import type { ComponentType } from "react";
 import { Button } from "@/components/system/Button";
 import { ScrollStory, type StoryChapter } from "@/components/system/ScrollStory";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { Stat } from "@/components/system/Stat";
+import { Stat, type StatData } from "@/components/system/Stat";
+import { type SwipeCard, SwipeCards } from "./SwipeCards";
 import { DieselVisual, OutageVisual, PeakVisual, SolarVisual } from "./ChallengeVisuals";
 
 /**
@@ -9,7 +12,7 @@ import { DieselVisual, OutageVisual, PeakVisual, SolarVisual } from "./Challenge
  * experience (M4): a live diagram per chapter, pinned on desktop, stacked on
  * phones. Every figure comes from a documented project in LITHON_DATA_VAULT.md.
  */
-function Outcome({ stat, href, cta }: { stat: React.ComponentProps<typeof Stat>; href: string; cta: string }) {
+function Outcome({ stat, href, cta }: { stat: StatData; href: string; cta: string }) {
   return (
     <div className="border-t border-line pt-6">
       <Stat {...stat} />
@@ -22,65 +25,136 @@ function Outcome({ stat, href, cta }: { stat: React.ComponentProps<typeof Stat>;
   );
 }
 
-const CHAPTERS: StoryChapter[] = [
+interface Problem {
+  id: string;
+  /** Short chip label on phones. */
+  chip: string;
+  title: string;
+  body: string;
+  Visual: ComponentType<{ compact?: boolean }>;
+  stat: StatData;
+  href: string;
+  cta: string;
+  /**
+   * Phone swipe cards: the same facts in near-equal lengths, so the four cards
+   * come out the same height (title on one line, body about 105 characters).
+   */
+  card: { title: string; body: string; note: string };
+}
+
+const PROBLEMS: Problem[] = [
   {
     id: "challenge-diesel",
+    chip: "Diesel",
     title: "Replace diesel generators",
     body: "Diesel backup is expensive to run and restricted under CAQM GRAP in Delhi-NCR. Storage charges from the grid and takes over silently when it fails.",
-    visual: <DieselVisual />,
-    aside: (
-      <Outcome
-        stat={{ value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" }}
-        href="/solutions#dg-reduction"
-        cta="Diesel replacement"
-      />
-    ),
+    Visual: DieselVisual,
+    stat: { value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" },
+    href: "/solutions#dg-reduction",
+    cta: "Diesel replacement",
+    card: {
+      title: "Replace diesel generators",
+      body: "Diesel is costly and restricted under CAQM GRAP in Delhi-NCR. Storage takes over silently when the grid fails.",
+      note: "500-flat society, Gurugram: ₹6.52 Cr to ₹1.76 Cr a year",
+    },
   },
   {
     id: "challenge-peak",
+    chip: "Peak demand",
     title: "Cut peak demand charges",
     body: "A few short spikes set your maximum demand charge for the month. The battery discharges through each spike, so grid draw stays under the contracted limit.",
-    visual: <PeakVisual />,
-    aside: (
-      <Outcome
-        stat={{ value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" }}
-        href="/solutions#peak-shaving"
-        cta="Peak demand shaving"
-      />
-    ),
+    Visual: PeakVisual,
+    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" },
+    href: "/solutions#peak-shaving",
+    cta: "Peak demand shaving",
+    card: {
+      title: "Cut peak demand charges",
+      body: "Short spikes set your monthly demand charge. The battery covers each one, so grid draw stays under the limit.",
+      note: "Highway EV fast-charging hub, storage-only model",
+    },
   },
   {
     id: "challenge-outage",
+    chip: "Grid failure",
     title: "Stay on when the grid fails",
     body: "The system takes over in under 20 milliseconds. Lifts keep moving, servers keep running, and nothing needs restarting.",
-    visual: <OutageVisual />,
-    aside: (
-      <Outcome
-        stat={{ value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover", note: "A diesel generator leaves 10–30 seconds without power" }}
-        href="/solutions#backup-power"
-        cta="Backup power"
-      />
-    ),
+    Visual: OutageVisual,
+    stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover", note: "A diesel generator leaves 10–30 seconds without power" },
+    href: "/solutions#backup-power",
+    cta: "Backup power",
+    card: {
+      title: "Stay on when the grid fails",
+      body: "The system takes over in under 20 milliseconds. Lifts keep moving, servers keep running, nothing restarts.",
+      note: "A diesel generator leaves 10–30 seconds without power",
+    },
   },
   {
     id: "challenge-solar",
+    chip: "Solar",
     title: "Use the solar you already generate",
     body: "Midday surplus is stored instead of exported cheaply, then released in the evening when tariffs are highest.",
-    visual: <SolarVisual />,
-    aside: (
-      <Outcome
-        stat={{ value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" }}
-        href="/solutions#solar-shifting"
-        cta="Solar shifting"
-      />
-    ),
+    Visual: SolarVisual,
+    stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" },
+    href: "/solutions#solar-shifting",
+    cta: "Solar shifting",
+    card: {
+      title: "Store the solar you generate",
+      body: "Midday surplus is stored instead of exported cheaply, then released in the evening when tariffs are highest.",
+      note: "1.04 MW BESS with 900 kWp of rooftop solar",
+    },
   },
 ];
 
+/** Desktop: the scroll story. */
+const CHAPTERS: StoryChapter[] = PROBLEMS.map((p) => ({
+  id: p.id,
+  title: p.title,
+  body: p.body,
+  visual: <p.Visual />,
+  aside: <Outcome stat={p.stat} href={p.href} cta={p.cta} />,
+}));
+
+/**
+ * Phones and tablets: one card per problem in a swipe rail
+ * (SwipeCards): the diagram at full size, the result as a large figure in Lith-On red.
+ * Both animate as soon as the card comes on screen, every time it is swiped back in.
+ */
+const CARDS: SwipeCard[] = PROBLEMS.map((p) => ({
+  id: `${p.id}-card`,
+  chip: p.chip,
+  title: p.card.title,
+  media: (
+    // One frame size for all four charts, so the cards line up.
+    <div className="aspect-[6/5] min-h-60 border-line border-b">
+      <ActiveOnView className="relative h-full" amount={0.5} replay>
+        <p.Visual compact />
+      </ActiveOnView>
+    </div>
+  ),
+  text: <p className="mt-2 text-body text-pretty text-ink-2">{p.card.body}</p>,
+  foot: (
+    <div className="border-line border-t pt-5">
+      <Stat {...p.stat} note={p.card.note} accent countReplay />
+      <div className="mt-4">
+        <Button href={p.href} variant="tertiary">
+          {p.cta}
+        </Button>
+      </div>
+    </div>
+  ),
+}));
+
+const INTRO_LEAD = "What changes when a facility replaces diesel backup and grid peaks with Lith-On storage.";
+
+/** Phones and tablets: swipe cards (CARDS). Desktop: the pinned scroll story. */
 export function HomeChallenges() {
   return (
     <section aria-labelledby="home-challenges-title" data-ground-v2="steel" className="section bg-canvas-warm">
-      <div className="container-site">
+      <div className="container-site lg:hidden">
+        <SectionIntro title="Four problems storage solves on site" lead={INTRO_LEAD} className="mb-6" />
+        <SwipeCards label="Problems storage solves" cards={CARDS} />
+      </div>
+      <div className="container-site hidden lg:block">
         <ScrollStory
           chapters={CHAPTERS}
           mediaAspect="5/4"
@@ -88,7 +162,7 @@ export function HomeChallenges() {
           intro={
             <SectionIntro
               title={<span id="home-challenges-title">Four problems storage solves on site</span>}
-              lead="What changes when a facility replaces diesel backup and grid peaks with Lith-On storage."
+              lead={INTRO_LEAD}
               split
               className="lg:mb-8"
             />

@@ -144,6 +144,19 @@ const RULES: Rule[] = [
   },
 ];
 
+/**
+ * Homepage on phones: a short question for both audiences,
+ * shown once the "Which are you?" doors have scrolled past.
+ */
+export const HOME_CHOICE_TIP: VoltyTip = {
+  id: "home-choice",
+  message: "Business or home? I'll point you the right way.",
+  actions: [
+    { label: "For business", href: "/products/battery-energy-storage-systems" },
+    { label: "For my home", href: "/products/home" },
+  ],
+};
+
 const HOME_TIP: VoltyTip = {
   id: "home",
   message: "Hi, I'm VOLTY, Lith-On's energy guide. Planning storage for a plant, campus or solar project? Start with a sizing request.",

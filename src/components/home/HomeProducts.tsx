@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { type KeyboardEvent, type PointerEvent, type RefObject, useCallback, useRef, useState } from "react";
 import { HomeRangeStrip } from "@/components/home/HomeRangeStrip";
+import { ActiveOnView } from "@/components/motion/ActiveOnView";
 import { Button } from "@/components/system/Button";
 import { HorizontalRail, type RailSeek, RailItem } from "@/components/system/HorizontalRail";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -359,6 +361,64 @@ function CapacityAxis({ progress, trackEnd, seekRef }: { progress: number; track
   );
 }
 
+/**
+ * Phones and tablets: the four families as a
+ * capacity ladder, smallest to largest, all in view at once. Each row links to
+ * its product; its bar shows capacity per unit on the desktop axis's log scale
+ * (10 kWh to 10 MWh), and the bars grow in turn when the list comes on screen.
+ */
+function ProductLadder() {
+  return (
+    <ActiveOnView amount={0.3} delay={200} className="lg:hidden">
+      <ul className="border-line border-b">
+        {PRODUCTS.map((p, idx) => {
+          const landscape = p.image.width > p.image.height;
+          return (
+            <li key={p.slug} className="border-line border-t">
+              <Link
+                href={`/products/${p.slug}`}
+                className="group/row flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm"
+              >
+                <div className="relative flex h-32 w-28 shrink-0 items-center justify-center overflow-hidden rounded-media bg-surface">
+                  <Image
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    width={p.image.width}
+                    height={p.image.height}
+                    sizes="112px"
+                    quality={75}
+                    className={cn("object-contain drop-shadow-product-lift", landscape ? "h-auto w-[88%]" : "h-[80%] w-auto")}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="tabular flex items-baseline gap-x-1 text-heading-1 text-ink">
+                    <span>{p.capacity}</span>
+                    <span className="text-[0.42em] font-[500] tracking-normal">{p.capacityUnit}</span>
+                    {p.capacityNote && <span className="ml-1 text-[12px] font-[500] tracking-normal text-ink-3">{p.capacityNote}</span>}
+                  </p>
+                  <h3 className="mt-1 text-body font-[500] text-ink transition-colors group-hover/row:text-lithon-blue">{p.name}</h3>
+                  <p className="mt-0.5 text-small text-pretty text-ink-3">
+                    <span className="tabular text-ink-2">{p.power}</span> · {p.format}
+                  </p>
+                  <span aria-hidden="true" className="mt-3 block h-1 overflow-hidden rounded-full bg-line">
+                    <span
+                      className="block h-full origin-left scale-x-0 rounded-full bg-lithon-blue group-data-[active=true]:scale-x-100 motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:scale-x-100"
+                      style={{ width: `${POSITIONS[idx]}%`, transitionDelay: `${idx * 120}ms` }}
+                    />
+                  </span>
+                </div>
+                <ChevronRight className="size-5 shrink-0 text-ink-3 transition-transform group-hover/row:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-[13px] text-ink-3">Bars: capacity per unit, 10 kWh to 10 MWh, logarithmic scale.</p>
+    </ActiveOnView>
+  );
+}
+
+/** Phones and tablets: the capacity ladder. Desktop: the pinned rail with its capacity axis. */
 export function HomeProducts() {
   const seekRef = useRef<RailSeek | null>(null);
   const [rail, setRail] = useState({ progress: 0, trackEnd: 1 });
@@ -385,21 +445,24 @@ export function HomeProducts() {
             </Button>
           </div>
         </div>
-        <HorizontalRail
-          label="Lith-On product families"
-          scrollDriven
-          bleed
-          controlRef={seekRef}
-          tailRatio={TAIL_RATIO}
-          onProgress={onProgress}
-          footer={<CapacityAxis progress={rail.progress} trackEnd={rail.trackEnd} seekRef={seekRef} />}
-        >
-          {PRODUCTS.map((p, idx) => (
-            <RailItem key={p.slug} className="w-[min(82vw,360px)] md:w-[min(44vw,380px)] lg:w-[clamp(340px,34vw,480px)]">
-              <ProductItem product={p} active={idx === active} />
-            </RailItem>
-          ))}
-        </HorizontalRail>
+        <ProductLadder />
+        <div className="hidden lg:block">
+          <HorizontalRail
+            label="Lith-On product families"
+            scrollDriven
+            bleed
+            controlRef={seekRef}
+            tailRatio={TAIL_RATIO}
+            onProgress={onProgress}
+            footer={<CapacityAxis progress={rail.progress} trackEnd={rail.trackEnd} seekRef={seekRef} />}
+          >
+            {PRODUCTS.map((p, idx) => (
+              <RailItem key={p.slug} className="w-[min(82vw,360px)] md:w-[min(44vw,380px)] lg:w-[clamp(340px,34vw,480px)]">
+                <ProductItem product={p} active={idx === active} />
+              </RailItem>
+            ))}
+          </HorizontalRail>
+        </div>
         <div className="mt-10 border-t border-line pt-5 lg:flex lg:items-baseline lg:gap-8">
           <p className="text-small font-[500] text-ink lg:shrink-0">Also in the range</p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 lg:mt-0">
@@ -407,7 +470,7 @@ export function HomeProducts() {
               <li key={p.href}>
                 <Link
                   href={p.href}
-                  className="inline-flex min-h-9 items-baseline gap-2 text-small text-ink-2 underline-offset-4 hover:text-lithon-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm"
+                  className="inline-flex min-h-11 items-center gap-2 text-small lg:min-h-9 lg:items-baseline text-ink-2 underline-offset-4 hover:text-lithon-blue hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm"
                 >
                   {p.label}
                   <span className="tabular text-ink-3">{p.meta}</span>
@@ -416,7 +479,20 @@ export function HomeProducts() {
             ))}
           </ul>
         </div>
-        <HomeRangeStrip />
+        {/* Phones: one line to the home range (design.md §2a: cross-links are one line) */}
+            <p className="mt-10 border-t border-line pt-5 text-body text-ink-2 lg:hidden">
+              Looking for home backup?{" "}
+              <Link
+                href="/products/home"
+                className="group inline-flex min-h-11 items-center gap-1.5 font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+              >
+                See the home range
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+              </Link>
+            </p>
+            <div className="hidden lg:block">
+              <HomeRangeStrip />
+            </div>
       </div>
     </section>
   );

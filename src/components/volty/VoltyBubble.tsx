@@ -16,6 +16,11 @@ type Props = {
   onOpenPanel: () => void;
   tail?: VoltyBubbleTail;
   className?: string;
+  /**
+   * Phones on the mobile preview: a narrow bubble, the message on one or two lines
+   * and every action as an equal choice pill (no "More options"; tapping VOLTY opens the chat).
+   */
+  compact?: boolean;
 };
 
 /** How long the typing dots show before the tip. */
@@ -32,7 +37,7 @@ const TAIL_CLASS = {
  * into the full panel. A tail points at him; it grows in once from the tail
  * via @starting-style, shows typing dots for under a second, then the tip.
  */
-export function VoltyBubble({ tip, onDismiss, onOpenPanel, tail, className }: Props) {
+export function VoltyBubble({ tip, onDismiss, onOpenPanel, tail, className, compact = false }: Props) {
   // A short "typing" beat before the tip, so it reads as him speaking. Skipped under reduced motion.
   // Mounted fresh per tip (keyed by the parent), so this runs once per tip.
   const [typing, setTyping] = useState(() => !prefersReducedMotion());
@@ -50,6 +55,52 @@ export function VoltyBubble({ tip, onDismiss, onOpenPanel, tail, className }: Pr
 
   const tailStyle: CSSProperties | undefined = tail && (tail.edge === "bottom" ? { left: tail.at } : { top: tail.at });
   const origin = tail ? `${tail.edge === "bottom" ? `${tail.at}px 100%` : `${tail.edge === "left" ? "0" : "100%"} ${tail.at}px`}` : "50% 100%";
+
+  const choiceClass =
+    "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong px-4 text-small font-[600] text-ink transition-[background-color,scale] duration-150 hover:bg-surface active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue motion-reduce:transition-none";
+
+  if (compact) {
+    return (
+      <div
+        className={cn(
+          "relative w-[min(300px,calc(100vw-2rem))] rounded-media border border-line bg-canvas py-3 pr-2 pl-4 shadow-popover transition-[opacity,scale,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] starting:translate-y-1 starting:scale-95 starting:opacity-0 motion-reduce:transition-none",
+          className
+        )}
+        style={{ transformOrigin: origin }}
+      >
+        {tail && (
+          <span aria-hidden="true" className={cn("absolute h-3.5 w-3.5 rotate-45 border-line bg-canvas", TAIL_CLASS[tail.edge])} style={tailStyle} />
+        )}
+        <div className="flex items-start justify-between gap-1">
+          <p className="pt-1.5 text-small leading-snug text-ink">
+            <span className="sr-only">VOLTY says: </span>
+            {tip.message}
+          </p>
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label="Dismiss VOLTY's tip"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-2 pr-2">
+          {tip.actions.slice(0, 2).map((a) =>
+            a.external ? (
+              <a key={a.href} href={a.href} className={choiceClass}>
+                {a.label}
+              </a>
+            ) : (
+              <Link key={a.href} href={a.href} onClick={onDismiss} className={choiceClass}>
+                {a.label}
+              </Link>
+            )
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

@@ -7,7 +7,7 @@ import { openChat } from "./volty-chat";
 import { VoltyPanel } from "./VoltyPanel";
 import { VoltyRoamer } from "./VoltyRoamer";
 import { announcePanel, CITY_CINEMATIC_QUERY, VOLTY_SUMMON_EVENT, type VoltySummonDetail } from "./volty-events";
-import { tipForPath, type VoltyTip } from "./volty-script";
+import { HOME_CHOICE_TIP, tipForPath, type VoltyTip } from "./volty-script";
 import { hasSeenTip, isMuted, isQuiet, markTipSeen, setMutedStored, setQuietStored } from "./volty-storage";
 
 const TIP_DELAY = 3500;
@@ -18,6 +18,19 @@ const useIsClient = () =>
   useSyncExternalStore(
     subscribeNever,
     () => true,
+    () => false
+  );
+
+const PHONE_QUERY = "(width < 1024px)";
+const subscribePhone = (onChange: () => void) => {
+  const mq = window.matchMedia(PHONE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const usePhone = () =>
+  useSyncExternalStore(
+    subscribePhone,
+    () => window.matchMedia(PHONE_QUERY).matches,
     () => false
   );
 
@@ -40,7 +53,11 @@ const useIsClient = () =>
 export function VoltyCompanion() {
   const pathname = usePathname();
   const isClient = useIsClient();
-  const tip = tipForPath(pathname);
+  const isPhone = usePhone();
+  const isHome = pathname === "/";
+  // Homepage on phones: he rests small in the corner and asks "business or home?".
+  const peek = isHome && isPhone;
+  const tip = peek ? HOME_CHOICE_TIP : tipForPath(pathname);
   const [say, setSay] = useState<{ path: string; tip: VoltyTip } | null>(null);
   const [open, setOpen] = useState(false);
   const [chatting, setChatting] = useState(false);
@@ -48,7 +65,6 @@ export function VoltyCompanion() {
   const [quiet, setQuiet] = useState(() => typeof window !== "undefined" && isQuiet());
   const [muted, setMuted] = useState(() => typeof window !== "undefined" && isMuted());
 
-  const isHome = pathname === "/";
   const waitForHero = isClient && isHome && window.matchMedia(CITY_CINEMATIC_QUERY).matches;
 
   const setPanelOpen = useCallback((next: boolean) => {
@@ -70,12 +86,17 @@ export function VoltyCompanion() {
     return () => window.clearTimeout(t);
   }, [pathname, tip]);
 
+  const tipRef = useRef(tip);
+  useEffect(() => {
+    tipRef.current = tip;
+  }, [tip]);
+
   // summonVolty() from anywhere on the site.
   useEffect(() => {
     const onSummon = (event: Event) => {
       const detail = (event as CustomEvent<VoltySummonDetail>).detail;
       if (detail?.open === false) {
-        setSay({ path: window.location.pathname, tip: tipForPath(window.location.pathname) });
+        setSay({ path: window.location.pathname, tip: tipRef.current });
         return;
       }
       setArrive(Boolean(detail?.arrive));
@@ -123,10 +144,13 @@ export function VoltyCompanion() {
       {isClient && (
         <VoltyRoamer
           // Remount between the homepage and other pages, so he waits for the hero on "/" and lands fresh elsewhere.
-          key={isHome ? "home" : "site"}
+          key={`${isHome ? "home" : "site"}${peek ? "-peek" : ""}`}
           waitForHero={waitForHero}
           // Owner, 8 Dec 2026: no wandering along the bottom edge; he stands at the bottom right.
           autoRoam={false}
+          // He hops onto page poses and back (design.md §18 hand-off). Phones' homepage: no drag or sky landing, but he still hops to poses.
+          stationary={peek}
+          peek={peek}
           say={say?.path === pathname ? say.tip : null}
           onSayDone={sayDone}
         />

@@ -33,7 +33,7 @@ const DOORS = [
 
 export function HomeAudienceSplit() {
   return (
-    <section aria-labelledby="audience-title" className="section-tight bg-canvas">
+    <section aria-labelledby="audience-title" className="section-tight bg-canvas lg:pt-0">
       <div className="container-site">
         <h2 id="audience-title" className="sr-only">
           Products for business and for homes

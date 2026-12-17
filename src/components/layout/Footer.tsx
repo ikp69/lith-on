@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { MORE_PRODUCTS } from "@/data/navigation";
@@ -75,7 +76,7 @@ const frame = "container-site w-[calc(100%-32px)] border-line border-x px-0 sm:w
 const CITY_TILES = [false, true, false, true];
 const focusCls = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue";
 const linkCls = `inline-flex min-h-8 items-center py-1 text-small leading-snug text-ink-2 transition-colors hover:text-ink ${focusCls}`;
-const contactCls = `tabular inline-flex min-h-8 items-center text-body font-[500] text-ink transition-colors hover:text-lithon-blue ${focusCls}`;
+const contactCls = `tabular inline-flex min-h-11 items-center lg:min-h-8 text-body font-[500] text-ink transition-colors hover:text-lithon-blue ${focusCls}`;
 
 export function Footer() {
   return (
@@ -112,14 +113,40 @@ export function Footer() {
                   </a>
                 </li>
               </ul>
-              <a href="mailto:tech@lith-onbharat.com" className={`inline-flex min-h-8 items-center text-body text-lithon-blue hover:underline ${focusCls}`}>
+              <a href="mailto:tech@lith-onbharat.com" className={`inline-flex min-h-11 items-center lg:min-h-8 text-body text-lithon-blue hover:underline ${focusCls}`}>
                 tech@lith-onbharat.com
               </a>
             </div>
 
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4 lg:col-span-8">
+          {/* Phones and tablets: the directory as accordions (one group open at a time to scan, 44px rows).
+              Desktop keeps the link columns and the "More systems" band below. */}
+          <nav aria-label="Footer" className="lg:hidden">
+            <ul>
+              {[...COLUMNS, { title: "More systems", links: MORE_PRODUCTS }].map((c) => (
+                <li key={c.title} className="border-line border-b last:border-b-0">
+                  <details className="group/acc">
+                    <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-body font-[500] text-ink sm:px-6 [&::-webkit-details-marker]:hidden ${focusCls}`}>
+                      {c.title}
+                      <ChevronDown className="h-5 w-5 text-ink-3 transition-transform duration-200 group-open/acc:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                    </summary>
+                    <ul className="px-5 pb-3 sm:px-6">
+                      {c.links.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className={`inline-flex min-h-11 items-center text-body text-ink-2 transition-colors hover:text-ink ${focusCls}`}>
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer" className="hidden grid-cols-2 gap-px bg-line sm:grid-cols-4 lg:col-span-8 lg:grid">
             {COLUMNS.map((c) => (
               <div key={c.title} className="bg-canvas p-5 sm:px-6 lg:py-8">
                 <h3 className="text-small font-[500] text-ink">{c.title}</h3>
@@ -139,7 +166,7 @@ export function Footer() {
       </div>
 
       {/* Every other product (owner, 20 Nov 2026: show all products everywhere) */}
-      <div className={band}>
+      <div className={`${band} hidden lg:block`}>
         <nav aria-label="More products" className={frame}>
           <div className="p-5 sm:p-6 lg:px-8">
           <h3 className="text-label text-ink-3">More systems</h3>

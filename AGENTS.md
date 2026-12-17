@@ -8,9 +8,9 @@ Every coding agent working on the UI **must read `design.md`** before implementi
 - **Light-First Canvas**: The primary background must be pure white (`#FFFFFF`) or off-white (`#FAFAF8`). Light neutral grey (`#F3F4F6`) or pale blue-grey (`#F0F4F8`) may be used for technical panels and tables.
 - **Brand Accent Colours**:
   - **Lith-On Red (`#F74530`)**: Used exclusively as a high-emphasis accent for primary calls to action (CTAs), live indicators, and critical data points.
-  - **Lith-On Blue (`#0B3388`)**: Used selectively for technical highlights, engineering links, icons, and certification badges.
+  - **Lith-On Blue (`#0B3388`)**: Used for technical highlights, engineering links, icons and certification badges, and as the ground of one section band per page (owner decision, 17 Dec 2026; see `design.md` §11 "Strong grounds").
 - **Colour Prohibitions**:
-  - Do NOT use dark blue (`#0B132B`) or `#0B3388` as the full-page or default section background.
+  - Do NOT use dark blue (`#0B132B`) or `#0B3388` as the full-page or default section background. One Lith-On blue section band per page is allowed (design.md §11); it never holds a red button.
   - Do NOT create a website where every section is blue.
   - Do NOT alternate large red and blue background stripes.
   - Do NOT use cybernetic purple, neon gradients, or artificial glowing borders.

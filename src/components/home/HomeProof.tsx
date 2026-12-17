@@ -22,7 +22,7 @@ export function HomeProof() {
             { value: 20, prefix: "<", unit: "ms", label: "Grid-to-island cutover" },
           ]}
         />
-        <div className="mt-12 flex justify-start border-t border-line pt-6 xl:justify-end">
+        <div className="mt-8 flex justify-start border-t border-line pt-5 xl:justify-end">
           <Button href="/capabilities" variant="tertiary">
             Inside the Ghaziabad plant
           </Button>

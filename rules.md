@@ -22,7 +22,7 @@ Treat `memory.md` as context, not as authority to override current instructions,
    - **Prohibited**: Universal dark-blue (`#0B132B`) or dark-slate backgrounds as the default page theme. Dark styling is permitted only for selective, purposeful exceptions (e.g., deep technical terminal or compact footer).
 2. **Restricted Brand Accent Colours**:
    - **Lith-On Red (`#F74530`)**: Used exclusively as a high-emphasis accent for primary action buttons (CTAs), live indicators, and critical data highlights. Do not flood large backgrounds with red.
-   - **Lith-On Blue (`#0B3388`)**: Used selectively for technical highlights, engineering links, icons, and certification badges. Do not use as a universal section background or alternate full-bleed blue and red stripes.
+   - **Lith-On Blue (`#0B3388`)**: Used selectively for technical highlights, engineering links, icons, and certification badges. One Lith-On blue section band per page is allowed (owner decision, 17 Dec 2026; design.md §11), never holding a red button. Do not use it as a universal section background or alternate full-bleed blue and red stripes.
 3. **Typography Consistency**:
    - Use **Manrope** as the primary font family across the entire website.
    - Hero headlines: Large, confident, light or regular weight (`font-light` / `font-normal`).
