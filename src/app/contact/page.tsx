@@ -3,10 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContactIntake } from "@/components/contact/ContactIntake";
+import { OfficeMap } from "@/components/contact/OfficeMap";
 import { LineReveal } from "@/components/motion/LineReveal";
-import { Button } from "@/components/system/Button";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { CORPORATE_OFFICE, MANUFACTURING_UNIT, mapsLink, oneLine, PLANT_FACT, REGISTERED_OFFICE } from "@/data/offices";
 
 export const metadata: Metadata = {
   title: "Contact Lith-On | Technical Sizing, Distributor Enquiries and Support",
@@ -17,17 +16,11 @@ export const metadata: Metadata = {
 /**
  * /contact (audit §6.13). Split intake (CON-01): intro, three intents and
  * direct contacts on the left; the form on the right (ContactIntake, client).
- * Then the three sites (CON-02: manufacturing unit and registered office in
- * Ghaziabad, corporate office in Noida; owner, 8 Dec 2026; src/data/offices.ts) and the recruitment fraud notice (CON-03,
+ * Then the three sites (CON-02, OfficeMap: an accordion of the corporate office in Noida and the manufacturing
+ * unit and registered office in Ghaziabad over a Google map; approved 18 Dec 2026; owner, 8 Dec 2026; src/data/offices.ts) and the recruitment fraud notice (CON-03,
  * mandatory per AGENTS.md). Facts from content/contact.md,
  * content/warranty-and-support.md (support hours) and LITHON_DATA_VAULT.md §1.
  */
-
-const SITES = [
-  { office: MANUFACTURING_UNIT, note: PLANT_FACT },
-  { office: REGISTERED_OFFICE, note: undefined },
-  { office: CORPORATE_OFFICE, note: undefined },
-];
 
 const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm";
 
@@ -116,22 +109,8 @@ export default function ContactPage() {
       {/* CON-02 */}
       <section id="offices" aria-labelledby="offices-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site">
-          <SectionIntro title={<span id="offices-title">Our offices</span>} lead="Our manufacturing unit and registered office in Ghaziabad, and our corporate office in Noida." split className="mb-8 lg:mb-10" />
-          <div className="grid gap-10 md:grid-cols-3 md:gap-6">
-            {SITES.map(({ office, note }) => (
-              <div key={office.id} className="border-t border-ink pt-6">
-                <p className="text-small text-ink-3">{office.title}</p>
-                <h3 className="mt-2 text-heading-2 text-ink">{office.city}</h3>
-                <address className="mt-4 text-body not-italic text-ink-2">{oneLine(office)}</address>
-                {note && <p className="mt-4 text-small text-ink-3">{note}</p>}
-                <div className="mt-4">
-                  <Button href={mapsLink(office)} external variant="tertiary">
-                    Get directions
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SectionIntro title={<span id="offices-title">Our offices</span>} lead="Our corporate office in Noida, and our manufacturing unit and registered office in Ghaziabad." split className="mb-8 lg:mb-10" />
+          <OfficeMap />
         </div>
       </section>
 

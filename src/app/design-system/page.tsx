@@ -30,6 +30,7 @@ import { IceBatteryShield } from "@/components/figures/icebattery/figure";
 import { LfpCell } from "@/components/figures/lfp-cell/figure";
 import { CutoverVisual, CyclesVisual, StackVisual, ThermalVisual } from "@/components/home/EngineeringVisuals";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
+import { OfficeMap } from "@/components/contact/OfficeMap";
 import { CutoverCompare } from "@/components/technology/CutoverCompare";
 import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
@@ -108,7 +109,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -806,6 +807,16 @@ export default function DesignSystemPage() {
 
       <Block id="Volty" title="VOLTY on the live site" note="Live on every page since 30 Nov 2026 (design.md §18). He is on this page now, at the bottom of the screen.">
         <VoltyRoamDemo />
+      </Block>
+      <Block
+        id="Offices"
+        title="Office map (live on /contact)"
+        note="v2, 18 Dec 2026 (v1 with icon wells and a side-by-side map was retired). For /contact: a Google map in its natural colours fills the frame with Google's own pin; a white ledger floats over its left side with the three sites as a one-open accordion, the open site's address, directions and copy button directly under its row (below 1024px the map also opens inside the chosen site's panel). Live on /contact (CON-02) since 18 Dec 2026, replacing the three-column 'Our offices' list. Google's place card is clipped off the top; its attribution stays. The Ghaziabad pins point at Morta village until the owner confirms exact locations."
+      >
+        <div className="container-site pb-16">
+          <p className="mb-4 text-small text-ink-3">Contact page, section CON-02</p>
+          <OfficeMap />
+        </div>
       </Block>
     </div>
   );
