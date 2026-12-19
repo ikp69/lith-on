@@ -100,10 +100,12 @@ const SECTORS: Sector[] = [
   {
     id: "education",
     name: "Education",
-    image: "/images/industries/campus-sector.webp",
-    alt: "Battery storage cabinets beside a university engineering block",
-    illustrative: true,
-    caption: "Illustrative scene",
+    // Owner, 19 Dec 2026: no generated campus image beside the Invertis figures. The real Invertis
+    // photos (public/images/installations/invertis-*) are too small for this frame (largest 1070 × 295).
+    image: { needed: "Lith-On cabinets at Invertis University, Bareilly, landscape", size: "2400 × 1500 px" },
+    alt: "Lith-On storage cabinets at Invertis University",
+    illustrative: false,
+    caption: "Photograph to be supplied",
     challenge: "Hostels, labs and computing centres need power around the clock, and diesel backup is noisy and costly to run.",
     stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" },
     outcomes: [
@@ -120,8 +122,8 @@ const SECTORS: Sector[] = [
   {
     id: "manufacturing",
     name: "Manufacturing",
-    image: "/images/industries/industrial-sector.webp",
-    alt: "Battery storage cabinets under a canopy at a factory",
+    image: "/images/vivek/sectors/industrial-plant-bess.webp",
+    alt: "Lith-On storage cabinets under a canopy outside a factory",
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "A short interruption can stop a production line, and motor start-ups push maximum demand charges up.",
@@ -132,8 +134,8 @@ const SECTORS: Sector[] = [
   {
     id: "commercial",
     name: "Commercial buildings",
-    image: "/images/industries/commercial-sector.webp",
-    alt: "Battery storage cabinets outside an office and commercial building",
+    image: "/images/vivek/sectors/commercial-office-bess.webp",
+    alt: "Lith-On storage cabinets in a shelter beside an office tower",
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Lifts, pumps and common areas need backup, air-conditioning drives up demand charges, and CAQM GRAP restricts diesel generators in Delhi-NCR.",
@@ -144,8 +146,8 @@ const SECTORS: Sector[] = [
   {
     id: "residential",
     name: "Residential societies",
-    image: "/images/hero-sec/scene-residential.webp",
-    alt: "Apartment towers with a solar carport and a paved forecourt",
+    image: "/images/vivek/sectors/residential-apartments-bess.webp",
+    alt: "Lith-On storage cabinets under a canopy beside apartment blocks",
     illustrative: true,
     caption: "Illustrative scene",
     challenge:
@@ -164,8 +166,8 @@ const SECTORS: Sector[] = [
   {
     id: "healthcare",
     name: "Healthcare",
-    image: "/images/industries/hospital-sector.webp",
-    alt: "Battery storage cabinets near a hospital emergency entrance",
+    image: "/images/vivek/sectors/hospital-bess.webp",
+    alt: "Lith-On storage cabinets under a canopy outside a hospital",
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Critical equipment cannot wait 10–30 seconds for a diesel generator to start.",
@@ -176,10 +178,10 @@ const SECTORS: Sector[] = [
   {
     id: "ev-infrastructure",
     name: "EV charging",
-    image: { needed: "Lith-On cabinet at a fuel station or EV charging hub, landscape", size: "2400 × 1500 px" },
-    alt: "A Lith-On outdoor storage cabinet installed at a fuel station",
-    illustrative: false,
-    caption: "Photograph to be supplied",
+    image: "/images/vivek/sectors/ev-charging-bess.webp",
+    alt: "A Lith-On storage cabinet beside EV fast chargers under a canopy",
+    illustrative: true,
+    caption: "Illustrative scene",
     challenge: "Several fast chargers starting at once set a high maximum demand charge, often 40–60% of the bill.",
     stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" },
     outcomes: [
@@ -197,10 +199,10 @@ const SECTORS: Sector[] = [
   {
     id: "data-centers",
     name: "Data centres and telecom",
-    image: { needed: "Indoor Lith-On installation in a server or telecom room, landscape", size: "2400 × 1500 px" },
-    alt: "A large Lith-On storage cabinet installed indoors",
-    illustrative: false,
-    caption: "Photograph to be supplied",
+    image: "/images/vivek/sectors/data-centre-bess.webp",
+    alt: "Lith-On storage cabinets outside a data-centre building",
+    illustrative: true,
+    caption: "Illustrative scene",
     challenge: "Servers and network equipment must ride through outages without rebooting.",
     stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Servers run without a separate double-conversion UPS" },
     outcomes: ["Wi-Fi routers and IT servers keep running", "Lith-On-50 cabinets for telecom towers", "480 V telecom battery systems and rack modules"],

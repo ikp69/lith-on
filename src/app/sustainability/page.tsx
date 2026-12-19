@@ -58,7 +58,7 @@ export default function SustainabilityPage() {
         title={["Backup power", "without the exhaust"]}
         emphasisLine={1}
         lead="Lith-On systems replace diesel generator running with stored energy: no fuel burned on site, no exhaust and far less noise."
-        image={{ src: "/images/scenes/campus.webp", alt: "Battery storage cabinets under a canopy outside a campus engineering block on a clear day", illustrative: true }}
+        image={{ src: "/images/vivek/sectors/education-campus-bess.webp", alt: "Lith-On storage cabinets under a canopy beside a college entrance", illustrative: true }}
       />
 
       {/* SUS-02 */}

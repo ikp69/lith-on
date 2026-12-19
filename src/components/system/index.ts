@@ -2,6 +2,7 @@ export { BentoGrid, BentoTile } from "./BentoGrid";
 export { Button } from "./Button";
 export { ClosingCTA } from "./ClosingCTA";
 export { HorizontalRail, RailItem } from "./HorizontalRail";
+export { type CarouselImage, ImageCarousel } from "./ImageCarousel";
 export { FigureSplit } from "./FigureSplit";
 export { type Hotspot, HotspotFigure } from "./HotspotFigure";
 export { MediaFrame } from "./MediaFrame";

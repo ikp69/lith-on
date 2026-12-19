@@ -17,6 +17,13 @@ import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
 import { LEAD_ACID_VS_LITHIUM } from "@/data/comparisons";
 
+const TECH_INDEX = [
+  { label: "IceBattery® thermal shield", href: "#icebattery" },
+  { label: "Under-20 ms cutover", href: "#waveform" },
+  { label: "Control stack and modes", href: "#stack" },
+  { label: "LFP cells", href: "#lifepo4" },
+];
+
 export const metadata: Metadata = {
   title: "Technology | IceBattery®, Under-20 ms Cutover and LFP | Lith-On",
   description:
@@ -135,16 +142,25 @@ export default function TechnologyPage() {
     <div className="bg-canvas">
       {/* TEC-01 */}
       <PageHero
-        variant="editorial"
+        variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Technology" }]}
         title={["How a Lith-On", "system works"]}
         lead="A ceramic thermal shield, instant cutover, a control stack built in-house and long-life LFP cells."
-        index={[
-          { label: "IceBattery® thermal shield", href: "#icebattery" },
-          { label: "Under-20 ms cutover", href: "#waveform" },
-          { label: "Control stack and modes", href: "#stack" },
-          { label: "LFP cells", href: "#lifepo4" },
-        ]}
+        image={{ src: "/images/vivek/banners/technology-glow-with-container.webp", alt: "A Lith-On container beside lit storage cabinets, solar panels and wind turbines at sunset", illustrative: true }}
+        signature={
+          <nav aria-label="On this page">
+            <ol className="space-y-2 text-small">
+              {TECH_INDEX.map((item, i) => (
+                <li key={item.href}>
+                  <a href={item.href} className="flex gap-3 text-on-dark hover:text-white hover:underline underline-offset-4">
+                    <span className="tabular text-on-dark-2">{String(i + 1).padStart(2, "0")}</span>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        }
       />
 
       {/* TEC-02 Inside the system: the container explode (Anatomy figure, 12 Dec 2026). Heading beside the figure and the

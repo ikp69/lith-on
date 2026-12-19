@@ -18,7 +18,7 @@ const DOORS = [
     text: "For factories, campuses, hospitals, housing societies and utilities. Sized by our engineers to your load and tariff.",
     href: "/products/battery-energy-storage-systems",
     cta: "Explore business storage",
-    image: { src: "/images/products/catalogue/magna-ci-260.webp", alt: "Lith-On 1 MWh all-in-one outdoor storage system", width: 480, height: 480 },
+    image: { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", alt: "Lith-On 1 MWh all-in-one outdoor storage system", width: 480, height: 480 },
   },
   {
     id: "home",

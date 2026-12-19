@@ -363,6 +363,59 @@ html[data-grounds="v2"] [data-ground-v2="blue-deep"] {
   --pattern-opacity: var(--pattern-opacity-dark);
 }
 
+/* Gradient bento tiles (proposal, /design-system#BentoGradient, 19 Dec 2026).
+   Tile-sized grounds, not section bands. Blue and red re-point the text tokens
+   like .ground-blue-deep so tile contents need no colour changes. */
+.tile-wash {
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%, rgb(11 51 136 / 0.10), transparent 70%),
+    linear-gradient(160deg, #e9effa 0%, #f2f5fb 60%, #f6f7fa 100%);
+  --color-ink-2: #3f4754;
+  --color-ink-3: #555c68;
+  --color-line: #c9d0db;
+}
+.tile-warm {
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgb(247 69 48 / 0.10), transparent 70%),
+    linear-gradient(160deg, #fbefec 0%, #f6f2f1 55%, #f1f3f6 100%);
+  --color-ink-2: #3f4754;
+  --color-ink-3: #555c68;
+  --color-line: #d6cfcd;
+}
+.tile-blue,
+.tile-red {
+  color: #ffffff;
+  --color-ink: #ffffff;
+  --color-line: rgb(255 255 255 / 0.2);
+  --color-line-strong: rgb(255 255 255 / 0.34);
+  --color-surface: rgb(255 255 255 / 0.1);
+}
+.tile-blue {
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgb(255 255 255 / 0.10), transparent 65%),
+    linear-gradient(145deg, #1243a8 0%, #0b3388 45%, #071d4f 100%);
+  --color-ink-2: #d3dbee;
+  --color-ink-3: #b4c0de;
+  --color-lithon-blue: #b9cbf5;
+}
+/* Darkest stop is red-ink-active so white body text stays above 4.5:1 where text sits. */
+.tile-red {
+  background:
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(255 140 120 / 0.28), transparent 65%),
+    linear-gradient(145deg, #d83522 0%, #b52a18 50%, #8a2112 100%);
+  --color-ink-2: #ffe3dd;
+  --color-ink-3: #ffd0c6;
+}
+/* Soft concentric rings, decorative only (aria-hidden), echoing a cell end-cap. */
+.tile-rings {
+  background: repeating-radial-gradient(circle at 100% 100%, transparent 0 46px, rgb(11 51 136 / 0.09) 46px 47px);
+  mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 75%);
+}
+.tile-blue .tile-rings,
+.tile-red .tile-rings {
+  background: repeating-radial-gradient(circle at 100% 100%, transparent 0 46px, rgb(255 255 255 / 0.12) 46px 47px);
+}
+
 /* Lenis smooth scroll (see src/components/motion/SmoothScroll.tsx) */
 html.lenis,
 html.lenis body {
@@ -865,4 +918,21 @@ html[data-nav-pending], html[data-nav-pending] * { cursor: progress !important; 
     max-width: calc((var(--screen) - var(--fit-reserve, 320px)) * var(--fit-ratio, 1.6));
     margin-inline: auto;
   }
+}
+
+/*
+ * Home-range studio photos shot on a light grey backdrop (#F7F7F7, #FBFBFB
+ * for inv-5) instead of white. A small brightness lift turns the backdrop
+ * white, so mix-blend-multiply hides it on surface stages like the other
+ * photos (19 Dec 2026). The photo files are unchanged; any drop-shadow
+ * utility on the image still applies.
+ */
+img[src*="bat-1kw.webp"],
+img[src*="bat-stack.webp"],
+img[src*="inv-stack.webp"],
+img[src*="erickshaw-battery.webp"] {
+  filter: brightness(1.033) var(--tw-drop-shadow, );
+}
+img[src*="inv-5.webp"] {
+  filter: brightness(1.016) var(--tw-drop-shadow, );
 }

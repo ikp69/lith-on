@@ -3,17 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BackupFinder } from "@/components/home-range/BackupFinder";
 import { ClientNames } from "@/components/home-range/ClientNames";
-import { HeroLineup } from "@/components/home-range/HeroLineup";
+import { HomeRangeLineup } from "@/components/home-range/HomeRangeLineup";
+import { HomeRangeStats } from "@/components/home-range/HomeRangeStats";
 import { HomeRangeBrowser } from "@/components/home-range/HomeRangeBrowser";
 import { CellLab } from "@/components/figures/cell-lab/figure";
 import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
 import { LeadAcidBand } from "@/components/home-range/LeadAcidBand";
+import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { FigureSplit } from "@/components/system/FigureSplit";
-import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { HOME_PRODUCTS, HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
+import { HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
 
 export const metadata: Metadata = {
   title: "Lithium Batteries & Inverters for Homes and Shops | Lith-On",
@@ -36,41 +38,65 @@ const GUIDE = [
   { need: "I need to run ACs or a bigger load", answer: "A 5 to 10 kVA off-grid inverter with a 5 to 12 kW lithium battery.", href: "#off-grid", to: "Off-grid inverters" },
 ];
 
-const HERO_FACTS = [
-  { value: "LiFePO4", label: "cell chemistry" },
-  { value: "6,000+", label: "charge cycles" },
-  { value: "5 years", label: "standard warranty" },
-  { value: String(HOME_PRODUCTS.length), label: "products" },
-];
-
 const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue rounded-sm";
 
 export default function HomeRangePage() {
   const whatsapp = whatsappLink(HOME_WHATSAPP_MESSAGE);
   return (
     <div className="bg-canvas">
-      <PageHero
-        variant="product"
-        breadcrumb={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Home & small business" }]}
-        title={["Lithium power backup", "for homes and shops"]}
-        emphasisLine={1}
-        lead="Lithium batteries and inverters for homes, shops and small offices. Replace a lead-acid battery, add backup for power cuts, or store your solar."
-        primary={{ label: "Find the right system", href: "#finder" }}
-        secondary={{ label: "See the range", href: "#range" }}
-        product={{ src: "/images/products/home/ib-2.webp", alt: "Lith-On 2 kVA inverter with built-in lithium battery, white with a round display" }}
-        visual={<HeroLineup />}
-        visualFirst
-        footnote={
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 sm:gap-x-4">
-            {HERO_FACTS.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse gap-1 border-l-2 border-lithon-red pl-3">
-                <dt className="text-small leading-snug text-ink-2">{f.label}</dt>
-                <dd className="tabular text-[1.5rem] font-[400] leading-none tracking-[-0.02em] whitespace-nowrap text-lithon-red">{f.value}</dd>
+      {/* Hero, laid out like the BESS catalogue hero: title and actions above a full-width product lineup */}
+      <section className="pt-8 pb-16 lg:pt-10 lg:pb-24">
+        <div className="container-site">
+          <nav aria-label="Breadcrumb" className="text-small text-ink-3">
+            <ol className="flex flex-wrap items-center gap-x-2">
+              <li>
+                <Link href="/" className="hover:text-ink">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/products" className="hover:text-ink">
+                  Products
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-ink-2">
+                Home &amp; small business
+              </li>
+            </ol>
+          </nav>
+          <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-6">
+            <LineReveal
+              as="h1"
+              onLoad
+              lines={["Lithium power backup", "for homes and shops"]}
+              emphasisIndex={1}
+              emphasisClassName="font-[500] text-lithon-blue"
+              className="text-display-l text-ink lg:col-span-7"
+            />
+            <div className="lg:col-span-5">
+              <p className="text-lead text-ink-2">
+                Lithium batteries and inverters for homes, shops and small offices. Replace a lead-acid battery, add backup for power cuts, or store your solar.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href="#finder" arrow>
+                  Find the right system
+                </Button>
+                <Button href="#range" variant="tertiary">
+                  See the range
+                </Button>
               </div>
-            ))}
-          </dl>
-        }
-      />
+            </div>
+          </div>
+          <div className="mt-12 lg:mt-16">
+            <HomeRangeLineup />
+          </div>
+          <div className="mt-10 lg:mt-12">
+            <HomeRangeStats />
+          </div>
+        </div>
+      </section>
 
       {/* Which one do I need? */}
       <section aria-labelledby="guide-title" className="section">

@@ -36,8 +36,9 @@ export const DISTRICTS: District[] = [
     id: "campus",
     sector: "Universities",
     title: "Solar by day, storage after dark",
-    body: "At Invertis University, a 1.04 MW Lith-On BESS works with 900 kWp of rooftop solar, cutting the campus reliance on diesel generators.",
-    stat: { value: "₹2.26 Cr", label: "Saved a year: ₹4.14 Cr on diesel to ₹1.88 Cr" },
+    // Owner, 19 Dec 2026: no Invertis text beside this illustrative render.
+    body: "A Lith-On BESS stores midday rooftop solar and runs hostels, labs and classrooms through the evening, cutting reliance on diesel generators.",
+    stat: { value: "8,000+", label: "Charge cycles, C&I and utility systems" },
     href: "/solutions#solar-shifting",
     cta: "Solar shifting",
     src: "/images/hero-2/campus.webp",
@@ -78,8 +79,9 @@ export const DISTRICTS: District[] = [
     id: "residential",
     sector: "Housing societies",
     title: "Lifts and pumps without diesel",
-    body: "For a 500-flat society in Gurugram, 7 MWh of storage takes over from diesel generators, which CAQM GRAP restricts in Delhi-NCR.",
-    stat: { value: "73%", label: "Lower annual energy cost: ₹6.52 Cr to ₹1.76 Cr" },
+    // Owner, 19 Dec 2026: no Gurugram case-study text beside this illustrative render.
+    body: "Battery storage keeps lifts, water pumps and common areas running in place of diesel generators, which CAQM GRAP restricts in Delhi-NCR.",
+    stat: { value: "500+ MWh", label: "Of Lith-On storage deployed" },
     href: "/solutions#dg-reduction",
     cta: "Diesel replacement",
     src: "/images/hero-2/residential.webp",

@@ -26,6 +26,13 @@ export interface HomeVariant {
   specs?: Spec[];
 }
 
+/** Outside size in millimetres, from data-sources/sizeweightwidth.txt (owner, 19 Dec 2026). */
+export interface HomeSize {
+  w: number;
+  d: number;
+  h: number;
+}
+
 export interface HomeProduct {
   id: string;
   name: string;
@@ -34,6 +41,12 @@ export interface HomeProduct {
   /** Path under /public, or undefined when a photo is still needed. */
   image?: string;
   alt?: string;
+  /** Share of the photo's height the product fills (1 when the photo is cropped tight). Used to draw products to scale. */
+  imageFill?: number;
+  /** Outside size; drives the to-scale product photos. */
+  size?: HomeSize;
+  /** More images after `image`, swipeable in the list view and the spec dialog (not on grid cards, which are buttons). */
+  gallery?: { src: string; alt: string }[];
   variants?: HomeVariant[];
   specs: Spec[];
   features: string[];
@@ -56,6 +69,11 @@ export interface HomeFamily {
   warranty?: string;
   products: HomeProduct[];
 }
+
+/** The tallest home product (10 kW hybrid, 1,477 mm). Product photos drawn to scale are sized against it. */
+export const HOME_SCALE_MM = 1477;
+
+const dimensions = (s: HomeSize, label = "Dimensions"): Spec => [label, `W${s.w} × D${s.d} × H${s.h} mm`];
 
 const BATTERY_FEATURES = [
   "Grade-A LiFePO4 cells",
@@ -95,8 +113,12 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "1kw-battery",
         name: "1 kW retrofit battery",
         tags: ["12.8 V", "100 Ah", "1,280 Wh"],
+        size: { w: 360, d: 143, h: 275 },
+        imageFill: 0.909,
         image: "/images/products/home/bat-1kw.webp",
         alt: "Lith-On 12.8 V 100 Ah lithium battery with a blue label and black carry handle",
+        // Owner approval, 19 Dec 2026: VOLTY sitting on the 12.8 V battery as a second image.
+        gallery: [{ src: "/images/vivek/volty/volty-on-12v-battery.webp", alt: "VOLTY, Lith-On's mascot, sitting on a Lith-On 12.8 V lithium battery" }],
         specs: [
           ["Model", "NE-100012100"],
           ["Nominal voltage", "12.8 V"],
@@ -106,8 +128,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Cells", "Grade-A LiFePO4 prismatic"],
           ["Cycle life", "6,000+"],
           ["Battery life", "10+ years"],
-          ["Weight", "14–15 kg"],
           ["Warranty", "5 years standard + 5 years extended"],
+          dimensions({ w: 360, d: 143, h: 275 }),
+          ["Weight", "14.75 kg"],
         ],
         features: ["Direct replacement for a 12 V lead-acid inverter battery", ...BATTERY_FEATURES, "One battery outlasts 4 lead-acid replacements over 10+ years"],
       },
@@ -115,6 +138,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "2kw-battery",
         name: "2.5 kW retrofit battery",
         tags: ["25.6 V", "100 Ah", "2,560 Wh"],
+        size: { w: 383, d: 175, h: 321 },
+        imageFill: 0.917,
         image: "/images/products/home/bat-2kw.webp",
         alt: "Lith-On 25.6 V 100 Ah lithium battery with a blue label and black case",
         specs: [
@@ -126,6 +151,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Cycle life", "6,000+"],
           ["Battery life", "10+ years"],
           ["Warranty", "5 years standard"],
+          dimensions({ w: 383, d: 175, h: 321 }),
+          ["Weight", "25.20 kg"],
         ],
         features: ["Replaces a 24 V (2 × 12 V) lead-acid battery bank", ...BATTERY_FEATURES, "Outlasts up to 4 lead-acid replacements over 10+ years"],
       },
@@ -133,6 +160,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "5kw-eco",
         name: "5 kW lithium battery ECO",
         tags: ["48 V / 51.2 V", "100 Ah", "Wall mount"],
+        size: { w: 390, d: 185, h: 495 },
         image: "/images/products/home/bat-eco.webp",
         alt: "Lith-On 5 kW ECO wall-mount battery, a plain white panel with the Lith-On logo",
         variants: [
@@ -145,6 +173,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Cycle life", "6,000+"],
           ["Installation", "Wall mount"],
           ["Warranty", "5 years standard"],
+          dimensions({ w: 390, d: 185, h: 495 }),
+          ["Weight", "44.15 kg"],
         ],
         features: ["Replaces 4 × 12 V 150 Ah lead-acid batteries", ...BATTERY_FEATURES, "Value model for 48 V home and shop inverters"],
       },
@@ -152,6 +182,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "5kw-premium",
         name: "5 kW lithium battery Premium",
         tags: ["48 V / 51.2 V", "100 Ah", "LCD display"],
+        size: { w: 360, d: 210, h: 670 },
         image: "/images/products/home/bat-prem.webp",
         alt: "Lith-On 5 kW Premium wall-mount battery, white with a round display and side handle",
         variants: [
@@ -166,11 +197,11 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Charge temperature", "0 to 45 °C"],
           ["Discharge temperature", "−20 to 60 °C"],
           ["Protection rating", "IP20"],
-          ["Dimensions", "405 × 182 × 704 mm"],
-          ["Weight", "≈45 kg"],
           ["Communication", "RS485, CAN 2.0"],
           ["Display", "LCD state of charge"],
           ["Warranty", "5 years standard"],
+          dimensions({ w: 360, d: 210, h: 670 }),
+          ["Weight", "51.55 kg"],
         ],
         features: ["Wall-mount cabinet with LCD display", ...BATTERY_FEATURES, "High-rate 1C charge and discharge", "Design life up to 15+ years at 25 °C"],
         pair: "Pair with the 5 kVA off-grid inverter to run 2 × 1.5-ton ACs plus fans and lights for 2 hours+.",
@@ -179,11 +210,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "hv-battery",
         name: "10 kW / 12 kW LFP battery",
         tags: ["96 V / 120 V", "100 Ah", "Stackable"],
+        size: { w: 730, d: 185, h: 770 },
+        imageFill: 0.956,
         image: "/images/products/home/bat-stack.webp",
         alt: "Lith-On stackable battery: three white battery modules under a control unit with a display",
         variants: [
-          { label: "10 kW · 96 V", specs: [["Nominal voltage", "96 V"], ["Energy", "9,600 Wh"]] },
-          { label: "12 kW · 120 V", specs: [["Nominal voltage", "120 V"], ["Energy", "12,000 Wh"]] },
+          { label: "10 kW · 96 V", specs: [["Nominal voltage", "96 V"], ["Energy", "9,600 Wh"], ["Weight", "98 kg"]] },
+          { label: "12 kW · 120 V", specs: [["Nominal voltage", "120 V"], ["Energy", "12,000 Wh"], ["Weight", "108 kg"]] },
         ],
         specs: [
           ["Capacity", "100 Ah"],
@@ -191,6 +224,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Cycle life", "6,000+"],
           ["Installation", "Floor standing, stackable"],
           ["Warranty", "5 years standard"],
+          dimensions({ w: 730, d: 185, h: 770 }),
         ],
         features: ["High-voltage battery bank for the 7.5 kVA and 10 kVA off-grid inverters", ...BATTERY_FEATURES],
       },
@@ -208,6 +242,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "1kva-inbuilt",
         name: "1 kVA inverter with built-in battery",
         tags: ["1,000 VA", "12.8 V 100 Ah"],
+        size: { w: 420, d: 180, h: 415 },
         image: "/images/products/home/ib-1.webp",
         alt: "Lith-On 1 kVA inverter with built-in battery, white with a round display",
         specs: [
@@ -218,6 +253,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Solar", "Dedicated solar input"],
           ["Mounting", "Wall mount"],
           BUILT_IN_WARRANTY,
+          dimensions({ w: 420, d: 180, h: 415 }),
+          ["Weight", "23 kg"],
         ],
         features: BUILT_IN_FEATURES,
         powers: [["Ceiling fans", "2–3"], ["LED TV", "1"], ["LED lights", "8–10"], ["RO purifier", "1"], ["Wi-Fi router", "1"]],
@@ -227,6 +264,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "2kva-inbuilt",
         name: "2 kVA inverter with built-in battery",
         tags: ["2,000 VA", "25.6 V 100 Ah"],
+        size: { w: 495, d: 208, h: 565 },
         image: "/images/products/home/ib-2.webp",
         alt: "Lith-On 2 kVA inverter with built-in battery, white with a round display",
         specs: [
@@ -237,6 +275,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Solar", "Dedicated solar input"],
           ["Mounting", "Wall mount"],
           BUILT_IN_WARRANTY,
+          dimensions({ w: 495, d: 208, h: 565 }),
+          ["Weight", "43.45 kg"],
         ],
         features: BUILT_IN_FEATURES,
         powers: [["Ceiling fans", "2–3"], ["LED TV", "1"], ["LED lights", "8–10"], ["RO purifier", "1"], ["Wi-Fi router", "1"], ["Refrigerator", "1"]],
@@ -246,6 +286,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "3kva-inbuilt",
         name: "3 kVA inverter with built-in battery",
         tags: ["3,000 VA", "25.6 V 100 Ah"],
+        size: { w: 495, d: 208, h: 565 },
         image: "/images/products/home/ib-3.webp",
         alt: "Lith-On 3 kVA inverter with built-in battery, white with a round display",
         specs: [
@@ -256,6 +297,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Solar", "Dedicated solar input"],
           ["Mounting", "Wall mount"],
           BUILT_IN_WARRANTY,
+          dimensions({ w: 495, d: 208, h: 565 }),
+          ["Weight", "43.45 kg"],
         ],
         features: BUILT_IN_FEATURES,
         powers: [["Ceiling fans", "4"], ["LED TV", "1"], ["LED lights", "10"], ["RO purifier", "1"], ["Wi-Fi router", "1"], ["Refrigerator", "1"], ["Extra load", "500 W"]],
@@ -274,6 +317,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "5kva-offgrid",
         name: "5 kVA off-grid inverter",
         tags: ["5,000 VA", "48 V / 51.2 V", "MPPT"],
+        size: { w: 300, d: 415, h: 630 },
         image: "/images/products/home/inv-5.webp",
         alt: "Lith-On 5 kVA MPPT off-grid inverter, a ventilated cabinet with an LCD panel",
         specs: [
@@ -282,6 +326,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Output", "Pure sine wave"],
           ["Solar charging", "MPPT"],
           ["Battery", "Lithium (LFP) compatible"],
+          dimensions({ w: 300, d: 415, h: 630 }),
+          ["Weight", "48 kg"],
         ],
         features: ["100% pure sine wave output", "Built-in MPPT solar charge controller", "Works with the 5 kW ECO and Premium lithium batteries", "Runs heavy-duty loads during power cuts"],
         pair: "With the 5 kW Premium battery it runs 2 × 1.5-ton ACs plus fans and lights for 2 hours+.",
@@ -290,11 +336,14 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "7kva-offgrid",
         name: "7.5 kVA off-grid inverter",
         tags: ["7,500 VA", "96 V"],
+        size: { w: 300, d: 415, h: 630 },
         specs: [
           ["Rating", "7,500 VA"],
           ["Battery voltage", "96 V"],
           ["Output", "Pure sine wave"],
           ["Battery", "Lithium (LFP) compatible"],
+          dimensions({ w: 300, d: 415, h: 630 }),
+          ["Weight", "65 kg"],
         ],
         features: ["Pure sine wave output for sensitive loads", "Pairs with the 10 kW 96 V LFP battery", "For large homes, shops and offices"],
       },
@@ -302,11 +351,14 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "10kva-offgrid",
         name: "10 kVA off-grid inverter",
         tags: ["10,000 VA", "120 V"],
+        size: { w: 300, d: 415, h: 630 },
         specs: [
           ["Rating", "10,000 VA"],
           ["Battery voltage", "120 V"],
           ["Output", "Pure sine wave"],
           ["Battery", "Lithium (LFP) compatible"],
+          dimensions({ w: 300, d: 415, h: 630 }),
+          ["Weight", "73.55 kg"],
         ],
         features: ["Pure sine wave output", "Pairs with the 12 kW 120 V LFP battery", "A quieter alternative to a diesel generator", "For large homes, offices, clinics and small industries"],
       },
@@ -324,6 +376,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "3kw-hybrid-battery",
         name: "3.6 kW hybrid inverter with battery",
         tags: ["3.6 kW", "24 V", "Grid export"],
+        size: { w: 600, d: 227, h: 805 },
         image: "/images/products/home/hy-s1.webp",
         alt: "Lith-On hybrid inverter with built-in battery, a black cabinet with a round display",
         variants: [
@@ -338,6 +391,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Communication", "RS485 / CAN / Wi-Fi"],
           ["Parallel capability", "Yes"],
           ["Warranty", "5 years"],
+          dimensions({ w: 600, d: 227, h: 805 }),
+          ["Weight", "44.15 kg"],
         ],
         features: HYBRID_FEATURES,
         idealFor: "Homes, villas, shops, offices",
@@ -346,6 +401,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "5kw-hybrid-battery",
         name: "5.5 kW hybrid inverter with battery",
         tags: ["5.5 kW", "48 V 100 Ah", "Grid export"],
+        size: { w: 600, d: 227, h: 805 },
         image: "/images/products/home/hy-s2.webp",
         alt: "Lith-On hybrid inverter with built-in battery, a wide black cabinet with side handles and a round display",
         specs: [
@@ -362,6 +418,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Grid export", "Yes"],
           ["Efficiency (max)", ">95%"],
           ["Warranty", "5 years"],
+          dimensions({ w: 600, d: 227, h: 805 }),
+          ["Weight", "62.70 kg"],
         ],
         features: HYBRID_FEATURES,
         idealFor: "Homes, farmhouses, shops, offices, remote areas",
@@ -370,6 +428,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "10kw-hybrid-battery",
         name: "10 kW hybrid inverter with battery",
         tags: ["10 kW", "48 V 200 Ah", "Grid export"],
+        size: { w: 693, d: 200, h: 1477 },
         image: "/images/products/home/hy-l.webp",
         alt: "Lith-On hybrid inverter with built-in battery, a tall black cabinet with a round display",
         specs: [
@@ -386,6 +445,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Grid export", "Yes"],
           ["Efficiency (max)", ">95%"],
           ["Warranty", "5 years"],
+          dimensions({ w: 693, d: 200, h: 1477 }),
+          ["Weight", "109.55 kg"],
         ],
         features: HYBRID_FEATURES,
         idealFor: "Large homes, commercial buildings, institutions, factories",
@@ -414,6 +475,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Enclosure", "IP21, indoor"],
           ["Grid export", "Yes"],
           ["Warranty", "5 years"],
+          dimensions({ w: 305, d: 120, h: 360 }, "Dimensions (3.6 kW)"),
+          ["Weight (3.6 kW)", "7 kg"],
         ],
         features: ["Solar, battery and grid in one inverter", "Exports surplus solar to the grid", "Works with Lith-On 24 V and 48 V lithium batteries"],
       },
@@ -421,6 +484,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "hybrid-ip54",
         name: "Hybrid solar inverter IP54",
         tags: ["4.2–6.2 kW", "Grid export", "IP54"],
+        size: { w: 360, d: 120, h: 490 },
         variants: [
           { label: "4.2 kW · 24 V", specs: [["Rating", "4.2 kW"], ["Battery voltage", "24 V"]] },
           { label: "6.2 kW · 48 V", specs: [["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
@@ -430,6 +494,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Enclosure", "IP54, dust and splash protected"],
           ["Grid export", "Yes"],
           ["Warranty", "5 years"],
+          dimensions({ w: 360, d: 120, h: 490 }),
+          ["Weight", "11.70 kg"],
         ],
         features: ["IP54 enclosure for dusty and humid sites", "Exports surplus solar to the grid", "Works with Lith-On 24 V and 48 V lithium batteries"],
       },

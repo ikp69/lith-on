@@ -28,7 +28,8 @@ interface BentoTileProps {
   /** Span both columns on tablet. */
   wide?: boolean;
   /** Visual surface. "plain" has no box at all; prefer it where grouping is clear. */
-  surface?: "plain" | "warm" | "surface" | "dark" | "media";
+  /** Gradient surfaces ("wash", "tint-red", "blue", "red") are a proposal on /design-system only. */
+  surface?: "plain" | "warm" | "surface" | "dark" | "media" | "wash" | "tint-red" | "blue" | "red";
   className?: string;
 }
 
@@ -45,6 +46,10 @@ export function BentoTile({ children, cols = 4, rows = 1, wide = false, surface 
         surface === "surface" && "bg-surface",
         surface === "dark" && "bg-stage-dark text-on-dark",
         surface === "media" && "p-0",
+        surface === "wash" && "tile-wash",
+        surface === "tint-red" && "tile-warm",
+        surface === "blue" && "tile-blue",
+        surface === "red" && "tile-red",
         className
       )}
     >

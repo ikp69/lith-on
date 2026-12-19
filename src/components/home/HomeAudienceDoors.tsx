@@ -20,7 +20,7 @@ const DOORS = [
     text: "Diesel bills, peak demand charges, storing solar.",
     cta: "Business storage",
     href: "/products/battery-energy-storage-systems",
-    image: { src: "/images/products/catalogue/magna-ci-260.webp", width: 480, height: 480 },
+    image: { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", width: 480, height: 480 },
   },
   {
     id: "home",

@@ -15,6 +15,7 @@ import { ProductJsonLd } from "@/components/seo/ProductJsonLd";
 import { Button } from "@/components/system/Button";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
 import { HotspotFigure } from "@/components/system/HotspotFigure";
+import { ImageCarousel } from "@/components/system/ImageCarousel";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { VoltyPose } from "@/components/volty/VoltyPose";
 import { type SpecGroup, SpecSheet } from "@/components/system/SpecSheet";
@@ -149,6 +150,32 @@ export default async function ProductDetailPage({ params }: Props) {
   const hotspots = hotspotsFor(product);
   const related = [...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category === product.category), ...PRODUCTS_DATA.filter((p) => p.id !== product.id && p.category !== product.category)].slice(0, 6);
 
+  let heroVisual = <PhotoNeeded fill subject={`${product.name} product cut-out`} size="1600 × 1600 px, white or transparent background" />;
+  if (product.image && product.gallery?.length) {
+    heroVisual = (
+      <ImageCarousel
+        label={`${product.name} views`}
+        fit="cutout"
+        priority
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        imageClassName="p-[11%] pb-[15%]"
+        images={[product.image, ...product.gallery].map((src, i) => ({ src, alt: `${product.name}, view ${i + 1}` }))}
+      />
+    );
+  } else if (product.image) {
+    heroVisual = (
+      <Image
+        src={product.image}
+        alt={`${product.name}`}
+        width={900}
+        height={900}
+        priority
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        className="h-[78%] w-auto max-w-[86%] object-contain mix-blend-multiply"
+      />
+    );
+  }
+
   return (
     <div className="bg-canvas">
       <ProductJsonLd product={product} />
@@ -231,19 +258,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <VoltyPose pose="sitting" displayHeight={150} className="absolute top-0 right-[8%] z-10 hidden h-[150px] -translate-y-[62%] lg:block" />
                 )}
                 <div className="relative isolate flex aspect-[4/3] items-center justify-center overflow-hidden rounded-media bg-surface">
-                  {product.image ? (
-                    <Image
-                      src={product.image}
-                      alt={`${product.name}`}
-                      width={900}
-                      height={900}
-                      priority
-                      sizes="(min-width: 1024px) 55vw, 100vw"
-                      className="h-[78%] w-auto max-w-[86%] object-contain mix-blend-multiply"
-                    />
-                  ) : (
-                    <PhotoNeeded fill subject={`${product.name} product cut-out`} size="1600 × 1600 px, white or transparent background" />
-                  )}
+                  {heroVisual}
                 </div>
               </Reveal>
             </div>
@@ -284,6 +299,26 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* In place: rendered scenes of the product (owner approval, 19 Dec 2026). Never captioned as a named site. */}
+      {product.scenes && product.scenes.length > 0 && (
+        <section aria-labelledby="pdp-in-place" className="section-tight">
+          <div className="container-site">
+            <h2 id="pdp-in-place" className="mb-8 text-heading-2 text-ink">
+              In place
+            </h2>
+            <Reveal>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-media bg-surface">
+                {product.scenes.length > 1 ? (
+                  <ImageCarousel label={`${product.name} in place`} images={product.scenes} sizes="(min-width: 1280px) 1200px, 100vw" />
+                ) : (
+                  <Image src={product.scenes[0].src} alt={product.scenes[0].alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+                )}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* PDP Closer look: the real photo annotated (Phase 1 signature). Only products whose markers were placed on their own photo. */}
       {hotspots && (

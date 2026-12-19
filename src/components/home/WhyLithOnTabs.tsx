@@ -38,10 +38,10 @@ import { AUDIENCE_TABS, type Audience, AudienceTabs, audiencePanelId, audienceTa
  */
 
 export const FAMILY = [
-  { src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, name: "Lith-On-50", cap: "50 kWh", height: "clamp(130px, min(13vw, 17.5svh), 190px)" },
-  { src: "/images/products/catalogue/lt215.webp", w: 947, h: 1600, name: "C&I", cap: "261 kWh", height: "clamp(145px, min(15vw, 20.2svh), 218px)" },
-  { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, name: "Lith-On 1 MWh", cap: "1 MWh", height: "clamp(160px, min(17vw, 23svh), 245px)" },
-  { src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(92px, min(9.5vw, 12.8svh), 138px)" },
+  { src: "/images/vivek/products/lithon-50-angle-left-square-trim.webp", w: 1078, h: 1443, name: "Lith-On-50", cap: "50 kWh", height: "clamp(130px, min(13vw, 17.5svh), 190px)" },
+  { src: "/images/vivek/products/lt215-front-square-trim.webp", w: 841, h: 1420, name: "C&I", cap: "261 kWh", height: "clamp(145px, min(15vw, 20.2svh), 218px)" },
+  { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", w: 1046, h: 1402, name: "Lith-On 1 MWh", cap: "1 MWh", height: "clamp(160px, min(17vw, 23svh), 245px)" },
+  { src: "/images/vivek/products/max-20hc-front-wide-trim.webp", w: 1631, h: 861, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(92px, min(9.5vw, 12.8svh), 138px)" },
 ];
 
 /* Offices per owner instruction (4 Dec 2026); LITHON_DATA_VAULT.md §2 (LFP, 8,000+ cycles C&I / 6,000+ residential at 88–90% DoD). */
@@ -70,8 +70,12 @@ export const HOME_GLANCE = [
   { k: "Fits", v: "Replaces a 12 V, 24 V or 48 V lead-acid battery in your inverter" },
 ];
 
-/** Cut-out heights for the home family (photos have very different proportions). */
-const HOME_HEIGHTS = ["clamp(90px, min(9vw, 12svh), 130px)", "clamp(120px, min(12vw, 16svh), 170px)", "clamp(130px, min(13vw, 17.5svh), 190px)", "clamp(110px, min(11vw, 15svh), 160px)"];
+/**
+ * Cut-out heights for the home family, to scale: real heights 275 mm (photo 91% product),
+ * 565, 1,477 and 630 mm (src/data/home-products.ts), against the tallest at the full height.
+ */
+const HOME_FULL = "clamp(130px, min(13vw, 17.5svh), 190px)";
+const HOME_HEIGHTS = [0.205, 0.383, 1, 0.427].map((k) => (k === 1 ? HOME_FULL : `calc(${HOME_FULL} * ${k})`));
 
 function Glance({ rows }: { rows: { k: string; v: string }[] }) {
   return (
@@ -96,10 +100,10 @@ function Frame({ audience, items, caption }: { audience: Audience; items: { key:
         <ul className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-4">
           {items.map((p) => (
             <li key={p.key} className="row-span-2 grid min-w-0 grid-rows-subgrid gap-y-3">
-              <div className="relative w-full self-end" style={{ height: p.height }}>
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 15vw, (min-width: 640px) 22vw, 45vw" quality={80} className="object-contain object-bottom" />
+              <div className="relative w-full self-end bg-surface" style={{ height: p.height }}>
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 15vw, (min-width: 640px) 22vw, 45vw" quality={80} className="object-contain object-bottom mix-blend-multiply" />
               </div>
-              <div className="w-full border-line-strong border-t pt-2.5 text-center">
+              <div className="w-full pt-2.5 text-center">
                 <p className="text-small text-ink">{p.name}</p>
                 <p className="tabular text-small text-ink-2">{p.cap}</p>
               </div>

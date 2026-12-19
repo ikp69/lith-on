@@ -3,6 +3,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
+import { ImageCarousel, type CarouselImage } from "./ImageCarousel";
 import { MediaFrame } from "./MediaFrame";
 import { PhotoNeeded } from "./PhotoNeeded";
 import type { HeroAction } from "./PageHero";
@@ -24,14 +25,31 @@ interface StatementCTAProps extends BaseCTAProps {
 }
 interface SplitCTAProps extends BaseCTAProps {
   variant: "split";
-  /** A photograph, or `{ needed, size }` to show a PhotoNeeded slot until the photograph arrives. */
-  image: { src: string; alt: string; illustrative?: boolean } | { needed: string; size?: string };
+  /**
+   * A photograph; `{ slides }` for several that cross-fade on their own (with a pause button);
+   * or `{ needed, size }` to show a PhotoNeeded slot until the photograph arrives.
+   */
+  image: { src: string; alt: string; illustrative?: boolean } | { slides: CarouselImage[] } | { needed: string; size?: string };
 }
 interface InlineCTAProps extends BaseCTAProps {
   variant: "inline";
 }
 
 export type ClosingCTAProps = StatementCTAProps | SplitCTAProps | InlineCTAProps;
+
+function SplitVisual({ image }: { image: SplitCTAProps["image"] }) {
+  if ("slides" in image) {
+    return (
+      <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
+        <ImageCarousel mode="fade" label="Lith-On systems" images={image.slides} sizes="(max-width: 1024px) 100vw, 50vw" />
+      </div>
+    );
+  }
+  if ("needed" in image) {
+    return <PhotoNeeded subject={image.needed} size={image.size} ratio="4/3" />;
+  }
+  return <MediaFrame src={image.src} alt={image.alt} ratio="4/3" illustrative={image.illustrative} sizes="(max-width: 1024px) 100vw, 50vw" />;
+}
 
 /**
  * Light, editorial page endings (design.md §11). Never on a dark or blue band.
@@ -97,11 +115,7 @@ export function ClosingCTA(props: ClosingCTAProps) {
             </Reveal>
           </div>
           <div className="lg:col-span-6">
-            {"needed" in props.image ? (
-              <PhotoNeeded subject={props.image.needed} size={props.image.size} ratio="4/3" />
-            ) : (
-              <MediaFrame src={props.image.src} alt={props.image.alt} ratio="4/3" illustrative={props.image.illustrative} sizes="(max-width: 1024px) 100vw, 50vw" />
-            )}
+            <SplitVisual image={props.image} />
           </div>
         </div>
       </section>

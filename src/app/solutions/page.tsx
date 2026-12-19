@@ -157,7 +157,7 @@ export default function SolutionsPage() {
         lead="Five ways a Lith-On system cuts energy cost and keeps the power on."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
         secondary={{ label: "Compare with diesel", href: "#dg-vs-bess" }}
-        image={{ src: "/images/scenes/solutions-industrial.webp", alt: "Battery storage cabinets under a canopy at an industrial site", illustrative: true }}
+        image={{ src: "/images/vivek/sectors/industrial-plant-bess.webp", alt: "Lith-On storage cabinets under a canopy outside a factory", illustrative: true }}
       />
 
       {/* SOL-02 Five solutions */}

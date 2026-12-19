@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import {
@@ -23,7 +24,10 @@ import { BmsChain } from "@/components/figures/bms-chain/figure";
 import { ContainerSafety } from "@/components/figures/container-safety/figure";
 import { CutoverFigure } from "@/components/figures/cutover/figure";
 import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
+import { HomeHeroCluster } from "@/components/home-range/HomeHeroCluster";
 import { HomeLadder } from "@/components/home-range/HomeLadder";
+import { HomeRangeLineup } from "@/components/home-range/HomeRangeLineup";
+import { HomeRangeStats } from "@/components/home-range/HomeRangeStats";
 import { WhyExpandingBento } from "@/components/home/WhyExpandingBento";
 import { WhyLithOnTabs } from "@/components/home/WhyLithOnTabs";
 import { IceBatteryShield } from "@/components/figures/icebattery/figure";
@@ -109,11 +113,14 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
             ))}
+            <Link href="/design-system/images" className="text-lithon-blue underline-offset-4 hover:underline">
+              Image swap review →
+            </Link>
           </nav>
         }
       />
@@ -302,13 +309,13 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Bento" title="BentoGrid" note="Asymmetric tiles instead of equal card rows. Tiles can be plain (no box), warm, surface, dark or media.">
+      <Block id="Bento" title="BentoGrid" note="Asymmetric tiles instead of equal card rows. Tiles can be plain (no box), warm, surface, dark or media, or since 19 Dec 2026 the gradient tiles wash, tint-red, blue and red (see the next block and design.md §11).">
         <div className="container-site pb-16">
           <BentoGrid>
             <BentoTile cols={7} rows={2} surface="media" wide>
               <MediaFrame src="/images/industries/commercial-sector.webp" alt="Commercial campus with BESS enclosures" fill rounded={false} illustrative />
             </BentoTile>
-            <BentoTile cols={5}>
+            <BentoTile cols={5} surface="wash">
               <p className="text-label text-ink-3">IceBattery®</p>
               <p className="mt-4 tabular text-stat-l text-ink">15–30°C</p>
               <p className="mt-2 text-body text-ink-2">Lower internal cabinet temperature with a 300–400µm ceramic coating.</p>
@@ -321,13 +328,73 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
+      <Block
+        id="BentoGradient"
+        title="BentoGrid with gradient tiles"
+        note="Approved by the owner 19 Dec 2026 (design.md §11 'Gradient bento tiles'); on /design-system only until each live page is reviewed. Surfaces: wash (pale blue gradient), tint-red (pale warm gradient), blue (deep Lith-On blue gradient) and red (red gradient), with optional decorative rings. At most one blue and one red tile per grid, never side by side or stacked; no red on the blue tile; no button on the red tile. The Anatomy side panels below use the blue tile. Every figure from LITHON_DATA_VAULT.md."
+      >
+        <div className="container-site pb-16">
+          <BentoGrid>
+            <BentoTile cols={4} rows={2} surface="blue" wide className="flex flex-col">
+              <p className="text-label text-ink-3">Utility scale</p>
+              <h3 className="mt-3 text-heading-2 text-ink">Max-20HC-5000</h3>
+              <p className="mt-2 max-w-[32ch] text-body text-ink-2">5,000 kWh and 2.5 MW in one 20-foot high-cube container.</p>
+              <div className="relative mt-auto aspect-[4/3] w-full">
+                <Image src="/images/vivek/products/max-20hc-angle-square-trim.webp" alt="Max-20HC-5000 battery container, three-quarter view" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-contain object-bottom" />
+              </div>
+            </BentoTile>
+            <BentoTile cols={8} surface="wash" wide className="flex flex-col justify-between gap-8">
+              <div aria-hidden="true" className="tile-rings pointer-events-none absolute inset-0" />
+              <div className="relative max-w-[40ch]">
+                <p className="text-label text-ink-3">IceBattery®</p>
+                <h3 className="mt-3 text-heading-2 text-ink">A ceramic coat that keeps the cabinet cool</h3>
+                <p className="mt-2 text-body text-ink-2">A 300–400 µm coating reflects sunlight and radiates heat to the sky.</p>
+              </div>
+              <p className="relative tabular text-stat-l text-lithon-blue">15–30 °C cooler</p>
+            </BentoTile>
+            <BentoTile cols={4} surface="tint-red" className="flex flex-col justify-between gap-6">
+              <p className="text-label text-ink-3">Deployed</p>
+              <div>
+                <p className="tabular text-stat-l text-ink">500+ MWh</p>
+                <p className="mt-2 text-body text-ink-2">Deployed globally, with exports to 25+ countries.</p>
+              </div>
+            </BentoTile>
+            <BentoTile cols={4} surface="red" className="flex flex-col justify-between gap-6">
+              <div aria-hidden="true" className="tile-rings pointer-events-none absolute inset-0" />
+              <p className="relative text-label text-ink-3">Grid-to-battery cutover</p>
+              <div className="relative">
+                <p className="tabular text-stat-l text-ink">&lt;20 ms</p>
+                <p className="mt-2 text-body text-ink-2">Within one 50 Hz cycle, so servers and pumps keep running.</p>
+              </div>
+            </BentoTile>
+            <BentoTile cols={7} surface="wash" className="flex flex-col justify-between gap-6">
+              <p className="text-label text-ink-3">Standards</p>
+              <ul className="flex flex-wrap gap-2">
+                {["IEC 61508", "IEC 61850", "BIS"].map((s) => (
+                  <li key={s} className="rounded-full border border-line bg-white/70 px-4 py-2 text-body text-ink">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </BentoTile>
+            <BentoTile cols={5} surface="tint-red" className="flex flex-col justify-between gap-6">
+              <p className="text-label text-ink-3">Ghaziabad plant</p>
+              <div>
+                <p className="tabular text-stat-l text-ink">250 MWh</p>
+                <p className="mt-2 text-body text-ink-2">Annual production capacity: 50 MWh BESS and 200 MWh battery packs.</p>
+              </div>
+            </BentoTile>
+          </BentoGrid>
+        </div>
+      </Block>
+
       <Block id="Anatomy" title="Anatomy figure: container explode" note="On /technology#cutaway and the homepage engineering tabs since 12 Dec 2026. Isometric explode built with the Anatomy kit (src/components/iso): container, rack, module, cell, with a zoom per level and an idle tour. Counts and energy are computed from the BESS.engineer reference container (CC BY 4.0); the CC BY credit always shows. Full-width and bento previews on /design-system/anatomy.">
         <div className="container-site pb-16">
           <BentoGrid>
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <ContainerExplode credit="short" />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">Inside the container</p>
               <div>
                 <p className="tabular text-stat-l">4,992</p>
@@ -349,7 +416,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <BmsChain credit="short" />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">Who owns cell safety</p>
               <div>
                 <p className="tabular text-stat-l">3 tiers</p>
@@ -371,7 +438,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <IceBatteryShield />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">IceBattery®</p>
               <div>
                 <p className="tabular text-stat-l">15–30 °C</p>
@@ -393,7 +460,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <CutoverFigure />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">Grid-to-battery cutover</p>
               <div>
                 <p className="tabular text-stat-l">&lt;20 ms</p>
@@ -415,7 +482,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <LfpCell credit="short" />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">LFP chemistry</p>
               <div>
                 <p className="tabular text-stat-l">≈ 270 °C</p>
@@ -437,7 +504,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <ContainerSafety credit="short" />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">Container safety</p>
               <div>
                 <p className="tabular text-stat-l">15–35 °C</p>
@@ -459,7 +526,7 @@ export default function DesignSystemPage() {
             <BentoTile cols={8} rows={2} surface="plain" wide>
               <HomeBatteryTeardown />
             </BentoTile>
-            <BentoTile cols={4} rows={2} className="flex flex-col justify-between bg-lithon-blue text-white">
+            <BentoTile cols={4} rows={2} surface="blue" className="flex flex-col justify-between">
               <p className="text-label text-white/70">Home battery</p>
               <div>
                 <p className="tabular text-stat-l">6,000+</p>
@@ -527,6 +594,27 @@ export default function DesignSystemPage() {
             </a>{" "}
             (click a station to change machines or cycle time).
           </p>
+        </div>
+      </Block>
+
+      <Block
+        id="HomeHero"
+        title="Home range hero: grouped products and fact strip"
+        note="19 Dec 2026, owner decision: C is live on /products/home; B was not chosen and stays here for reference only. A: the live lineup (products side by side, names under each). B: the same four products overlapping in one group, tallest at the back, like a retail banner; names and real heights move to a numbered list under the stage, and hovering or focusing a name brings that product forward. C: the four hero facts with a drawing each that plays when the strip scrolls into view (cells filling, a cycle dial, five warranty years, one dot per product by family). No new figures: everything comes from src/data/home-products.ts. Scroll away and back to replay C."
+      >
+        <div className="container-site space-y-16 pb-20">
+          <div>
+            <p className="mb-4 text-label text-ink-3">A · Live now: side-by-side lineup</p>
+            <HomeRangeLineup />
+          </div>
+          <div>
+            <p className="mb-4 text-label text-ink-3">B · Not chosen (19 Dec 2026): overlapping group</p>
+            <HomeHeroCluster />
+          </div>
+          <div>
+            <p className="mb-4 text-label text-ink-3">C · Live on /products/home: fact strip with drawings</p>
+            <HomeRangeStats replay />
+          </div>
         </div>
       </Block>
 

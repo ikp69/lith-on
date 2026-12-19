@@ -63,7 +63,7 @@ function ProductCard({ p, onOpen }: { p: HomeProduct; onOpen: (id: string) => vo
         aria-haspopup="dialog"
         className={cn("group flex h-full w-full flex-col rounded-media border border-line bg-canvas p-4 text-left transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-card", focusRing)}
       >
-        <ProductPlate p={p} sizes="(min-width: 1280px) 340px, (min-width: 640px) 45vw, 90vw" className="aspect-[4/3] w-full" pad="p-6" />
+        <ProductPlate toScale p={p} sizes="(min-width: 1280px) 340px, (min-width: 640px) 45vw, 90vw" className="aspect-[4/3] w-full" pad="p-6" />
         <span className="mt-4 block px-1 text-heading-3 text-ink group-hover:text-lithon-blue">{p.name}</span>
         <span className="tabular mt-1 block px-1 text-small text-ink-3">{p.variants ? p.variants.map((v) => v.label).join(" / ") : p.tags.slice(0, 2).join(" ")}</span>
         <span className="mt-3 flex flex-wrap gap-1.5 px-1">
@@ -234,7 +234,7 @@ export function HomeRangeBrowser() {
                   </Dialog.Close>
                 </div>
                 <div className="mt-2 grid gap-8 md:grid-cols-[minmax(0,17rem)_1fr]">
-                  <ProductPlate p={open} sizes="272px" className="aspect-square w-full max-w-[17rem]" />
+                  <ProductPlate scrollable p={open} sizes="272px" className="aspect-square w-full max-w-[17rem]" />
                   <div className="min-w-0">
                     <Dialog.Title className="text-heading-2 text-ink">{open.name}</Dialog.Title>
                     <Dialog.Description className="tabular mt-1 text-small text-ink-3">{open.tags.join(" · ")}</Dialog.Description>

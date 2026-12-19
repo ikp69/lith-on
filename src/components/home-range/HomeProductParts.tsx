@@ -1,7 +1,8 @@
 import { ChevronDown, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import { ImageCarousel } from "@/components/system/ImageCarousel";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { type HomeProduct, productWhatsappLink } from "@/data/home-products";
+import { HOME_SCALE_MM, type HomeProduct, productWhatsappLink } from "@/data/home-products";
 import { cn, lowerFirst } from "@/lib/utils";
 
 /**
@@ -12,7 +13,34 @@ import { cn, lowerFirst } from "@/lib/utils";
 
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue";
 
-export function ProductPlate({ p, sizes, className, pad = "p-5" }: { p: HomeProduct; sizes: string; className?: string; pad?: string }) {
+/**
+ * `scrollable`: show `p.gallery` as a swipeable carousel. Never inside a button or link.
+ * `toScale`: size the photo by the product's real height (`p.size`), so cards side by side compare honestly.
+ */
+export function ProductPlate({ p, sizes, className, pad = "p-5", scrollable = false, toScale = false }: { p: HomeProduct; sizes: string; className?: string; pad?: string; scrollable?: boolean; toScale?: boolean }) {
+  if (scrollable && p.image && p.gallery?.length) {
+    return (
+      <div className={cn("relative isolate overflow-hidden rounded-media bg-surface", className)}>
+        <ImageCarousel label={`${p.name} images`} fit="cutout" sizes={sizes} imageClassName={cn(pad, "pb-12")} images={[{ src: p.image, alt: p.alt ?? "" }, ...p.gallery]} />
+      </div>
+    );
+  }
+  if (toScale && p.image && p.size) {
+    // Drawn to scale: the photo's height follows the product's real height against the tallest home product.
+    const share = Math.min(1, p.size.h / HOME_SCALE_MM / (p.imageFill ?? 1));
+    return (
+      <div className={cn("relative overflow-hidden rounded-media bg-surface", className)}>
+        <div className={cn("absolute inset-0", pad)}>
+          <div className="relative h-full w-full">
+            <div className="absolute inset-x-0 bottom-0" style={{ height: `${(share * 100).toFixed(1)}%` }}>
+              <Image src={p.image} alt={p.alt ?? ""} fill sizes={sizes} quality={75} className="object-contain object-bottom mix-blend-multiply" />
+            </div>
+          </div>
+        </div>
+        <span className="tabular absolute top-3 left-3 text-small text-ink-3">H {p.size.h.toLocaleString("en-IN")} mm</span>
+      </div>
+    );
+  }
   return (
     <div className={cn("relative overflow-hidden rounded-media bg-surface", className)}>
       {p.image ? (
@@ -124,7 +152,7 @@ export function WhatsAppProductLink({ p, className }: { p: HomeProduct; classNam
 export function ProductListEntry({ p }: { p: HomeProduct }) {
   return (
     <article id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-36 border-t border-line py-10 first:border-t-0 first:pt-0 sm:grid sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-8">
-      <ProductPlate p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 aspect-square w-full max-w-[16rem] sm:mb-0 sm:max-w-none" />
+      <ProductPlate scrollable p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 aspect-square w-full max-w-[16rem] sm:mb-0 sm:max-w-none" />
       <div className="min-w-0">
         <h3 id={`${p.id}-name`} className="text-heading-3 text-ink">
           {p.name}

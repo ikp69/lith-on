@@ -94,7 +94,7 @@ export default function AnatomyPreviewPage() {
           <BentoTile cols={8} rows={2} surface="plain" wide>
             <ContainerExplode credit="short" />
           </BentoTile>
-          <BentoTile cols={4} className="bg-lithon-blue text-white">
+          <BentoTile cols={4} surface="blue">
             <p className="text-label text-white/70">Max-20HC-5000</p>
             <p className="mt-4 tabular text-stat-l">5,000 kWh</p>
             <p className="mt-2 text-body text-white/80">2.5 MW in a 20-ft high-cube container.</p>

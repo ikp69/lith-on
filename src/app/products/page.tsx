@@ -31,10 +31,11 @@ const DOORS = [
     facts: [`${PRODUCTS_DATA.length} systems`, "10 kWh to 10 MWh", "10-year warranty"],
     href: "/products/battery-energy-storage-systems",
     cta: "Explore storage systems",
+    // Heights as on the BESS catalogue lineup (ProductsLineup); not to scale.
     images: [
-      { src: "/images/products/catalogue/lithon-50.webp", w: 845, h: 1126, height: "58%" },
-      { src: "/images/products/catalogue/magna-ci-260.webp", w: 709, h: 1044, height: "80%" },
-      { src: "/images/products/catalogue/max-20hc-5000.webp", w: 1048, h: 672, height: "62%" },
+      { src: "/images/vivek/products/lithon-50-angle-left-square-trim.webp", w: 1078, h: 1443, height: "72%", grow: "flex-1", name: "Lith-On-50", meta: "50 kWh" },
+      { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", w: 1046, h: 1402, height: "92%", grow: "flex-1", name: "Lith-On 1 MWh", meta: "1 MWh" },
+      { src: "/images/vivek/products/max-20hc-front-wide-trim.webp", w: 1631, h: 861, height: "66%", grow: "flex-[1.9]", name: "Max-20HC-5000", meta: "5 MWh" },
     ],
   },
   {
@@ -45,10 +46,11 @@ const DOORS = [
     facts: [`${HOME_PRODUCTS.length} products`, "LiFePO4 cells", "5-year warranty"],
     href: "/products/home",
     cta: "Explore the home range",
+    // Heights follow the home-range lineup rule (HomeRangeLineup): 0.5 + 0.4 × real height / 1,477 mm, so order is kept; not to scale.
     images: [
-      { src: "/images/products/home/bat-1kw.webp", w: 720, h: 635, height: "40%" },
-      { src: "/images/products/home/ib-2.webp", w: 592, h: 720, height: "72%" },
-      { src: "/images/products/home/bat-prem.webp", w: 413, h: 720, height: "66%" },
+      { src: "/images/products/home/bat-1kw.webp", w: 720, h: 635, height: "63%", grow: "flex-1", name: "1 kW retrofit battery", meta: "H 275 mm · 12.8 V" },
+      { src: "/images/products/home/ib-2.webp", w: 592, h: 720, height: "65%", grow: "flex-1", name: "2 kVA inverter + battery", meta: "H 565 mm · Wall mount" },
+      { src: "/images/products/home/bat-prem.webp", w: 413, h: 720, height: "68%", grow: "flex-1", name: "5 kW Premium battery", meta: "H 670 mm · 48 V / 51.2 V" },
     ],
   },
 ];
@@ -82,21 +84,30 @@ export default function ProductsHubPage() {
                     href={d.href}
                     className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue"
                   >
-                    <span className="relative flex aspect-[16/10] items-end justify-center gap-[6%] overflow-hidden rounded-media bg-surface px-[8%]">
-                      {d.images.map((img, j) => (
-                        <span key={img.src} className="relative flex h-full min-w-0 flex-1 items-end border-b border-line-strong">
-                          <Image
-                            src={img.src}
-                            alt=""
-                            width={img.w}
-                            height={img.h}
-                            priority={i === 0 && j === 1}
-                            sizes="(min-width: 768px) 16vw, 30vw"
-                            style={{ height: img.height }}
-                            className="mx-auto w-auto max-w-full object-contain object-bottom mix-blend-multiply origin-bottom transition-[scale] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
-                          />
-                        </span>
-                      ))}
+                    {/* Lineup panel, built like the BESS catalogue lineup: one floor line, name under each product */}
+                    <span className="block overflow-hidden rounded-media bg-surface px-[4%] pt-[6%] pb-4 sm:px-[5%] sm:pb-5">
+                      <span className="flex aspect-[4/3] gap-[3%] sm:aspect-[16/9] sm:gap-[4%]">
+                        {d.images.map((img, j) => (
+                          <span key={img.src} className={`flex h-full min-w-0 flex-col ${img.grow}`}>
+                            <span className="relative block min-h-0 flex-1 bg-surface">
+                              <Image
+                                src={img.src}
+                                alt=""
+                                width={img.w}
+                                height={img.h}
+                                priority={i === 0 && j === 1}
+                                sizes="(min-width: 768px) 16vw, 30vw"
+                                style={{ height: img.height }}
+                                className="absolute bottom-0 left-1/2 w-auto max-w-full -translate-x-1/2 object-contain object-bottom mix-blend-multiply origin-bottom transition-[scale] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+                              />
+                            </span>
+                            <span className="mt-3 block min-h-16 text-center text-[11px] leading-tight font-[500] text-ink sm:min-h-9 sm:text-[12px] lg:text-small">
+                              {img.name}
+                              <span className="tabular mt-0.5 block font-normal text-ink-2">{img.meta}</span>
+                            </span>
+                          </span>
+                        ))}
+                      </span>
                     </span>
                     <span className="mt-6 block text-label text-ink-3">{d.label}</span>
                     <span className="mt-2 block text-heading-1 text-balance text-ink group-hover:text-lithon-blue">{d.title}</span>
@@ -136,7 +147,13 @@ export default function ProductsHubPage() {
         lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site."
         primary={{ label: "Talk to an engineer", href: "/contact?type=assessment" }}
         secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
-        image={{ src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky", illustrative: true }}
+        image={{
+          slides: [
+            { src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" },
+            { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" },
+            { src: "/images/vivek/banners/solutions-container-warehouse-dusk.webp", alt: "A Lith-On storage container outside a warehouse at dusk" },
+          ],
+        }}
       />
     </div>
   );

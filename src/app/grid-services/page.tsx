@@ -84,15 +84,15 @@ export default function GridServicesPage() {
     <div className="bg-canvas">
       {/* GRD-01 */}
       <PageHero
-        variant="product"
+        variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Solutions", href: "/solutions" }, { label: "Grid services" }]}
         title={["Storage that", "supports the grid"]}
         emphasisLine={1}
         lead="Utility-scale battery systems for frequency response, renewable firming and substation buffering, controlled over IEC 61850."
         primary={{ label: "Discuss a utility project", href: "/contact?type=assessment" }}
         secondary={{ label: "Max-20HC-5000", href: "/products/max-20hc" }}
-        product={{ src: "/images/products/catalogue/max-20hc-5000.webp", alt: "Lith-On Max-20HC-5000 20-foot high-cube battery storage container" }}
-        footnote="Max-20HC-5000: 5,000 kWh and 2.5 MW in one 20-foot high-cube container."
+        image={{ src: "/images/vivek/products/max-20hc-substation.webp", alt: "A Lith-On 20-foot storage container beside a substation, with wind turbines behind", illustrative: true }}
+        signature={<p className="text-small">Max-20HC-5000: 5,000 kWh and 2.5 MW in one 20-foot high-cube container.</p>}
       />
 
       {/* GRD-02 */}
@@ -125,7 +125,7 @@ export default function GridServicesPage() {
             ))}
             <BentoTile cols={5} surface="surface" className="flex flex-col justify-between gap-6">
               <div className="relative mx-auto aspect-[16/10] w-full max-w-[320px]">
-                <Image src="/images/products/catalogue/max-20hc-5000.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply" />
+                <Image src="/images/vivek/products/max-20hc-front-wide-trim.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply" />
               </div>
               <div>
                 <p className="text-small text-ink-2">Built on</p>

@@ -26,6 +26,10 @@ export interface ProductDetail {
   category: "Commercial" | "Industrial" | "Utility" | "Modular";
   /** Product cut-out. `null` while no genuine photograph exists: pages show a PhotoNeeded slot. */
   image: string | null;
+  /** Extra cut-outs of the same product, shown with `image` as a swipeable gallery on its page (image first). */
+  gallery?: string[];
+  /** Rendered scenes of the product in place, shown as a swipeable gallery lower on its page. Never caption as a named site. */
+  scenes?: { src: string; alt: string }[];
   diagramImage?: string;
   capacity: string;
   powerRating: string;
@@ -69,7 +73,12 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-50-48",
     tagline: "Modular Commercial & Institutional Battery Storage System",
     category: "Modular",
-    image: "/images/products/catalogue/lithon-50.webp",
+    image: "/images/vivek/products/lithon-50-angle-left-square-trim.webp",
+    gallery: ["/images/vivek/products/lithon-50-angle-right-square-trim.webp"],
+    scenes: [
+      { src: "/images/vivek/products/lithon-50-factory-floor.webp", alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
+      { src: "/images/vivek/products/lithon-50-factory-floor-2.webp", alt: "Lith-On-50 cabinet in a factory hall, seen from the front" },
+    ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "50 kWh",
     powerRating: "48 kW",
@@ -137,7 +146,12 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-MC-260",
     tagline: "All-in-One Outdoor BESS Cabinet with Integrated Bi-directional PCS",
     category: "Commercial",
-    image: "/images/products/catalogue/lt215.webp",
+    image: "/images/vivek/products/lt215-front-square-trim.webp",
+    gallery: ["/images/vivek/products/lt215-angle-square-trim.webp"],
+    scenes: [
+      { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
+      { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+    ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "261 kWh",
     powerRating: "125 kW",
@@ -215,7 +229,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-LT-215",
     tagline: "High-Density Liquid-Cooled Industrial Energy Storage Cabinet",
     category: "Industrial",
-    image: "/images/products/catalogue/magna-ci-260.webp",
+    image: "/images/vivek/products/magna-ci-260-angle-square-trim.webp",
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "1 MWh",
     powerRating: "500 kW",
@@ -289,7 +303,12 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-MAX-5000",
     tagline: "20-ft High-Cube Containerized Utility-Scale Battery Energy Storage System",
     category: "Utility",
-    image: "/images/products/catalogue/max-20hc-5000.webp",
+    image: "/images/vivek/products/max-20hc-front-wide-trim.webp",
+    gallery: [
+      "/images/vivek/products/max-20hc-angle-wide-trim.webp",
+      "/images/vivek/products/max-20hc-front-square-trim.webp",
+      "/images/vivek/products/max-20hc-angle-square-trim.webp",
+    ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "5,000 kWh (5.0 MWh)",
     powerRating: "2,500 kW (2 × 1.25 MW or 6 × 417 kW PCS)",
@@ -367,7 +386,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "Magna-C&I-215",
     tagline: "AC outdoor liquid-cooled battery system",
     category: "Commercial",
-    image: "/images/products/catalogue/magna-ci-260.webp",
+    image: "/images/vivek/products/magna-ci-260-angle-square-trim.webp",
+    scenes: [{ src: "/images/vivek/products/magna-ci-260-factory-floor.webp", alt: "Magna C&I cabinet with control display on a factory floor" }],
     capacity: "215 kWh @ 0.5C",
     packBuild: { series: 240, ah: 280 },
     powerRating: "100 kW",
@@ -531,7 +551,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "Max-20HC-3440",
     tagline: "20-ft high-cube DC liquid-cooling container",
     category: "Utility",
-    image: "/images/products/catalogue/max-20hc-3440.webp",
+    image: "/images/vivek/products/max-20hc-front-wide-trim.webp",
     capacity: "3,440 kWh (3.44 MWh @ 0.5C)",
     packBuild: { series: 384, ah: 280, units: 10 },
     powerRating: "180 kW × 10 (1.7 MW)",

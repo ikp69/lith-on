@@ -229,7 +229,7 @@ export function ModeFlow({ mode, className }: { mode: Mode; className?: string }
       {/* hub: the real C&I cabinet (catalogue render) on a card */}
       <rect x={HUB.x - 76} y={HUB.y - 96} width="152" height="192" rx="16" className="fill-white stroke-lithon-blue" strokeWidth="2" />
       <image
-        href="/images/products/catalogue/lt215.webp"
+        href="/images/vivek/products/lt215-front-square-trim.webp"
         x={HUB.x - 50}
         y={HUB.y - 84}
         width="100"

@@ -46,7 +46,7 @@ const PRODUCTS: RailProduct[] = [
     axisLabel: "50 kWh",
     power: "48 kW",
     format: "Modular compact cabinet, indoor or outdoor",
-    image: { src: "/images/products/catalogue/lithon-50.webp", width: 845, height: 1126, alt: "Lith-On-50 compact energy storage cabinet" },
+    image: { src: "/images/vivek/products/lithon-50-angle-left-square-trim.webp", width: 1078, height: 1443, alt: "Lith-On-50 compact energy storage cabinet" },
   },
   {
     slug: "ci-261",
@@ -57,7 +57,7 @@ const PRODUCTS: RailProduct[] = [
     axisLabel: "261",
     power: "125 kW",
     format: "Outdoor all-in-one IP55 cabinet",
-    image: { src: "/images/products/catalogue/lt215.webp", width: 947, height: 1600, alt: "C&I all-in-one energy storage cabinet with ventilation grille" },
+    image: { src: "/images/vivek/products/lt215-front-square-trim.webp", width: 841, height: 1420, alt: "C&I all-in-one energy storage cabinet with ventilation grille" },
   },
   {
     slug: "lithon-1mwh",
@@ -68,7 +68,7 @@ const PRODUCTS: RailProduct[] = [
     axisLabel: "1 MWh",
     power: "500 kW",
     format: "Modular weatherproof container",
-    image: { src: "/images/products/catalogue/magna-ci-260.webp", width: 709, height: 1044, alt: "Lith-On 1 MWh outdoor cabinet with control display" },
+    image: { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", width: 1046, height: 1402, alt: "Lith-On 1 MWh outdoor cabinet with control display" },
   },
   {
     slug: "max-20hc",
@@ -79,7 +79,7 @@ const PRODUCTS: RailProduct[] = [
     axisLabel: "5 MWh",
     power: "2.5 MW",
     format: "20-ft high-cube ISO container",
-    image: { src: "/images/products/catalogue/max-20hc-5000.webp", width: 1048, height: 672, alt: "Max-20HC-5000 energy storage system in a 20-ft container" },
+    image: { src: "/images/vivek/products/max-20hc-front-wide-trim.webp", width: 1631, height: 861, alt: "Max-20HC-5000 energy storage system in a 20-ft container" },
   },
 ];
 
@@ -115,7 +115,7 @@ function ProductMedia({ product, active }: { product: RailProduct; active: boole
           height={product.image.height}
           sizes="(min-width: 1024px) 480px, 82vw"
           quality={75}
-          className={cn("object-contain drop-shadow-product-lift", landscape ? "h-auto w-[66%]" : "h-[78%] w-auto max-w-[38%]")}
+          className={cn("object-contain mix-blend-multiply", landscape ? "h-auto w-[66%]" : "h-[78%] w-auto max-w-[38%]")}
         />
       </div>
       <div className="absolute bottom-0 left-0 max-w-[55%] rounded-tr-[24px] bg-canvas pt-4 pr-6 pl-4 sm:pr-8 sm:pl-5">
@@ -387,7 +387,7 @@ function ProductLadder() {
                     height={p.image.height}
                     sizes="112px"
                     quality={75}
-                    className={cn("object-contain drop-shadow-product-lift", landscape ? "h-auto w-[88%]" : "h-[80%] w-auto")}
+                    className={cn("object-contain mix-blend-multiply", landscape ? "h-auto w-[88%]" : "h-[80%] w-auto")}
                   />
                 </div>
                 <div className="min-w-0 flex-1">

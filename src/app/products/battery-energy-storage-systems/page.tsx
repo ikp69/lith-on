@@ -110,7 +110,13 @@ export default function BessCataloguePage() {
         lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site."
         primary={{ label: "Talk to an engineer", href: "/contact?type=assessment" }}
         secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
-        image={{ src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky", illustrative: true }}
+        image={{
+          slides: [
+            { src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" },
+            { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" },
+            { src: "/images/vivek/banners/solutions-container-warehouse-dusk.webp", alt: "A Lith-On storage container outside a warehouse at dusk" },
+          ],
+        }}
       />
     </div>
   );

@@ -78,11 +78,11 @@ function CutOuts({ items, large }: { items: { key: string; src: string; alt: str
     <ul className={cn("grid grid-cols-4 items-end", large ? "gap-3 sm:gap-5" : "gap-1.5")}>
       {items.map((p) => (
         <li key={p.key} className="flex min-w-0 flex-col items-center">
-          <div className={cn("relative w-full", large ? "h-28 sm:h-36 lg:h-44" : "h-12 lg:h-16")}>
-            <Image src={p.src} alt={large ? p.alt : ""} fill sizes={large ? "(min-width: 1024px) 12vw, 22vw" : "80px"} quality={80} className="object-contain object-bottom" />
+          <div className={cn("relative w-full bg-surface", large ? "h-28 sm:h-36 lg:h-44" : "h-12 lg:h-16")}>
+            <Image src={p.src} alt={large ? p.alt : ""} fill sizes={large ? "(min-width: 1024px) 12vw, 22vw" : "80px"} quality={80} className="object-contain object-bottom mix-blend-multiply" />
           </div>
           {large && (
-            <div className="mt-2 w-full border-line-strong border-t pt-2 text-center">
+            <div className="mt-2 w-full pt-2 text-center">
               <p className="text-[13px] leading-snug text-ink sm:text-small">{p.name}</p>
               <p className="tabular text-[13px] text-ink-2 sm:text-small">{p.cap}</p>
             </div>

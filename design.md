@@ -72,6 +72,12 @@ The site serves two buyer groups that must never be confused. One visual system,
 - **Homepage on phones and tablets** (below 1024px; owner approval, 17 Dec 2026): the band is replaced by "Which are you?" (`HomeAudienceDoors`), two picture cards right under the hero, one per audience. The hero adds one text link, "Power backup for your home or shop →" (`/products/home`), under its actions, and the products section ends with one line, "Looking for home backup? See the home range →", instead of the home-range strip. Both stay one-line cross-links.
 - **Homepage "Why Lith-On"** (owner approval, 17 Dec 2026; `WhyExpandingBento`): one heading with two tabs, "For business & utilities" (opens first) and "For homes & shops". Each tab is its own expanding bento of five tiles, so the two audiences never share a grid. One tile is always open; tapping another moves it to the top-left and grows it (2×2 on desktop's 4 columns, full width on phones' 2 columns) while the rest slide into place (spring, no bounce, instant with reduced motion). Tile grounds: surface, pale blue-grey and white with a hairline, never a pastel rainbow. The home tab uses home-range facts only: 5-year warranty, lithium vs lead-acid figures marked "typical", "built in Ghaziabad" (owner, 17 Dec 2026), and no certifications (owner chose to leave them off). One VOLTY sits on the open tile's top edge (§18).
 - **Client names** appear as text, never logos (logos need permission; the Indian Army crest is restricted).
+- **Product lineups** (owner decisions, 19 Dec 2026): products stand on one floor line inside a `surface` panel, each with its name and one short fact centred underneath. No floor rule, no boxed frames; the products rise in one after another (M1).
+  - **Business** (`ProductsLineup`, `/products/battery-energy-storage-systems` hero): the four catalogue families by capacity, caption "Not to scale".
+  - **Home** (`HomeRangeLineup`, `/products/home` hero): four home products, smallest to tallest. Each image's height is 0.5 + 0.4 × (real height ÷ 1,477 mm, the tallest home product), so order holds and small units stay legible; the caption says "Not to scale" and every product shows its real height ("H 565 mm · …"). The product grid further down `/products/home` stays strictly to scale (`ProductPlate` `toScale`, with an "H … mm" label).
+  - **`/products` hub doors**: each door opens with a lineup panel of three products in the same style (business: Lith-On-50, Lith-On 1 MWh, Max-20HC-5000 with capacity; home: 1 kW retrofit battery, 2 kVA inverter + battery, 5 kW Premium battery with real height). On phones the panel is 4:3 and every caption keeps the same height so the floor line holds.
+  - **Not chosen** (owner, 19 Dec 2026): the overlapping product group (`HomeHeroCluster`). It stays on `/design-system#HomeHero` for reference only.
+- **Home hero facts** (owner approval, 19 Dec 2026; `HomeRangeStats`): the `/products/home` hero ends with four facts (LiFePO4, 6,000+ charge cycles, 5-year warranty, product count), each over a small drawing that plays once when the strip scrolls into view (M7): cells filling a battery, a 30-tick cycle dial, five warranty years, one dot per product grouped by family. Figures count up (M3). Figures in ink and drawings in Lith-On Blue, not red (§3). Four across from 1024px; a 2 × 2 grid below, with smaller drawings and figures and a shorter note. Every value comes from `src/data/home-products.ts`; the warranty note names only the families that carry the 5-year warranty.
 
 ---
 
@@ -234,6 +240,7 @@ Rules:
 - The headline, sentence and primary action are visible at 1280 × 800 without scrolling.
 - Rendered environments and generated renders need no label (decided 12 Dec 2026, see §12 "Illustrative renders and explainer figures"). The `MediaFrame` / `PageHero` `illustrative` prop stays available but is optional. Never name a real customer, site or project under a render (anti-pattern 6).
 - Overlays: a black-to-transparent scrim of at most 60% only behind text.
+- **Catalogue heroes** (owner decision, 19 Dec 2026): `/products/battery-energy-storage-systems` and `/products/home` share one layout instead of a `PageHero` variant: breadcrumb; headline on the left (7 columns) with the lead and actions on the right (5 columns), bottom-aligned; then a full-width product lineup panel (§2a "Product lineups"). The home page adds its fact strip (`HomeRangeStats`) under the panel.
 
 ---
 
@@ -288,7 +295,27 @@ When a card is used: `radius-control` or `radius-media`, a 1px `line` border **o
 - The dark band sits mid-page or later, never directly under the hero. The blue band may sit directly under the hero when it is a statistic band.
 - **No red on blue:** a blue band never holds a red button or red figures (red against full-strength blue looks harsh). Its action is a white or tertiary on-dark button; stat accents stay white.
 - Text on either uses `on-dark` and `on-dark-2`; buttons use `tone="dark"`. Links on blue use a light blue (#B9CBF5), never Lith-On Blue.
-- Red ink (#C2301E) is never a section ground. It may appear only as a thin accent band carrying one short statement.
+- Red ink (#C2301E) is never a section ground. It may appear only as a thin accent band carrying one short statement. A red bento tile (below) is a tile, not a section ground.
+
+### Gradient bento tiles (owner decision, 19 Dec 2026)
+Inside a `BentoGrid`, tiles may use soft gradient grounds instead of flat grey. `BentoTile surface=` with classes in `src/app/globals.css`:
+
+| Surface | Class | Ground | Use for |
+| :--- | :--- | :--- | :--- |
+| `wash` | `.tile-wash` | Pale blue gradient with a soft blue glow at the top right | Most tiles: engineering facts, standards, IceBattery® |
+| `tint-red` | `.tile-warm` | Pale warm gradient with a faint red glow at the top left | Proof figures: deployments, plant, capacity |
+| `blue` | `.tile-blue` | Deep Lith-On blue gradient (#1243A8 → #0B3388 → #071D4F) | The grid's lead tile: a product cut-out or the key figure |
+| `red` | `.tile-red` | Red gradient (#D83522 → #8A2112) | One critical figure (for example &lt;20 ms) |
+
+Optional `.tile-rings` (an `aria-hidden` layer) adds faint concentric rings in the bottom-right corner, on any of the four.
+
+Rules:
+- **At most one `blue` and one `red` tile per grid**, never side by side or one directly above the other. The other tiles are `wash`, `tint-red`, `surface` or `plain`, so a grid never reads as red-and-blue stripes.
+- Tiles do not count toward the page's strong grounds (one blue band, one dark band); but a bento with a `blue` or `red` tile never sits inside the page's blue or dark band, and never next to it.
+- `blue` and `red` re-point the text tokens to white, so content needs no colour changes. **No red on blue**: no red button or red figure on the `blue` tile; the `red` tile holds no button at all, only a figure, a label, a short line and at most a white tertiary link.
+- Text on `red` stays in the upper-left and middle of the tile, over the darker part of the gradient, where white is above 4.5:1. Large figures only (`text-stat-l`) for the headline number.
+- No neon, no hue shifts beyond blue and red, no glowing borders, no animated gradients. Gradients are never behind photographs, maps or Anatomy figures (those keep their own light card).
+- Reviewed on `/design-system#BentoGradient` before any live page uses it.
 
 ### Pattern grounds (owner decision, 29 Nov 2026)
 Repeating SVG patterns drawn from Lith-On's engineering world, in `src/app/globals.css`. Apply `ground-pattern` plus one `pattern-*` class to a section; add `pattern-on-dark` on a dark or blue ground and `pattern-fade` to clear the pattern behind the heading. Previewed at `/design-system#Patterns`.
@@ -324,8 +351,10 @@ Each page ends with one of three light, editorial `ClosingCTA` variants: **State
   - Max-20HC-5000 5.0 MWh Utility Container.
   - Ghaziabad 20,000 sq. ft. manufacturing facility and testing bays.
   - Home range studio cut-outs in `public/images/products/home/` (from `data-sources/lith-on-reco/img`). Catalogue and proposal scenes with houses, people or air conditioners are renders: do not use them as product photos. Never show any image or label reading "Made in China", or the company's former name.
+- **Generated product cut-outs and scenes** (owner decision, 19 Dec 2026): the renders in `public/images/vivek/` (from `data-sources/lith-on-vivek`) are approved as the product images of the Lith-On-50, C&I 261, Magna / Lith-On 1 MWh and Max-20HC, and as sector, hero and "In place" scenes. Product images keep the renders' own white background, never removed (owner, 19 Dec 2026). The site uses `*-trim.webp` copies: the same render with the empty white border trimmed to a thin margin, so it sizes like the catalogue cut-outs. On a grey stage they are blended with `mix-blend-multiply`. They show only the product's look: no capacity, rating or label text in them is a source. Never caption one as a named customer, site or project (anti-pattern 11): where a section names one (for example the Invertis University figures on `/industries`), show that site's own photograph or a `PhotoNeeded` slot, never a render. "A closer look" markers stay on the catalogue photographs they were placed on (`src/data/product-hotspots.ts`).
 - **Illustrative renders and explainer figures** (decided 12 Dec 2026): Exploded views, teardowns, cutaways and isometric figures of BESS hardware may be generated rather than photographed, including drawings of Lith-On equipment. No "Illustrative" or "Schematic" label is required (decided 12 Dec 2026). Numbers in a figure still come from a cited source, and third-party data (for example BESS.engineer, CC BY 4.0) keeps its credit line. New figures are reviewed on `/design-system` first; the Anatomy kit lives in `src/components/iso/` and figures in `src/components/figures/`. Where no source shows Lith-On's own design, a figure may show a "typical" example (title or caption says so) with no assumed numbers; simulations on assumed inputs stay on `/design-system`, marked "assumed" (AGENTS.md, Asset Authenticity). Once approved, one figure component serves every page it appears on (for example the homepage engineering tabs and `/technology`), so a change to a figure changes every page that shows it. Diagrams that a figure replaces stay on `/design-system#Retired` for reference, never on a live page.
-- **Image Processing**: Clean, natural color balance with true daylight tones. Avoid hyper-saturated cybernetic filters or artificial lens flares.
+- **Image Processing**: Clean, natural color balance with true daylight tones. Avoid hyper-saturated cybernetic filters or artificial lens flares. One exception (owner decision, 19 Dec 2026): the `/technology` hero uses the sunset render with lit cabinets (`vivek/banners/technology-glow-with-container.webp`). Do not reuse its glow look elsewhere.
+- **Grey photo backdrops** (19 Dec 2026): a few home-range studio photos were shot on light grey (#F7F7F7: `bat-1kw`, `bat-stack`, `inv-stack`, `erickshaw-battery`; #FBFBFB: `inv-5`). `mix-blend-multiply` cannot hide grey, so `globals.css` lifts those images' brightness just enough to turn the backdrop white (about 3%, invisible on the product). The files stay unchanged. Add any new photo with a grey backdrop to that rule rather than editing the file.
 - **Accessibility**: All images must include descriptive, informative `alt` text. Purely decorative elements must carry empty `alt=""`.
 - **Fit the frame to the photo**: Portrait photographs go in portrait frames (4:5 or taller). Never stretch a photo much past its native pixel size or crop a portrait into a wide frame.
 - **Photo-needed slots** (owner decision, 26 Nov 2026): Where the only available image is too small for its frame, carries slide text, or is not genuine, show `PhotoNeeded` instead. It is a deliberately visible reminder (dashed frame, "Photo needed", what to shoot and the minimum size) and stays until the photograph arrives. `grep -rn "PhotoNeeded" src` lists every open slot. Replace all of them before launch.
@@ -411,7 +440,10 @@ Built once in `src/components/system/` and previewed at `/design-system` (intern
 | `FigureSplit` | Heading and facts beside, not above, a large figure (§6): a 6/6 (or 5/7) split from 1024px with the side column centred on the figure; optional `fit` caps the figure from the screen height (`.fit-screen`). Phones: intro, figure, facts. Live on /technology since 14 Dec 2026 |
 | `SlideFigure` | A deck slide or infographic with caption, source and full-size link (§12); on desktop its width is capped from the screen height (`fitScreen`, §6) |
 | `Stat`, `StatBand` | Statistics with tabular figures and optional count-up (M3); the band is open, separated by hairlines |
-| `BentoGrid`, `BentoTile` | Asymmetric 12-column compositions |
+| `ProductsLineup`, `HomeRangeLineup` | Catalogue hero lineups (§2a "Product lineups", §8 "Catalogue heroes"): products on one floor line in a `surface` panel, name and one fact under each, rising in sequence. Business: not to scale. Home: height order kept, real height under each |
+| `HomeRangeStats` | `/products/home` fact strip (§2a "Home hero facts"): four facts, each over a drawing that plays once in view (M7) with count-up (M3); 2 × 2 below 1024px. `replay` only on `/design-system` |
+| `BentoGrid`, `BentoTile` | Asymmetric 12-column compositions. Surfaces: `plain`, `warm`, `surface`, `dark`, `media`, and since 19 Dec 2026 the gradient tiles `wash`, `tint-red`, `blue`, `red` (§11 "Gradient bento tiles") |
+| `ImageCarousel` | Added 19 Dec 2026 (owner). Several images in one frame. `scroll`: swipe or scroll with arrows and dots (product views, "In place" scenes, home-range list and dialog). `fade`: cross-fades every 5 s, pauses on hover or focus, has a pause button, and does not auto-advance under reduced motion (ClosingCTA split `{ slides }`). Never inside a button or link. |
 | `HorizontalRail` | Scroll-driven rail on desktop (M5), native swipe with snap on phones, keyboard-operable |
 | `ScrollStory` | Pinned media + scrolling chapters on desktop (M4); stacked chapters with their own images on phones |
 | `StackedCards` | **Proposed (14 Dec 2026), review on `/design-system` first.** Sticky cards, each sized to fit the screen, that pile like a deck (each sticks 20px lower than the last) under a sticky chip bar marking the card in view. For 4–8 parallel items that each need a photo or figure (product families, industries, process steps). Plain stacked list on phones and with reduced motion. After razorpay.com's product stack (§6) |
@@ -463,7 +495,7 @@ VOLTY is Lith-On's mascot and on-site guide (approved by the owner, 29 Nov 2026)
 
 **Rules.**
 - Only one VOLTY on screen at a time, companion included: the companion hands over to a page pose as described above. Never more than two poses on a page.
-- He sits beside or on the edge of real photographs, never inside them as if part of the scene, and never on a fabricated product. Product imagery stays genuine (§12).
+- He sits beside or on the edge of real photographs, never inside them as if part of the scene, and never on a fabricated product. Product imagery stays genuine (§12). One approved exception (owner decision, 19 Dec 2026): `vivek/volty/volty-on-12v-battery.webp`, VOLTY sitting on the Lith-On 12.8 V 100 Ah battery, as the second image of that battery on `/products/home`.
 - Decorative by default (`alt=""`); the text next to him carries the meaning.
 - No poses on legal pages (privacy, terms) or inside data tables, specification sheets or diagrams; only the docked companion appears there.
 - Sound effects play only after the visitor has clicked, tapped or pressed a key on the page (the browser's user-activation rule), are synthesised in code (`volty-sound.ts`), and can be muted from the panel. Currently: the thud of the homepage landing.
