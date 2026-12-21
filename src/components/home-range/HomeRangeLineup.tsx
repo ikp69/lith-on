@@ -10,13 +10,13 @@ import { HOME_PRODUCTS, HOME_SCALE_MM, homeProduct } from "@/data/home-products"
  * (owner, 19 Dec 2026); each caption gives the real height.
  */
 const ITEMS = [
-  { id: "3kva-inbuilt", src: "/images/products/home/ib-3.webp", w: 619, h: 720, label: "3 kVA inverter + battery", meta: "Wall mount" },
-  { id: "5kw-premium", src: "/images/products/home/bat-prem.webp", w: 413, h: 720, label: "5 kW Premium battery", meta: "48 V / 51.2 V" },
-  { id: "3kw-hybrid-battery", src: "/images/products/home/hy-s1.webp", w: 479, h: 720, label: "3.6 kW hybrid + battery", meta: "Grid export" },
-  { id: "10kw-hybrid-battery", src: "/images/products/home/hy-l.webp", w: 393, h: 720, label: "10 kW hybrid + battery", meta: "Grid export" },
+  { id: "3kva-inbuilt", src: "/images/products/home/2kva-3kva-inbuilt/three-quarter-left.webp", w: 1272, h: 1172, label: "3 kVA inverter + battery", meta: "Wall mount" },
+  { id: "5kw-premium", src: "/images/products/home/5kw-premium/front.webp", w: 793, h: 1268, label: "5 kW Premium battery", meta: "48 V / 51.2 V" },
+  { id: "3kw-hybrid-battery", src: "/images/products/home/3-5kw-hybrid-battery/front.webp", w: 1012, h: 1272, label: "3.6 kW hybrid + battery", meta: "Grid export" },
+  { id: "10kw-hybrid-battery", src: "/images/products/home/10kw-hybrid-battery/front.webp", w: 849, h: 1266, label: "10 kW hybrid + battery", meta: "Grid export" },
 ];
 
-/** Image height = BASE + SPAN × (real height / tallest home product): 1,477 mm fills 90%, 565 mm about 65%. */
+/** Product height = BASE + SPAN × (real height / tallest home product): 1,477 mm fills 90%, 565 mm about 65%. The image is taller by the white margin round the studio photo (imageFill). */
 const BASE = 0.5;
 const SPAN = 0.4;
 
@@ -28,7 +28,7 @@ export function HomeRangeLineup() {
           {ITEMS.map((item, i) => {
             const p = homeProduct(item.id);
             const ratio = p?.size ? p.size.h / HOME_SCALE_MM : 1;
-            const height = `${((BASE + SPAN * ratio) * 100).toFixed(1)}%`;
+            const height = `${(Math.min(1, (BASE + SPAN * ratio) / (p?.imageFill ?? 1)) * 100).toFixed(1)}%`;
             return (
               <li key={item.id} className="h-64 min-w-0 flex-1 sm:h-auto">
                 <Reveal delay={0.15 + i * 0.09} distance={32} className="h-full">

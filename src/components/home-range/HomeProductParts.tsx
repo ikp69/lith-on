@@ -1,6 +1,5 @@
 import { ChevronDown, MessageCircle } from "lucide-react";
 import Image from "next/image";
-import { ImageCarousel } from "@/components/system/ImageCarousel";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { HOME_SCALE_MM, type HomeProduct, productWhatsappLink } from "@/data/home-products";
 import { cn, lowerFirst } from "@/lib/utils";
@@ -14,14 +13,21 @@ import { cn, lowerFirst } from "@/lib/utils";
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue";
 
 /**
- * `scrollable`: show `p.gallery` as a swipeable carousel. Never inside a button or link.
+ * `stacked`: show the main photo and every `p.gallery` image as separate plates, one under another
+ * (two across on phones), instead of a carousel (owner request, 21 Dec 2026). `className` then sizes the
+ * stack; each plate is square.
  * `toScale`: size the photo by the product's real height (`p.size`), so cards side by side compare honestly.
  */
-export function ProductPlate({ p, sizes, className, pad = "p-5", scrollable = false, toScale = false }: { p: HomeProduct; sizes: string; className?: string; pad?: string; scrollable?: boolean; toScale?: boolean }) {
-  if (scrollable && p.image && p.gallery?.length) {
+export function ProductPlate({ p, sizes, className, pad = "p-5", stacked = false, toScale = false }: { p: HomeProduct; sizes: string; className?: string; pad?: string; stacked?: boolean; toScale?: boolean }) {
+  if (stacked && p.image) {
+    const images = [{ src: p.image, alt: p.alt ?? "" }, ...(p.gallery ?? [])];
     return (
-      <div className={cn("relative isolate overflow-hidden rounded-media bg-surface", className)}>
-        <ImageCarousel label={`${p.name} images`} fit="cutout" sizes={sizes} imageClassName={cn(pad, "pb-12")} images={[{ src: p.image, alt: p.alt ?? "" }, ...p.gallery]} />
+      <div className={cn("grid gap-3", images.length > 1 && "grid-cols-2 sm:grid-cols-1", className)}>
+        {images.map((im) => (
+          <div key={im.src} className="relative aspect-square overflow-hidden rounded-media bg-surface">
+            <Image src={im.src} alt={im.alt} fill sizes={sizes} quality={75} className={cn("object-contain mix-blend-multiply", pad)} />
+          </div>
+        ))}
       </div>
     );
   }
@@ -152,7 +158,7 @@ export function WhatsAppProductLink({ p, className }: { p: HomeProduct; classNam
 export function ProductListEntry({ p }: { p: HomeProduct }) {
   return (
     <article id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-36 border-t border-line py-10 first:border-t-0 first:pt-0 sm:grid sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-8">
-      <ProductPlate scrollable p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 aspect-square w-full max-w-[16rem] sm:mb-0 sm:max-w-none" />
+      <ProductPlate stacked p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 w-full max-w-[16rem] self-start sm:mb-0 sm:max-w-none" />
       <div className="min-w-0">
         <h3 id={`${p.id}-name`} className="text-heading-3 text-ink">
           {p.name}

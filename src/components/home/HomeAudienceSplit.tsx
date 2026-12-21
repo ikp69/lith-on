@@ -27,7 +27,7 @@ const DOORS = [
     text: "Power backup for homes, shops and small offices: replace a lead-acid battery, add backup or store solar. 5-year warranty.",
     href: "/products/home",
     cta: "Explore the home range",
-    image: { src: "/images/products/home/ib-2.webp", alt: "Lith-On 2 kVA inverter with built-in lithium battery", width: 592, height: 720 },
+    image: { src: "/images/products/home/2kva-3kva-inbuilt/front.webp", alt: "Lith-On 2 kVA inverter with built-in lithium battery", width: 1194, height: 1264 },
   },
 ];
 

@@ -123,7 +123,7 @@ export function ProductAssistantDrawer({ preselectedProduct, triggerLabel = "Siz
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="mobile-sheet-overlay fixed inset-0 z-[60] bg-black/40" />
-        <Dialog.Content className="side-sheet fixed top-0 right-0 bottom-0 z-[61] flex w-full max-w-lg flex-col overflow-y-auto bg-white shadow-2xl">
+        <Dialog.Content className="side-sheet fixed top-0 right-0 bottom-0 z-[61] flex w-full max-w-lg flex-col scroll-soft overflow-y-auto bg-white shadow-2xl">
           <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5 sm:px-8">
             <div>
               <Dialog.Title className="text-heading-3 text-ink">Find a starting point</Dialog.Title>

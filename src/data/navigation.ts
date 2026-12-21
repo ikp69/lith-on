@@ -49,10 +49,10 @@ export const MORE_PRODUCTS: NavChild[] = [
 export const HOME_RANGE_HREF = "/products/home";
 
 export const HOME_NAV: NavChild[] = [
-  { label: "Lithium batteries", href: "/products/home#batteries", meta: "1–12 kW", image: "/images/products/home/bat-1kw.webp" },
-  { label: "Inverter with built-in battery", href: "/products/home#built-in", meta: "1–3 kVA", image: "/images/products/home/ib-2.webp" },
-  { label: "Hybrid solar inverters", href: "/products/home#hybrid-battery", meta: "3.6–10 kW", image: "/images/products/home/hy-l.webp" },
-  { label: "Off-grid inverters", href: "/products/home#off-grid", meta: "5–10 kVA", image: "/images/products/home/inv-5.webp" },
+  { label: "Lithium batteries", href: "/products/home#batteries", meta: "1–12 kW", image: "/images/products/home/1kw-battery/front.webp" },
+  { label: "Inverter with built-in battery", href: "/products/home#built-in", meta: "1–3 kVA", image: "/images/products/home/2kva-3kva-inbuilt/front.webp" },
+  { label: "Hybrid solar inverters", href: "/products/home#hybrid-battery", meta: "3.6–10 kW", image: "/images/products/home/10kw-hybrid-battery/front.webp" },
+  { label: "Off-grid inverters", href: "/products/home#off-grid", meta: "5–10 kVA", image: "/images/products/home/5kva-offgrid/front.webp" },
 ];
 
 export const MAIN_NAVIGATION: NavItem[] = [

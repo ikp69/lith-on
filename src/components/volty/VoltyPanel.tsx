@@ -64,7 +64,7 @@ export function VoltyPanel({ tip, arrive = false, quiet, onToggleQuiet, muted, o
           </Dialog.Close>
         </div>
 
-        <div className="overflow-y-auto px-5 pt-4 pb-5">
+        <div className="scroll-soft overflow-y-auto px-5 pt-4 pb-5">
           <Dialog.Title className="text-heading-3 text-ink">
             VOLTY <span className="text-small font-[400] text-ink-3">· Lith-On&apos;s energy guide</span>
           </Dialog.Title>

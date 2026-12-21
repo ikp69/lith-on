@@ -8,8 +8,10 @@
  *     file into the site: it also holds internal trade prices.
  *  2. Specifications, features and "powers up to" counts: the product catalogue
  *     (data-sources/Product-Catalogue) as compiled in data-sources/lith-on-reco.
- *  3. Photos: studio cut-outs from data-sources/lith-on-reco/img. Owner will
- *     replace images later (7 Dec 2026). Models without a photo use PhotoNeeded.
+ *  3. Photos: owner studio photos, Dec 2026 (originals in
+ *     data-sources/product-photos-2026-12/<product id>/<view>.png; web copies in
+ *     public/images/products/home/<product id>/). The 2.5 kW battery uses the
+ *     1 kW photos (same shots; owner, 21 Dec 2026); the e-rickshaw battery still uses an older cut-out. Models without a photo use PhotoNeeded.
  *
  * Owner decisions, 7 Dec 2026: home-range warranty is 5 years; the small hybrid
  * is 3.6 kW / 24 V with a 25.6 V battery (price list, not the catalogue's
@@ -45,7 +47,7 @@ export interface HomeProduct {
   imageFill?: number;
   /** Outside size; drives the to-scale product photos. */
   size?: HomeSize;
-  /** More images after `image`, swipeable in the list view and the spec dialog (not on grid cards, which are buttons). */
+  /** More images after `image`, stacked under it in the list view and the spec dialog (not on grid cards). */
   gallery?: { src: string; alt: string }[];
   variants?: HomeVariant[];
   specs: Spec[];
@@ -114,11 +116,15 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "1 kW retrofit battery",
         tags: ["12.8 V", "100 Ah", "1,280 Wh"],
         size: { w: 360, d: 143, h: 275 },
-        imageFill: 0.909,
-        image: "/images/products/home/bat-1kw.webp",
-        alt: "Lith-On 12.8 V 100 Ah lithium battery with a blue label and black carry handle",
-        // Owner approval, 19 Dec 2026: VOLTY sitting on the 12.8 V battery as a second image.
-        gallery: [{ src: "/images/vivek/volty/volty-on-12v-battery.webp", alt: "VOLTY, Lith-On's mascot, sitting on a Lith-On 12.8 V lithium battery" }],
+        imageFill: 0.903,
+        image: "/images/products/home/1kw-battery/front.webp",
+        alt: "Lith-On 12.8 V 100 Ah lithium battery, white steel case with a blue label and a red battery switch",
+        // Studio photos, Dec 2026. Owner approval, 19 Dec 2026: VOLTY sitting on the 12.8 V battery as an extra image.
+        gallery: [
+          { src: "/images/products/home/1kw-battery/three-quarter-left.webp", alt: "Lith-On 12.8 V lithium battery from the front left, showing the carry handle" },
+          { src: "/images/products/home/1kw-battery/side.webp", alt: "Side of the Lith-On 12.8 V lithium battery with two grab handles and the battery switch" },
+          { src: "/images/vivek/volty/volty-on-12v-battery.webp", alt: "VOLTY, Lith-On's mascot, sitting on a Lith-On 12.8 V lithium battery" },
+        ],
         specs: [
           ["Model", "NE-100012100"],
           ["Nominal voltage", "12.8 V"],
@@ -139,9 +145,14 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "2.5 kW retrofit battery",
         tags: ["25.6 V", "100 Ah", "2,560 Wh"],
         size: { w: 383, d: 175, h: 321 },
-        imageFill: 0.917,
-        image: "/images/products/home/bat-2kw.webp",
-        alt: "Lith-On 25.6 V 100 Ah lithium battery with a blue label and black case",
+        // Owner, 21 Dec 2026: the "2.5KW RETRO FIT" camera photos are the same shots as the 1 kW set; use them here too.
+        imageFill: 0.913,
+        image: "/images/products/home/1kw-battery/three-quarter-right.webp",
+        alt: "Lith-On lithium retrofit battery, white steel case with a blue label and a red battery switch",
+        gallery: [
+          { src: "/images/products/home/1kw-battery/front.webp", alt: "Lith-On lithium retrofit battery from the front, showing the blue label" },
+          { src: "/images/products/home/1kw-battery/side.webp", alt: "Side of the Lith-On lithium retrofit battery with two grab handles and the battery switch" },
+        ],
         specs: [
           ["Model", "NE-100025100"],
           ["Nominal voltage", "25.6 V"],
@@ -161,8 +172,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "5 kW lithium battery ECO",
         tags: ["48 V / 51.2 V", "100 Ah", "Wall mount"],
         size: { w: 390, d: 185, h: 495 },
-        image: "/images/products/home/bat-eco.webp",
-        alt: "Lith-On 5 kW ECO wall-mount battery, a plain white panel with the Lith-On logo",
+        imageFill: 0.947,
+        image: "/images/products/home/5kw-eco/front.webp",
+        alt: "Lith-On 5 kW ECO wall-mount battery, a white panel with the Lith-On logo running down it",
+        gallery: [
+          { src: "/images/products/home/5kw-eco/three-quarter.webp", alt: "Lith-On 5 kW ECO battery from the side, showing its black wall-mount frame" },
+          { src: "/images/products/home/5kw-eco/lying-flat.webp", alt: "Lith-On 5 kW ECO battery lying flat, showing the handle, terminals and battery switch" },
+        ],
         variants: [
           { label: "48 V 100 Ah", specs: [["Nominal voltage", "48 V"], ["Usable energy", "4,800 Wh"]] },
           { label: "51.2 V 100 Ah", specs: [["Nominal voltage", "51.2 V"], ["Usable energy", "5,120 Wh"]] },
@@ -183,8 +199,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "5 kW lithium battery Premium",
         tags: ["48 V / 51.2 V", "100 Ah", "LCD display"],
         size: { w: 360, d: 210, h: 670 },
-        image: "/images/products/home/bat-prem.webp",
+        imageFill: 0.96,
+        image: "/images/products/home/5kw-premium/front.webp",
         alt: "Lith-On 5 kW Premium wall-mount battery, white with a round display and side handle",
+        gallery: [
+          { src: "/images/products/home/5kw-premium/three-quarter-right.webp", alt: "Lith-On 5 kW Premium battery from the front right, showing the battery switch and handle" },
+          { src: "/images/products/home/5kw-premium/back.webp", alt: "Back of the Lith-On 5 kW Premium battery with its wall-mount rails" },
+        ],
         variants: [
           { label: "48 V 100 Ah", specs: [["Nominal voltage", "48 V"], ["Energy", "4,800 Wh"], ["Charge voltage (max)", "54.7 V ±0.1 V"]] },
           { label: "51.2 V 100 Ah", specs: [["Nominal voltage", "51.2 V"], ["Energy", "5,120 Wh"], ["Charge voltage (max)", "58.4 V ±0.1 V"]] },
@@ -211,9 +232,16 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "10 kW / 12 kW LFP battery",
         tags: ["96 V / 120 V", "100 Ah", "Stackable"],
         size: { w: 730, d: 185, h: 770 },
-        imageFill: 0.956,
-        image: "/images/products/home/bat-stack.webp",
-        alt: "Lith-On stackable battery: three white battery modules under a control unit with a display",
+        imageFill: 0.955,
+        image: "/images/products/home/hv-battery/front.webp",
+        alt: "Lith-On 10 kW / 12 kW LFP battery, a wide white cabinet with the Lith-On logo",
+        // Owner, 21 Dec 2026: show both the wall cabinet ("power wall 10_12 kw" photos) and the earlier stacked
+        // image until the owner confirms which one this model is. Specs still say floor standing, stackable.
+        gallery: [
+          { src: "/images/products/home/hv-battery/three-quarter-left.webp", alt: "Lith-On 10 kW / 12 kW LFP battery from the front left, showing its black side and handles" },
+          { src: "/images/products/home/hv-battery/terminals.webp", alt: "Underside of the Lith-On 10 kW / 12 kW LFP battery with its terminals, switch and fans" },
+          { src: "/images/products/home/bat-stack.webp", alt: "Lith-On stackable battery: three white battery modules under a control unit with a display" },
+        ],
         variants: [
           { label: "10 kW · 96 V", specs: [["Nominal voltage", "96 V"], ["Energy", "9,600 Wh"], ["Weight", "98 kg"]] },
           { label: "12 kW · 120 V", specs: [["Nominal voltage", "120 V"], ["Energy", "12,000 Wh"], ["Weight", "108 kg"]] },
@@ -243,8 +271,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "1 kVA inverter with built-in battery",
         tags: ["1,000 VA", "12.8 V 100 Ah"],
         size: { w: 420, d: 180, h: 415 },
-        image: "/images/products/home/ib-1.webp",
+        imageFill: 0.931,
+        image: "/images/products/home/1kva-inbuilt/front.webp",
         alt: "Lith-On 1 kVA inverter with built-in battery, white with a round display",
+        gallery: [
+          { src: "/images/products/home/1kva-inbuilt/three-quarter-left.webp", alt: "Side of the Lith-On 1 kVA inverter with the solar input, DC breaker and cooling grille" },
+          { src: "/images/products/home/1kva-inbuilt/back.webp", alt: "Back of the Lith-On 1 kVA inverter with its wall-mount rails" },
+        ],
         specs: [
           ["Rating", "1,000 VA"],
           ["Built-in battery", "12.8 V 100 Ah LiFePO4"],
@@ -265,8 +298,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "2 kVA inverter with built-in battery",
         tags: ["2,000 VA", "25.6 V 100 Ah"],
         size: { w: 495, d: 208, h: 565 },
-        image: "/images/products/home/ib-2.webp",
+        imageFill: 0.951,
+        image: "/images/products/home/2kva-3kva-inbuilt/front.webp",
         alt: "Lith-On 2 kVA inverter with built-in battery, white with a round display",
+        gallery: [
+          { src: "/images/products/home/2kva-3kva-inbuilt/three-quarter-right.webp", alt: "Side of the Lith-On 2 kVA inverter with its input and output terminals and breakers" },
+          { src: "/images/products/home/2kva-3kva-inbuilt/back.webp", alt: "Back of the Lith-On 2 kVA inverter with its wall-mount rails" },
+        ],
         specs: [
           ["Rating", "2,000 VA"],
           ["Built-in battery", "25.6 V 100 Ah LiFePO4"],
@@ -287,8 +325,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "3 kVA inverter with built-in battery",
         tags: ["3,000 VA", "25.6 V 100 Ah"],
         size: { w: 495, d: 208, h: 565 },
-        image: "/images/products/home/ib-3.webp",
-        alt: "Lith-On 3 kVA inverter with built-in battery, white with a round display",
+        imageFill: 0.951,
+        image: "/images/products/home/2kva-3kva-inbuilt/three-quarter-left.webp",
+        alt: "Lith-On 3 kVA inverter with built-in battery, white with a round display and a black side panel",
+        gallery: [
+          { src: "/images/products/home/2kva-3kva-inbuilt/front.webp", alt: "Lith-On 3 kVA inverter with built-in battery from the front" },
+          { src: "/images/products/home/2kva-3kva-inbuilt/three-quarter-right.webp", alt: "Side of the Lith-On 3 kVA inverter with its input and output terminals and breakers" },
+        ],
         specs: [
           ["Rating", "3,000 VA"],
           ["Built-in battery", "25.6 V 100 Ah LiFePO4"],
@@ -318,8 +361,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "5 kVA off-grid inverter",
         tags: ["5,000 VA", "48 V / 51.2 V", "MPPT"],
         size: { w: 300, d: 415, h: 630 },
-        image: "/images/products/home/inv-5.webp",
+        imageFill: 0.955,
+        image: "/images/products/home/5kva-offgrid/front.webp",
         alt: "Lith-On 5 kVA MPPT off-grid inverter, a ventilated cabinet with an LCD panel",
+        gallery: [
+          { src: "/images/products/home/5kva-offgrid/three-quarter.webp", alt: "Lith-On 5 kVA off-grid inverter from the front left" },
+          { src: "/images/products/home/5kva-offgrid/back.webp", alt: "Back of the Lith-On off-grid inverter with three cooling fans, battery cables and isolator" },
+        ],
         specs: [
           ["Rating", "5,000 VA"],
           ["Battery voltage", "48 V / 51.2 V"],
@@ -337,6 +385,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "7.5 kVA off-grid inverter",
         tags: ["7,500 VA", "96 V"],
         size: { w: 300, d: 415, h: 630 },
+        imageFill: 0.955,
+        image: "/images/products/home/7kva-offgrid/front.webp",
+        alt: "Lith-On 7.5 kVA MPPT off-grid inverter, a ventilated cabinet with an LCD panel",
+        gallery: [
+          { src: "/images/products/home/7kva-offgrid/three-quarter.webp", alt: "Lith-On 7.5 kVA off-grid inverter from the front left" },
+          { src: "/images/products/home/5kva-offgrid/back.webp", alt: "Back of the Lith-On off-grid inverter cabinet with three cooling fans, battery cables and isolator" },
+        ],
         specs: [
           ["Rating", "7,500 VA"],
           ["Battery voltage", "96 V"],
@@ -352,6 +407,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "10 kVA off-grid inverter",
         tags: ["10,000 VA", "120 V"],
         size: { w: 300, d: 415, h: 630 },
+        imageFill: 0.955,
+        image: "/images/products/home/10kva-offgrid/front.webp",
+        alt: "Lith-On 10 kVA MPPT off-grid inverter, a ventilated cabinet with an LCD panel",
+        gallery: [
+          { src: "/images/products/home/10kva-offgrid/three-quarter.webp", alt: "Lith-On 10 kVA off-grid inverter from the front left" },
+          { src: "/images/products/home/5kva-offgrid/back.webp", alt: "Back of the Lith-On off-grid inverter cabinet with three cooling fans, battery cables and isolator" },
+        ],
         specs: [
           ["Rating", "10,000 VA"],
           ["Battery voltage", "120 V"],
@@ -377,8 +439,12 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "3.6 kW hybrid inverter with battery",
         tags: ["3.6 kW", "24 V", "Grid export"],
         size: { w: 600, d: 227, h: 805 },
-        image: "/images/products/home/hy-s1.webp",
-        alt: "Lith-On hybrid inverter with built-in battery, a black cabinet with a round display",
+        imageFill: 0.96,
+        image: "/images/products/home/3-5kw-hybrid-battery/front.webp",
+        alt: "Lith-On 3.6 kW hybrid inverter with built-in battery, a black cabinet with a round display",
+        gallery: [
+          { src: "/images/products/home/3-5kw-hybrid-battery/three-quarter.webp", alt: "Lith-On hybrid inverter with built-in battery from the front left, showing a side handle" },
+        ],
         variants: [
           { label: "25.6 V 100 Ah", specs: [["Built-in battery", "25.6 V 100 Ah LiFePO4 (2.56 kWh)"]] },
           { label: "25.6 V 200 Ah", specs: [["Built-in battery", "25.6 V 200 Ah LiFePO4 (5.12 kWh)"]] },
@@ -402,8 +468,12 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "5.5 kW hybrid inverter with battery",
         tags: ["5.5 kW", "48 V 100 Ah", "Grid export"],
         size: { w: 600, d: 227, h: 805 },
-        image: "/images/products/home/hy-s2.webp",
-        alt: "Lith-On hybrid inverter with built-in battery, a wide black cabinet with side handles and a round display",
+        imageFill: 0.961,
+        image: "/images/products/home/3-5kw-hybrid-battery/three-quarter.webp",
+        alt: "Lith-On 5.5 kW hybrid inverter with built-in battery, a black cabinet with a side handle and a round display",
+        gallery: [
+          { src: "/images/products/home/3-5kw-hybrid-battery/front.webp", alt: "Lith-On hybrid inverter with built-in battery from the front" },
+        ],
         specs: [
           ["Rated power", "5.5 kW"],
           ["Built-in battery", "48 V 100 Ah LiFePO4"],
@@ -429,7 +499,8 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "10 kW hybrid inverter with battery",
         tags: ["10 kW", "48 V 200 Ah", "Grid export"],
         size: { w: 693, d: 200, h: 1477 },
-        image: "/images/products/home/hy-l.webp",
+        imageFill: 0.961,
+        image: "/images/products/home/10kw-hybrid-battery/front.webp",
         alt: "Lith-On hybrid inverter with built-in battery, a tall black cabinet with a round display",
         specs: [
           ["Rated power", "10 kW"],
@@ -465,6 +536,11 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "hybrid-ip21",
         name: "Hybrid solar inverter IP21",
         tags: ["3.6–10 kW", "Grid export", "Indoor"],
+        image: "/images/products/home/hybrid-ip21/front.webp",
+        alt: "Lith-On hybrid solar inverter IP21, a white wall-mount unit with a display panel",
+        gallery: [
+          { src: "/images/products/home/hybrid-ip21/back.webp", alt: "Underside of the Lith-On IP21 hybrid inverter with its AC, PV and battery terminals" },
+        ],
         variants: [
           { label: "NE3624HF · 3.6 kW", specs: [["Model", "NE3624HF"], ["Rating", "3.6 kW"], ["Battery voltage", "24 V"]] },
           { label: "NE6248HFP · 6.2 kW", specs: [["Model", "NE6248HFP"], ["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
@@ -485,6 +561,13 @@ export const HOME_FAMILIES: HomeFamily[] = [
         name: "Hybrid solar inverter IP54",
         tags: ["4.2–6.2 kW", "Grid export", "IP54"],
         size: { w: 360, d: 120, h: 490 },
+        imageFill: 0.96,
+        image: "/images/products/home/hybrid-ip54/front.webp",
+        alt: "Lith-On hybrid solar inverter IP54, a white wall-mount unit with a display panel",
+        gallery: [
+          { src: "/images/products/home/hybrid-ip54/three-quarter-left.webp", alt: "Lith-On IP54 hybrid inverter from the front left, showing its black cooling side" },
+          { src: "/images/products/home/hybrid-ip54/three-quarter-right.webp", alt: "Lith-On IP54 hybrid inverter from the front right" },
+        ],
         variants: [
           { label: "4.2 kW · 24 V", specs: [["Rating", "4.2 kW"], ["Battery voltage", "24 V"]] },
           { label: "6.2 kW · 48 V", specs: [["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
@@ -513,8 +596,12 @@ export const HOME_FAMILIES: HomeFamily[] = [
         id: "stackable-inverter",
         name: "Stackable inverter system",
         tags: ["10–35 kVA", "Up to 7 batteries"],
-        image: "/images/products/home/inv-stack.webp",
-        alt: "Lith-On stackable inverter system: an inverter unit with a display on top of stacked battery modules",
+        image: "/images/products/home/stackable-inverter/front.webp",
+        alt: "Lith-On stackable inverter system: an inverter unit with a display on top of three battery modules",
+        gallery: [
+          { src: "/images/products/home/stackable-inverter/three-quarter-right.webp", alt: "Lith-On stackable inverter system from the front right, on castor wheels" },
+          { src: "/images/products/home/stackable-inverter/connections.webp", alt: "Side of the Lith-On stackable inverter system with its breakers and module connections" },
+        ],
         specs: [
           ["Rating", "10–35 kVA"],
           ["Batteries", "Add up to 7 battery modules"],

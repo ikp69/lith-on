@@ -2,8 +2,11 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, LayoutGrid, List, Search, X } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { focusRing, ProductFacts, ProductListEntry, ProductPlate, ProductSpecs, WhatsAppProductLink } from "@/components/home-range/HomeProductParts";
+import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { HOME_FAMILIES, type HomeFamily, type HomeProduct } from "@/data/home-products";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +14,8 @@ import { cn } from "@/lib/utils";
  * The home range on /products/home, browsable like the product catalogue
  * prototype (data-sources/lith-on-reco): a sticky bar with search, family
  * filters and a view switch, as in a file explorer.
- *  - Grid: product cards grouped by family; a card opens the full
- *    specifications in a dialog.
+ *  - Grid: product cards grouped by family, styled like the business
+ *    catalogue cards; a card opens the full specifications in a dialog.
  *  - List: one product per row with photo, facts and specs inline.
  * The chosen view is remembered on this device. Every product keeps its
  * #id anchor in both views, so the backup finder's links work.
@@ -54,31 +57,69 @@ function saveView(v: View) {
 const INDEX = HOME_FAMILIES.flatMap((f) => f.products.map((p) => ({ p, f, hay: haystack(p, f) })));
 const familyOf = (id: string) => INDEX.find((x) => x.p.id === id)?.f;
 
-function ProductCard({ p, onOpen }: { p: HomeProduct; onOpen: (id: string) => void }) {
+/** "1 kVA inverter…" → "1 kVA"; otherwise the first tag (e.g. "3.6–10 kW"). */
+const RATING = /^(\d[\d.]* k(?:W|VA)(?: \/ \d[\d.]* kW)?)\s/;
+
+/**
+ * Grid card, styled like the business catalogue card (ProductCard, owner request 21 Dec 2026):
+ * the product on a light stage, the rating as the headline figure, name, facts, two rows and one link.
+ * It stays a button that opens the specification dialog (home products have no detail pages).
+ */
+function ProductCard({ p, f, onOpen }: { p: HomeProduct; f: HomeFamily; onOpen: (id: string) => void }) {
+  const fromName = RATING.exec(p.name)?.[1];
+  const figure = fromName ?? p.tags[0];
+  const facts = p.tags.filter((t) => t !== figure);
+  const rows: [string, string][] = [];
+  if (p.backup) {
+    rows.push(["Backup", p.backup]);
+  }
+  if (p.size) {
+    rows.push(["Size", `W${p.size.w} × D${p.size.d} × H${p.size.h} mm`]);
+  }
   return (
-    <li id={p.id} className="scroll-mt-36">
+    <li id={p.id} className="flex scroll-mt-36 flex-col">
       <button
         type="button"
         onClick={() => onOpen(p.id)}
         aria-haspopup="dialog"
-        className={cn("group flex h-full w-full flex-col rounded-media border border-line bg-canvas p-4 text-left transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-card", focusRing)}
+        className="group flex h-full w-full flex-col rounded-media text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue"
       >
-        <ProductPlate toScale p={p} sizes="(min-width: 1280px) 340px, (min-width: 640px) 45vw, 90vw" className="aspect-[4/3] w-full" pad="p-6" />
-        <span className="mt-4 block px-1 text-heading-3 text-ink group-hover:text-lithon-blue">{p.name}</span>
-        <span className="tabular mt-1 block px-1 text-small text-ink-3">{p.variants ? p.variants.map((v) => v.label).join(" / ") : p.tags.slice(0, 2).join(" ")}</span>
-        <span className="mt-3 flex flex-wrap gap-1.5 px-1">
-          {p.tags.map((t) => (
-            <span key={t} className="tabular rounded-full bg-surface px-2.5 py-0.5 text-small text-lithon-blue">
-              {t}
+        <span className="relative isolate flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-media bg-surface">
+          {p.image ? (
+            // The hover zoom sits on the image itself: a transformed wrapper would isolate it, and
+            // mix-blend-multiply would then show the photo's white background instead of the grey stage.
+            <span className="relative block h-[72%] w-[80%]">
+              <Image
+                src={p.image}
+                alt={p.alt ?? ""}
+                fill
+                sizes="(min-width: 1280px) 320px, (min-width: 768px) 36vw, 72vw"
+                quality={75}
+                className="object-contain mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+              />
             </span>
-          ))}
+          ) : (
+            <PhotoNeeded subject={p.name} fill compact />
+          )}
+          <span className="absolute top-4 left-4 rounded-full bg-white px-2.5 py-1 text-[12px] text-ink-2">{f.chip}</span>
         </span>
-        <span className="mt-auto block w-full pt-4">
-          <span className="flex justify-end border-t border-line px-1 pt-3">
-            <span className="inline-flex items-center gap-2 text-small font-[500] text-lithon-blue">
-              View specifications
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+        <span className="mt-5 flex flex-1 flex-col">
+          <span className="tabular block text-stat-l leading-none text-ink">{figure}</span>
+          <span className="mt-3 block text-heading-3 text-ink group-hover:text-lithon-blue">{p.name}</span>
+          {facts.length > 0 && <span className="tabular mt-1 block text-small text-ink-2">{facts.join(" · ")}</span>}
+          {rows.length > 0 && (
+            <span className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-t border-line pt-4 text-small">
+              {rows.map(([k, v]) => (
+                <span key={k} className="contents">
+                  <span className="text-ink-3">{k}</span>
+                  <span className="tabular text-ink">{v}</span>
+                </span>
+              ))}
             </span>
+          )}
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-[500] text-lithon-blue">
+            View specifications
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           </span>
         </span>
       </button>
@@ -104,6 +145,8 @@ export function HomeRangeBrowser() {
   const [family, setFamily] = useState<string>(ALL);
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (x: (typeof INDEX)[number]) => (family === ALL || x.f.id === family) && words.every((w) => x.hay.includes(w));
@@ -112,15 +155,42 @@ export function HomeRangeBrowser() {
   const open = openId ? INDEX.find((x) => x.p.id === openId)?.p : undefined;
   const chips = [{ id: ALL, short: "All", count: INDEX.length }, ...HOME_FAMILIES.map((f) => ({ id: f.id, short: f.chip, count: f.products.length }))];
 
+  /**
+   * Filtering shortens the page, so a visitor scrolled down the list would be left at an
+   * arbitrary point. After the list re-renders, bring the top of the results back to just
+   * under the sticky toolbar (only when the toolbar is stuck, i.e. the visitor is below it).
+   */
+  const showResultsTop = () => {
+    const root = rootRef.current;
+    const bar = barRef.current;
+    if (!(root && bar)) {
+      return;
+    }
+    // The sticky offset of the toolbar is the site header height on this screen size.
+    const top = root.getBoundingClientRect().top + window.scrollY - (Number.parseFloat(getComputedStyle(bar).top) || 0);
+    if (window.scrollY > top) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+    }
+  };
+
+  const chooseFamily = (id: string) => {
+    flushSync(() => setFamily(id));
+    showResultsTop();
+  };
+
   const reset = () => {
-    setQuery("");
-    setFamily(ALL);
+    flushSync(() => {
+      setQuery("");
+      setFamily(ALL);
+    });
+    showResultsTop();
   };
 
   return (
-    <div>
+    <div ref={rootRef}>
       {/* Toolbar: one row on desktop (search · family chips · view switch); search wraps above on smaller screens */}
-      <div className="sticky top-16 z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas/85 sm:-mx-6 sm:px-6">
+      <div ref={barRef} className="sticky top-16 z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas/85 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap">
           <label className="relative w-full lg:w-auto lg:min-w-[10rem] lg:max-w-[15rem] lg:flex-1">
             <span className="sr-only">Search the home range</span>
@@ -143,7 +213,7 @@ export function HomeRangeBrowser() {
                 key={c.id}
                 type="button"
                 aria-pressed={family === c.id}
-                onClick={() => setFamily(c.id)}
+                onClick={() => chooseFamily(c.id)}
                 className={cn(
                   "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-small whitespace-nowrap transition-colors",
                   family === c.id ? "border-ink bg-ink text-white" : "border-line bg-canvas text-ink-2 hover:border-line-strong hover:text-ink",
@@ -196,9 +266,9 @@ export function HomeRangeBrowser() {
         view === "grid" ? (
           <section key={f.id} id={f.id} aria-labelledby={`${f.id}-title`} className="scroll-mt-36 pt-14 lg:pt-16">
             <FamilyHeader f={f} index={index} compact />
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-10 grid gap-x-6 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
               {products.map((p) => (
-                <ProductCard key={p.id} p={p} onOpen={setOpenId} />
+                <ProductCard key={p.id} p={p} f={f} onOpen={setOpenId} />
               ))}
             </ul>
           </section>
@@ -224,7 +294,7 @@ export function HomeRangeBrowser() {
       <Dialog.Root open={Boolean(open)} onOpenChange={(o) => !o && setOpenId(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/40" />
-          <Dialog.Content className="fixed inset-x-0 bottom-0 z-[71] max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-media bg-canvas p-6 shadow-popover sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[min(56rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-media sm:p-8">
+          <Dialog.Content className="fixed inset-x-0 bottom-0 z-[71] max-h-[92vh] scroll-soft overflow-y-auto overscroll-contain rounded-t-media bg-canvas p-6 shadow-popover sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[min(56rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-media sm:p-8">
             {open && (
               <>
                 <div className="flex items-start justify-between gap-4">
@@ -234,7 +304,7 @@ export function HomeRangeBrowser() {
                   </Dialog.Close>
                 </div>
                 <div className="mt-2 grid gap-8 md:grid-cols-[minmax(0,17rem)_1fr]">
-                  <ProductPlate scrollable p={open} sizes="272px" className="aspect-square w-full max-w-[17rem]" />
+                  <ProductPlate stacked p={open} sizes="272px" className="w-full max-w-[17rem] self-start" />
                   <div className="min-w-0">
                     <Dialog.Title className="text-heading-2 text-ink">{open.name}</Dialog.Title>
                     <Dialog.Description className="tabular mt-1 text-small text-ink-3">{open.tags.join(" · ")}</Dialog.Description>

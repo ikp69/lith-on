@@ -121,7 +121,7 @@ const SUB = "mt-0.5 block text-[13px] leading-snug text-ink-3";
 function Well({ Icon, image }: { Icon?: LucideIcon; image?: string }) {
   return (
     <span className={WELL} aria-hidden="true">
-      {image ? <Image src={image} alt="" width={64} height={64} sizes="32px" className="size-8 object-contain" /> : Icon && <Icon className={ICON} strokeWidth={1.75} />}
+      {image ? <Image src={image} alt="" width={64} height={64} sizes="32px" className="size-8 object-contain mix-blend-multiply" /> : Icon && <Icon className={ICON} strokeWidth={1.75} />}
     </span>
   );
 }
@@ -281,7 +281,7 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
           </div>
 
           {/* Groups */}
-          <nav aria-label="Main" className="flex-1 overflow-y-auto overscroll-contain px-4 pb-8 sm:px-6" data-lenis-prevent="">
+          <nav aria-label="Main" className="flex-1 scroll-soft overflow-y-auto overscroll-contain px-4 pb-8 sm:px-6" data-lenis-prevent="">
             <ul data-nav-row="" style={{ animationDelay: "40ms" }} className="grid grid-cols-2 gap-3 pt-4 pb-2">
                 {SHEET_DOORS.map((d) => (
                   <li key={d.href}>

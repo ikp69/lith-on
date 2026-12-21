@@ -90,7 +90,7 @@ function StopCard({ stop, p, active }: { stop: Stop; p: HomeProduct; active: boo
       >
         {p.image ? (
           <>
-            <Image src={p.image} alt={p.alt ?? ""} fill sizes="(min-width: 1024px) 360px, 80vw" quality={75} className="object-contain px-[17%] pt-[22%] pb-[15%] drop-shadow-product-lift" />
+            <Image src={p.image} alt={p.alt ?? ""} fill sizes="(min-width: 1024px) 360px, 80vw" quality={75} className="object-contain px-[17%] pt-[22%] pb-[15%] mix-blend-multiply" />
             <span aria-hidden="true" className="absolute inset-x-[14%] bottom-[12%] h-px bg-line-strong" />
           </>
         ) : (

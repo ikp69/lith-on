@@ -38,6 +38,7 @@ import { OfficeMap } from "@/components/contact/OfficeMap";
 import { CutoverCompare } from "@/components/technology/CutoverCompare";
 import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
+import { SolarCycleBento } from "@/components/system/SolarCycleBento";
 import { PRODUCTS_DATA } from "@/data/products";
 import { GroundsPreview } from "./GroundsPreview";
 import { GroundsV2 } from "./GroundsV2";
@@ -113,7 +114,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -773,6 +774,12 @@ export default function DesignSystemPage() {
         <StackedCardsDemo />
       </Block>
 
+      <Block id="SolarCycle" title="SolarCycleBento (live on /solutions)" note="Proposed 21 Dec 2026 for /solutions#solar-cycle, replacing the deck slide. Three tiles, day to night, text on the photo over a scrim (max 60%). Desktop at rest: one seamless picture. Hover, focus or press a tile and the row splits, that tile widens and shows its line, the others narrow; leave the row and it rejoins (900 ms, soft ease-out; design.md §13 &quot;Expanding tiles&quot;). Once in view the row rises as one piece, then the captions rise left to right; nothing loops. Phones stack three open tiles. Copy from deck slide 5. Open question: the scene shows a house and a cabinet that matches no Lith-On product (see Image swap review, home-story).">
+        <div className="container-site pb-20">
+          <SolarCycleBento />
+        </div>
+      </Block>
+
       <Block id="Story" title="ScrollStory" note="Desktop: media stays while chapters scroll past and crossfades per chapter (M4). Phones: stacked chapters, each with its own image.">
         <div className="container-site pb-20">
           <ScrollStory
@@ -861,9 +868,10 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Closing" title="ClosingCTA: three variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages.">
+      <Block id="Closing" title="ClosingCTA: four variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages. Image (added 21 Dec 2026, owner): a 16:9 swipeable photo set (two arrows, no dots, no autoplay) inside the page width, with the copy and red action on a white panel overlapping its left edge; stacked on phones. Live on /products.">
         <ClosingCTA variant="statement" title={["Size your system", "with our Noida engineers"]} lead="Share your load profile and generator hours; we return a sizing and payback model." primary={{ label: "Request sizing", href: "/contact" }} secondary={{ label: "Call +91-7000013009", href: "tel:+917000013009" }} />
         <ClosingCTA variant="split" title={["Visit the plant in Ghaziabad"]} lead="See cell grading, assembly and testing on the floor." primary={{ label: "Book a visit", href: "/contact" }} image={{ src: "/images/factory/noida-facility-bench-photo.jpg", alt: "Lith-On products on the plant test bench" }} />
+        <ClosingCTA variant="image" title={["Not sure which system you need?"]} lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site." primary={{ label: "Talk to an engineer", href: "/contact" }} slides={[{ src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" }, { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" }]} />
         <ClosingCTA variant="inline" title={["Need a custom pack or skid?"]} lead="Our engineers design for your site." primary={{ label: "Talk to an engineer", href: "/contact" }} />
       </Block>
 

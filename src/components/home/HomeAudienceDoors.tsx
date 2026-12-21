@@ -29,7 +29,7 @@ const DOORS = [
     text: "Power cuts, inverter battery, solar at home. 5-year warranty.",
     cta: "Home range",
     href: "/products/home",
-    image: { src: "/images/products/home/ib-2.webp", width: 592, height: 720 },
+    image: { src: "/images/products/home/2kva-3kva-inbuilt/front.webp", width: 1194, height: 1264 },
   },
 ];
 

@@ -26,7 +26,7 @@ interface StatementCTAProps extends BaseCTAProps {
 interface SplitCTAProps extends BaseCTAProps {
   variant: "split";
   /**
-   * A photograph; `{ slides }` for several that cross-fade on their own (with a pause button);
+   * A photograph; `{ slides }` for several that cross-fade on their own (with a pause button), shown whole in a 16:9 frame;
    * or `{ needed, size }` to show a PhotoNeeded slot until the photograph arrives.
    */
   image: { src: string; alt: string; illustrative?: boolean } | { slides: CarouselImage[] } | { needed: string; size?: string };
@@ -34,14 +34,23 @@ interface SplitCTAProps extends BaseCTAProps {
 interface InlineCTAProps extends BaseCTAProps {
   variant: "inline";
 }
+interface ImageCTAProps extends BaseCTAProps {
+  variant: "image";
+  /**
+   * A 16:9 photograph or swipeable set (arrows, no autoplay) inside the page width, with the heading and
+   * actions on a white panel overlapping its left edge from 1024px; stacked on phones (owner decision, 21 Dec 2026).
+   */
+  slides: CarouselImage[];
+}
 
-export type ClosingCTAProps = StatementCTAProps | SplitCTAProps | InlineCTAProps;
+export type ClosingCTAProps = StatementCTAProps | SplitCTAProps | InlineCTAProps | ImageCTAProps;
 
 function SplitVisual({ image }: { image: SplitCTAProps["image"] }) {
   if ("slides" in image) {
     return (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
-        <ImageCarousel mode="fade" label="Lith-On systems" images={image.slides} sizes="(max-width: 1024px) 100vw, 50vw" />
+      // 16:9 frame and "contain" so every slide shows whole, never cropped (owner request, 21 Dec 2026).
+      <div className="relative aspect-video overflow-hidden rounded-media bg-surface">
+        <ImageCarousel mode="fade" fit="contain" label="Lith-On systems" images={image.slides} sizes="(max-width: 1024px) 100vw, 50vw" />
       </div>
     );
   }
@@ -97,6 +106,29 @@ export function ClosingCTA(props: ClosingCTAProps) {
                 </ul>
               </nav>
             )}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (props.variant === "image") {
+    // A large 16:9 photograph or swipeable set inside the page width; the white panel overlaps only its
+    // left edge, so the copy and the red action stay on white (design.md §11 "Closing sections").
+    return (
+      <section data-ground-v2={props.ground} className={cn("section bg-canvas-warm", className)}>
+        <div className="container-site grid grid-cols-1 items-center lg:grid-cols-12">
+          <div className="relative aspect-video overflow-hidden rounded-media bg-surface lg:col-[6/13] lg:row-start-1 xl:col-[5/13]">
+            <ImageCarousel label="Lith-On systems" controls="arrows" images={props.slides} sizes="(max-width: 1024px) 100vw, 66vw" />
+          </div>
+          <div className="relative z-10 pt-10 lg:col-[1/7] lg:row-start-1 lg:pt-0 xl:col-[1/6]">
+            <Reveal>
+              <div className="lg:rounded-media lg:bg-canvas lg:p-10 lg:shadow-panel xl:p-12">
+                <h2 className="text-heading-1 text-ink text-balance">{title.join(" ")}</h2>
+                {lead && <p className="mt-5 text-lead text-ink-2">{lead}</p>}
+                <div className="mt-9">{actions}</div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

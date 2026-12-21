@@ -48,9 +48,9 @@ const DOORS = [
     cta: "Explore the home range",
     // Heights follow the home-range lineup rule (HomeRangeLineup): 0.5 + 0.4 × real height / 1,477 mm, so order is kept; not to scale.
     images: [
-      { src: "/images/products/home/bat-1kw.webp", w: 720, h: 635, height: "63%", grow: "flex-1", name: "1 kW retrofit battery", meta: "H 275 mm · 12.8 V" },
-      { src: "/images/products/home/ib-2.webp", w: 592, h: 720, height: "65%", grow: "flex-1", name: "2 kVA inverter + battery", meta: "H 565 mm · Wall mount" },
-      { src: "/images/products/home/bat-prem.webp", w: 413, h: 720, height: "68%", grow: "flex-1", name: "5 kW Premium battery", meta: "H 670 mm · 48 V / 51.2 V" },
+      { src: "/images/products/home/1kw-battery/front.webp", w: 1252, h: 837, height: "63%", grow: "flex-1", name: "1 kW retrofit battery", meta: "H 275 mm · 12.8 V" },
+      { src: "/images/products/home/2kva-3kva-inbuilt/front.webp", w: 1194, h: 1264, height: "68%", grow: "flex-1", name: "2 kVA inverter + battery", meta: "H 565 mm · Wall mount" },
+      { src: "/images/products/home/5kw-premium/front.webp", w: 793, h: 1268, height: "71%", grow: "flex-1", name: "5 kW Premium battery", meta: "H 670 mm · 48 V / 51.2 V" },
     ],
   },
 ];
@@ -142,18 +142,16 @@ export default function ProductsHubPage() {
       </section>
 
       <ClosingCTA
-        variant="split"
+        variant="image"
         title={["Not sure which system you need?"]}
         lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site."
         primary={{ label: "Talk to an engineer", href: "/contact?type=assessment" }}
         secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
-        image={{
-          slides: [
-            { src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" },
-            { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" },
-            { src: "/images/vivek/banners/solutions-container-warehouse-dusk.webp", alt: "A Lith-On storage container outside a warehouse at dusk" },
-          ],
-        }}
+        slides={[
+          { src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" },
+          { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" },
+          { src: "/images/vivek/banners/solutions-container-warehouse-dusk.webp", alt: "A Lith-On storage container outside a warehouse at dusk" },
+        ]}
       />
     </div>
   );

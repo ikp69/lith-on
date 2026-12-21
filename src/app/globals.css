@@ -204,6 +204,19 @@
   }
 }
 
+/* Scrolling panels (dialogs, drawers, menus): a thin soft thumb on a clear track, no arrow buttons.
+   Uses the standard scrollbar properties (Chrome 121+, Edge, Firefox; Safari keeps its overlay bars). */
+@utility scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-3) 40%, transparent) transparent;
+}
+
+/* The page's own scrollbar matches the panels (owner request, 21 Dec 2026). */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-3) 40%, transparent) transparent;
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;

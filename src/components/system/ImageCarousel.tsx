@@ -20,8 +20,16 @@ interface ImageCarouselProps {
    * (WCAG 2.2.2) and dots. Reduced motion: no auto-advance.
    */
   mode?: "scroll" | "fade";
-  /** "cutout": white-background product shot, shown whole and blended into the stage. "cover": photo fills the frame. */
-  fit?: "cutout" | "cover";
+  /**
+   * Scroll mode only. "bar": arrows and dots in one pill at the bottom centre.
+   * "arrows": just two round previous/next buttons at the top right (clear of the floating Volty guide); swipe does the rest.
+   */
+  controls?: "bar" | "arrows";
+  /**
+   * "cutout": white-background product shot, shown whole and blended into the stage.
+   * "cover": photo fills the frame. "contain": photo shown whole, never cropped.
+   */
+  fit?: "cutout" | "cover" | "contain";
   interval?: number;
   priority?: boolean;
   sizes?: string;
@@ -42,13 +50,17 @@ const reducedSnapshot = () => window.matchMedia(REDUCED_QUERY).matches;
 const reducedServerSnapshot = () => true;
 
 const control =
-  "grid size-9 place-items-center rounded-full bg-white/90 text-ink shadow-sm ring-1 ring-line transition-colors hover:bg-white hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue disabled:opacity-40 motion-reduce:transition-none";
+  "grid size-7 place-items-center rounded-full text-ink-2 transition-colors hover:bg-surface hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lithon-blue disabled:opacity-40 motion-reduce:transition-none";
+
+/** Stand-alone round arrow over the photo (controls="arrows"). */
+const sideControl = "size-10 bg-white/90 text-ink shadow-sm ring-1 ring-line backdrop-blur-sm hover:bg-white";
 
 /** Image gallery for product views and scenes (design-system: /design-system/images). */
 export function ImageCarousel({
   images,
   label,
   mode = "scroll",
+  controls = "bar",
   fit = "cover",
   interval = 5000,
   priority = false,
@@ -105,13 +117,16 @@ export function ImageCarousel({
       fill
       priority={priority && i === 0}
       sizes={sizes}
-      className={cn(fit === "cutout" ? "object-contain mix-blend-multiply" : "object-cover", imageClassName)}
+      className={cn(
+        { cutout: "object-contain mix-blend-multiply", cover: "object-cover", contain: "object-contain" }[fit],
+        imageClassName
+      )}
     />
   );
 
   const dots =
     count > 1 ? (
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center px-0.5">
         {images.map((im, i) => (
           <button
             key={im.src}
@@ -177,22 +192,35 @@ export function ImageCarousel({
         </div>
       )}
 
-      {count > 1 && (
-        <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-2 px-3">
-          {mode === "scroll" ? (
-            <>
+      {count > 1 && mode === "scroll" && controls === "arrows" && (
+        <div className="absolute top-4 right-4 z-10 flex gap-2">
+          <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous image" className={cn(control, sideControl)}>
+            <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          </button>
+          <button type="button" onClick={() => goTo(active + 1)} aria-label="Next image" className={cn(control, sideControl)}>
+            <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          </button>
+        </div>
+      )}
+
+      {count > 1 && !(mode === "scroll" && controls === "arrows") && (
+        <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
+          {/* One control bar: arrows or pause share the dots' pill, same height, no separate chips. */}
+          <div className="flex h-9 items-center gap-0.5 rounded-full bg-white/90 px-1 shadow-sm ring-1 ring-line backdrop-blur-sm">
+            {mode === "scroll" && (
               <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous image" className={control}>
                 <ChevronLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </button>
-              <div className="rounded-full bg-white/85 px-1.5 ring-1 ring-line">{dots}</div>
+            )}
+            {dots}
+            {mode === "scroll" && (
               <button type="button" onClick={() => goTo(active + 1)} aria-label="Next image" className={control}>
                 <ChevronRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </button>
-            </>
-          ) : (
-            <>
-              <div className="rounded-full bg-white/85 px-1.5 ring-1 ring-line">{dots}</div>
-              {!reduced && (
+            )}
+            {mode === "fade" && !reduced && (
+              <>
+                <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
                 <button
                   type="button"
                   onClick={() => setPaused((p) => !p)}
@@ -200,14 +228,14 @@ export function ImageCarousel({
                   className={control}
                 >
                   {paused ? (
-                    <Play aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Play aria-hidden="true" className="size-3.5" strokeWidth={2} />
                   ) : (
-                    <Pause aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                    <Pause aria-hidden="true" className="size-3.5" strokeWidth={2} />
                   )}
                 </button>
-              )}
-            </>
-          )}
+              </>
+            )}
+          </div>
         </div>
       )}
     </section>
