@@ -25,7 +25,8 @@ function CellsVisual() {
       {[0, 1, 2, 3].map((n) => (
         <rect
           key={n}
-          x={9 + n * 24.5}
+          // 6-unit margin inside the casing on all four sides, equal gaps between cells.
+          x={9 + (n * 70) / 3}
           y="13"
           width="20"
           height="38"

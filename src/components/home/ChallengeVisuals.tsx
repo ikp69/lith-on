@@ -145,6 +145,91 @@ export function OutageVisual({ compact = false }: VisualProps) {
   );
 }
 
+/**
+ * Chapter 5 (/solutions#microgrids, live since 22 Dec 2026):
+ * solar charges the battery, the battery runs the site, a generator stands by
+ * and the grid is optional (open switch). Schematic, no figures. Once drawn,
+ * soft light pulses run along the two blue lines continuously (owner, 22 Dec 2026).
+ */
+export function MicrogridVisual({ compact = false }: VisualProps) {
+  const uid = useId();
+  const glyph = "fill-none stroke-ink-2";
+  const flowLabel = `fill-lithon-blue text-[12px] max-sm:text-[13px] font-[600] ${fade}`;
+  // Soft light pulses run along each blue line once it has drawn: power flowing, on a loop (owner, 22 Dec 2026). Off under reduced motion.
+  const current = `fill-none stroke-canvas/55 ${fade} motion-safe:animate-[flowDash_1.2s_linear_infinite] motion-reduce:hidden`;
+  return (
+    <Panel compact={compact}
+      label="A microgrid on a remote site"
+      ratio="400 / 290"
+      schematic
+      legend={
+        <>
+          <Key colour="border-lithon-blue">Power flow</Key>
+          <Key colour="border-ink-3" dashed>Standby or optional</Key>
+        </>
+      }
+    >
+      <svg viewBox={viewBox(400, 290, [26, 0], compact)} className={svgCls} preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby={`${uid}-t`}>
+        <title id={`${uid}-t`}>Solar charges the Lith-On battery and the battery runs the site; a generator stands by and the grid connection is optional, so the site runs with no grid at all</title>
+
+        {/* Solar */}
+        <g className={glyph} strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M30 88 L42 54 H92 L80 88 Z" />
+          <path d="M55 54 L47 88 M68 54 L60 88 M36 71 H86" />
+          <path d="M55 88 V98 M70 88 V98" />
+        </g>
+        <text x="60" y="118" textAnchor="middle" className={textCls}>Solar</text>
+
+        {/* Generator */}
+        <g className={glyph} strokeWidth="1.5" strokeLinejoin="round">
+          <rect x="36" y="200" width="50" height="34" rx="3" />
+          <circle cx="52" cy="217" r="8" />
+          <path d="M70 210 H78 M70 217 H78 M70 224 H78" />
+          <path d="M74 200 V190 H80" />
+        </g>
+        <text x="61" y="256" textAnchor="middle" className={textCls}>Generator</text>
+
+        {/* Battery */}
+        <rect x="188" y="112" width="16" height="6" rx="1.5" className="fill-lithon-blue" />
+        <rect x="160" y="118" width="72" height="58" rx="6" strokeWidth="2" className="fill-canvas stroke-lithon-blue" />
+        {[0, 1, 2].map((i) => (
+          <rect key={i} x={170 + i * 18} y="128" width="16" height="38" rx="2" className={`fill-lithon-blue ${growY}`} style={delay(450 + i * 120)} />
+        ))}
+        <text x="196" y="100" textAnchor="middle" className="fill-ink text-[13px] max-sm:text-[17px] font-[500]">Lith-On battery</text>
+
+        {/* Site */}
+        <g className={glyph} strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M320 176 V132 L346 118 L372 132 V176 Z" />
+          <path d="M332 146 H342 V156 H332 Z M350 146 H360 V156 H350 Z M341 176 V164 H351 V176" />
+        </g>
+        <text x="346" y="198" textAnchor="middle" className={textCls}>Site loads</text>
+
+        {/* Grid, optional: pylon and open switch */}
+        <g className="fill-none stroke-ink-3" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M338 70 L346 28 L354 70 M340 44 H352 M336 50 H356 M341 58 L351 66 M351 58 L341 66" />
+        </g>
+        <path d="M346 70 V84" className="stroke-ink-3" strokeWidth="1.5" strokeDasharray="3 3" />
+        <circle cx="346" cy="84" r="2.5" className="fill-ink-3" />
+        <path d="M346 84 L360 96" strokeLinecap="round" className={`stroke-ink-3 ${fade}`} strokeWidth="1.5" style={delay(300)} />
+        <circle cx="346" cy="102" r="2.5" className="fill-ink-3" />
+        <path d="M346 102 V118" className="stroke-ink-3" strokeWidth="1.5" strokeDasharray="3 3" />
+        <text x="364" y="40" className="fill-ink-3 text-[12px] max-sm:text-[15px]">Grid,</text>
+        <text x="364" y="55" className="fill-ink-3 text-[12px] max-sm:text-[15px]">if any</text>
+
+        {/* Flows */}
+        <path d="M88 71 H130 V134 H160" pathLength={1} fill="none" strokeWidth="2.5" strokeLinejoin="round" className={`stroke-lithon-blue ${draw} motion-safe:duration-[900ms]`} />
+        <path d="M88 71 H130 V134 H160" strokeWidth="2.5" strokeDasharray="5 9" strokeLinejoin="round" className={current} style={delay(900)} />
+        <text x="96" y="62" className={flowLabel} style={delay(500)}>Charges by day</text>
+        <path d="M86 217 H196 V176" fill="none" strokeWidth="1.5" strokeLinejoin="round" strokeDasharray="5 5" className={`stroke-ink-3 ${fade}`} style={delay(200)} />
+        <text x="94" y="209" className={`fill-ink-3 text-[12px] max-sm:text-[13px] ${fade}`} style={delay(400)}>Standby</text>
+        <path d="M232 147 H320" pathLength={1} fill="none" strokeWidth="2.5" className={`stroke-lithon-blue ${draw} motion-safe:duration-[700ms]`} style={delay(700)} />
+        <path d="M232 147 H320" strokeWidth="2.5" strokeDasharray="5 9" className={current} style={delay(1400)} />
+        <text x="276" y="139" textAnchor="middle" className={flowLabel} style={delay(1000)}>Runs the site</text>
+      </svg>
+    </Panel>
+  );
+}
+
 /** Chapter 4: midday solar stored, released in the evening (schematic day). */
 export function SolarVisual({ compact = false }: VisualProps) {
   const uid = useId();

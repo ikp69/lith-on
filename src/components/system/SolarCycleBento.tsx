@@ -85,7 +85,9 @@ const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
  * the seams line up. Hover, focus or press a tile: the row splits (12px gaps,
  * all corners round), that tile widens and shows its line, the others narrow.
  * Pointer or focus leaving the row puts it back together. 900 ms, soft ease-out.
- * Phones and tablets: a swipe row (scroll-snap, the next tile peeks in), every tile open.
+ * Phones and tablets: a swipe row (scroll-snap, the next tile peeks in), every tile open,
+ * picture on top and dark text below on the pale blue `wash` ground (design.md §11),
+ * so the copy never covers the image. Bullet points are desktop only.
  *
  * Entrance (once): the row rises in as one piece, then the three captions rise
  * in left to right. Nothing loops. Reduced motion: no entrance, instant changes.
@@ -167,7 +169,7 @@ export function SolarCycleBento({ className }: { className?: string }) {
           <li
             key={step.id}
             className={cn(
-              "group relative isolate h-[min(36rem,82svh)] w-[86%] min-w-0 shrink-0 snap-start overflow-hidden rounded-media bg-stage-dark sm:w-[58%] lg:h-auto lg:w-auto lg:shrink lg:basis-0",
+              "group relative isolate flex w-[86%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-media tile-wash sm:w-[58%] lg:block lg:h-auto lg:w-auto lg:shrink lg:basis-0",
               `lg:transition-[flex-grow,border-radius] lg:duration-[900ms] ${EASE} motion-reduce:transition-none`,
               isOpen ? "lg:grow-[2.4]" : "lg:grow",
               // At rest the row is one picture: only its outer corners are round.
@@ -175,7 +177,9 @@ export function SolarCycleBento({ className }: { className?: string }) {
               !split && !last && "lg:rounded-r-none"
             )}
           >
-            <div className="absolute inset-0 -z-10">
+            {/* Phones and tablets: the picture sits above the text, so no copy covers it.
+                Desktop: the picture fills the tile and the text rests on a scrim. */}
+            <div className="relative aspect-[4/3] shrink-0 lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto">
               <Image
                 src={step.image.src}
                 alt={step.image.alt}
@@ -184,7 +188,7 @@ export function SolarCycleBento({ className }: { className?: string }) {
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 quality={80}
                 className={cn(
-                  "h-full w-full object-cover object-[50%_58%]",
+                  "absolute inset-0 h-full w-full object-cover object-[50%_58%]",
                   `transition-transform duration-[1400ms] ${EASE} motion-reduce:transition-none`,
                   isOpen && "lg:scale-[1.03]"
                 )}
@@ -194,7 +198,7 @@ export function SolarCycleBento({ className }: { className?: string }) {
             <div
               aria-hidden="true"
               className={cn(
-                "absolute inset-x-0 bottom-0 -z-10 h-4/5 bg-gradient-to-t from-black/60 via-black/40 to-transparent",
+                "absolute inset-x-0 bottom-0 -z-10 hidden h-4/5 bg-gradient-to-t lg:block from-black/60 via-black/40 to-transparent",
                 "lg:transition-[height] lg:duration-[900ms] motion-reduce:transition-none",
                 isOpen ? "lg:h-4/5" : "lg:h-3/5"
               )}
@@ -217,12 +221,14 @@ export function SolarCycleBento({ className }: { className?: string }) {
               </span>
             </button>
 
-            <div data-cycle-text="" className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-6 lg:p-7">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[13px] font-[600] tabular-nums text-lithon-blue">
+            <div data-cycle-text="" className="pointer-events-none relative flex items-start gap-3 p-5 text-ink sm:p-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:block lg:p-7 lg:text-white">
+              {/* Phones: number beside the text. Desktop: number above the title. */}
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[13px] font-[600] tabular-nums text-lithon-blue ring-1 ring-line lg:ring-0">
                 <span className="sr-only">Step </span>
                 {i + 1}
               </span>
-              <h3 className="mt-4 text-heading-3 text-balance">{step.title}</h3>
+              <div className="min-w-0 flex-1">
+              <h3 className="text-heading-3 text-balance lg:mt-4">{step.title}</h3>
               <div
                 className={cn(
                   `grid lg:transition-[grid-template-rows] lg:duration-[900ms] ${EASE} motion-reduce:transition-none`,
@@ -238,8 +244,8 @@ export function SolarCycleBento({ className }: { className?: string }) {
                   )}
                 >
                   <div className="max-w-[32rem] pt-2">
-                    <p className="text-body text-white/95">{step.body}</p>
-                    <ul className="mt-3 space-y-1.5 border-t border-white/25 pt-3 text-small text-white/85">
+                    <p className="text-body text-ink-2 lg:text-white/95">{step.body}</p>
+                    <ul className="mt-3 hidden space-y-1.5 border-t lg:block border-white/25 pt-3 text-small text-white/85">
                       {step.points.map((point) => (
                         <li key={point} className="flex gap-2.5">
                           <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-white/80" />
@@ -249,6 +255,7 @@ export function SolarCycleBento({ className }: { className?: string }) {
                     </ul>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </li>

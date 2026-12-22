@@ -60,12 +60,6 @@ const WHATSAPP = `https://wa.me/917000013009?text=${encodeURIComponent(
   "Hello Lith-On Bharat Energy team, I would like to inquire about your BESS and lithium battery systems for my facility."
 )}`;
 
-/** The two audience doors at the top of the sheet (design.md §2a). */
-const SHEET_DOORS = [
-  { label: "For business & utilities", text: "Factories, campuses, hospitals, societies", href: "/products/battery-energy-storage-systems", Icon: Building2 },
-  { label: "For homes & shops", text: "Batteries and inverters for power cuts", href: HOME_RANGE_HREF, Icon: House },
-];
-
 /** An icon for each sub-link, shown in two-column tiles. */
 const LINK_ICONS: Record<string, LucideIcon> = {
   "/resources": FileDown,
@@ -282,27 +276,7 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
 
           {/* Groups */}
           <nav aria-label="Main" className="flex-1 scroll-soft overflow-y-auto overscroll-contain px-4 pb-8 sm:px-6" data-lenis-prevent="">
-            <ul data-nav-row="" style={{ animationDelay: "40ms" }} className="grid grid-cols-2 gap-3 pt-4 pb-2">
-                {SHEET_DOORS.map((d) => (
-                  <li key={d.href}>
-                    <Link
-                      href={d.href}
-                      onClick={close}
-                      className={cn(TILE, "group")}
-                    >
-                      <span className="flex items-start justify-between">
-                        <Well Icon={d.Icon} />
-                        <ArrowRight className="mt-1 h-4 w-4 text-lithon-blue transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className={LABEL}>{d.label}</span>
-                        <span className={SUB}>{d.text}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            <ul>
+            <ul className="pt-2">
               {MAIN_NAVIGATION.map((item, i) => {
                 const isOpen = expanded === item.label;
                 const panelId = `sheet-${item.label.toLowerCase()}`;

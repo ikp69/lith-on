@@ -4,6 +4,9 @@ import path from "node:path";
 const nextConfig: NextConfig = {
   // Self-contained server in .next/standalone, used by the Dockerfile (Coolify).
   output: "standalone",
+  // Dev only: lets the dev server serve its assets and HMR to a Cloudflare
+  // quick tunnel (cloudflared tunnel --url http://localhost:3000).
+  allowedDevOrigins: ["*.trycloudflare.com"],
   // Security and cache headers. vercel.json holds the same set, but only Vercel
   // reads it; self-hosted deploys (Coolify) get them from here.
   async headers() {

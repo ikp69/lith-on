@@ -1,13 +1,13 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DieselVisual, OutageVisual, PeakVisual, SolarVisual } from "@/components/home/ChallengeVisuals";
+import { DieselVisual, MicrogridVisual, OutageVisual, PeakVisual, SolarVisual } from "@/components/home/ChallengeVisuals";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { CompareSection } from "@/components/system/CompareTable";
+import { type CarouselImage, ImageCarousel } from "@/components/system/ImageCarousel";
 import { PageHero } from "@/components/system/PageHero";
 import { ScrollStory, type StoryChapter } from "@/components/system/ScrollStory";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   description:
     "Diesel replacement, peak shaving, backup power, solar shifting and microgrids: how Lith-On battery storage cuts energy costs and keeps power on.",
 };
+
+const V = "/images/vivek/products";
+const DC_SLIDES: CarouselImage[] = [
+  { src: `${V}/lt215-outdoor-plant.webp`, alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
+  { src: `${V}/magna-ci-260-factory-floor.webp`, alt: "Magna C&I cabinet with control display on a factory floor" },
+  { src: `${V}/lt215-indoor-plant.webp`, alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+  { src: `${V}/lithon-50-factory-floor.webp`, alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
+];
 
 /**
  * /solutions (audit §6.3). Image hero (SOL-01) → five solutions as a scroll
@@ -131,7 +139,7 @@ const CHAPTERS: StoryChapter[] = [
     id: "microgrids",
     title: "Microgrids",
     body: "A microgrid combines solar, batteries and generators and runs alone or alongside the grid. For remote and off-grid sites, it cuts the diesel that has to be trucked in and keeps power steady when there is no grid at all.",
-    image: { src: "/images/installations/catalogue/indian-army-jk.webp", alt: "Two Lith-On outdoor storage cabinets installed for the Indian Army in Jammu and Kashmir" },
+    visual: <MicrogridVisual />,
     aside: (
       <Detail
         points={[
@@ -196,24 +204,19 @@ export default function SolutionsPage() {
       {/* SOL-03 DC systems */}
       <section aria-labelledby="dc-title" className="section bg-canvas-warm">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="lg:col-span-5">
-            <div className="relative isolate flex aspect-[4/5] items-center justify-center overflow-hidden rounded-media bg-surface">
-              <Image
-                src="/images/products/catalogue/magna-utl.webp"
-                alt="Magna-UTL DC outdoor battery cabinet"
-                width={708}
-                height={1113}
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="h-[80%] w-auto object-contain drop-shadow-product"
-              />
+          <div className="lg:col-span-7">
+            {/* Fresh C&I photos (owner, 22 Dec 2026: any C&I BESS image, not only Magna-UTL). Alts from products.ts scenes.
+                16:9 frame = the photos' own shape, so nothing is cropped. */}
+            <div className="relative isolate aspect-[16/9] overflow-hidden rounded-media bg-surface">
+              <ImageCarousel autoplay controls="sides" label="Lith-On C&I battery systems on site" images={DC_SLIDES} sizes="(min-width: 1024px) 60vw, 100vw" />
             </div>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-5 lg:col-start-8">
             <h2 id="dc-title" className="text-heading-1 text-ink">
               DC systems for telecom and large sites
             </h2>
             <p className="mt-4 text-lead text-ink-2">For sites that already have their own inverters or power conversion.</p>
-            <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-6">
+            <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 <h3 className="text-heading-3 text-ink">Telecom</h3>
                 <p className="mt-2 text-small text-ink-2">

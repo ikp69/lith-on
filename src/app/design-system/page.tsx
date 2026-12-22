@@ -9,6 +9,7 @@ import {
   ClosingCTA,
   HorizontalRail,
   HotspotFigure,
+  ImageCarousel,
   MediaFrame,
   PageHero,
   PhotoNeeded,
@@ -34,6 +35,7 @@ import { IceBatteryShield } from "@/components/figures/icebattery/figure";
 import { LfpCell } from "@/components/figures/lfp-cell/figure";
 import { CutoverVisual, CyclesVisual, StackVisual, ThermalVisual } from "@/components/home/EngineeringVisuals";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
+import { MicrogridVisual } from "@/components/home/ChallengeVisuals";
 import { OfficeMap } from "@/components/contact/OfficeMap";
 import { CutoverCompare } from "@/components/technology/CutoverCompare";
 import { EmsConsole } from "@/components/technology/EmsConsole";
@@ -114,7 +116,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -774,9 +776,45 @@ export default function DesignSystemPage() {
         <StackedCardsDemo />
       </Block>
 
-      <Block id="SolarCycle" title="SolarCycleBento (live on /solutions)" note="Proposed 21 Dec 2026 for /solutions#solar-cycle, replacing the deck slide. Three tiles, day to night, text on the photo over a scrim (max 60%). Desktop at rest: one seamless picture. Hover, focus or press a tile and the row splits, that tile widens and shows its line, the others narrow; leave the row and it rejoins (900 ms, soft ease-out; design.md §13 &quot;Expanding tiles&quot;). Once in view the row rises as one piece, then the captions rise left to right; nothing loops. Phones stack three open tiles. Copy from deck slide 5. Open question: the scene shows a house and a cabinet that matches no Lith-On product (see Image swap review, home-story).">
+      <Block id="SolarCycle" title="SolarCycleBento (live on /solutions)" note="Proposed 21 Dec 2026 for /solutions#solar-cycle, replacing the deck slide. Three tiles, day to night, text on the photo over a scrim (max 60%). Desktop at rest: one seamless picture. Hover, focus or press a tile and the row splits, that tile widens and shows its line, the others narrow; leave the row and it rejoins (900 ms, soft ease-out; design.md §13 &quot;Expanding tiles&quot;). Once in view the row rises as one piece, then the captions rise left to right; nothing loops. Phones and tablets (updated 22 Dec 2026): a swipe row of open tiles, each with the photo on top and the number beside the title and one line below on the pale blue wash ground; bullet points desktop only. Copy from deck slide 5. Open question: the scene shows a house and a cabinet that matches no Lith-On product (see Image swap review, home-story).">
         <div className="container-site pb-20">
           <SolarCycleBento />
+        </div>
+      </Block>
+
+      <Block id="Microgrid" title="MicrogridVisual (live on /solutions#microgrids)" note="Added 22 Dec 2026 to replace the Indian Army cabinet photo in the Microgrids chapter: the only file we have is 772 px wide, so the chapter frame crops and enlarges it about 2x. Same build as the other four chapter diagrams (Diesel, Peak, Backup, Solar): Lith-On blue for the Lith-On response, ink grey for parts that stand by, marked Schematic, no figures. Solar charges the battery, the battery runs the site, the generator is dashed (standby) and the grid sits behind an open switch, labelled &quot;if any&quot;. Draws once when in view, then soft light pulses run along the two blue lines continuously, so power reads as flowing (owner, 22 Dec 2026: an exception to design.md §13 &quot;nothing animates continuously&quot;). Reduced motion: final state, no flow. Left: the 5:4 sticky frame used on /solutions at desktop width. Right: the phone layout. The Army deployment stays in the chapter's &quot;How it works&quot; list.">
+        <div className="container-site grid gap-8 pb-20 lg:grid-cols-[3fr_2fr]">
+          <figure>
+            <ActiveOnView className="relative overflow-hidden rounded-media bg-canvas shadow-card lg:aspect-[5/4]">
+              <MicrogridVisual />
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">Desktop: the /solutions chapter frame (5:4)</figcaption>
+          </figure>
+          <figure className="max-w-[360px]">
+            <ActiveOnView className="relative overflow-hidden rounded-media bg-canvas shadow-card lg:aspect-[360/400]">
+              <MicrogridVisual />
+            </ActiveOnView>
+            <figcaption className="mt-3 text-small text-ink-3">Narrow frame (360 px), as on phones</figcaption>
+          </figure>
+        </div>
+      </Block>
+
+      <Block id="AutoCarousel" title="ImageCarousel: autoplay with side arrows (live on /solutions, pending review)" note="Added 22 Dec 2026 for /solutions#dc-title, replacing the Magna-UTL catalogue cut-out (owner: any fresh C&amp;I BESS photo is fine). 16:9 frame, the photos' own shape, so nothing is cropped; on /solutions it takes 7 of 12 columns. Slides to the next photo every 5 s; round previous/next arrows at the left and right edges. No dots and no pause button (owner, 22 Dec 2026); it stops while hovered or focused and never moves under reduced motion. Props: autoplay, controls=&quot;sides&quot;.">
+        <div className="container-site pb-20">
+          <div className="relative isolate aspect-[16/9] max-w-3xl overflow-hidden rounded-media bg-surface">
+            <ImageCarousel
+              autoplay
+              controls="sides"
+              label="Lith-On C&I battery systems on site"
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              images={[
+                { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
+                { src: "/images/vivek/products/magna-ci-260-factory-floor.webp", alt: "Magna C&I cabinet with control display on a factory floor" },
+                { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+                { src: "/images/vivek/products/lithon-50-factory-floor.webp", alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
+              ]}
+            />
+          </div>
         </div>
       </Block>
 

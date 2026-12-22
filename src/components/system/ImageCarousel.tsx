@@ -23,8 +23,15 @@ interface ImageCarouselProps {
   /**
    * Scroll mode only. "bar": arrows and dots in one pill at the bottom centre.
    * "arrows": just two round previous/next buttons at the top right (clear of the floating Volty guide); swipe does the rest.
+   * "sides": round previous/next buttons at the left and right edges, centred; no dots and
+   * no pause button (owner decision, 22 Dec 2026).
    */
-  controls?: "bar" | "arrows";
+  controls?: "bar" | "arrows" | "sides";
+  /**
+   * Scroll mode only: slide to the next image every `interval` ms. Stops while hovered or
+   * focused, when paused with the pause button (bar layout only), and under reduced motion.
+   */
+  autoplay?: boolean;
   /**
    * "cutout": white-background product shot, shown whole and blended into the stage.
    * "cover": photo fills the frame. "contain": photo shown whole, never cropped.
@@ -61,6 +68,7 @@ export function ImageCarousel({
   label,
   mode = "scroll",
   controls = "bar",
+  autoplay = false,
   fit = "cover",
   interval = 5000,
   priority = false,
@@ -108,6 +116,26 @@ export function ImageCarousel({
       setActive(next);
     },
     [count, mode, reduced]
+  );
+
+  // Scroll mode with autoplay: slide on after `interval`; the timer restarts whenever the slide changes.
+  // Not with controls="arrows": that layout has no room for the pause button.
+  const autoScroll = mode === "scroll" && autoplay && controls !== "arrows" && count > 1;
+  useEffect(() => {
+    if (!autoScroll || paused || hovered || reduced) {
+      return;
+    }
+    const id = window.setTimeout(() => goTo(active + 1), interval);
+    return () => window.clearTimeout(id);
+  }, [autoScroll, paused, hovered, reduced, interval, active, goTo]);
+
+  const pauseButton = (
+    <>
+      <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
+      <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className={control}>
+        {paused ? <Play aria-hidden="true" className="size-3.5" strokeWidth={2} /> : <Pause aria-hidden="true" className="size-3.5" strokeWidth={2} />}
+      </button>
+    </>
   );
 
   const img = (im: CarouselImage, i: number) => (
@@ -203,7 +231,30 @@ export function ImageCarousel({
         </div>
       )}
 
-      {count > 1 && !(mode === "scroll" && controls === "arrows") && (
+      {count > 1 && mode === "scroll" && controls === "sides" && (
+        <>
+          <button
+            type="button"
+            onClick={() => goTo(active - 1)}
+            aria-label="Previous image"
+            className={cn(control, sideControl, "absolute top-1/2 left-3 z-10 -translate-y-1/2")}
+          >
+            <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            aria-label="Next image"
+            className={cn(control, sideControl, "absolute top-1/2 right-3 z-10 -translate-y-1/2")}
+          >
+            <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          </button>
+          {/* No dots, no pause button (owner, 22 Dec 2026). Autoplay still stops on hover and focus,
+              and never runs under reduced motion. */}
+        </>
+      )}
+
+      {count > 1 && !(mode === "scroll" && (controls === "arrows" || controls === "sides")) && (
         <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
           {/* One control bar: arrows or pause share the dots' pill, same height, no separate chips. */}
           <div className="flex h-9 items-center gap-0.5 rounded-full bg-white/90 px-1 shadow-sm ring-1 ring-line backdrop-blur-sm">
@@ -218,23 +269,7 @@ export function ImageCarousel({
                 <ChevronRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </button>
             )}
-            {mode === "fade" && !reduced && (
-              <>
-                <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-                  className={control}
-                >
-                  {paused ? (
-                    <Play aria-hidden="true" className="size-3.5" strokeWidth={2} />
-                  ) : (
-                    <Pause aria-hidden="true" className="size-3.5" strokeWidth={2} />
-                  )}
-                </button>
-              </>
-            )}
+            {(mode === "fade" || autoScroll) && !reduced && pauseButton}
           </div>
         </div>
       )}
