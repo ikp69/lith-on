@@ -6,7 +6,6 @@ import { Button } from "@/components/system/Button";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionNav } from "@/components/system/SectionNav";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
 import { TelemetryPanel } from "@/components/warranty/TelemetryPanel";
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
  *
  * 11 Dec 2026 (microtek.in customer-care audit): system registration in three
  * steps with a WhatsApp alternative (WAR-07), service coverage figures in the
- * spare-parts section (demo figures, tagged SampleContent; no turnaround time,
+ * spare-parts section (figures kept without a sample tag, owner 23 Dec 2026; no turnaround time,
  * per the 29 Nov decision) and support FAQs in the page (WAR-08).
  */
 
@@ -179,7 +178,6 @@ export default function WarrantyAndSupportPage() {
           />
           <div className="mt-2 space-y-6">
             <StatBand stats={SERVICE_STATS} leadFirst={false} className="md:grid-cols-2 xl:max-w-3xl" />
-            <SampleContent needed="number of field engineers and states served" />
           </div>
         </div>
       </section>

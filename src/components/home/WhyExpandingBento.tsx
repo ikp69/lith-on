@@ -247,8 +247,8 @@ const BUSINESS: Tile[] = [
     detail: (
       <>
         <Para>Founded in 2022. The leadership team are IIT alumni with 40+ cumulative years of engineering experience.</Para>
-        <Button href="/leadership" variant="tertiary">
-          Meet the leadership
+        <Button href="/about" variant="tertiary">
+          About Lith-On
         </Button>
       </>
     ),

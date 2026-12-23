@@ -141,39 +141,39 @@ On the owner's instruction, sections that need real data went live with **demo c
 
 ### D1. Leadership (About → Leadership strip; `/leadership`)
 - **Needed:** names, roles, short biographies and portraits (1200 × 1500 px, portrait) for the founder and the team; one quote from the founder. Also confirm whether group companies may be named (the site currently shows the brand only).
-- **Answer:**
+- **Answer:** Removed (owner, 23 Dec 2026): leadership strip taken off About, `/leadership` deleted and redirected to `/about` (temporary redirect). Rebuild when names and portraits arrive.
 
 ### D2. R&D figures (About → Engineered and built in-house)
 - **Demo:** 3 patents filed, 30+ engineers in R&D. "4 software stacks built in-house" is real.
-- **Answer:**
+- **Answer:** Removed (owner, 23 Dec 2026): the sample patent and R&D headcount figures are off About.
 
 ### D3. Countries (About → Where our systems run)
 - **Demo:** the deck list (India, South Africa, Kenya, Italy, Spain, Indonesia, Vietnam). Same open question as R2.
-- **Answer:**
+- **Answer:** Removed (owner, 23 Dec 2026): the country list is off About; only "25+ countries" and the four regions remain.
 
 ### D4. Awards and recognition (About)
 - **Demo:** three placeholder entries.
-- **Answer (award, awarding body, year):**
+- **Answer (award, awarding body, year):** Removed (owner, 23 Dec 2026): the Recognition list is off About.
 
 ### D5. Service coverage (Warranty and support → Spare parts)
 - **Demo:** 25+ field service engineers, 12+ states served. No turnaround time is shown (decision of 29 Nov 2026).
-- **Answer:**
+- **Answer:** Keep (owner, 23 Dec 2026): the demo figures stay for now, shown without the "Sample content" tag or "to be confirmed" notes. Still unconfirmed: replace with real numbers when available.
 
 ### D6. Open roles (Careers)
 - **Demo:** five roles titled "(sample role)". Applications go only to tech@lith-onbharat.com. **Risk:** sample vacancies on a page that warns about recruitment fraud; replace with real roles or empty the list before launch.
-- **Answer:**
+- **Answer:** Removed (owner, 23 Dec 2026): sample roles deleted; the Open roles section is hidden until real roles are added.
 
 ### D7. Events and press (Resources → Events and press)
 - **Demo:** three events and two press items, plus an exhibition photo slot.
-- **Answer (event, city, date, photos; article, publication, date, link):**
+- **Answer (event, city, date, photos; article, publication, date, link):** Removed (owner, 23 Dec 2026): the Events and press section is off Resources.
 
 ### D8. Customer and partner videos (Case studies → On camera)
 - **Demo:** three "Video needed" slots. Videos need captions and permission for any names or sites shown.
-- **Answer:**
+- **Answer:** Removed (owner, 23 Dec 2026): the On camera section is off Case studies.
 
 ### D9. Social profiles (Footer → Follow us)
 - **Demo:** LinkedIn, YouTube, Facebook and X links open each platform's search for "Lith-On Bharat Energy".
-- **Answer (official profile URLs):**
+- **Answer (official profile URLs):** Owner, 23 Dec 2026: LinkedIn https://www.linkedin.com/company/neoclo-energy-pvt-ltd, shown in the footer. YouTube removed; no other profiles shown.
 
 ### D10. Photos for Careers (Life at Lith-On)
 - **Needed:** three portrait photos: engineers at a BMS bench, the Ghaziabad assembly line, a commissioning team on site (1600 × 2000 px).

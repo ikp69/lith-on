@@ -190,7 +190,8 @@ export function HomeRangeBrowser() {
   return (
     <div ref={rootRef}>
       {/* Toolbar: one row on desktop (search · family chips · view switch); search wraps above on smaller screens */}
-      <div ref={barRef} className="sticky top-16 z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas/85 sm:-mx-6 sm:px-6">
+      {/* Own view-transition layer ("range-toolbar", globals.css) so swapping photos glide under the toolbar, not over it */}
+      <div ref={barRef} style={{ viewTransitionName: "range-toolbar" }} className="sticky top-16 z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas/85 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap">
           <label className="relative w-full lg:w-auto lg:min-w-[10rem] lg:max-w-[15rem] lg:flex-1">
             <span className="sr-only">Search the home range</span>

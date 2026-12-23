@@ -59,8 +59,11 @@ export function LineReveal({ lines, as: Tag = "h2", className, emphasisIndex, em
   return (
     <Tag ref={ref} data-line-reveal="" className={className}>
       {lines.map((line, i) => (
+        // The mask must reach below Manrope's descenders (g, y, p) at the tight display
+        // line-height (0.98–1.02), or they are clipped. The negative margin gives the extra
+        // room back, so line spacing stays as before (net 0.08em).
         // biome-ignore lint/suspicious/noArrayIndexKey: lines are static, ordered content
-        <span key={i} className={`block overflow-hidden pb-[0.08em] ${i === emphasisIndex ? emphasisClassName : ""}`}>
+        <span key={i} className={`-mb-[0.14em] block overflow-hidden pb-[0.22em] ${i === emphasisIndex ? emphasisClassName : ""}`}>
           <span data-line-inner="" className="block">
             {line}
             {/* Keeps a word space between lines in the accessible name and copied text. */}

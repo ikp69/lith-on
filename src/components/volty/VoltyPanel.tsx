@@ -14,7 +14,8 @@ type Props = {
   /** VOLTY dives in from above (he just flew off-screen as the roaming guide). */
   arrive?: boolean;
   quiet: boolean;
-  onToggleQuiet: () => void;
+  /** Omit to hide the tips switch (tips are off sitewide, VoltyCompanion SHOW_TIPS). */
+  onToggleQuiet?: () => void;
   muted: boolean;
   onToggleMuted: () => void;
   onNavigate: () => void;
@@ -107,14 +108,16 @@ export function VoltyPanel({ tip, arrive = false, quiet, onToggleQuiet, muted, o
           </div>
 
           <div className="mt-4 flex flex-wrap gap-x-5">
-            <button
-              type="button"
-              onClick={onToggleQuiet}
-              aria-pressed={quiet}
-              className="min-h-11 text-label text-ink-3 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-lithon-blue"
-            >
-              {quiet ? "Let VOLTY share page tips again" : "Stop VOLTY's pop-up tips"}
-            </button>
+            {onToggleQuiet && (
+              <button
+                type="button"
+                onClick={onToggleQuiet}
+                aria-pressed={quiet}
+                className="min-h-11 text-label text-ink-3 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-lithon-blue"
+              >
+                {quiet ? "Let VOLTY share page tips again" : "Stop VOLTY's pop-up tips"}
+              </button>
+            )}
             <button
               type="button"
               onClick={onToggleMuted}

@@ -66,6 +66,13 @@ const nextConfig: NextConfig = {
         destination: "/products/lithon-1mwh",
         permanent: true,
       },
+      // /leadership showed only demo names and was removed (owner, 23 Dec 2026).
+      // Temporary, so the page can return once real profiles arrive.
+      {
+        source: "/leadership",
+        destination: "/about",
+        permanent: false,
+      },
       {
         source: "/applications/:path*",
         destination: "/industries/:path*",

@@ -4,13 +4,11 @@ import { SitesSplit } from "@/components/company/SitesSplit";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
+import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 import { PageHero } from "@/components/system/PageHero";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
 import { getDeckBlock } from "@/data/deck-content";
-import { AWARDS, EXPORT_COUNTRIES, LEADERS, RND_STATS } from "@/data/demo-content";
 
 export const metadata: Metadata = {
   title: "About Lith-On Bharat Energy | Battery Storage Manufacturer in Uttar Pradesh",
@@ -26,11 +24,10 @@ export const metadata: Metadata = {
  * LITHON_DATA_VAULT.md §1–2, §5; timeline from the client corporate deck
  * (data-sources/Lith-On Corporate Deck, page 4).
  *
- * 11 Dec 2026 (microtek.in about-us and leadership audit): leadership strip
- * linking to /leadership (ABT-11), engineered-in-house band with R&D figures
- * and the plant (ABT-12), and presence and recognition (ABT-13). Names, R&D
- * figures, countries and awards are demo content (src/data/demo-content.ts),
- * each section tagged with SampleContent.
+ * 11 Dec 2026 (microtek.in audit): engineered-in-house band with the plant
+ * (ABT-12) and presence (ABT-13). 23 Dec 2026 (owner): the demo leadership
+ * strip, R&D figures, country list and awards were removed until real
+ * details arrive (docs/OWNER_REVIEW.md D1–D4).
  */
 
 const IN_HOUSE = [
@@ -117,7 +114,8 @@ export default function AboutPage() {
           <h2 id="story-title" className="text-small font-[500] text-ink-3">
             Our story
           </h2>
-          <p className="mt-6 max-w-4xl text-display-l text-balance text-ink">We design storage for Indian conditions: summer heat, unstable grids and diesel restrictions.</p>
+          {/* M10 scroll word reveal (owner, 23 Dec 2026; design.md §13) */}
+          <ScrollWordReveal className="mt-6 max-w-4xl text-display-l text-balance text-ink" text="We design storage for Indian conditions: summer heat, unstable grids and diesel restrictions." />
           <div className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-6">
             <div>
               <h3 className="text-heading-3 text-ink">The company</h3>
@@ -145,30 +143,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ABT-11: leadership strip (microtek.in leadership pattern) */}
-      <section id="leadership" aria-labelledby="leadership-title" className="section-tight scroll-mt-24">
-        <div className="container-site">
-          <div className="mb-8 flex flex-col gap-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
-            <SectionIntro title={<span id="leadership-title">Leadership</span>} lead="IIT alumni and energy storage specialists with more than 40 years of combined Indian grid engineering experience." className="mb-0 lg:mb-0" />
-            <Button href="/leadership" variant="tertiary">
-              Meet the leadership
-            </Button>
-          </div>
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {LEADERS.map((l) => (
-              <li key={l.id} className="grid grid-cols-[6rem_1fr] items-center gap-5 border-t border-line pt-6">
-                <PhotoNeeded subject={`Portrait: ${l.role}`} ratio="4/5" compact />
-                <div>
-                  <h3 className="text-heading-3 text-ink">{l.name}</h3>
-                  <p className="mt-1 text-small text-ink-2">{l.role}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <SampleContent needed="leader names, roles and portraits" className="mt-8" />
-        </div>
-      </section>
-
       {/* ABT-12: engineered in-house (microtek.in R&D and plant pattern) */}
       <section id="in-house" aria-labelledby="in-house-title" className="section scroll-mt-24 bg-canvas-warm">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
@@ -182,10 +156,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            <div className="mt-10">
-              <StatBand stats={RND_STATS} leadFirst={false} className="md:grid-cols-3" />
-              <SampleContent needed="patent count and R&D headcount" className="mt-6" />
-            </div>
           </div>
           <figure className="lg:col-span-5 lg:col-start-8">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-media bg-surface">
@@ -241,43 +211,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ABT-13: presence and recognition (microtek.in global presence and awards pattern) */}
-      <section id="presence" aria-labelledby="presence-title" className="section scroll-mt-24">
-        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-6">
-            <SectionIntro title={<span id="presence-title">Where our systems run</span>} lead="Deployed in 25+ countries across four regions." />
-            <ul className="flex flex-wrap gap-2" aria-label="Regions">
-              {REGIONS.map((r) => (
-                <li key={r} className="rounded-full border border-lithon-blue px-4 py-1.5 text-small text-lithon-blue">
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <h3 className="mt-10 text-small font-[500] text-ink-3">Countries include</h3>
-            <ul className="mt-3 grid grid-cols-2 border-t border-line sm:grid-cols-3">
-              {EXPORT_COUNTRIES.map((c) => (
-                <li key={c} className="border-b border-line py-3 text-body text-ink">
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <SampleContent needed="the country list (from the decks) and permission to name countries" className="mt-6" />
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <h3 className="text-heading-2 text-ink">Recognition</h3>
-            <ol className="mt-6 border-t border-line">
-              {AWARDS.map((a) => (
-                <li key={`${a.year}-${a.title}-${a.body}`} className="grid grid-cols-[4rem_1fr] border-b border-line py-5">
-                  <span className="tabular text-small text-ink-3">{a.year}</span>
-                  <div>
-                    <p className="text-body font-[500] text-ink">{a.title}</p>
-                    <p className="mt-1 text-small text-ink-2">{a.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <SampleContent needed="awards, exhibitions and the awarding bodies" className="mt-6" />
-          </div>
+      {/* ABT-13: presence (regions only; country list and awards removed 23 Dec 2026, owner) */}
+      <section id="presence" aria-labelledby="presence-title" className="section-tight scroll-mt-24">
+        <div className="container-site flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionIntro title={<span id="presence-title">Where our systems run</span>} lead="Deployed in 25+ countries across four regions." className="mb-0 lg:mb-0" />
+          <ul className="flex flex-wrap gap-2" aria-label="Regions">
+            {REGIONS.map((r) => (
+              <li key={r} className="rounded-full border border-lithon-blue px-4 py-1.5 text-small text-lithon-blue">
+                {r}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

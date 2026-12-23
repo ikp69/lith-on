@@ -33,7 +33,7 @@ Defined in `src/components/motion/motion-env.ts` (JS) and `src/app/globals.css` 
 | `STAGGER.lines` / `STAGGER.items` | 0.06s / 0.09s |
 | Reveal distance | 24px (items), 40px (heroes) |
 
-## 4. The nine patterns
+## 4. The ten patterns
 
 | # | Pattern | Component | Desktop | Phone | Reduced motion |
 |---|---|---|---|---|---|
@@ -46,6 +46,7 @@ Defined in `src/components/motion/motion-env.ts` (JS) and `src/app/globals.css` 
 | M7 | Diagram draw | Built per diagram in Phase 2/3 | GSAP timeline triggered in view | Same, simplified | Final state shown |
 | M8 | Hover | CSS in `Button`, `MediaFrame zoomOnHover` | Image scale 1.03 in a clipped frame; arrow nudge 4px; underline grow | Not applicable (tap) | No transitions |
 | M9 | Page transition | `src/app/template.tsx` | Old page fades out 160ms; new page fades + rises 12px over 300ms; header anchored | Same | Instant |
+| M10 | Scroll word reveal | `components/motion/ScrollWordReveal` | Words brighten from 15% to full opacity in reading order, scrubbed from "top 85%" to "bottom 60%" of the statement (scrub 0.4); scrolling back dims them. One statement per page | Same (native scroll) | Fully lit, no motion |
 
 ## 5. How entrance motion stays safe
 
@@ -72,6 +73,7 @@ Verified in the browser (see §8).
 - At most one M1 per section. Do not wrap every child in `Reveal`.
 - At most two of M4/M5 per page. Homepage plan: HOME-03 (M4) and HOME-04 (M5); everything else lighter.
 - Use `LineReveal` only for hero and statement headlines.
+- Use `ScrollWordReveal` (M10) for at most one statement per page, never on a hero headline or body copy. Added 23 Dec 2026 (owner).
 - Use `CountUp` only in stat bands; never on figures the visitor needs to read immediately above the fold.
 - Never animate `width`, `height`, `top`, `left` or `transition: all`. Transform and opacity only.
 - Nothing loops or pulses unless the visitor is interacting with it.

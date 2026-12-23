@@ -47,6 +47,7 @@ import { GroundsV2 } from "./GroundsV2";
 import { PatternGrounds } from "./PatternGrounds";
 import { StackedCardsDemo } from "./StackedCardsDemo";
 import { VoltyRoamDemo } from "./VoltyRoamDemo";
+import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 
 // Preview data comes from the product record, never typed in here.
 const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "ci-261") ?? PRODUCTS_DATA[0];
@@ -116,7 +117,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "Volty", "Offices"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "WordReveal", "Volty", "Offices"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -913,7 +914,7 @@ export default function DesignSystemPage() {
         <ClosingCTA variant="inline" title={["Need a custom pack or skid?"]} lead="Our engineers design for your site." primary={{ label: "Talk to an engineer", href: "/contact" }} />
       </Block>
 
-      <Block id="Motion" title="Motion patterns" note="The nine allowed patterns and where this page demonstrates them. Budget: at most two scroll experiences per real page; some sections stay static.">
+      <Block id="Motion" title="Motion patterns" note="The allowed patterns (M10 has its own block below) and where this page demonstrates them. Budget: at most two scroll experiences per real page; some sections stay static.">
         <div className="container-site pb-24">
           <Reveal>
             <ul className="divide-y divide-line border-y border-line">
@@ -936,6 +937,19 @@ export default function DesignSystemPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </Block>
+
+      <Block id="WordReveal" title="ScrollWordReveal: M10 scroll word reveal (approved, live on /about)" note="Proposed 23 Dec 2026 (owner request, after a scroll-linked text reveal reference). The statement's words brighten one after another as it scrolls up the screen, tied to the scroll position, so scrolling back dims them again. Words start at 15% opacity; the server renders them at full opacity, so the text is readable without JavaScript, and reduced motion shows it static. One statement per page at most. Approved 23 Dec 2026 (owner) and added to design.md §13 as M10. First use: the /about statement. Second example: two parts, the second in Lith-On blue.">
+        <div className="container-site space-y-[40vh] pt-[20vh] pb-[40vh]">
+          <ScrollWordReveal className="max-w-4xl text-display-l text-balance text-ink" text="We design storage for Indian conditions: summer heat, unstable grids and diesel restrictions." />
+          <ScrollWordReveal
+            className="max-w-4xl text-display-l text-balance text-ink"
+            text={[
+              { text: "The software that runs every system is developed by our own team," },
+              { text: "and every system is assembled and tested in Ghaziabad.", className: "text-lithon-blue" },
+            ]}
+          />
         </div>
       </Block>
 

@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SOCIAL_LINKS } from "@/data/demo-content";
 import { MORE_PRODUCTS } from "@/data/navigation";
 import { OFFICES } from "@/data/offices";
 import { AskAI } from "./AskAI";
@@ -78,6 +79,16 @@ const focusCls = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-v
 const linkCls = `inline-flex min-h-8 items-center py-1 text-small leading-snug text-ink-2 transition-colors hover:text-ink ${focusCls}`;
 const contactCls = `tabular inline-flex min-h-11 items-center lg:min-h-8 text-body font-[500] text-ink transition-colors hover:text-lithon-blue ${focusCls}`;
 
+/** LinkedIn's "in" mark in its official LinkedIn blue (design.md §3, rule 10: third-party marks keep their colours). */
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true" className={className}>
+      <title>LinkedIn</title>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-canvas text-ink" aria-labelledby="footer-title">
@@ -99,7 +110,8 @@ export function Footer() {
               <p className="mt-4 max-w-[32ch] text-small text-ink-2">Battery energy storage, engineered and manufactured in Ghaziabad.</p>
             </div>
 
-            <div className="mt-6 sm:mt-0 lg:mt-10">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mt-0 lg:mt-10">
+            <div>
               <p className="text-small text-ink-3">Talk to an engineer</p>
               <ul className="mt-1 flex flex-wrap gap-x-5 sm:flex-col sm:gap-x-0">
                 <li>
@@ -116,6 +128,22 @@ export function Footer() {
               <a href="mailto:tech@lith-onbharat.com" className={`inline-flex min-h-11 items-center lg:min-h-8 text-body text-lithon-blue hover:underline ${focusCls}`}>
                 tech@lith-onbharat.com
               </a>
+            </div>
+
+            {/* Social: sits beside the contact block, bottom-aligned with the email line. */}
+            <div>
+              <p className="text-small text-ink-3">Follow us</p>
+              <ul className="mt-1 flex flex-wrap gap-x-3">
+                {SOCIAL_LINKS.map((s) => (
+                  <li key={s.id}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={`-ml-2 inline-flex h-11 w-11 items-center justify-center rounded-md transition-opacity hover:opacity-80 ${focusCls}`}>
+                      <LinkedInIcon className="h-7 w-7" />
+                      <span className="sr-only">{s.label} (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             </div>
 
           </div>

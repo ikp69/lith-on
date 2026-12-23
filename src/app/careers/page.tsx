@@ -2,7 +2,6 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { SampleContent } from "@/components/system/SampleContent";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { OPEN_ROLES } from "@/data/demo-content";
 
@@ -28,10 +27,10 @@ export const metadata: Metadata = {
 
 /*
  * 11 Dec 2026 (microtek.in careers audit; owner: "put demo data as of now"):
- * OPEN_ROLES now comes from src/data/demo-content.ts and holds sample roles,
- * each titled "(sample role)" and tagged SampleContent. Applications still go
- * only to the official address. Empty the list to restore "Teams we hire for"
- * as the only list. Added "Life at Lith-On" (CAR-05): photo slots and how we work.
+ * OPEN_ROLES comes from src/data/demo-content.ts. The sample roles were removed
+ * (owner, 23 Dec 2026), so the list is empty and the "Open roles" section is
+ * hidden; add real roles there to show it. Applications go only to the official
+ * address. Added "Life at Lith-On" (CAR-05): photo slots and how we work.
  */
 
 const HOW_WE_WORK = [
@@ -131,7 +130,6 @@ export default function CareersPage() {
                 </li>
               ))}
             </ul>
-            <SampleContent needed="current openings, with title, team and location" className="mt-8" />
           </div>
         </section>
       )}

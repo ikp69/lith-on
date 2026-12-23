@@ -555,6 +555,28 @@ html.lenis body {
 ::view-transition-new(site-header) {
   animation: none;
 }
+/* Home-range sticky toolbar (HomeRangeBrowser.tsx): held still and kept above the gliding photos, below the header */
+::view-transition-group(range-toolbar) {
+  animation: none;
+  z-index: 90;
+}
+::view-transition-old(range-toolbar) {
+  display: none;
+}
+::view-transition-new(range-toolbar) {
+  animation: none;
+}
+/* Home-range photos: a tapped small plate glides into the large slot (StackedPlates.tsx) */
+::view-transition-group(.plate-swap) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(.plate-swap),
+::view-transition-new(.plate-swap) {
+  height: 100%;
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
 @keyframes vt-fade-out {
   to {
     opacity: 0;

@@ -1,5 +1,6 @@
 import { ChevronDown, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import { StackedPlates } from "@/components/home-range/StackedPlates";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { HOME_SCALE_MM, type HomeProduct, productWhatsappLink } from "@/data/home-products";
 import { cn, lowerFirst } from "@/lib/utils";
@@ -21,15 +22,7 @@ export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2
 export function ProductPlate({ p, sizes, className, pad = "p-5", stacked = false, toScale = false }: { p: HomeProduct; sizes: string; className?: string; pad?: string; stacked?: boolean; toScale?: boolean }) {
   if (stacked && p.image) {
     const images = [{ src: p.image, alt: p.alt ?? "" }, ...(p.gallery ?? [])];
-    return (
-      <div className={cn("grid gap-3", images.length > 1 && "grid-cols-2 sm:grid-cols-1", className)}>
-        {images.map((im) => (
-          <div key={im.src} className="relative aspect-square overflow-hidden rounded-media bg-surface">
-            <Image src={im.src} alt={im.alt} fill sizes={sizes} quality={75} className={cn("object-contain mix-blend-multiply", pad)} />
-          </div>
-        ))}
-      </div>
-    );
+    return <StackedPlates images={images} sizes={sizes} className={className} pad={pad} />;
   }
   if (toScale && p.image && p.size) {
     // Drawn to scale: the photo's height follows the product's real height against the tallest home product.
@@ -158,8 +151,12 @@ export function WhatsAppProductLink({ p, className }: { p: HomeProduct; classNam
 export function ProductListEntry({ p }: { p: HomeProduct }) {
   return (
     <article id={p.id} aria-labelledby={`${p.id}-name`} className="scroll-mt-36 border-t border-line py-10 first:border-t-0 first:pt-0 sm:grid sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-8">
-      <ProductPlate stacked p={p} sizes="(min-width: 640px) 208px, 256px" className="mb-6 w-full max-w-[16rem] self-start sm:mb-0 sm:max-w-none" />
-      <div className="min-w-0">
+      <ProductPlate stacked p={p} sizes="(min-width: 640px) 208px, 100vw" className="mb-6 w-full self-start sm:mb-0" />
+      {/* From 640px the text stays in view beside the photo column until its last photo scrolls past. The offset
+          clears the header and the sticky toolbar with room to spare: the toolbar wraps to two rows below 1024px
+          (top-60), one row from 1024px (top-44, as the family header). Opening the specifications releases it,
+          so a tall open panel can always be read to its end. */}
+      <div className="min-w-0 sm:sticky sm:top-60 sm:self-start sm:has-[details[open]]:static lg:top-44">
         <h3 id={`${p.id}-name`} className="text-heading-3 text-ink">
           {p.name}
         </h3>

@@ -134,7 +134,6 @@ const GROUPS: Group[] = [
         title: "About Lith-On",
         links: [
           { label: "About", href: "/about" },
-          { label: "Leadership", href: "/leadership" },
           { label: "Manufacturing", href: "/capabilities" },
           { label: "Why Lith-On", href: "/why-lith-on" },
           { label: "Sustainability", href: "/sustainability" },

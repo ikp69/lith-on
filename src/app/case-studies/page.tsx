@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { DeploymentMap } from "@/components/case-studies/DeploymentMap";
 import { ReferenceList } from "@/components/case-studies/ReferenceList";
 import { Testimonials } from "@/components/case-studies/Testimonials";
-import { VideoTestimonials } from "@/components/case-studies/VideoTestimonials";
 import { DieselVisual, PeakVisual } from "@/components/home/ChallengeVisuals";
 import { ActiveOnView } from "@/components/motion/ActiveOnView";
 import { Reveal } from "@/components/motion/Reveal";
@@ -242,7 +241,6 @@ export default function CaseStudiesPage() {
       <Testimonials />
 
       {/* CS-09: customer and partner videos (microtek.in "Smiles & Stories"; demo slots) */}
-      <VideoTestimonials />
 
       {/* CS-08 */}
       <ClosingCTA

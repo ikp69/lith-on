@@ -100,12 +100,13 @@ const SECTORS: Sector[] = [
   {
     id: "education",
     name: "Education",
-    // Owner, 19 Dec 2026: no generated campus image beside the Invertis figures. The real Invertis
-    // photos (public/images/installations/invertis-*) are too small for this frame (largest 1070 × 295).
-    image: { needed: "Lith-On cabinets at Invertis University, Bareilly, landscape", size: "2400 × 1500 px" },
-    alt: "Lith-On storage cabinets at Invertis University",
-    illustrative: false,
-    caption: "Photograph to be supplied",
+    // Owner, 23 Dec 2026: use Vivek's campus scene here (reverses the 19 Dec "no render" ruling).
+    // It is a generated scene, not Invertis, so it carries the "Illustrative scene" label. The real
+    // Invertis photos (public/images/installations/invertis-*) are too small for this frame (largest 1070 × 295).
+    image: "/images/vivek/sectors/education-campus-bess.webp",
+    alt: "Lith-On storage cabinets under a canopy beside a college entrance",
+    illustrative: true,
+    caption: "Illustrative scene",
     challenge: "Hostels, labs and computing centres need power around the clock, and diesel backup is noisy and costly to run.",
     stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" },
     outcomes: [

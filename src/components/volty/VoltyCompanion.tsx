@@ -11,6 +11,11 @@ import { HOME_CHOICE_TIP, tipForPath, type VoltyTip } from "./volty-script";
 import { hasSeenTip, isMuted, isQuiet, markTipSeen, setMutedStored, setQuietStored } from "./volty-storage";
 
 const TIP_DELAY = 3500;
+/**
+ * Owner, 23 Dec 2026: hide VOLTY's tip bubbles ("energy guide" pop-ups) sitewide.
+ * He still lands, can be dragged, and opens the chat when clicked. Set to true to bring the tips back.
+ */
+const SHOW_TIPS = false;
 
 const subscribeNever = () => () => undefined;
 /** True only in the browser, so VOLTY (sized from the viewport) never renders on the server. */
@@ -41,7 +46,8 @@ const usePhone = () =>
  *   hands on hips (owner, 8 Dec 2026: no wandering). Drag him anywhere; on the
  *   first drop of a visit he raises a fist once, then stands again.
  *   He hops over to a page pose of him when one comes on screen (volty-stage.ts).
- * - Once per page type per session he says the page's tip in a bubble.
+ * - Once per page type per session he says the page's tip in a bubble
+ *   (switched off by SHOW_TIPS, owner 23 Dec 2026).
  * - Click him: he flies off the top and the Lith-On chatbot opens (volty-chat.ts).
  *   If it cannot load, the panel opens instead (next steps, WhatsApp, call).
  *   His bubble's "More options" opens the panel. He lands back when either closes.
@@ -78,7 +84,7 @@ export function VoltyCompanion() {
 
   // The page's tip, once per page type per session, unless the visitor silenced him.
   useEffect(() => {
-    if (isQuiet() || hasSeenTip(tip.id)) {
+    if (!SHOW_TIPS || isQuiet() || hasSeenTip(tip.id)) {
       return;
     }
     // Marked seen only once the bubble actually shows (sayDone): on the homepage it waits for the hero to scroll past.
@@ -96,6 +102,9 @@ export function VoltyCompanion() {
     const onSummon = (event: Event) => {
       const detail = (event as CustomEvent<VoltySummonDetail>).detail;
       if (detail?.open === false) {
+        if (!SHOW_TIPS) {
+          return;
+        }
         setSay({ path: window.location.pathname, tip: tipRef.current });
         return;
       }
@@ -161,7 +170,7 @@ export function VoltyCompanion() {
           tip={tip}
           arrive={arrive}
           quiet={quiet}
-          onToggleQuiet={toggleQuiet}
+          onToggleQuiet={SHOW_TIPS ? toggleQuiet : undefined}
           muted={muted}
           onToggleMuted={toggleMuted}
           onNavigate={() => setPanelOpen(false)}

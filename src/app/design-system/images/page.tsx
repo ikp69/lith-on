@@ -148,8 +148,8 @@ const GROUPS: Group[] = [
         where: "/industries#education (industries/campus-sector.webp)",
         current: "/images/industries/campus-sector.webp",
         candidates: [`${V}/sectors/education-campus-bess.webp`],
-        verdict: "confirm",
-        note: "Applied 19 Dec, then withdrawn the same day (owner): no render beside the Invertis figures. The section shows a Photo needed slot until a large Invertis photograph arrives; the real ones are too small (largest 1070 × 295).",
+        verdict: "swap",
+        note: "Applied 19 Dec, withdrawn the same day, then applied again 23 Dec (owner), labelled Illustrative scene. Swap for a large Invertis photograph if one arrives; the real ones are too small (largest 1070 × 295).",
         kind: "scene",
       },
       {
