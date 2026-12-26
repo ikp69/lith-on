@@ -106,6 +106,16 @@ All factory images must depict the **Ghaziabad production plant (Delhi Meerut Ro
 
 ---
 
+#### Factory photoshoot, December 2026 (`public/images/factory/line/`, live)
+
+Cropped from the photographer's 6000 × 4000 originals with `scripts/factory-photos.mjs`, which lists each source photo number. Used on `/`, `/capabilities`, `/careers`, `/about` and the main menu.
+
+- Still to be photographed: laser busbar welding, IceBattery® coating, the plant exterior and the testing laboratory.
+- Do not use the inverter bench photos (5602–5616): the device label reads "Made in China".
+- Avoid 5573–5576 (dealer sticker on a battery) and any close-up where an ID badge can be read.
+
+---
+
 ### Section F — Case Studies & Customer Proof (`public/images/case-studies/`)
 
 | Filename | Directory | Classification | Intended Usage |

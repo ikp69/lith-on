@@ -275,10 +275,10 @@ export function MegaPanelContent({ item }: { item: NavItem }) {
           feature={
             <PhotoFeature
               href="/capabilities"
-              src="/images/factory/factory-cabinet-row.webp"
-              width={960}
-              height={720}
-              alt="Row of Lith-On outdoor battery cabinets on the factory floor"
+              src="/images/factory/line/cell-fixing-station.webp"
+              width={1200}
+              height={900}
+              alt="Lith-On technician fitting cells into a battery pack"
               title="Made in Ghaziabad"
               note="Assembled and tested at our Ghaziabad plant"
             />

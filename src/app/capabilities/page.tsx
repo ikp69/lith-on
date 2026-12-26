@@ -6,6 +6,7 @@ import { DeliverySteps } from "@/components/services/DeliverySteps";
 import { BentoGrid, BentoTile } from "@/components/system/BentoGrid";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -19,13 +20,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * /capabilities (audit §6, CAP-01–06). INTERIM version: plant photography
- * (assets A2, A3) is still outstanding, so the hero is editorial with a small
- * genuine photo rather than a full-bleed assembly-floor image, and the
- * assembly line shows a PhotoNeeded slot per stage (the deck crops had slide
- * text baked in).
- * Swap in plant photos when they arrive (CAP-01 image hero, CAP-03 one photo
- * per stage, CAP-04 lab photos, CAP-06 plant exterior).
+ * /capabilities (audit §6, CAP-01–06). Plant photographs come from the December
+ * 2026 factory photoshoot (scripts/factory-photos.mjs). The IceBattery
+ * coating stage still shows a PhotoNeeded slot because the shoot has no picture
+ * of it. Busbars are both laser-welded and fastened with nuts (owner, 26 Dec
+ * 2026); the step 3 photo shows the fastening, so its alt text says so. Lab photos (CAP-04) are also still wanted.
  *
  * Editorial hero (CAP-01) → shared SitesSplit (CAP-02) → six-stage assembly
  * rail (CAP-03, M5) → testing bento, one figure per test (CAP-04) → EPC
@@ -33,21 +32,25 @@ export const metadata: Metadata = pageMetadata({
  * Source: content/capabilities.md; capacity figures, vault §1.
  */
 
-const STAGES = [
+const STAGES: { title: string; text: string; photo?: { src: string; alt: string } }[] = [
   {
     title: "Cell sorting and grading",
+    photo: { src: "/images/factory/line/cell-resistance-test.webp", alt: "Two Lith-On technicians measuring the internal resistance of blue battery cells at a test bench" },
     text: "Every incoming Tier-1 cell is tested for internal resistance, open-circuit voltage and capacity, then matched within tight tolerances for uniform ageing.",
   },
   {
     title: "Module assembly",
+    photo: { src: "/images/factory/line/placing-cells.webp", alt: "A technician's hand lowering a cell into a battery pack beside rows of fitted cells" },
     text: "Matched cells go into high-impact structural frames with fire-retardant polymers and high-strength aluminium side plates.",
   },
   {
     title: "Laser busbar welding",
-    text: "Cell terminals are laser-welded to nickel-plated copper busbars, a low-resistance bond that resists vibration and thermal cycling.",
+    photo: { src: "/images/factory/line/busbar-fitting.webp", alt: "Technician fastening metal busbars across the cell terminals of a battery pack by hand" },
+    text: "Cell terminals are laser-welded to nickel-plated copper busbars, a low-resistance bond that resists vibration and thermal cycling. Threaded terminals are fastened with nuts.",
   },
   {
     title: "BMS and sensor harness",
+    photo: { src: "/images/factory/line/bms-fitting.webp", alt: "Circuit board being screwed into a battery pack enclosure" },
     text: "Voltage sensing leads, dual-point thermistors and active balancing harnesses are routed and secured with automotive-grade locking connectors.",
   },
   {
@@ -56,6 +59,7 @@ const STAGES = [
   },
   {
     title: "Burn-in and end-of-line validation",
+    photo: { src: "/images/factory/line/pack-testing.webp", alt: "Technician connecting a finished battery pack to test equipment" },
     text: "Complete systems run on multi-channel cyclers for 100% capacity verification, insulation and dielectric testing, and automatic safety-trip checks.",
   },
 ];
@@ -90,11 +94,10 @@ export default function CapabilitiesPage() {
         secondary={{ label: "See the process", href: "#process" }}
         visual={
           <figure>
-            {/* Genuine photo of finished cabinets; its location is not documented, so the caption does not name the plant. An assembly-line photo is still wanted for the process steps below. */}
             <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
-              <Image src="/images/factory/factory-cabinet-row.webp" alt="Four finished Lith-On outdoor battery cabinets standing in a row on a factory floor" fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover" />
+              <Image src="/images/factory/line/cell-fixing-station.webp" alt="Lith-On technician fitting cells into a battery pack at the cell fixing station" fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover" />
             </div>
-            <figcaption className="mt-2 text-small text-ink-3">Finished cabinets on the factory floor</figcaption>
+            <figcaption className="mt-2 text-small text-ink-3">Cell fixing station, Ghaziabad plant</figcaption>
           </figure>
         }
       />
@@ -118,7 +121,11 @@ export default function CapabilitiesPage() {
             {STAGES.map((s, i) => (
               <RailItem key={s.title} className="w-[min(80vw,340px)] lg:w-[360px]">
                 <article>
-                  <PhotoNeeded subject={`${s.title}, on the Ghaziabad line`} size="1600 × 1200 px" ratio="4/3" />
+                  {s.photo ? (
+                    <MediaFrame src={s.photo.src} alt={s.photo.alt} ratio="4/3" sizes="(min-width: 1024px) 360px, 80vw" />
+                  ) : (
+                    <PhotoNeeded subject={`${s.title}, on the Ghaziabad line`} size="1600 × 1200 px" ratio="4/3" />
+                  )}
                   <p className="tabular mt-5 text-small text-ink-3">Step {i + 1} of 6</p>
                   <h3 className="mt-1 text-heading-3 text-ink">{s.title}</h3>
                   <p className="mt-2 text-small text-ink-2">{s.text}</p>
@@ -157,14 +164,14 @@ export default function CapabilitiesPage() {
         </div>
       </section>
 
-      {/* CAP-06 (interim image) */}
+      {/* CAP-06 */}
       <ClosingCTA
         variant="split"
         title={["Visit the plant in Ghaziabad"]}
         lead="See cell grading, assembly and testing on the floor, and meet the engineers who will build your system."
         primary={{ label: "Book a plant visit", href: "/contact?type=factory-visit" }}
         secondary={{ label: "Certifications", href: "/certifications" }}
-        image={{ needed: "Ghaziabad plant: exterior or assembly floor", size: "2000 × 1500 px" }}
+        image={{ src: "/images/factory/line/assembly-hall.webp", alt: "Technicians testing cells at a bench, with the assembly line across the green factory floor behind them" }}
       />
     </div>
   );

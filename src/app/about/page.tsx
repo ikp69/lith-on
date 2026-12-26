@@ -161,7 +161,7 @@ export default function AboutPage() {
           </div>
           <figure className="lg:col-span-5 lg:col-start-8">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-media bg-surface">
-              <Image src="/images/factory/factory-cabinet-row.webp" alt="Four finished Lith-On outdoor battery cabinets standing in a row on the factory floor" fill sizes="(min-width: 1024px) 36vw, 100vw" quality={80} className="object-cover" />
+              <Image src="/images/factory/line/bms-station.webp" alt="Lith-On technician fitting a battery management system at the BMS and sensing wire mounting station" fill sizes="(min-width: 1024px) 36vw, 100vw" quality={80} className="object-cover" />
             </div>
             <figcaption className="mt-4 grid grid-cols-2 gap-6 border-t border-line pt-4">
               <span>

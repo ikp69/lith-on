@@ -1,7 +1,7 @@
 import { ArrowRight, ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { OPEN_ROLES } from "@/data/demo-content";
 import { pageMetadata } from "@/lib/seo";
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 /**
  * /careers (audit §6, CAR-01–04). Editorial hero with a plant photo (CAR-01;
- * the photo is small, so it sits in the side column rather than full-bleed:
- * plant photography is asset A2/A3) → calm fraud notice (CAR-02, mandatory;
+ * from the December 2026 factory photoshoot) → calm fraud notice (CAR-02, mandatory;
  * wording from content/contact.md) → hairline role list (CAR-03) → inline
  * line and email link (CAR-04).
  *
@@ -32,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
  * OPEN_ROLES comes from src/data/demo-content.ts. The sample roles were removed
  * (owner, 23 Dec 2026), so the list is empty and the "Open roles" section is
  * hidden; add real roles there to show it. Applications go only to the official
- * address. Added "Life at Lith-On" (CAR-05): photo slots and how we work.
+ * address. Added "Life at Lith-On" (CAR-05): plant photos and how we work.
  */
 
 const HOW_WE_WORK = [
@@ -43,9 +42,9 @@ const HOW_WE_WORK = [
 ];
 
 const LIFE_PHOTOS = [
-  { subject: "Engineers at a BMS test bench, Noida", ratio: "4/5" },
-  { subject: "Assembly line at the Ghaziabad plant, wide shot", ratio: "4/5" },
-  { subject: "Commissioning team on site beside a storage cabinet", ratio: "4/5" },
+  { src: "/images/factory/line/cell-testing-bench.webp", alt: "Two technicians in Lith-On shirts testing cells and recording the results", caption: "Testing and recording cells" },
+  { src: "/images/factory/line/bms-technician.webp", alt: "Technician fitting the battery management board into a pack", caption: "Fitting the battery management system" },
+  { src: "/images/factory/line/tightening-connections.webp", alt: "Technician tightening the connections inside an open battery pack", caption: "Tightening pack connections" },
 ];
 
 const TEAMS = [
@@ -74,8 +73,8 @@ export default function CareersPage() {
         secondary={{ label: OPEN_ROLES.length > 0 ? "Open roles" : "Teams we hire for", href: OPEN_ROLES.length > 0 ? "#roles" : "#teams" }}
         visual={
           <figure>
-            <PhotoNeeded subject="Lith-On team at work on the Ghaziabad plant floor" size="2400 × 1600 px, landscape" ratio="3/2" />
-            <figcaption className="mt-2 text-small text-ink-3">Battery pack assembly, Ghaziabad</figcaption>
+            <MediaFrame src="/images/factory/line/cell-testing-team.webp" alt="Two technicians in Lith-On shirts testing battery cells at the IR testing station" ratio="3/2" priority sizes="(min-width: 1024px) 40vw, 100vw" />
+            <figcaption className="mt-2 text-small text-ink-3">Cell testing, Ghaziabad plant</figcaption>
           </figure>
         }
       />
@@ -142,8 +141,8 @@ export default function CareersPage() {
           <SectionIntro title={<span id="life-title">Life at Lith-On</span>} lead="A small team in Noida and Ghaziabad that designs, builds and supports its own systems." split />
           <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
             {LIFE_PHOTOS.map((p) => (
-              <li key={p.subject} className="w-[72vw] shrink-0 snap-start sm:w-auto">
-                <PhotoNeeded subject={p.subject} size="1600 × 2000 px, portrait" ratio={p.ratio} className="max-h-[calc(100svh-22rem)]" />
+              <li key={p.src} className="w-[72vw] shrink-0 snap-start sm:w-auto">
+                <MediaFrame src={p.src} alt={p.alt} ratio="4/5" caption={p.caption} sizes="(min-width: 640px) 33vw, 72vw" className="max-h-[calc(100svh-22rem)]" />
               </li>
             ))}
           </ul>

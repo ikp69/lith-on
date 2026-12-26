@@ -1,15 +1,13 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/system/Button";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { cn } from "@/lib/utils";
 
 /**
- * HOME-06 Made in Ghaziabad (audit §5). Interim layout while plant photography is
- * outstanding (ASSET_BRIEF priority 1): the documented six-step process beside
- * an overlapping collage of three photo slots. The deck crops that filled them
- * (200–444 px wide) were too small; each slot now shows PhotoNeeded until new
- * plant photography arrives. No scroll-driven motion: the homepage's two scroll
+ * HOME-06 Made in Ghaziabad (audit §5). The documented six-step process beside
+ * an overlapping collage of three plant photographs (December 2026 factory
+ * photoshoot, scripts/factory-photos.mjs). No scroll-driven motion: the homepage's two scroll
  * experiences are HOME-03 and HOME-04. Steps from content/capabilities.md.
  */
 
@@ -25,31 +23,27 @@ const STEPS = [
 const PHOTOS = [
   {
     id: "pack-assembly",
-    subject: "Battery pack assembly: a technician wiring cell connections on the Ghaziabad line",
-    size: "2400 × 1250 px, landscape",
+    src: "/images/factory/line/wire-routing.webp",
+    alt: "Technician routing sensor wires inside a battery pack on the assembly line",
     ratio: "444 / 230",
     frame: "col-span-2 lg:absolute lg:top-0 lg:left-0 lg:w-[62%]",
   },
   {
-    id: "cabinet-integration",
-    subject: "Cabinet integration at the workbench",
-    size: "1600 × 1150 px",
+    id: "cell-testing",
+    src: "/images/factory/line/cell-testing-closeup.webp",
+    alt: "Two technicians measuring battery cells with test probes",
     ratio: "322 / 230",
     frame: "lg:absolute lg:top-[34%] lg:right-0 lg:w-[52%]",
   },
   {
     id: "testing",
-    subject: "End-of-line testing on the cyclers",
-    size: "1200 × 1400 px, portrait",
+    src: "/images/factory/line/pack-testing-portrait.webp",
+    alt: "Technician connecting a finished battery pack for testing",
     ratio: "200 / 230",
     frame: "lg:absolute lg:bottom-0 lg:left-[6%] lg:w-[34%]",
   },
 ];
 
-/**
- * Phones and tablets skip the photo collage while its slots still say "Photo
- * needed" (AGENTS.md: no placeholders on live pages).
- */
 export function HomeManufacturing() {
   return (
     <section aria-labelledby="home-manufacturing-title" data-ground-v2="wash-warm" className="section bg-canvas">
@@ -62,16 +56,16 @@ export function HomeManufacturing() {
               lead="Every system is built to a documented six-step process at our 20,000 sq. ft. plant in Ghaziabad."
               className="mb-8 lg:mb-6"
             />
-          {/* Collage: three photo slots awaiting plant photography */}
-          <figure className="hidden max-w-[560px] lg:block lg:max-w-none">
+          {/* Collage: overlapping on desktop, a two-column grid on phones */}
+          <figure className="max-w-[560px] lg:max-w-none">
             <div className="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:relative lg:block lg:aspect-[760/490]">
               {PHOTOS.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.12} className={cn("min-w-0", p.frame)}>
-                  <PhotoNeeded subject={p.subject} size={p.size} ratio={p.ratio} className="lg:p-3 lg:shadow-ring-canvas" />
+                  <MediaFrame src={p.src} alt={p.alt} ratio={p.ratio} sizes="(min-width: 1024px) 28vw, 100vw" className="lg:shadow-ring-canvas" />
                 </Reveal>
               ))}
             </div>
-            <figcaption className="mt-4 text-small text-ink-3">Pack assembly, cabinet integration and testing at the Ghaziabad plant.</figcaption>
+            <figcaption className="mt-4 text-small text-ink-3">Pack wiring, cell testing and pack testing at the Ghaziabad plant.</figcaption>
           </figure>
           </div>
 
