@@ -12,16 +12,17 @@ import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
 import { PageHero } from "@/components/system/PageHero";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { Stat } from "@/components/system/Stat";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Case Studies | Documented Savings from Lith-On Battery Storage",
+export const metadata: Metadata = pageMetadata({
+  path: "/case-studies",
+  title: "Case Studies | Battery Storage Savings | Lith-On",
   description:
-    "Documented results from Lith-On battery storage, and a reference list of installed sites for NTPC, the Indian Army, NHAI, Indian Railways, Jio-bp, RSPL and Invertis University.",
-};
+    "Savings from Lith-On battery storage, and a reference list of installed sites for NTPC, the Indian Army, NHAI, Indian Railways, Jio-bp and Invertis University.",
+});
 
 /**
  * /case-studies (audit §6.6). Editorial hero with three headline results
@@ -51,8 +52,10 @@ const FEATURES: Feature[] = [
     href: "/case-studies/invertis-university",
     media: (
       <figure>
-        <PhotoNeeded subject="Invertis University storage yard and solar array, wide landscape" size="2400 × 1250 px or larger" ratio="1070/560" />
-        <figcaption className="mt-2 text-small text-ink-3">The storage yard at Invertis University</figcaption>
+        <div className="relative aspect-[1152/519] overflow-hidden rounded-media bg-surface">
+          <Image src="/images/installations/invertis-yard-installation.webp" alt="Four Lith-On storage cabinets and an AC panel on a concrete plinth at Invertis University" fill sizes="(min-width: 1024px) 58vw, 100vw" quality={80} className="object-cover" />
+        </div>
+        <figcaption className="mt-2 text-small text-ink-3">The storage yard at Invertis University, during installation</figcaption>
       </figure>
     ),
     stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year saved", label: "Campus microgrid with solar" },
@@ -89,7 +92,7 @@ const FEATURES: Feature[] = [
         <PeakVisual />
       </ActiveOnView>
     ),
-    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Storage-only model" },
+    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Storage only, without solar" },
     metrics: [
       ["System", "450 kWh / 150 kW buffering 60–350 kW charging spikes"],
       ["Storage only", "₹12.91 lakh a year, payback in about four years"],
@@ -99,18 +102,19 @@ const FEATURES: Feature[] = [
 ];
 
 const INSTALLS = [
-  { src: "indian-army-jk", caption: "Indian Army, Jammu & Kashmir" },
-  { src: "ntpc-cabinet", caption: "NTPC" },
-  { src: "fuel-station", caption: "Fuel retail station" },
-  { src: "ntpc-shravasti", caption: "NTPC, Shravasti" },
-  { src: "lucknow-rack", caption: "Lucknow" },
-  { src: "srinagar", caption: "Srinagar" },
-  { src: "uttar-pradesh", caption: "Uttar Pradesh" },
-  { src: "ntpc-office", caption: "NTPC" },
-  { src: "kashmir", caption: "Kashmir" },
-  { src: "ghaziabad", caption: "Ghaziabad" },
-  { src: "rspl-kanpur", caption: "RSPL, Kanpur" },
-  { src: "patna", caption: "Patna" },
+  { src: "invertis-cabinets-sheltered", caption: "Invertis University, Bareilly" },
+  { src: "catalogue/indian-army-jk", caption: "Indian Army, Jammu & Kashmir" },
+  { src: "catalogue/ntpc-cabinet", caption: "NTPC" },
+  { src: "catalogue/fuel-station", caption: "Fuel retail station" },
+  { src: "catalogue/ntpc-shravasti", caption: "NTPC, Shravasti" },
+  { src: "catalogue/lucknow-rack", caption: "Lucknow" },
+  { src: "catalogue/srinagar", caption: "Srinagar" },
+  { src: "catalogue/uttar-pradesh", caption: "Uttar Pradesh" },
+  { src: "catalogue/ntpc-office", caption: "NTPC" },
+  { src: "catalogue/kashmir", caption: "Kashmir" },
+  { src: "catalogue/ghaziabad", caption: "Ghaziabad" },
+  { src: "catalogue/rspl-kanpur", caption: "RSPL, Kanpur" },
+  { src: "catalogue/patna", caption: "Patna" },
 ];
 
 export default function CaseStudiesPage() {
@@ -121,7 +125,7 @@ export default function CaseStudiesPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Case studies" }]}
-        title={["Documented results", "from real sites"]}
+        title={["Battery storage results", "from real sites"]}
         lead="Three projects with full financial models, and a reference list of installed and commissioned sites across India."
         visual={
           <dl className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
@@ -221,7 +225,7 @@ export default function CaseStudiesPage() {
               <RailItem key={p.src} className="w-[min(70vw,280px)] lg:w-[300px]">
                 <figure>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-media bg-surface">
-                    <Image src={`/images/installations/catalogue/${p.src}.webp`} alt={`Lith-On storage installation, ${p.caption}`} fill sizes="300px" quality={75} className="object-cover" />
+                    <Image src={`/images/installations/${p.src}.webp`} alt={`Lith-On storage installation, ${p.caption}`} fill sizes="300px" quality={75} className="object-cover" />
                   </div>
                   <figcaption className="mt-3 text-body font-[500] text-ink">{p.caption}</figcaption>
                 </figure>
@@ -249,7 +253,7 @@ export default function CaseStudiesPage() {
         lead="Share your diesel run hours, demand charges or solar output. We will model savings and payback for your site."
         primary={{ label: "Request a model", href: "/contact?type=assessment" }}
         secondary={{ label: "Use the calculator", href: "/calculator" }}
-        image={{ needed: "A Lith-On engineer on site with a client, reviewing a running system", size: "2000 × 1500 px" }}
+        image={{ src: "/images/installations/invertis-team-on-site.webp", alt: "Three people standing beside Lith-On storage cabinets at Invertis University" }}
       />
     </div>
   );

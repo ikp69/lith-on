@@ -2,8 +2,8 @@
  * Insights articles for /blog and /blog/[slug].
  *
  * Every figure here already appears in LITHON_DATA_VAULT.md or on a case-study
- * page; `sources` names where. Add an article only from approved material, and
- * leave out publication dates until the owner sets them.
+ * page; `sources` names where. Add an article only from approved material.
+ * Authors and publication dates are set by the owner (24 Dec 2026).
  */
 
 export interface BlogSection {
@@ -16,10 +16,15 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter page title for search results, when `title` runs past about 50 characters. */
+  seoTitle?: string;
   /** Meta description and listing summary, about 150 characters. */
   description: string;
   topic: string;
   readMinutes: number;
+  author: string;
+  /** ISO date, e.g. "2026-12-20". */
+  published: string;
   lead: string;
   sections: readonly BlogSection[];
   related: readonly { label: string; href: string }[];
@@ -33,6 +38,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     description: "How a 500-flat Gurugram society moves from four diesel generators to 7 MWh of storage: costs, payback and GRAP diesel restrictions.",
     topic: "Residential societies",
     readMinutes: 4,
+    author: "Ujjawal Dahiya",
+    published: "2026-12-20",
     lead: "Diesel generators keep a housing society running in an outage, but they are expensive to fuel, slow to start and restricted during Delhi-NCR pollution episodes. Here is what changes when a society switches to battery storage.",
     sections: [
       {
@@ -45,7 +52,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         heading: "What diesel costs",
         paragraphs: [
           "Running those generators cost about ₹6.52 Cr a year: ₹6.49 Cr of fuel at ₹98.8 a litre, plus ₹3 lakh of maintenance. Fuel is 75–80% of what a diesel generator costs to run.",
-          "Cost is not the only problem. A generator takes 10–30 seconds to start, so lifts stall and routers drop. It runs at 75–90 dB, and with its fuel tanks it takes space that could hold parking or EV charging.",
+          "Cost is not the only problem. A generator takes 10–30 seconds to start, so lifts stall and routers drop. It runs at 75–95 dB, and with its fuel tanks it takes space that could hold parking or EV charging.",
         ],
       },
       {
@@ -88,6 +95,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     description: "A 300–400 µm ceramic coating that reflects sunlight and radiates heat, keeping Lith-On cabinets 15–30 °C cooler inside at up to 60 °C ambient.",
     topic: "Technology",
     readMinutes: 3,
+    author: "Varun Tyagi",
+    published: "2026-12-22",
     lead: "Batteries lose capacity and life when they run hot, and Indian summers push enclosures well past what most cooling systems are sized for. IceBattery® is Lith-On's answer: a coating on the enclosure that keeps heat out before the air-conditioning has to remove it.",
     sections: [
       {
@@ -127,16 +136,19 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     slug: "ev-charging-demand-charges",
     title: "Why EV charging hubs pay demand charges, and how storage removes them",
+    seoTitle: "EV Charging Demand Charges and Battery Storage",
     description: "Fast chargers starting together set a high maximum demand. A 450 kWh battery buffer removed a highway hub's ₹96,000 monthly demand charge.",
     topic: "EV charging",
     readMinutes: 4,
+    author: "Vardaan Chaudhary",
+    published: "2026-12-24",
     lead: "An EV charging hub can spend more on its peak than on the energy it sells. When several fast chargers start at once, the maximum demand they set decides a large part of the bill.",
     sections: [
       {
         heading: "Where the money goes",
         paragraphs: [
           "Fast chargers draw 60–350 kW each, in sudden spikes. Under a commercial tariff the utility bills the highest demand of the month, and that charge is often 40–60% of a station's bill.",
-          "On the highway hub we modelled on NH-48 in Haryana, a 240 kVA peak at ₹400 per kVA under the DHBVN HT commercial tariff cost ₹96,000 a month, out of a total bill of ₹2.42 lakh.",
+          "At a highway hub on NH-48 in Haryana, a 240 kVA peak at ₹400 per kVA under the DHBVN HT commercial tariff cost ₹96,000 a month, out of a total bill of ₹2.42 lakh.",
         ],
       },
       {
@@ -151,7 +163,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
           "A 450 kWh, 150 kW Lith-On system sits between the grid and the chargers. The battery absorbs the charging spikes, so the grid connection never reaches the old peak. The EMS charges the battery ahead of forecast demand, and in an outage the station keeps charging in island mode.",
         ],
         table: {
-          caption: "Savings in the hub model",
+          caption: "Savings at the hub",
           columns: ["", "Storage only", "Storage with 75 kWp solar"],
           rows: [
             ["Demand charges", "Removed", "Removed"],
@@ -174,5 +186,13 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     sources: ["Hyundai Lith-On presentation, slides 9–11", "LITHON_DATA_VAULT.md §3"],
   },
 ];
+
+/** Newest first, for listings. */
+export const LATEST_POSTS: readonly BlogPost[] = [...BLOG_POSTS].sort((a, b) => b.published.localeCompare(a.published));
+
+const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** "2026-12-20" → "20 December 2026". */
+export const publishedLabel = (post: BlogPost): string => DATE_FORMAT.format(new Date(post.published));
 
 export const getPost = (slug: string): BlogPost | undefined => BLOG_POSTS.find((p) => p.slug === slug);

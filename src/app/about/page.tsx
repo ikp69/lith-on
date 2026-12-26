@@ -9,12 +9,14 @@ import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
 import { getDeckBlock } from "@/data/deck-content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Lith-On Bharat Energy | Battery Storage Manufacturer in Uttar Pradesh",
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Us | Battery Storage Manufacturer, Ghaziabad | Lith-On",
   description:
-    "Founded in 2022, Lith-On Bharat Energy designs and manufactures battery energy storage at a 20,000 sq. ft. plant in Ghaziabad, with its corporate office in Noida.",
-};
+    "Founded in 2022, Lith-On Bharat Energy makes battery energy storage at a 20,000 sq. ft. plant in Ghaziabad, with its corporate office in Noida.",
+});
 
 /**
  * /about (audit §6.8). Editorial hero → stat band (ABT-02) → our story

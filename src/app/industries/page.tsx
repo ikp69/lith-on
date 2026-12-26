@@ -15,12 +15,14 @@ import { Stat } from "@/components/system/Stat";
 import { getDeckBlock } from "@/data/deck-content";
 import { PRODUCTS_DATA } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/industries",
   title: "Industries We Serve | Battery Energy Storage | Lith-On",
   description:
-    "Battery storage for campuses, factories, commercial buildings, residential societies, hospitals, EV charging and data centres, with documented results where available.",
-};
+    "Battery storage for campuses, factories, commercial buildings, housing societies, hospitals, EV charging and data centres, with results where available.",
+});
 
 /**
  * /industries (audit §6.4). Hero with sector switch (IND-01) → seven split
@@ -152,7 +154,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge:
-      "Diesel generators leave 10–30 seconds of blackout, run at 75–90 dB, and with their fuel tanks take space that could hold EV charging or parking. Fuel alone is 75–80% of what they cost to run.",
+      "Diesel generators leave 10–30 seconds of blackout, run at 75–95 dB, and with their fuel tanks take space that could hold EV charging or parking. Fuel alone is 75–80% of what they cost to run.",
     stat: { value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" },
     outcomes: [
       "Stores grid power at normal rates for outages, so monthly common-area maintenance bills fall",
@@ -184,7 +186,7 @@ const SECTORS: Sector[] = [
     illustrative: true,
     caption: "Illustrative scene",
     challenge: "Several fast chargers starting at once set a high maximum demand charge, often 40–60% of the bill.",
-    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" },
+    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage only" },
     outcomes: [
       "Chargers run at full power: without storage, operators throttle them and a 30-minute charge can take 90 minutes",
       "Solar charges the battery by day and off-peak grid power by night; the EMS charges ahead of forecast demand",

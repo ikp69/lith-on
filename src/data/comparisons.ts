@@ -61,7 +61,7 @@ export const DG_VS_BESS: Comparison = {
       rows: [
         /* Housing Society deck p.3–4 (src/data/deck-content: sol-footprint). */
         { parameter: "Space", ours: "Up to 50% less space than generators and their fuel tanks", theirs: "Generator rooms and fuel storage take space that could hold EV charging or parking" },
-        { parameter: "Noise", ours: "Near-silent, so it can be installed close to buildings", theirs: "75–90 dB while running" },
+        { parameter: "Noise", ours: "Near-silent, so it can be installed close to buildings", theirs: "75–95 dB while running" },
       ],
     },
   ],

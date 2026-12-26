@@ -355,7 +355,7 @@ _Charging time, lithium vs lead-acid_
 Diesel generators cost a society more than fuel. Storage removes the generator from daily life.
 
 - **The cost of diesel:** Fuel is 75–80% of the cost of generating power, and generators leave 10–30 seconds of blackout before they start. _[BESS in Housing Society Presentation (500 Flats) p.3]_
-- **Noise and space:** Generators run at 75–90 dB, and the sets and fuel tanks take space that could hold EV charging or parking. _[BESS in Housing Society Presentation (500 Flats) p.3]_
+- **Noise and space:** Generators run at 75–95 dB, and the sets and fuel tanks take space that could hold EV charging or parking. _[BESS in Housing Society Presentation (500 Flats) p.3]_
 - **Lower maintenance bills:** The battery stores grid power at normal rates and supplies it during outages, so the society stops paying for diesel units and monthly common-area bills fall. _[BESS in Housing Society Presentation (500 Flats) p.4]_
 - **No flicker:** Switchover in under 20 ms: lifts don't stall, Wi-Fi routers don't drop and computers don't restart. _[BESS in Housing Society Presentation (500 Flats) p.4]_
 - **Fits inside the society:** Near-silent, with no exhaust, so it can stand close to the towers; needs up to 50% less space than generators and fuel tanks. _[BESS in Housing Society Presentation (500 Flats) p.4]_
@@ -566,7 +566,7 @@ _Illustrative station with three 150 kW fast chargers_
 - **Component:** BeforeAfter + new BillBreakdown table
 - **Source:** Hyundai Lith-On presentation (EV charging) p.9, 10, 11
 
-Modelled station: one 150 kW, one 60 kW and one 30 kW DC fast charger; 240 kW peak; 18,000 kWh a month on the DHBVN HT commercial tariff.
+The station: one 150 kW, one 60 kW and one 30 kW DC fast charger; 240 kW peak; 18,000 kWh a month on the DHBVN HT commercial tariff.
 
 - **₹0**: Demand charge with 450 kWh / 150 kW storage _[Hyundai Lith-On presentation (EV charging) p.10]_
 - **₹12.91 lakh**: Saved a year, storage only (Demand ₹11.52 lakh + time-of-use ₹1.30 lakh + tax ₹0.10 lakh) _[Hyundai Lith-On presentation (EV charging) p.10]_

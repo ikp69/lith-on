@@ -36,3 +36,6 @@ next-env.d.ts
 
 # deck-content markdown build output
 .deck-tmp/
+
+# original site photos: contain phone numbers, GPS stamps and client data
+/data-sources/Photos/

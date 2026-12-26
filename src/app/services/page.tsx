@@ -6,12 +6,14 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionNav } from "@/components/system/SectionNav";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services | Survey, Installation, Commissioning, Monitoring | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "BESS Installation, Commissioning and Monitoring | Lith-On",
   description:
     "End-to-end battery storage delivery: energy audit, sizing, installation, approvals, commissioning, 24/7 cloud monitoring and field service across India.",
-};
+});
 
 /**
  * /services (audit §6.14). Editorial hero with an installation photo (SRV-01)
@@ -60,7 +62,7 @@ export default function ServicesPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Services" }]}
-        title={["From site survey", "to 24/7 monitoring"]}
+        title={["Battery storage, from", "survey to 24/7 monitoring"]}
         emphasisLine={1}
         lead="We audit your site, build and install the system, commission it, and monitor it from Noida for its working life."
         primary={{ label: "Request technical sizing", href: "/contact?type=assessment" }}

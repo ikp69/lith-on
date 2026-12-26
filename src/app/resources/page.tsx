@@ -7,12 +7,15 @@ import { DatasheetLibrary } from "@/components/resources/DatasheetLibrary";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
-  title: "Resources | Product Catalogue and Datasheets | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/resources",
+  title: "Product Catalogue and Datasheets | Lith-On",
   description:
-    "Request the Lith-On battery energy storage product catalogue and datasheets for every system.",
-};
+    "Get the Lith-On battery energy storage product catalogue and request datasheets for every system, from 10 kWh rack modules to 10 MWh containers.",
+});
 
 /**
  * /resources (audit §6, RES-01–05). Hero with the catalogue cover and one
@@ -29,6 +32,7 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <div className="bg-canvas">
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Resources" }]} />
       {/* RES-01/02 */}
       <section className="border-b border-line bg-canvas-warm">
         <div className="container-site grid items-center gap-12 pt-10 pb-14 lg:grid-cols-12 lg:gap-6 lg:pt-16 lg:pb-20">
@@ -49,8 +53,8 @@ export default function ResourcesPage() {
               </ol>
             </nav>
             <h1 className="text-display-l text-ink">
-              <span className="block">The product</span>
-              <span className="block font-[500] text-lithon-blue">catalogue</span>
+              <span className="block">Battery storage </span>
+              <span className="block font-[500] text-lithon-blue">product catalogue</span>
             </h1>
             <p className="mt-6 text-lead text-ink-2 measure text-pretty">
               Every Lith-On system in one document: specifications, configurations and applications, from home batteries to 5 MWh utility containers.

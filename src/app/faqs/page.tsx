@@ -3,12 +3,15 @@ import { FaqBrowser } from "@/components/faqs/FaqBrowser";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { ALL_FAQS } from "@/data/faqs";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/faqs",
   title: "FAQs | Battery Energy Storage Questions Answered | Lith-On",
   description:
     "Answers on battery storage basics, LFP chemistry, safety, savings and payback, GRAP compliance, telecom backup, installation and Lith-On warranties.",
-};
+});
 
 /**
  * /faqs (audit §6, FAQ-01–04). Search hero, sticky categories and grouped
@@ -18,6 +21,7 @@ export const metadata: Metadata = {
 export default function FAQsPage() {
   return (
     <div className="bg-canvas">
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "FAQs" }]} />
       <FaqJsonLd faqs={ALL_FAQS.map((f) => ({ question: f.question, answer: f.answer }))} />
       <FaqBrowser />
       {/* FAQ-04 */}

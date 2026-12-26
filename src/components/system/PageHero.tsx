@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
 import { MediaFrame } from "./MediaFrame";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export interface HeroAction {
   label: string;
@@ -82,6 +83,7 @@ function Breadcrumb({ items, tone }: { items?: Crumb[]; tone: "light" | "dark" }
   }
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
+      <BreadcrumbJsonLd items={items} />
       <ol className={cn("flex flex-wrap items-center gap-2 text-small", tone === "dark" ? "text-on-dark-2" : "text-ink-3")}>
         {items.map((c, i) => (
           <li key={c.label} className="flex items-center gap-2">
@@ -258,7 +260,7 @@ export function PageHero(props: PageHeroProps) {
           <h1 className="text-heading-1 text-ink [overflow-wrap:break-word] min-w-0">
             {title.map((line, i) => (
               <span key={line} className={cn("block", i === emphasisLine && "font-[500] text-lithon-blue")}>
-                {line}
+                {line}{" "}
               </span>
             ))}
           </h1>

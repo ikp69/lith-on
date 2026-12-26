@@ -12,22 +12,14 @@ import { HomeManufacturing } from '@/components/home/HomeManufacturing';
 import { HomeResults } from '@/components/home/HomeResults';
 import { HomeSupport } from '@/components/home/HomeSupport';
 import { HomeClosing } from '@/components/home/HomeClosing';
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: 'Lith-On Bharat Energy | Industrial BESS & Commercial Energy Storage',
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "Battery Energy Storage (BESS) Manufacturer in India | Lith-On",
   description:
-    "Lith-On designs and builds battery energy storage in Uttar Pradesh: 250 MWh a year, under-20 ms switchover, IceBattery® cooling for 60 °C heat, and diesel replacement.",
-  keywords: [
-    'Battery Energy Storage System India',
-    'BESS Manufacturer Ghaziabad',
-    'BESS Manufacturer Noida',
-    'C&I Energy Storage',
-    'CAQM GRAP Diesel Replacement',
-    'Sub-20ms Static Transfer Switch',
-    'IceBattery Ceramic Cooling',
-    'LiFePO4 Containerized BESS',
-  ],
-};
+    "Lith-On builds battery energy storage in Ghaziabad for industry, campuses, housing and utilities: under-20 ms switchover and IceBattery® cooling for 60 °C heat.",
+});
 
 export default function HomePage() {
   return (

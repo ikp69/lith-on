@@ -8,12 +8,14 @@ import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/grid-services",
   title: "Grid Services | Utility-Scale Battery Storage | Lith-On",
   description:
     "Utility-scale battery storage for frequency response, renewable firming, substation buffering and reactive power, with IEC 61850 integration.",
-};
+});
 
 /**
  * /grid-services (audit §6, GRD-01–03). Product hero with the Max-20HC-5000
@@ -86,7 +88,7 @@ export default function GridServicesPage() {
       <PageHero
         variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Solutions", href: "/solutions" }, { label: "Grid services" }]}
-        title={["Storage that", "supports the grid"]}
+        title={["Battery storage that", "supports the grid"]}
         emphasisLine={1}
         lead="Utility-scale battery systems for frequency response, renewable firming and substation buffering, controlled over IEC 61850."
         primary={{ label: "Discuss a utility project", href: "/contact?type=assessment" }}

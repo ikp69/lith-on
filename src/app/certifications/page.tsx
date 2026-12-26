@@ -7,12 +7,14 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CertificationBadges } from "@/components/certifications/CertificationBadges";
 import { CERTIFICATE_HOLDER } from "@/data/certificates";
 import { MANUFACTURING_UNIT, oneLine } from "@/data/offices";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Certifications and Standards | IEC 61508, IEC 62619, ISO 9001, BIS | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/certifications",
+  title: "Certifications | IEC 61508, IEC 62619, ISO 9001, BIS | Lith-On",
   description:
-    "Lith-On battery storage is built to IEC 61508, IEC 61850, IEC 62619, IEC 61439-1, ISO 9001, ISO 14001 and BIS. See what each covers and request tender documents.",
-};
+    "Lith-On battery storage is built to IEC 61508, IEC 61850, IEC 62619, IEC 61439-1, ISO 9001, ISO 14001 and BIS. See what each covers and request documents.",
+});
 
 /**
  * /certifications (audit §6, CRT-01–04). Utility hero (CRT-01) → certificate
@@ -122,7 +124,7 @@ export default function CertificationsPage() {
       <PageHero
         variant="utility"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Certifications" }]}
-        title={["Certifications", "and standards"]}
+        title={["Battery storage certifications", "and standards"]}
         emphasisLine={1}
         lead="Every Lith-On system is designed, built and tested to seven international and Indian standards, from cell and functional safety to grid communication, quality and environmental management."
         primary={{ label: "Request documents", href: "/contact?type=assessment" }}

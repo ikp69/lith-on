@@ -64,13 +64,13 @@ const PROBLEMS: Problem[] = [
     title: "Cut peak demand charges",
     body: "A few short spikes set your maximum demand charge for the month. The battery discharges through each spike, so grid draw stays under the contracted limit.",
     Visual: PeakVisual,
-    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" },
+    stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage only" },
     href: "/solutions#peak-shaving",
     cta: "Peak demand shaving",
     card: {
       title: "Cut peak demand charges",
       body: "Short spikes set your monthly demand charge. The battery covers each one, so grid draw stays under the limit.",
-      note: "Highway EV fast-charging hub, storage-only model",
+      note: "Highway EV fast-charging hub, storage only",
     },
   },
   {

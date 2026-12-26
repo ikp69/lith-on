@@ -7,22 +7,23 @@ import { HomeRangeLineup } from "@/components/home-range/HomeRangeLineup";
 import { HomeRangeStats } from "@/components/home-range/HomeRangeStats";
 import { HomeRangeBrowser } from "@/components/home-range/HomeRangeBrowser";
 import { CellLab } from "@/components/figures/cell-lab/figure";
-import { HomeBatteryTeardown } from "@/components/figures/home-battery/figure";
 import { LeadAcidBand } from "@/components/home-range/LeadAcidBand";
+import { PremiumTeardown } from "@/components/home-range/PremiumTeardown";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
-import { FigureSplit } from "@/components/system/FigureSplit";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/products/home",
   title: "Lithium Batteries & Inverters for Homes and Shops | Lith-On",
   description:
     "Lith-On LiFePO4 batteries, inverters with built-in batteries and solar hybrid inverters for homes, shops and small offices. 6,000+ cycles and a 5-year warranty.",
-  alternates: { canonical: "/products/home" },
-};
+});
 
 /**
  * /products/home: the home and small-business range (design.md, "Two
@@ -44,6 +45,7 @@ export default function HomeRangePage() {
   const whatsapp = whatsappLink(HOME_WHATSAPP_MESSAGE);
   return (
     <div className="bg-canvas">
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Home & small business" }]} />
       {/* Hero, laid out like the BESS catalogue hero: title and actions above a full-width product lineup */}
       <section className="pt-8 pb-16 lg:pt-10 lg:pb-24">
         <div className="container-site">
@@ -146,19 +148,16 @@ export default function HomeRangePage() {
       {/* Lithium vs lead-acid: the page's one dark band (design.md §11) */}
       <LeadAcidBand />
 
-      {/* Inside a home battery, then inside its cells: two "typical" Anatomy figures (AGENTS.md, Asset Authenticity), 14 Dec 2026 */}
+      {/* Inside the 5 kW Premium (owner, 26 Dec 2026; open points in CLAIMS_REVIEW.md item 26), then inside a "typical" LFP cell */}
       <section aria-labelledby="inside-title" className="section-tight">
         <div className="container-site">
-          <FigureSplit
-            fit={{ ratio: 1.52, reserve: 340 }}
-            intro={
-              <SectionIntro
-                title={<span id="inside-title">What is inside a home battery</span>}
-                lead="Open the cover of a typical wall-mounted lithium battery: a battery management board, a DC breaker and stacked LFP cell modules."
-              />
-            }
-            figure={<HomeBatteryTeardown />}
+          <SectionIntro
+            title={<span id="inside-title">What is inside a home battery</span>}
+            lead="The 5 kW Premium, taken apart: LiFePO4 cells, a battery management system, a DC breaker and a display, in one wall-mount case."
+            split
+            className="mb-8 lg:mb-10"
           />
+          <PremiumTeardown />
         </div>
       </section>
 

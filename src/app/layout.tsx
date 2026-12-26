@@ -8,6 +8,8 @@ import { NavigationFeedback } from "@/components/layout/NavigationFeedback";
 import { Footer } from "@/components/layout/Footer";
 import { VoltyCompanion } from "@/components/volty/VoltyCompanion";
 import { CORPORATE_OFFICE, MANUFACTURING_UNIT, REGISTERED_OFFICE } from "@/data/offices";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ORGANIZATION_ID, SITE_NAME, WEBSITE_ID, ogImageFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({
@@ -19,29 +21,11 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Lith-On Bharat Energy | Industrial BESS & Lithium Battery Systems",
-  description:
-    "Commercial and utility battery energy storage made in Ghaziabad, with IceBattery® thermal management and under-20 ms switchover.",
-  keywords: [
-    "BESS",
-    "Battery Energy Storage System",
-    "Lithium Battery Manufacturer",
-    "Commercial BESS India",
-    "IceBattery",
-    "DG Replacement BESS",
-    "GRAP Compliance Gurugram",
-    "Sub-20ms UPS BESS",
-  ],
+  title: SITE_NAME,
+  description: "Battery energy storage systems and lithium batteries, made in Ghaziabad.",
+  applicationName: SITE_NAME,
   authors: [{ name: "Lith-On Bharat Energy Private Limited" }],
-  openGraph: {
-    title: "Lith-On Bharat Energy | Advanced Industrial BESS Solutions",
-    description:
-      "250 MWh annual capacity, 500+ MWh deployed globally. Engineered for 60°C ambient tolerance with IceBattery® thermal management.",
-    url: SITE_URL,
-    siteName: "Lith-On Bharat Energy",
-    locale: "en_IN",
-    type: "website",
-  },
+  /* Titles, descriptions, canonicals and share cards are set per page with pageMetadata (src/lib/seo.ts). */
 };
 
 export default function RootLayout({
@@ -53,11 +37,29 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "Lith-On Bharat Energy Private Limited",
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE_NAME,
+        alternateName: "Lith-On",
         url: SITE_URL,
-        logo: `${SITE_URL}/images/logo/logo-dark.png`,
+        inLanguage: "en-IN",
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: SITE_NAME,
+        legalName: "Lith-On Bharat Energy Private Limited",
+        alternateName: "Lith-On",
+        description: "Indian manufacturer of battery energy storage systems and lithium battery packs for commercial, industrial, utility and home use.",
+        foundingDate: "2022",
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo/icon-512.png`, width: 512, height: 512 },
+        image: `${SITE_URL}${ogImageFor("/")}`,
+        email: "tech@lith-onbharat.com",
+        telephone: "+91-7000013009",
+        knowsAbout: ["Battery energy storage systems", "Lithium iron phosphate batteries", "Battery management systems", "Diesel generator replacement", "Peak shaving", "Microgrids"],
+        /* No sameAs: the only confirmed profile is a sister company's page (see src/data/demo-content.ts). */
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -90,6 +92,8 @@ export default function RootLayout({
         name: "Lith-On Bharat Energy Corporate Office",
         description: "Corporate office of Lith-On Bharat Energy Private Limited, manufacturer of battery energy storage systems and lithium battery packs.",
         url: `${SITE_URL}/contact`,
+        parentOrganization: { "@id": ORGANIZATION_ID },
+        image: `${SITE_URL}${ogImageFor("/contact")}`,
         telephone: "+91-7000013009",
         email: "tech@lith-onbharat.com",
         address: {
@@ -107,6 +111,8 @@ export default function RootLayout({
         name: "Lith-On Manufacturing Unit",
         description: "20,000 sq. ft. BESS manufacturing and pack assembly facility with 250 MWh annual production capacity.",
         url: `${SITE_URL}/capabilities`,
+        parentOrganization: { "@id": ORGANIZATION_ID },
+        image: `${SITE_URL}${ogImageFor("/capabilities")}`,
         telephone: "+91-7000013009",
         email: "tech@lith-onbharat.com",
         address: {
@@ -122,15 +128,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${manrope.variable} font-sans scroll-smooth overflow-x-clip`}>
+    <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth" className={`${manrope.variable} font-sans scroll-smooth overflow-x-clip`}>
       <body className="min-h-screen bg-canvas-offwhite text-gray-900 antialiased selection:bg-lithon-red-ink selection:text-white flex flex-col justify-between overflow-x-clip">
         {/* Enables entrance motion before first paint unless reduced motion is preferred */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
         <SmoothScroll />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-small focus:font-[600] focus:text-lithon-blue focus:shadow-lg focus:outline-2 focus:outline-lithon-blue"

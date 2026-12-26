@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Calculator } from "@/components/calculator/Calculator";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/calculator",
   title: "Diesel vs Battery Savings Calculator | Lith-On",
   description:
     "Estimate the annual saving, payback and battery size when a Lith-On battery system charged from the grid replaces diesel generator running for backup.",
-};
+});
 
 /**
  * /calculator (audit §6.12). Compact utility hero (CAL-01, stat boxes

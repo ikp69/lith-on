@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { CountUp } from "@/components/motion/CountUp";
 import { Button } from "@/components/system/Button";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 
 /**
@@ -28,7 +28,6 @@ const MORE = [
   },
 ];
 
-/** Phones and tablets skip the "Photo needed" slot (AGENTS.md: no placeholders on live pages). */
 export function HomeResults() {
   return (
     <section aria-labelledby="home-results-title" data-ground-v2="steel" className="section bg-canvas-warm">
@@ -45,11 +44,16 @@ export function HomeResults() {
 
           {/* Feature: Invertis University */}
           <article aria-labelledby="result-invertis" className="lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <PhotoNeeded
-              subject="Invertis University storage yard and solar array, wide landscape"
-              size="2400 × 1000 px or larger"
-              className="hidden aspect-[16/9] sm:aspect-[2/1] lg:flex lg:aspect-[1070/230]"
-            />
+            <div className="relative aspect-[1152/519] overflow-hidden rounded-media bg-surface lg:aspect-[16/5]">
+              <Image
+                src="/images/installations/invertis-yard-installation.webp"
+                alt="Lith-On storage cabinets being installed in the yard at Invertis University"
+                fill
+                sizes="(min-width: 1024px) 62vw, 100vw"
+                quality={80}
+                className="object-cover object-[50%_35%]"
+              />
+            </div>
             <div className="pt-4">
               <p className="tabular flex flex-wrap items-baseline gap-x-[0.08em] text-stat-l text-ink">
                 <span>₹</span>

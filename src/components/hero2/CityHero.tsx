@@ -98,7 +98,7 @@ function cameraFor(px: number, py: number, zoom: number) {
 function Headline({ className }: { className?: string }) {
   return (
     <h1 className={cn("text-display-xl text-ink", className)}>
-      Storage for every
+      Storage for every{" "}
       <span className="block font-[500] text-lithon-blue">corner of the city</span>
     </h1>
   );

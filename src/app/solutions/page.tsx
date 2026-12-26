@@ -14,12 +14,14 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { SolarCycleBento } from "@/components/system/SolarCycleBento";
 import { Stat } from "@/components/system/Stat";
 import { DG_VS_BESS } from "@/data/comparisons";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Battery Storage Solutions for Facilities | Lith-On Bharat Energy",
+export const metadata: Metadata = pageMetadata({
+  path: "/solutions",
+  title: "Battery Storage Solutions for Facilities | Lith-On",
   description:
     "Diesel replacement, peak shaving, backup power, solar shifting and microgrids: how Lith-On battery storage cuts energy costs and keeps power on.",
-};
+});
 
 const V = "/images/vivek/products";
 const DC_SLIDES: CarouselImage[] = [
@@ -91,7 +93,7 @@ const CHAPTERS: StoryChapter[] = [
     visual: <PeakVisual />,
     aside: (
       <Detail
-        stat={{ value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage-only model" }}
+        stat={{ value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage only" }}
         points={[
           "At the EV hub, maximum demand charges made up 40–60% of the electricity bill.",
           "Storage only: ₹12.91 lakh saved a year, with payback in about four years.",
@@ -161,7 +163,7 @@ export default function SolutionsPage() {
       <PageHero
         variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
-        title={["What storage does", "for your site"]}
+        title={["What battery storage", "does for your site"]}
         lead="Five ways a Lith-On system cuts energy cost and keeps the power on."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
         secondary={{ label: "Compare with diesel", href: "#dg-vs-bess" }}

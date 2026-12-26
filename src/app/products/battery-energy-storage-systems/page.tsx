@@ -9,12 +9,23 @@ import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { PRODUCTS_DATA } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Battery Energy Storage Systems (BESS) for Business & Utilities | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/products/battery-energy-storage-systems",
+  title: "Battery Energy Storage Systems (BESS) for Business | Lith-On",
   description:
-    "Battery energy storage systems from 10 kWh rack modules to 10 MWh containers, including Lith-On-50, C&I, Lith-On 1 MWh and Max-20HC, assembled and tested in Ghaziabad.",
-  alternates: { canonical: "/products/battery-energy-storage-systems" },
+    "Compare battery energy storage systems from 10 kWh rack modules to 10 MWh containers for business and utilities, assembled and tested in Ghaziabad.",
+});
+
+const CATALOGUE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Lith-On battery energy storage systems",
+  itemListElement: PRODUCTS_DATA.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/products/${p.slug}` })),
 };
 
 /**
@@ -27,6 +38,8 @@ export const metadata: Metadata = {
 export default function BessCataloguePage() {
   return (
     <div className="bg-canvas">
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Battery energy storage systems" }]} />
+      <JsonLd data={CATALOGUE_LD} />
       {/* PRD-01 Hero */}
       <section className="pt-8 pb-16 lg:pt-10 lg:pb-24">
         <div className="container-site">

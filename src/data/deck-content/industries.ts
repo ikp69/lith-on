@@ -13,7 +13,7 @@ export const INDUSTRIES_BLOCKS: readonly DeckBlock[] = [
     lead: "Diesel generators cost a society more than fuel. Storage removes the generator from daily life.",
     points: [
       { title: "The cost of diesel", text: "Fuel is 75–80% of the cost of generating power, and generators leave 10–30 seconds of blackout before they start.", source: src("housing", 3) },
-      { title: "Noise and space", text: "Generators run at 75–90 dB, and the sets and fuel tanks take space that could hold EV charging or parking.", source: src("housing", 3) },
+      { title: "Noise and space", text: "Generators run at 75–95 dB, and the sets and fuel tanks take space that could hold EV charging or parking.", source: src("housing", 3) },
       { title: "Lower maintenance bills", text: "The battery stores grid power at normal rates and supplies it during outages, so the society stops paying for diesel units and monthly common-area bills fall.", source: src("housing", 4) },
       { title: "No flicker", text: "Switchover in under 20 ms: lifts don't stall, Wi-Fi routers don't drop and computers don't restart.", source: src("housing", 4) },
       { title: "Fits inside the society", text: "Near-silent, with no exhaust, so it can stand close to the towers; needs up to 50% less space than generators and fuel tanks.", source: src("housing", 4) },

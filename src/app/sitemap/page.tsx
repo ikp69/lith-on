@@ -4,12 +4,14 @@ import { PageHero } from "@/components/system/PageHero";
 import { BLOG_POSTS } from "@/data/blog";
 import { HOME_NAV, HOME_RANGE_HREF } from "@/data/navigation";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/sitemap",
   title: "Sitemap | Lith-On Bharat Energy",
-  description: "Every page on the Lith-On Bharat Energy website, grouped by products, solutions, case studies, technology, resources and company.",
-  alternates: { canonical: "/sitemap" },
-};
+  description:
+    "Every page on the Lith-On Bharat Energy website, grouped by products, solutions, case studies, technology, resources and company.",
+});
 
 /**
  * /sitemap: the human-readable index of the site, grouped by topic. Product

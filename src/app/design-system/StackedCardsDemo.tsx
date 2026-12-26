@@ -51,7 +51,7 @@ const SECTORS: Sector[] = [
     name: "Residential societies",
     image: "/images/hero-sec/scene-residential.webp",
     alt: "Apartment towers with a solar carport and a paved forecourt",
-    challenge: "Diesel generators leave 10–30 seconds of blackout, run at 75–90 dB, and with their fuel tanks take space that could hold EV charging or parking.",
+    challenge: "Diesel generators leave 10–30 seconds of blackout, run at 75–95 dB, and with their fuel tanks take space that could hold EV charging or parking.",
     stat: { value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" },
     outcomes: ["Near-silent with no fuel burned on site, so it can stand close to the towers, in up to 50% less space"],
   },

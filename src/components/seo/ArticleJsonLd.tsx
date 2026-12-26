@@ -1,31 +1,41 @@
-import type { BlogPost } from "@/data/blog";
+import { ORGANIZATION_ID, SITE_NAME, ogImageFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "./JsonLd";
 
-const SITE = SITE_URL;
+interface Props {
+  path: string;
+  headline: string;
+  description: string;
+  section: string;
+  /** Person who wrote it; the company when left out. */
+  author?: string;
+  /** ISO publication date. */
+  published?: string;
+}
 
 /**
- * Article structured data for an Insights post (docs/REDESIGN_PLAN.md Phase 3).
- * No datePublished: src/data/blog.ts leaves dates out until the owner sets
- * them, and an invented date would be a false claim. Add it here when the
- * data carries one. "<" is escaped so post text can never close the script.
+ * Article structured data for Insights posts and case studies.
+ * Case studies carry no date or author: none has been set, and neither may be
+ * invented.
  */
-export function ArticleJsonLd({ post }: { post: BlogPost }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    articleSection: post.topic,
-    url: `${SITE}/blog/${post.slug}`,
-    mainEntityOfPage: `${SITE}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: "Lith-On Bharat Energy Private Limited", url: SITE },
-    publisher: { "@type": "Organization", name: "Lith-On Bharat Energy Private Limited", url: SITE },
-  };
+export function ArticleJsonLd({ path, headline, description, section, author, published }: Props) {
+  const org = { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL };
   return (
-    <script
-      type="application/ld+json"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be inline; content is our own data, with "<" escaped
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline,
+        description,
+        articleSection: section,
+        image: `${SITE_URL}${ogImageFor(path)}`,
+        inLanguage: "en-IN",
+        url: `${SITE_URL}${path}`,
+        mainEntityOfPage: `${SITE_URL}${path}`,
+        author: author ? { "@type": "Person", name: author } : org,
+        ...(published ? { datePublished: published, dateModified: published } : {}),
+        publisher: org,
+      }}
     />
   );
 }

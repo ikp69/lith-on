@@ -6,12 +6,15 @@ import { ContactIntake } from "@/components/contact/ContactIntake";
 import { OfficeMap } from "@/components/contact/OfficeMap";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
-  title: "Contact Lith-On | Technical Sizing, Distributor Enquiries and Support",
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Us | Battery Storage Sizing and Support | Lith-On",
   description:
-    "Contact Lith-On Bharat Energy for battery storage sizing, distributor partnerships or support for an installed system. Corporate office in Noida, registered office and manufacturing unit in Ghaziabad.",
-};
+    "Contact Lith-On for battery storage sizing, dealer enquiries or support for an installed system. Corporate office in Noida, manufacturing unit in Ghaziabad.",
+});
 
 /**
  * /contact (audit §6.13). Split intake (CON-01): intro, three intents and
@@ -26,6 +29,7 @@ const link = "text-lithon-blue underline-offset-4 hover:underline focus-visible:
 
 const intro = (
   <>
+    <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="flex flex-wrap items-center gap-2 text-small text-ink-3">
         <li className="flex items-center gap-2">
@@ -44,7 +48,7 @@ const intro = (
     <LineReveal
       as="h1"
       onLoad
-      lines={["Talk to our", "engineers"]}
+      lines={["Talk to our battery", "storage engineers"]}
       className="text-display-l text-ink"
       emphasisIndex={1}
       emphasisClassName="font-[500] text-lithon-blue"

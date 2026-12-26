@@ -71,7 +71,7 @@ export const CASE_STUDY_BLOCKS: readonly DeckBlock[] = [
     placement: "Economics section: the bill breakdown under the before/after bars",
     component: "BeforeAfter + new BillBreakdown table",
     heading: "Where the station's money goes",
-    lead: "Modelled station: one 150 kW, one 60 kW and one 30 kW DC fast charger; 240 kW peak; 18,000 kWh a month on the DHBVN HT commercial tariff.",
+    lead: "The station: one 150 kW, one 60 kW and one 30 kW DC fast charger; 240 kW peak; 18,000 kWh a month on the DHBVN HT commercial tariff.",
     table: {
       caption: "Monthly bill without storage",
       columns: ["Item", "Basis", "₹ a month"],

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContainerExplode } from "@/components/figures/bess-container/figure";
 import { BmsChain } from "@/components/figures/bms-chain/figure";
 import { ContainerSafety } from "@/components/figures/container-safety/figure";
@@ -10,12 +11,12 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { FigureSplit } from "@/components/system/FigureSplit";
 import { CompareSection } from "@/components/system/CompareTable";
 import { PageHero } from "@/components/system/PageHero";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { Stat, type StatData } from "@/components/system/Stat";
 import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
 import { LEAD_ACID_VS_LITHIUM } from "@/data/comparisons";
+import { pageMetadata } from "@/lib/seo";
 
 const TECH_INDEX = [
   { label: "IceBattery® thermal shield", href: "#icebattery" },
@@ -24,11 +25,12 @@ const TECH_INDEX = [
   { label: "LFP cells", href: "#lifepo4" },
 ];
 
-export const metadata: Metadata = {
-  title: "Technology | IceBattery®, Under-20 ms Cutover and LFP | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/technology",
+  title: "Technology | IceBattery®, Under-20 ms Cutover, LFP | Lith-On",
   description:
-    "How Lith-On storage works: IceBattery® thermal shielding, under-20 ms cutover, an in-house BMS, PCS, EMS and SCADA stack, and LFP cells rated for 8,000+ cycles (C&I) / 6,000+ (residential).",
-};
+    "How Lith-On storage works: IceBattery® thermal shielding, under-20 ms cutover, an in-house BMS, PCS, EMS and SCADA stack, and long-life LFP cells.",
+});
 
 /**
  * /technology (audit §6.5). Editorial hero with chapter index (TEC-01) →
@@ -144,7 +146,7 @@ export default function TechnologyPage() {
       <PageHero
         variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Technology" }]}
-        title={["How a Lith-On", "system works"]}
+        title={["How a Lith-On", "battery system works"]}
         lead="A ceramic thermal shield, instant cutover, a control stack built in-house and long-life LFP cells."
         image={{ src: "/images/vivek/banners/technology-glow-with-container.webp", alt: "A Lith-On container beside lit storage cabinets, solar panels and wind turbines at sunset", illustrative: true }}
         signature={
@@ -299,13 +301,17 @@ export default function TechnologyPage() {
             figure={
               <>
                 <EmsConsole />
-                <PhotoNeeded
-                  kind="screenshot"
-                  subject="EMS controller screen with peak shaving active: tariff band, load, battery state of charge and grid import over one day"
-                  size="2400 × 1350 px, landscape, PNG"
-                  ratio="3/1"
-                  className="mt-4"
-                />
+                <figure className="mt-4">
+                  <Image
+                    src="/images/software/power-24h.webp"
+                    alt="Chart of battery power over 24 hours, from about 50 kW discharging to 100 kW charging"
+                    width={2338}
+                    height={794}
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="h-auto w-full rounded-control border border-line"
+                  />
+                  <figcaption className="mt-3 text-small text-ink-3">Monitoring screen: battery power over 24 hours. Above zero the battery discharges; below zero it charges.</figcaption>
+                </figure>
               </>
             }
           >

@@ -9,12 +9,14 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { SlideFigure } from "@/components/system/SlideFigure";
 import { MOAT_LAYERS, MoatStack } from "@/components/why/MoatStack";
 import { ReplicateChart } from "@/components/why/ReplicateChart";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/why-lith-on",
   title: "Why Lith-On | In-House Engineering, Built in Ghaziabad",
   description:
     "Seven reasons to choose Lith-On: a Ghaziabad plant, IEC, ISO and BIS standards, product warranties, an in-house control stack and 40+ years of grid experience.",
-};
+});
 
 /**
  * /why-lith-on (audit §6.10). Editorial hero indexing the seven advantages
@@ -165,7 +167,7 @@ export default function WhyLithOnPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Why Lith-On" }]}
-        title={["Built in-house,", "hard to replicate"]}
+        title={["Battery storage built in-house,", "hard to replicate"]}
         emphasisLine={1}
         lead="Seven structural advantages, from our Ghaziabad plant to our certifications, that would take a new entrant years to match."
         index={MOATS.map((m, i) => ({ label: MOAT_LAYERS[i], href: `#${m.id}` }))}

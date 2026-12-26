@@ -4,8 +4,10 @@ import { Close, Content, Description, Overlay, Portal, Root, Title } from "@radi
 import { X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DieselCompareDialog } from "@/components/products/DieselCompareDialog";
 import { Button } from "@/components/system/Button";
 import type { ProductDetail } from "@/data/products";
+import { dieselEquivalent } from "@/lib/diesel-equivalent";
 import { cn } from "@/lib/utils";
 
 export const COMPARE_MAX = 3;
@@ -57,11 +59,21 @@ export function CompareToggle({ product, checked, disabled, onChange }: { produc
 /**
  * Compare tray and side-by-side dialog (29 Nov 2026). The tray appears once a
  * product is picked: the picks as removable chips and a Compare button
- * (needs two). The dialog is a real table, one column per product, with
+ * (two or more). The dialog is a real table, one column per product, with
  * unpublished values shown as "On request". Phones: the tray spans the
  * bottom of the screen and lifts the WhatsApp button like the quote bar.
+ * Diesel (owner rule, 26 Dec 2026): with exactly one product picked, the tray offers a comparison with one diesel generator of similar size.
+ * With two or more, only Lith-On products are compared.
  */
-export function CompareTray({ items, onRemove, onClear }: { items: ProductDetail[]; onRemove: (slug: string) => void; onClear: () => void }) {
+export function CompareTray({
+  items,
+  onRemove,
+  onClear,
+}: {
+  items: ProductDetail[];
+  onRemove: (slug: string) => void;
+  onClear: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const visible = items.length > 0;
 
@@ -75,8 +87,10 @@ export function CompareTray({ items, onRemove, onClear }: { items: ProductDetail
     return () => root.removeAttribute("data-quote-bar");
   }, [visible]);
 
-  // The dialog needs two products; removing one below that closes it.
-  const isOpen = open && items.length >= 2;
+  const single = items.length === 1 ? items[0] : undefined;
+  const equivalent = single ? dieselEquivalent(single) : null;
+  // The dialog needs two products, or one with a matching generator.
+  const isOpen = open && (items.length >= 2 || equivalent !== null);
 
   return (
     <Root open={isOpen} onOpenChange={setOpen}>
@@ -109,61 +123,77 @@ export function CompareTray({ items, onRemove, onClear }: { items: ProductDetail
           <button type="button" onClick={onClear} className="hidden shrink-0 text-small text-ink-3 hover:text-ink sm:inline">
             Clear
           </button>
-          <Button size="sm" onClick={() => setOpen(true)} disabled={items.length < 2} className="shrink-0">
-            {items.length < 2 ? "Pick one more" : `Compare ${items.length}`}
-          </Button>
+          {equivalent ? (
+            <>
+              <span className="hidden shrink-0 text-small text-ink-3 lg:inline">Pick another product, or</span>
+              <Button size="sm" onClick={() => setOpen(true)} className="shrink-0">
+                Compare with diesel
+              </Button>
+            </>
+          ) : (
+            <Button size="sm" onClick={() => setOpen(true)} disabled={items.length < 2} className="shrink-0">
+              {items.length < 2 ? "Pick one more" : `Compare ${items.length}`}
+            </Button>
+          )}
         </div>
       </section>
 
-      <Portal>
-        <Overlay className="mobile-sheet-overlay fixed inset-0 z-[80] bg-ink/40" />
-        <Content className="modal-pop fixed top-1/2 left-1/2 z-[90] flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-[1080px] flex-col overflow-hidden rounded-media bg-canvas shadow-dialog">
-          <div className="flex items-start justify-between gap-6 border-b border-line px-5 py-5 sm:px-8">
-            <div>
-              <Title className="text-heading-2 text-ink">Compare products</Title>
-              <Description className="mt-1 text-small text-ink-3">From the product specifications. &ldquo;On request&rdquo; marks a value not yet published.</Description>
-            </div>
-            <Close className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue" aria-label="Close comparison">
-              <X className="size-5" aria-hidden="true" />
-            </Close>
-          </div>
-          <div className="overflow-auto px-5 pb-6 sm:px-8" data-lenis-prevent="">
-            <table className="w-full min-w-[560px] border-collapse text-left text-small">
-              <caption className="sr-only">Side-by-side specifications</caption>
-              <thead className="sticky top-0 bg-canvas">
-                <tr>
-                  <td className="w-[22%] py-4" />
-                  {items.map((p) => (
-                    <th key={p.slug} scope="col" className="py-4 pr-4 align-bottom">
-                      <Link href={`/products/${p.slug}`} className="text-body font-[500] text-ink hover:text-lithon-blue">
-                        {p.name}
-                      </Link>
-                      <span className="mt-0.5 block font-normal text-ink-3">{p.modelCode}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((r) => (
-                  <tr key={r.label} className="border-t border-line align-top">
-                    <th scope="row" className="py-3 pr-4 font-[500] text-ink-3">
-                      {r.label}
-                    </th>
-                    {items.map((p) => {
-                      const v = shown(r.get(p));
-                      return (
-                        <td key={p.slug} className={cn("tabular py-3 pr-4", v === "On request" ? "text-ink-3" : "text-ink")}>
-                          {v}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Content>
-      </Portal>
+      {single && equivalent ? <DieselCompareDialog product={single} equivalent={equivalent} /> : <CompareDialog items={items} />}
     </Root>
+  );
+}
+
+/** Side-by-side dialog for two or three Lith-On products; needs a Radix Root around it. */
+function CompareDialog({ items }: { items: ProductDetail[] }) {
+  return (
+    <Portal>
+      <Overlay className="mobile-sheet-overlay fixed inset-0 z-[80] bg-ink/40" />
+      <Content className="modal-pop fixed top-1/2 left-1/2 z-[90] flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-[1080px] flex-col overflow-hidden rounded-media bg-canvas shadow-dialog">
+        <div className="flex items-start justify-between gap-6 border-b border-line px-5 py-5 sm:px-8">
+          <div>
+            <Title className="text-heading-2 text-ink">Compare products</Title>
+            <Description className="mt-1 text-small text-ink-3">From the product specifications. &ldquo;On request&rdquo; marks a value not yet published.</Description>
+          </div>
+          <Close className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue" aria-label="Close comparison">
+            <X className="size-5" aria-hidden="true" />
+          </Close>
+        </div>
+        <div className="overflow-auto px-5 pb-6 sm:px-8" data-lenis-prevent="">
+          <table className="w-full min-w-[560px] border-collapse text-left text-small">
+            <caption className="sr-only">Side-by-side specifications</caption>
+            <thead className="sticky top-0 bg-canvas">
+              <tr>
+                <td className="w-[22%] py-4" />
+                {items.map((p) => (
+                  <th key={p.slug} scope="col" className="py-4 pr-4 align-bottom">
+                    <Link href={`/products/${p.slug}`} className="text-body font-[500] text-ink hover:text-lithon-blue">
+                      {p.name}
+                    </Link>
+                    <span className="mt-0.5 block font-normal text-ink-3">{p.modelCode}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((r) => (
+                <tr key={r.label} className="border-t border-line align-top">
+                  <th scope="row" className="py-3 pr-4 font-[500] text-ink-3">
+                    {r.label}
+                  </th>
+                  {items.map((p) => {
+                    const v = shown(r.get(p));
+                    return (
+                      <td key={p.slug} className={cn("tabular py-3 pr-4", v === "On request" ? "text-ink-3" : "text-ink")}>
+                        {v}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Content>
+    </Portal>
   );
 }

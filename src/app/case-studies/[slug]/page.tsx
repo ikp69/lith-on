@@ -13,6 +13,8 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { SlideFigure } from "@/components/system/SlideFigure";
 import { type StatData, StatBand } from "@/components/system/Stat";
 import { getDeckBlock, SHOW_REVIEW_CONTENT } from "@/data/deck-content";
+import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * /case-studies/[slug] (audit §6.7). Hero (CSD-01) with four figures →
@@ -25,12 +27,17 @@ import { getDeckBlock, SHOW_REVIEW_CONTENT } from "@/data/deck-content";
 interface CaseDetail {
   slug: string;
   title: string;
+  /** Page heading, one entry per line. */
+  heading: string[];
   short: string;
   place: string;
   lead: string;
-  hero: { kind: "image"; src: string; alt: string } | { kind: "needed"; subject: string; size: string } | { kind: "none" };
+  /** `ratio` fits the frame to the photo (design.md §12); 4/3 when omitted. */
+  hero: { kind: "image"; src: string; alt: string; ratio?: string } | { kind: "needed"; subject: string; size: string } | { kind: "none" };
   /** The cost model behind the figures, shown as-is with a full-size link (source is internal, never rendered). */
   slide?: { src: string; width: number; height: number; alt: string; caption: string; source?: string };
+  /** Site photographs: one landscape, then portraits. Cropped to leave out people, GPS stamps and nameplates. */
+  photos?: { src: string; alt: string; caption: string }[];
   stats: StatData[];
   economics: React.ComponentProps<typeof BeforeAfter>;
   facts: { label: string; value: string }[];
@@ -41,10 +48,33 @@ const CASES: CaseDetail[] = [
   {
     slug: "invertis-university",
     title: "Invertis University campus microgrid",
+    heading: ["Battery storage and solar", "at Invertis University"],
     short: "Invertis University",
     place: "Bareilly, Uttar Pradesh",
     lead: "A 1.04 MW Lith-On BESS with 900 kWp of rooftop solar replaced a 2,500 kVA diesel generator setup.",
-    hero: { kind: "needed", subject: "Invertis University storage yard, on site", size: "1600 × 1200 px or larger" },
+    hero: {
+      kind: "image",
+      src: "/images/installations/invertis-cabinets-sheltered.webp",
+      alt: "Lith-On storage cabinets under a steel shelter at Invertis University",
+      ratio: "4/5",
+    },
+    photos: [
+      {
+        src: "/images/installations/invertis-yard-groundwork.webp",
+        alt: "Row of Lith-On cabinets, some still in protective wrap, on a concrete plinth beside a transformer",
+        caption: "The storage yard during installation",
+      },
+      {
+        src: "/images/installations/invertis-ac-panel-busbars.webp",
+        alt: "Open AC distribution panel with colour-coded busbars, a circuit breaker and a contactor",
+        caption: "AC distribution panel on campus",
+      },
+      {
+        src: "/images/installations/invertis-ac-panel-cables.webp",
+        alt: "Open AC distribution panel with colour-coded cables connected to a circuit breaker",
+        caption: "Cable connections in a second panel",
+      },
+    ],
     stats: [
       { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Net annual cash savings" },
       { value: 4.14, decimals: 2, prefix: "₹", unit: "Cr", label: "Annual diesel cost before" },
@@ -69,6 +99,7 @@ const CASES: CaseDetail[] = [
   {
     slug: "residential-society-500",
     title: "500-flat housing society",
+    heading: ["Battery storage for a", "500-flat housing society"],
     short: "Gurugram society",
     place: "Gurugram, Delhi-NCR",
     lead: "A 7 MWh Lith-On system replaced four 750 kVA diesel generators across 14 towers.",
@@ -100,11 +131,12 @@ const CASES: CaseDetail[] = [
       { label: "Returns", value: "About 204% over 5 years and 508% over 10 years" },
       { label: "Compliance", value: "Meets CAQM GRAP Stage II, III and IV diesel generator restrictions" },
     ],
-    description: "A 500-flat Gurugram housing society saves ₹4.76 Cr a year after replacing diesel generators with a 7 MWh Lith-On system, with a simple payback of about 1.6 years.",
+    description: "How a 7 MWh Lith-On system replaces diesel generators at a 500-flat Gurugram housing society, saving ₹4.76 Cr a year with a payback of about 1.6 years.",
   },
   {
     slug: "ev-charging-hub",
     title: "Highway EV fast-charging hub",
+    heading: ["Battery storage for a", "highway EV charging hub"],
     short: "EV charging hub",
     place: "NH-48 corridor, Haryana",
     lead: "A 450 kWh / 150 kW Lith-On buffer absorbs 60–350 kW charging spikes, removing the hub's demand charges.",
@@ -118,14 +150,14 @@ const CASES: CaseDetail[] = [
       source: "Hyundai Lith-On presentation, slide 11",
     },
     stats: [
-      { value: 100, unit: "%", label: "Of demand charges removed", note: "Storage-only model" },
+      { value: 100, unit: "%", label: "Of demand charges removed", note: "Storage only, without solar" },
       { value: 12.91, decimals: 2, prefix: "₹", unit: "lakh a year", label: "Saved, storage only" },
       { value: 20.26, decimals: 2, prefix: "₹", unit: "lakh a year", label: "Saved with 75 kWp solar" },
       { value: 3.9, decimals: 1, unit: "years", label: "Payback with solar" },
     ],
     economics: {
       before: { label: "Demand charges", value: 96_000, display: "₹96,000 a month", note: "240 kVA peak at ₹400 per kVA under the DHBVN HT commercial tariff, out of a total bill of ₹2.42 lakh a month" },
-      after: { label: "With Lith-On storage", value: 0, display: "₹0", note: "Storage-only model: the 150 kW charger runs through the battery, so the grid never reaches the peak" },
+      after: { label: "With Lith-On storage", value: 0, display: "₹0", note: "Storage only: the 150 kW charger runs through the battery, so the grid never reaches the peak" },
       caption: "Monthly demand charges. Removing them saves ₹11.52 lakh a year.",
     },
     facts: [
@@ -135,7 +167,7 @@ const CASES: CaseDetail[] = [
       { label: "Storage only", value: "₹12.91 lakh a year saved, payback in about four years" },
       { label: "With 75 kWp solar", value: "₹20.26 lakh a year, 3.9-year payback, 153% 10-year ROI, more than ₹2.0 Cr net savings over 10 years" },
     ],
-    description: "A highway EV fast-charging hub removed 100% of its demand charges with a 450 kWh Lith-On buffer, saving ₹20.26 lakh a year with solar and paying back in 3.9 years.",
+    description: "How a 450 kWh Lith-On buffer removes a highway EV hub's demand charges, saving ₹20.26 lakh a year with solar and paying back in 3.9 years.",
   },
 ];
 
@@ -159,7 +191,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) {
     return {};
   }
-  return { title: `${c.title}: Case Study | Lith-On`, description: c.description };
+  return pageMetadata({ path: `/case-studies/${c.slug}`, title: `${c.title}: Case Study | Lith-On`, description: c.description, type: "article" });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -176,18 +208,19 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <div className="bg-canvas">
+      <ArticleJsonLd path={`/case-studies/${c.slug}`} headline={c.title} description={c.description} section="Case studies" />
       <MobileQuoteBar title="Get a model like this one" subtitle={c.short} label="Request a model" href="/contact?type=assessment" />
       {/* CSD-01 */}
       <PageHero
         variant="editorial"
         breadcrumb={crumbs}
-        title={[c.title]}
+        title={c.heading}
         lead={c.lead}
         visual={
           c.hero.kind === "none" ? undefined : (
             <figure>
               {c.hero.kind === "image" ? (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-surface">
+                <div className="relative overflow-hidden rounded-media bg-surface" style={{ aspectRatio: c.hero.ratio ?? "4/3" }}>
                   <Image src={c.hero.src} alt={c.hero.alt} fill priority sizes="(min-width: 1024px) 30vw, 100vw" quality={80} className="object-cover" />
                 </div>
               ) : (
@@ -266,6 +299,27 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </div>
       </section>
+
+      {/* CSD-03b: site photographs */}
+      {c.photos && (
+        <section aria-labelledby="photos-title" className="section-tight">
+          <div className="container-site">
+            <h2 id="photos-title" className="mb-8 text-heading-1 text-ink">
+              On site
+            </h2>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+              {c.photos.map((p, i) => (
+                <figure key={p.src} className={i === 0 ? "col-span-2" : undefined}>
+                  <div className={`relative overflow-hidden rounded-media bg-surface ${i === 0 ? "aspect-[9/5] lg:aspect-auto lg:h-[340px]" : "aspect-[17/20] lg:aspect-auto lg:h-[340px]"}`}>
+                    <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} quality={80} className="object-cover" />
+                  </div>
+                  <figcaption className="mt-3 text-small text-ink-3">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CSD-04 */}
       <ClosingCTA

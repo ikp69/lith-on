@@ -7,12 +7,14 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/sustainability",
   title: "Sustainability | Backup Power Without Diesel Exhaust | Lith-On",
   description:
     "How Lith-On battery storage cuts on-site diesel use: no fuel burned at the point of use, operation through GRAP restrictions, solar storage and LFP cells.",
-};
+});
 
 /**
  * /sustainability (audit §6.16). Image hero (SUS-01, illustrative scene) →
@@ -55,7 +57,7 @@ export default function SustainabilityPage() {
       <PageHero
         variant="image"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Sustainability" }]}
-        title={["Backup power", "without the exhaust"]}
+        title={["Battery backup power", "without the exhaust"]}
         emphasisLine={1}
         lead="Lith-On systems replace diesel generator running with stored energy: no fuel burned on site, no exhaust and far less noise."
         image={{ src: "/images/vivek/sectors/education-campus-bess.webp", alt: "Lith-On storage cabinets under a canopy beside a college entrance", illustrative: true }}

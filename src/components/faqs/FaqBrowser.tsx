@@ -67,7 +67,7 @@ export function FaqBrowser() {
               </ol>
             </nav>
             <h1 className="text-heading-1 text-ink">
-              <span className="block">Questions,</span>
+              <span className="block">Battery storage questions, </span>
               <span className="block font-[500] text-lithon-blue">answered</span>
             </h1>
             <p className="mt-5 text-lead text-ink-2 measure text-pretty">

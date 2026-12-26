@@ -5,8 +5,9 @@ import { ReadingProgress } from "@/components/motion/ReadingProgress";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
-import { BLOG_POSTS, type BlogSection, getPost } from "@/data/blog";
-import { SITE_URL } from "@/lib/site";
+import { BLOG_POSTS, type BlogSection, getPost, LATEST_POSTS, publishedLabel } from "@/data/blog";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -22,12 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) {
     return {};
   }
-  return {
-    title: `${post.title} | Lith-On`,
-    description: post.description,
-    alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.description, url: `${SITE_URL}/blog/${post.slug}` },
-  };
+  return pageMetadata({ path: `/blog/${post.slug}`, title: `${post.seoTitle ?? post.title} | Lith-On`, description: post.description, type: "article", article: { author: post.author, published: post.published } });
 }
 
 function SectionTable({ table }: { table: NonNullable<BlogSection["table"]> }) {
@@ -73,11 +69,12 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) {
     notFound();
   }
-  const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+  const others = LATEST_POSTS.filter((p) => p.slug !== post.slug);
 
   return (
     <div className="bg-canvas">
-      <ArticleJsonLd post={post} />
+      <ArticleJsonLd path={`/blog/${post.slug}`} headline={post.title} description={post.description} section={post.topic} author={post.author} published={post.published} />
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/blog" }, { label: post.title }]} />
       <ReadingProgress targetId="post-body" />
       <article id="post-body" aria-labelledby="post-title">
         <header className="border-b border-line bg-canvas-warm">
@@ -98,6 +95,9 @@ export default async function BlogPostPage({ params }: Props) {
               {post.title}
             </h1>
             <p className="mt-5 max-w-[60ch] text-lead text-ink-2">{post.lead}</p>
+            <p className="mt-6 text-small text-ink-3">
+              By <span className="font-[500] text-ink-2">{post.author}</span>, <time dateTime={post.published}>{publishedLabel(post)}</time>
+            </p>
           </div>
         </header>
 

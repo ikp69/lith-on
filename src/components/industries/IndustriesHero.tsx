@@ -6,6 +6,7 @@ import { useState } from "react";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { cn } from "@/lib/utils";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export interface HeroSector {
   id: string;
@@ -62,6 +63,7 @@ export function IndustriesHero({ sectors }: { sectors: HeroSector[] }) {
       {/* Copy and sector list */}
       <div className="relative">
         <div className="container-site py-12 lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-center lg:py-20">
+          <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Industries" }]} />
           <nav aria-label="Breadcrumb" className="text-small text-ink-3">
             <Link href="/" className="hover:underline">
               Home
@@ -71,7 +73,7 @@ export function IndustriesHero({ sectors }: { sectors: HeroSector[] }) {
               Industries
             </span>
           </nav>
-          <LineReveal as="h1" lines={["Storage for every", "kind of site"]} className="mt-4 text-display-l text-ink lg:max-w-[14ch]" />
+          <LineReveal as="h1" lines={["Battery storage for", "every kind of site"]} className="mt-4 text-display-l text-ink lg:max-w-[14ch]" />
           <p className="mt-5 max-w-xl text-lead text-ink-2 lg:max-w-md">Campuses, factories, buildings, hospitals, charging hubs and server rooms each use storage differently.</p>
           <ul className="mt-10 grid max-w-2xl gap-x-8 sm:grid-cols-2 lg:max-w-[22rem] lg:grid-cols-1 xl:max-w-2xl xl:grid-cols-2">
             {sectors.map((s, i) => (

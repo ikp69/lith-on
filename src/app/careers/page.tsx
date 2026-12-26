@@ -4,12 +4,14 @@ import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { OPEN_ROLES } from "@/data/demo-content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/careers",
   title: "Careers | Work on Battery Storage in Noida | Lith-On",
   description:
     "Careers at Lith-On in Noida: battery management, power electronics, thermal engineering, manufacturing, commissioning and sales. We never charge fees.",
-};
+});
 
 /**
  * /careers (audit §6, CAR-01–04). Editorial hero with a plant photo (CAR-01;
@@ -65,7 +67,7 @@ export default function CareersPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Company", href: "/about" }, { label: "Careers" }]}
-        title={["Build energy storage", "in India"]}
+        title={["Careers in battery", "energy storage"]}
         emphasisLine={1}
         lead="Lith-On designs its own BMS, PCS and EMS and builds every system at its Ghaziabad plant. We look for engineers and builders who want to work on the whole stack."
         primary={{ label: "Send your CV", href: APPLY }}

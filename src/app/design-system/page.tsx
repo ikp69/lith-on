@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { MonitoringScreens } from "@/components/warranty/MonitoringScreens";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import {
@@ -29,6 +30,7 @@ import { HomeHeroCluster } from "@/components/home-range/HomeHeroCluster";
 import { HomeLadder } from "@/components/home-range/HomeLadder";
 import { HomeRangeLineup } from "@/components/home-range/HomeRangeLineup";
 import { HomeRangeStats } from "@/components/home-range/HomeRangeStats";
+import { PremiumTeardown } from "@/components/home-range/PremiumTeardown";
 import { WhyExpandingBento } from "@/components/home/WhyExpandingBento";
 import { WhyLithOnTabs } from "@/components/home/WhyLithOnTabs";
 import { IceBatteryShield } from "@/components/figures/icebattery/figure";
@@ -42,6 +44,7 @@ import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
 import { SolarCycleBento } from "@/components/system/SolarCycleBento";
 import { PRODUCTS_DATA } from "@/data/products";
+import { DieselCompareDemo } from "./DieselCompareDemo";
 import { GroundsPreview } from "./GroundsPreview";
 import { GroundsV2 } from "./GroundsV2";
 import { PatternGrounds } from "./PatternGrounds";
@@ -117,7 +120,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "WordReveal", "Volty", "Offices"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "WordReveal", "Volty", "Offices", "DieselCompare"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -524,7 +527,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="HomeBattery" title="Anatomy figure: typical home battery" note="On /products/home since 14 Dec 2026 (owner decision), with the typical LFP cell lab, before How to buy. A typical wall-mounted LFP home battery (AGENTS.md 'typical' figures): assembled, cover off (BMS board, DC breaker, terminals), cell modules out. No dimensions or ratings beyond Lith-On's own 6,000+ residential cycles.">
+      <Block id="HomeBattery" title="Anatomy figure: typical home battery" note="On /products/home from 14 to 26 Dec 2026, then replaced by the 5 kW Premium exploded view below. Kept for reference. A typical wall-mounted LFP home battery (AGENTS.md 'typical' figures): assembled, cover off (BMS board, DC breaker, terminals), cell modules out. No dimensions or ratings beyond Lith-On's own 6,000+ residential cycles.">
         <div className="container-site pb-16">
           <BentoGrid>
             <BentoTile cols={8} rows={2} surface="plain" wide>
@@ -543,6 +546,12 @@ export default function DesignSystemPage() {
               </p>
             </BentoTile>
           </BentoGrid>
+        </div>
+      </Block>
+
+      <Block id="PremiumTeardown" title="Exploded view: 5 kW Premium battery, 51.2 V (live on /products/home)" note="On /products/home since 26 Dec 2026 (owner decision), in place of the typical home battery above. Labels are page text: around the drawing from 1280px, a numbered list below that. Still to confirm: that this is the real internal layout; the cell count (20 cells are drawn, a 51.2 V LFP pack has 16); the side vents and the separate terminal plate, which the product photos do not show. Left out as unconfirmed: Grade-A cells, laser-welded pure copper busbars, powder-coated steel.">
+        <div className="container-site pb-16">
+          <PremiumTeardown />
         </div>
       </Block>
 
@@ -894,6 +903,10 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
+      <Block id="DieselCompare" title="One product against one diesel generator" note="Live on the catalogue and product pages since 26 Dec 2026. Tick one product to compare it with a typical diesel generator of similar size. Tick two or three and only the Lith-On products are compared. Owner decisions, 26 Dec 2026: round up to standard generator sizes, Magna switchover under 20 ms, generator noise 75–95 dB, and lift and pump starting confirmed.">
+        <DieselCompareDemo />
+      </Block>
+
       <Block id="Ems" title="EmsConsole (Stageshow)" note="Illustrative EMS screen, played once when it scrolls into view: the afternoon load crosses contract demand, the mode switches to peak shaving and the battery holds grid import at the line. Reduced motion shows the final frame.">
         <div className="container-site pb-20">
           <EmsConsole className="max-w-[760px]" />
@@ -904,6 +917,13 @@ export default function DesignSystemPage() {
         <div className="container-site grid gap-6 pb-20 md:grid-cols-2">
           <PhotoNeeded subject="Ghaziabad assembly line, wide shot" size="2400 × 1500 px, landscape" ratio="16/10" />
           <PhotoNeeded kind="screenshot" subject="Cloud SCADA, rack view with an active alarm" size="2400 × 1500 px, landscape, PNG" ratio="16/10" />
+        </div>
+      </Block>
+
+      <Block id="SoftwareScreens" title="Monitoring screenshots" note="Captured 24 Dec 2026. Battery status and cooling on /warranty-and-support; 24-hour battery power on /technology.">
+        <div className="container-site space-y-6 pb-20">
+          <MonitoringScreens />
+          <Image src="/images/software/power-24h.webp" alt="Chart of battery power over 24 hours" width={2338} height={794} sizes="(max-width: 1024px) 100vw, 60vw" className="h-auto w-full max-w-[760px] rounded-control border border-line" />
         </div>
       </Block>
 

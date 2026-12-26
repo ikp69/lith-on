@@ -6,12 +6,15 @@ import { ClientNames } from "@/components/home-range/ClientNames";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_FAMILIES } from "@/data/home-products";
+import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
-export const metadata: Metadata = {
-  title: "Become a Dealer or Distributor | Lith-On Channel Partners",
+export const metadata: Metadata = pageMetadata({
+  path: "/distributor",
+  title: "Become a Dealer or Distributor | Lith-On",
   description:
-    "Sell Lith-On lithium batteries, inverters and battery storage made in Ghaziabad. Marketing, leads, technician and sales training, and warranty support for dealers and distributors.",
-};
+    "Sell Lith-On lithium batteries, inverters and storage made in Ghaziabad, with marketing, leads, technician and sales training, and warranty support.",
+});
 
 /**
  * /distributor (audit §6, DIS-01–03), rebuilt from the dealer and distributor
@@ -88,6 +91,7 @@ const rowLink = "group flex min-h-11 items-baseline justify-between gap-4 border
 export default function DistributorPage() {
   return (
     <div className="bg-canvas">
+      <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Become a dealer or distributor" }]} />
       {/* DIS-01 + DIS-03 */}
       <section id="apply" aria-labelledby="dist-title" className="border-b border-line bg-canvas-warm">
         <div className="container-site grid gap-12 pt-10 pb-16 lg:grid-cols-12 lg:gap-6 lg:pt-16 lg:pb-24">
@@ -108,7 +112,7 @@ export default function DistributorPage() {
               </ol>
             </nav>
             <h1 id="dist-title" className="text-display-l text-ink">
-              <span className="block">Sell lithium power</span>
+              <span className="block">Sell lithium batteries </span>
               <span className="block font-[500] text-lithon-blue">made in India</span>
             </h1>
             <p className="mt-6 text-lead text-ink-2 measure text-pretty">

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalAddress, LegalDocument, type LegalSection } from "@/components/legal/LegalDocument";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms-and-conditions",
   title: "Terms & Conditions | Lith-On Bharat Energy",
-  description: "Terms and conditions governing the use of Lith-On Bharat Energy website, product information, and service inquiries.",
-};
+  description:
+    "Terms and conditions governing the use of Lith-On Bharat Energy website, product information, and service inquiries.",
+});
 
 /**
  * /terms-and-conditions (LEG-01): wording retained from the previous page;

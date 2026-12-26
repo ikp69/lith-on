@@ -7,13 +7,14 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HOME_PRODUCTS } from "@/data/home-products";
 import { PRODUCTS_DATA } from "@/data/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/products",
   title: "Lithium Battery Storage Products | Lith-On Bharat Energy",
   description:
     "Battery energy storage systems from 10 kWh to 10 MWh for business and utilities, and lithium batteries and inverters for homes and shops.",
-  alternates: { canonical: "/products" },
-};
+});
 
 /**
  * /products: the hub (design.md, "Two audiences"). Two doors, one per buyer
@@ -68,7 +69,7 @@ export default function ProductsHubPage() {
       {/* Hero */}
       <section className="pt-14 pb-12 lg:pt-20 lg:pb-16">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
-          <LineReveal as="h1" lines={["Lithium storage for", "business and for homes"]} className="text-display-l text-ink lg:col-span-7" />
+          <LineReveal as="h1" lines={["Battery storage for", "business and homes"]} className="text-display-l text-ink lg:col-span-7" />
           <p className="text-lead text-ink-2 lg:col-span-5">Choose the range that fits you. Each has its own products, specifications and support.</p>
         </div>
       </section>

@@ -75,15 +75,15 @@ export function ProductCatalog() {
               href="/technology#cutaway"
               className="group flex h-full flex-col rounded-media focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue"
             >
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-media bg-stage-dark">
+              <span className="relative isolate block aspect-[4/3] overflow-hidden rounded-media bg-surface">
                 <Image
-                  src="/images/deck/container-cutaway.webp"
+                  src="/images/products/container-cutaway-clean.webp"
                   alt=""
                   fill
                   sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 90vw"
-                  className="object-cover object-center opacity-90 transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  className="object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
-                <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] text-ink-2">Illustrative render</span>
+                <span className="absolute bottom-3 left-3 rounded-full bg-white px-2.5 py-1 text-[12px] text-ink-2">Illustrative render</span>
               </span>
               <span className="mt-5 block text-heading-3 text-ink group-hover:text-lithon-blue">See inside a Lith-On system</span>
               <span className="mt-1 block text-small text-ink-2">Cells, battery management, power conversion and the IceBattery® shield.</span>

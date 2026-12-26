@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Review pages and sketches: crawlable but never indexed (see src/app/robots.ts).
+      ...["/design-system/:path*", "/sketches/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/images/(.*)",
         headers: [
@@ -41,6 +46,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Pages of the old WordPress site on lith-on.com, so their search rankings
+      // carry over. Its theme demo pages (/team/…, /portfolio/…, /product/…) are
+      // left to 404 on purpose.
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/our-team", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/join-us", destination: "/careers", permanent: true },
+      { source: "/gallery", destination: "/case-studies", permanent: true },
+      { source: "/portfolio", destination: "/case-studies", permanent: true },
+      { source: "/service", destination: "/services", permanent: true },
+      { source: "/service/services-lith-on", destination: "/services", permanent: true },
+      { source: "/category/blog", destination: "/blog", permanent: true },
+      { source: "/lith-on", destination: "/", permanent: true },
       {
         source: "/applications",
         destination: "/industries",

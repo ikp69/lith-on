@@ -5,12 +5,14 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { getDeckBlock } from "@/data/deck-content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/financing",
   title: "Financing | Rent, EMI or Purchase Battery Storage | Lith-On",
   description:
     "Rent, EMI or purchase a Lith-On battery storage system, financed through our Japanese partners without affecting your CIBIL record. Estimate rent or EMI.",
-};
+});
 
 /**
  * /financing (audit §6, FIN-01–05). Editorial hero with a visual comparing the
@@ -110,7 +112,7 @@ export default function FinancingPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Solutions", href: "/solutions" }, { label: "Financing" }]}
-        title={["Start saving", "before you own it"]}
+        title={["Battery storage financing:", "rent, EMI or purchase"]}
         emphasisLine={1}
         lead="Rent a system for a security deposit, spread the cost with EMI, or buy it outright. Rent and EMI are financed through our Japanese partners, without affecting your CIBIL record."
         primary={{ label: "Talk to us about financing", href: "/contact?type=assessment" }}

@@ -10,7 +10,7 @@ const LABEL =
 /**
  * A typical wall-mounted LFP home battery, opened in three steps. Built with the Anatomy kit
  * (src/components/iso). Typical layout (AGENTS.md "typical" figures); the cycle rating is Lith-On's own.
- * On /products/home since 14 Dec 2026.
+ * On /products/home from 14 to 26 Dec 2026; now on /design-system only.
  */
 export function HomeBatteryTeardown({ className }: { className?: string }) {
   return (

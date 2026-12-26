@@ -9,12 +9,14 @@ import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
 import { PageHero } from "@/components/system/PageHero";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Manufacturing Capabilities | Ghaziabad Battery Plant | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/capabilities",
+  title: "Manufacturing | Ghaziabad Battery Plant | Lith-On",
   description:
-    "Inside Lith-On's 20,000 sq. ft. Ghaziabad plant: a six-step assembly process, an in-house testing laboratory and turnkey EPC delivery, with 250 MWh of annual capacity.",
-};
+    "Inside Lith-On's 20,000 sq. ft. Ghaziabad plant: six-step assembly, an in-house testing laboratory and turnkey EPC delivery, with 250 MWh of annual capacity.",
+});
 
 /**
  * /capabilities (audit §6, CAP-01–06). INTERIM version: plant photography
@@ -81,7 +83,7 @@ export default function CapabilitiesPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Company", href: "/about" }, { label: "Capabilities" }]}
-        title={["Built and tested", "in Ghaziabad"]}
+        title={["Battery systems built", "and tested in Ghaziabad"]}
         emphasisLine={1}
         lead="Every Lith-On system is assembled to a documented six-step process and validated in our own laboratory before it ships."
         primary={{ label: "Book a plant visit", href: "/contact?type=factory-visit" }}

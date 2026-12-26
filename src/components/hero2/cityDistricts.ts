@@ -95,7 +95,7 @@ export const DISTRICTS: District[] = [
     sector: "EV charging",
     title: "Charging spikes, flattened",
     body: "The battery discharges through simultaneous fast-charging sessions, so they never set the month's maximum demand charge.",
-    stat: { value: "100%", label: "Of demand charges removed, storage-only model" },
+    stat: { value: "100%", label: "Of demand charges removed, with storage only" },
     href: "/solutions#peak-shaving",
     cta: "Peak demand shaving",
     src: "/images/hero-2/ev-charging.webp",

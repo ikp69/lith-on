@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalAddress, LegalDocument, type LegalSection } from "@/components/legal/LegalDocument";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy | Lith-On Bharat Energy",
-  description: "Lith-On Bharat Energy privacy policy covering data collection, usage, storage, and your rights under Indian law.",
-};
+  description:
+    "Lith-On Bharat Energy privacy policy covering data collection, usage, storage, and your rights under Indian law.",
+});
 
 /**
  * /privacy-policy (LEG-01): wording retained from the previous page; layout

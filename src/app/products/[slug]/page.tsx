@@ -8,6 +8,7 @@ import { getDeckBlock } from "@/data/deck-content";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductAssistantDrawer } from "@/components/products/ProductAssistantDrawer";
+import { DieselComparison } from "@/components/products/DieselComparison";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import { ProductCard } from "@/components/products/ProductCard";
 import { DocumentRequest } from "@/components/resources/DocumentRequest";
@@ -23,6 +24,9 @@ import { hotspotsFor } from "@/data/product-hotspots";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
 import { splitCapacity } from "@/lib/capacity";
 import { datasheetFor } from "@/lib/documents";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -73,10 +77,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) {
     return {};
   }
-  return {
-    title: `${product.name}: Specifications and Datasheet | Lith-On`,
+  return pageMetadata({
+    path: `/products/${product.slug}`,
+    title: `${product.name}: Specs and Datasheet | Lith-On`,
     description: describe(product),
-  };
+  });
 }
 
 function SpecGroups(product: ProductDetail): SpecGroup[] {
@@ -179,6 +184,15 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <div className="bg-canvas">
       <ProductJsonLd product={product} />
+      {product.faqs.length > 0 && <FaqJsonLd faqs={product.faqs} />}
+      <BreadcrumbJsonLd
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Products", href: "/products" },
+          { label: "Battery energy storage systems", href: "/products/battery-energy-storage-systems" },
+          { label: product.name },
+        ]}
+      />
       <MobileQuoteBar watchId="pdp-actions" title={product.name} subtitle={main} href={quoteHref} />
 
       {/* PDP-01/02 Buying hero with breadcrumb */}
@@ -215,8 +229,11 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="text-small text-ink-3">
                 {product.category} · Model {product.modelCode}
               </p>
-              <LineReveal as="h1" lines={[product.name]} className="mt-3 text-display-l text-balance text-ink [overflow-wrap:anywhere]" />
-              <p className="mt-4 text-lead text-ink-2">{product.tagline}</p>
+              {/* The tagline is part of the h1, so the heading says what the product is. */}
+              <h1>
+                <LineReveal as="span" lines={[product.name]} className="mt-3 block text-display-l text-balance text-ink [overflow-wrap:anywhere]" />{" "}
+                <span className="mt-4 block text-lead text-ink-2">{product.tagline}</span>
+              </h1>
 
               <div className="mt-8 border-t border-line pt-6">
                 <p className="tabular text-stat-xl leading-none text-ink">{main}</p>
@@ -385,21 +402,37 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* PDP-04 Cutaway link */}
-      <section aria-label="See inside a Lith-On system" className="pb-16 lg:pb-24">
+      {/* One typical diesel generator of similar size (owner approval, 26 Dec 2026). Nothing shows where there is no fair match. */}
+      <DieselComparison product={product} />
+
+      {/* PDP-04 Cutaway link: the whole container on a light stage, one link */}
+      <section aria-labelledby="pdp-inside" className="pb-16 lg:pb-24">
         <div className="container-site">
           <Link
             href="/technology#cutaway"
-            className="group grid items-center gap-6 border-y border-line py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue sm:grid-cols-[200px_1fr_auto]"
+            className="group grid items-center gap-6 rounded-media focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lithon-blue lg:grid-cols-12"
           >
-            <span className="relative block aspect-[16/9] overflow-hidden rounded-control bg-stage-dark">
-              <Image src="/images/deck/container-cutaway.webp" alt="" fill sizes="200px" className="object-cover" />
+            <span className="relative isolate block rounded-media bg-surface px-5 py-8 sm:px-10 sm:py-10 lg:col-span-7">
+              <Image
+                src="/images/products/container-cutaway-clean.webp"
+                alt=""
+                width={2349}
+                height={1040}
+                sizes="(min-width: 1280px) 680px, (min-width: 1024px) 52vw, 90vw"
+                className="h-auto w-full mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] motion-reduce:transition-none"
+              />
             </span>
-            <span>
-              <span className="block text-body font-[500] text-ink group-hover:text-lithon-blue">See inside a Lith-On system</span>
-              <span className="mt-1 block text-small text-ink-3">Cells, battery management, power conversion and the IceBattery® shield (illustrative render).</span>
+            <span className="block lg:col-span-4 lg:col-start-9">
+              <h2 id="pdp-inside" className="text-heading-2 text-ink">
+                See inside a Lith-On system
+              </h2>
+              <span className="mt-3 block text-body text-ink-2">Cells, battery management, power conversion and the IceBattery® shield, and what each part does.</span>
+              <span className="mt-5 inline-flex items-center gap-2 text-small font-[500] text-lithon-blue">
+                Explore the cutaway
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+              </span>
+              <span className="mt-5 block text-small text-ink-3">Illustrative render of a container system.</span>
             </span>
-            <ArrowRight className="h-5 w-5 text-lithon-blue transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           </Link>
         </div>
       </section>

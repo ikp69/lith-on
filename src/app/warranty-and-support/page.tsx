@@ -5,20 +5,22 @@ import { CountUp } from "@/components/motion/CountUp";
 import { Button } from "@/components/system/Button";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionNav } from "@/components/system/SectionNav";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { StatBand } from "@/components/system/Stat";
+import { MonitoringScreens } from "@/components/warranty/MonitoringScreens";
 import { TelemetryPanel } from "@/components/warranty/TelemetryPanel";
 import { WarrantyRegistration } from "@/components/warranty/WarrantyRegistration";
 import { whatsappLink } from "@/data/home-products";
 import { SERVICE_STATS } from "@/data/demo-content";
 import { FAQ_GROUPS } from "@/data/faqs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Warranty and Support | Product Warranty and 24/7 Monitoring | Lith-On",
+export const metadata: Metadata = pageMetadata({
+  path: "/warranty-and-support",
+  title: "Warranty and Support for Battery Storage | Lith-On",
   description:
-    "Lith-On's 10-year manufacturer warranty, online system registration, 24/7 cloud monitoring from Noida, spare parts direct from our Ghaziabad plant and answers to common support questions.",
-};
+    "Lith-On's 10-year manufacturer warranty on storage systems, online registration, 24/7 cloud monitoring from Noida and spare parts from our Ghaziabad plant.",
+});
 
 /**
  * /warranty-and-support (audit §6.17). Editorial hero with the cycle rating as
@@ -67,12 +69,12 @@ export default function WarrantyAndSupportPage() {
       <PageHero
         variant="editorial"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Warranty and support" }]}
-        title={["Warranty", "and support"]}
+        title={["Battery storage warranty", "and support"]}
         emphasisLine={1}
         lead="Every Lith-On system carries a 10-year manufacturer warranty, backed by documented cycle-life testing, and is monitored around the clock from Noida."
         visual={
-          <div className="border-t border-ink pt-4">
-            <p className="tabular text-[clamp(140px,18vw,240px)] leading-[0.85] font-[300] tracking-[-0.05em] text-lithon-blue">
+          <div className="@container border-t border-ink pt-4">
+            <p className="tabular text-[clamp(88px,34cqw,240px)] leading-[0.85] font-[300] tracking-[-0.05em] text-lithon-blue">
               <CountUp value={8000} />
               <span className="text-[0.4em]">+</span>
             </p>
@@ -156,14 +158,11 @@ export default function WarrantyAndSupportPage() {
               <p className="mt-1 text-small text-ink-3">Maintained with 24/7 remote monitoring and factory-trained field engineers</p>
             </div>
           </div>
-          <div className="space-y-6 lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-6 lg:col-start-7">
             <TelemetryPanel />
-            <PhotoNeeded
-              kind="screenshot"
-              subject="Cloud SCADA, cell-level view of one rack: voltages, temperatures and an active alarm (customer details removed)"
-              size="2400 × 1500 px, landscape, PNG"
-              ratio="16/10"
-            />
+          </div>
+          <div className="lg:col-span-12 lg:mt-6">
+            <MonitoringScreens />
           </div>
         </div>
       </section>

@@ -3,12 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { PageHero } from "@/components/system/PageHero";
-import { BLOG_POSTS } from "@/data/blog";
+import { LATEST_POSTS, publishedLabel } from "@/data/blog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog",
   title: "Insights | Battery Storage Explained | Lith-On",
-  description: "Plain-English articles on battery storage in India: replacing diesel generators, IceBattery® thermal protection and EV charging demand charges.",
-};
+  description:
+    "Plain-English articles on battery storage in India: replacing diesel generators, IceBattery® thermal protection and EV charging demand charges.",
+});
 
 /**
  * /blog: Insights index. Articles live in src/data/blog.ts and are written only
@@ -21,7 +24,7 @@ export default function BlogPage() {
       <PageHero
         variant="utility"
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Insights" }]}
-        title={["Insights"]}
+        title={["Battery storage insights"]}
         lead="How battery storage works on real sites, explained with figures from our own projects."
       />
 
@@ -31,7 +34,7 @@ export default function BlogPage() {
             Articles
           </h2>
           <ul className="border-t border-line">
-            {BLOG_POSTS.map((post) => (
+            {LATEST_POSTS.map((post) => (
               <li key={post.slug} className="border-b border-line">
                 <Link
                   href={`/blog/${post.slug}`}
@@ -39,6 +42,9 @@ export default function BlogPage() {
                 >
                   <span className="text-small text-ink-3 lg:col-span-3">
                     {post.topic}
+                    <time dateTime={post.published} className="block">
+                      {publishedLabel(post)}
+                    </time>
                     <span className="block">{post.readMinutes} min read</span>
                   </span>
                   <span className="min-w-0 lg:col-span-8">
