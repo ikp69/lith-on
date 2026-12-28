@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
@@ -11,26 +11,15 @@ export interface CarouselImage {
 }
 
 interface ImageCarouselProps {
-  images: CarouselImage[];
+  images: readonly CarouselImage[];
   /** Accessible name of the carousel, e.g. "Lith-On-50 views". */
   label: string;
   /**
-   * "scroll": swipe or scroll between images, with arrows and dots.
-   * "fade": images cross-fade on their own every `interval` ms, with a pause button
-   * (WCAG 2.2.2) and dots. Reduced motion: no auto-advance.
+   * What sits behind the arrows and dots. "stage": grey arrows and a blue dot, for product cut-outs
+   * on a light stage. "photo": white arrows and dots over a soft edge scrim, for photographs.
    */
-  mode?: "scroll" | "fade";
-  /**
-   * Scroll mode only. "bar": arrows and dots in one pill at the bottom centre.
-   * "arrows": just two round previous/next buttons at the top right (clear of the floating Volty guide); swipe does the rest.
-   * "sides": round previous/next buttons at the left and right edges, centred; no dots and
-   * no pause button (owner decision, 22 Dec 2026).
-   */
-  controls?: "bar" | "arrows" | "sides";
-  /**
-   * Scroll mode only: slide to the next image every `interval` ms. Stops while hovered or
-   * focused, when paused with the pause button (bar layout only), and under reduced motion.
-   */
+  tone?: "stage" | "photo";
+  /** Slide to the next image every `interval` ms. Stops while hovered or focused, and under reduced motion. */
   autoplay?: boolean;
   /**
    * "cutout": white-background product shot, shown whole and blended into the stage.
@@ -40,7 +29,10 @@ interface ImageCarouselProps {
   interval?: number;
   priority?: boolean;
   sizes?: string;
-  /** Applied to the root. The root fills its parent: give the parent a size (e.g. an aspect ratio). */
+  /**
+   * Applied to the root. The root fills its parent: give the parent a size (e.g. an aspect ratio).
+   * If something covers the frame's left edge, set `--edge-left` to move the left arrow clear of it.
+   */
   className?: string;
   /** Extra classes on each image, e.g. padding for cut-outs. */
   imageClassName?: string;
@@ -56,18 +48,29 @@ const reducedSnapshot = () => window.matchMedia(REDUCED_QUERY).matches;
 /** On the server, assume reduced motion: no autoplay until the client knows. */
 const reducedServerSnapshot = () => true;
 
-const control =
-  "grid size-7 place-items-center rounded-full text-ink-2 transition-colors hover:bg-surface hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lithon-blue disabled:opacity-40 motion-reduce:transition-none";
+/** Mouse drag: how far (px) counts as a swipe to the next slide; less springs back. */
+const DRAG_THRESHOLD = 40;
 
-/** Stand-alone round arrow over the photo (controls="arrows"). */
-const sideControl = "size-10 bg-white/90 text-ink shadow-sm ring-1 ring-line backdrop-blur-sm hover:bg-white";
+/** Bare chevron near the frame's edge: a 44px target with nothing drawn behind it. */
+const edgeControl =
+  "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none";
+const edgeTone = {
+  stage: "text-ink-3/75 hover:text-lithon-blue focus-visible:outline-lithon-blue",
+  photo: "text-white/90 hover:text-white focus-visible:outline-white",
+};
+const dotTone = {
+  stage: { on: "bg-lithon-blue", off: "bg-ink-3/40" },
+  photo: { on: "bg-white", off: "bg-white/50" },
+};
 
-/** Image gallery for product views and scenes (design-system: /design-system/images). */
+/**
+ * Several images in one frame (design-system: #ProductCarousel): thin arrows near the edges, small
+ * dots at the bottom, swipe on touch and trackpad, drag with a mouse.
+ */
 export function ImageCarousel({
   images,
   label,
-  mode = "scroll",
-  controls = "bar",
+  tone = "stage",
   autoplay = false,
   fit = "cover",
   interval = 5000,
@@ -77,16 +80,15 @@ export function ImageCarousel({
   imageClassName,
 }: ImageCarouselProps) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const reduced = useSyncExternalStore(subscribeReduced, reducedSnapshot, reducedServerSnapshot);
   const trackRef = useRef<HTMLDivElement>(null);
   const count = images.length;
 
-  // Scroll mode: the slide nearest the track's centre is the active one.
+  // The slide nearest the track's centre is the active one.
   useEffect(() => {
     const track = trackRef.current;
-    if (mode !== "scroll" || !track) {
+    if (!track) {
       return;
     }
     const onScroll = () => {
@@ -95,48 +97,88 @@ export function ImageCarousel({
     };
     track.addEventListener("scroll", onScroll, { passive: true });
     return () => track.removeEventListener("scroll", onScroll);
-  }, [mode, count]);
-
-  // Fade mode: advance on a timer unless paused, hovered, focused within, or reduced motion.
-  useEffect(() => {
-    if (mode !== "fade" || paused || hovered || reduced || count < 2) {
-      return;
-    }
-    const id = window.setTimeout(() => setActive((i) => (i + 1) % count), interval);
-    return () => window.clearTimeout(id);
-  }, [mode, paused, hovered, reduced, count, interval, active]);
+  }, [count]);
 
   const goTo = useCallback(
     (i: number) => {
       const next = (i + count) % count;
-      if (mode === "scroll") {
-        const track = trackRef.current;
-        track?.scrollTo({ left: next * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
-      }
+      const track = trackRef.current;
+      track?.scrollTo({ left: next * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
       setActive(next);
     },
-    [count, mode, reduced]
+    [count, reduced]
   );
 
-  // Scroll mode with autoplay: slide on after `interval`; the timer restarts whenever the slide changes.
-  // Not with controls="arrows": that layout has no room for the pause button.
-  const autoScroll = mode === "scroll" && autoplay && controls !== "arrows" && count > 1;
+  // Autoplay: slide on after `interval`; the timer restarts whenever the slide changes.
   useEffect(() => {
-    if (!autoScroll || paused || hovered || reduced) {
+    if (!autoplay || count < 2 || hovered || reduced) {
       return;
     }
     const id = window.setTimeout(() => goTo(active + 1), interval);
     return () => window.clearTimeout(id);
-  }, [autoScroll, paused, hovered, reduced, interval, active, goTo]);
+  }, [autoplay, count, hovered, reduced, interval, active, goTo]);
 
-  const pauseButton = (
-    <>
-      <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
-      <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play slideshow" : "Pause slideshow"} className={control}>
-        {paused ? <Play aria-hidden="true" className="size-3.5" strokeWidth={2} /> : <Pause aria-hidden="true" className="size-3.5" strokeWidth={2} />}
-      </button>
-    </>
-  );
+  // Mouse drag: the mouse moves the track itself, one slide per drag.
+  // Snapping is off while dragging and settling, or it would fight the pointer.
+  const canDrag = count > 1;
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!canDrag || !track) {
+      return;
+    }
+    let start: { x: number; left: number; index: number } | null = null;
+    let settleTimer = 0;
+    const restoreSnap = () => {
+      window.clearTimeout(settleTimer);
+      if (!start) {
+        track.style.scrollSnapType = "";
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) {
+        return;
+      }
+      window.clearTimeout(settleTimer);
+      start = { x: e.clientX, left: track.scrollLeft, index: Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)) };
+      track.style.scrollSnapType = "none";
+      track.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (start) {
+        track.scrollLeft = start.left - (e.clientX - start.x);
+      }
+    };
+    const onEnd = (e: PointerEvent) => {
+      if (!start) {
+        return;
+      }
+      const moved = e.type === "pointerup" ? start.x - e.clientX : 0;
+      const step = Math.abs(moved) > DRAG_THRESHOLD ? Math.sign(moved) : 0;
+      const target = Math.min(Math.max(start.index + step, 0), count - 1);
+      start = null;
+      track.scrollTo({ left: target * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+      // "scrollend" restores snapping; the timer covers a drag that ends exactly on a slide.
+      settleTimer = window.setTimeout(restoreSnap, 1000);
+    };
+    // Stop the browser's own "drag this picture" ghost.
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+    track.addEventListener("pointerdown", onDown);
+    track.addEventListener("pointermove", onMove);
+    track.addEventListener("pointerup", onEnd);
+    track.addEventListener("pointercancel", onEnd);
+    track.addEventListener("scrollend", restoreSnap);
+    track.addEventListener("dragstart", onDragStart);
+    return () => {
+      start = null;
+      restoreSnap();
+      track.removeEventListener("pointerdown", onDown);
+      track.removeEventListener("pointermove", onMove);
+      track.removeEventListener("pointerup", onEnd);
+      track.removeEventListener("pointercancel", onEnd);
+      track.removeEventListener("scrollend", restoreSnap);
+      track.removeEventListener("dragstart", onDragStart);
+    };
+  }, [canDrag, count, reduced]);
 
   const img = (im: CarouselImage, i: number) => (
     <Image
@@ -152,6 +194,10 @@ export function ImageCarousel({
     />
   );
 
+  // A "contain" photo can leave blank strips in the frame, where an edge scrim would show as grey
+  // bars; there the white arrows and dots carry their own shadow instead.
+  const shadow = tone === "photo" && fit === "contain" && "drop-shadow-[0_0_3px_rgb(0_0_0/0.75)]";
+
   const dots =
     count > 1 ? (
       <div className="flex items-center px-0.5">
@@ -162,12 +208,15 @@ export function ImageCarousel({
             onClick={() => goTo(i)}
             aria-label={`Show image ${i + 1} of ${count}`}
             aria-current={i === active ? "true" : undefined}
-            className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lithon-blue"
+            className={cn(
+              "grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1",
+              tone === "photo" ? "focus-visible:outline-white" : "focus-visible:outline-lithon-blue"
+            )}
           >
             <span
               className={cn(
-                "block h-1.5 rounded-full transition-all motion-reduce:transition-none",
-                i === active ? "w-5 bg-lithon-blue" : "w-1.5 bg-ink-3/40"
+                "block size-1.5 rounded-full transition-colors motion-reduce:transition-none",
+                i === active ? dotTone[tone].on : dotTone[tone].off
               )}
             />
           </button>
@@ -185,93 +234,42 @@ export function ImageCarousel({
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
     >
-      {mode === "scroll" ? (
-        <div
-          ref={trackRef}
-          className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {images.map((im, i) => (
-            <figure
-              key={im.src}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
-              className="relative h-full w-full shrink-0 snap-center"
-            >
-              {img(im, i)}
-            </figure>
-          ))}
-        </div>
-      ) : (
-        <div className="relative h-full w-full">
-          {images.map((im, i) => (
-            <figure
-              key={im.src}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
-              aria-hidden={i !== active}
-              className={cn(
-                "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none",
-                i === active ? "opacity-100" : "opacity-0"
-              )}
-            >
-              {img(im, i)}
-            </figure>
-          ))}
-        </div>
-      )}
+      <div
+        ref={trackRef}
+        className={cn(
+          "flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          canDrag && "cursor-grab select-none active:cursor-grabbing"
+        )}
+      >
+        {images.map((im, i) => (
+          <figure
+            key={im.src}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}`}
+            className="relative h-full w-full shrink-0 snap-center"
+          >
+            {img(im, i)}
+          </figure>
+        ))}
+      </div>
 
-      {count > 1 && mode === "scroll" && controls === "arrows" && (
-        <div className="absolute top-4 right-4 z-10 flex gap-2">
-          <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous image" className={cn(control, sideControl)}>
-            <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
-          </button>
-          <button type="button" onClick={() => goTo(active + 1)} aria-label="Next image" className={cn(control, sideControl)}>
-            <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.75} />
-          </button>
-        </div>
-      )}
-
-      {count > 1 && mode === "scroll" && controls === "sides" && (
+      {count > 1 && (
         <>
-          <button
-            type="button"
-            onClick={() => goTo(active - 1)}
-            aria-label="Previous image"
-            className={cn(control, sideControl, "absolute top-1/2 left-3 z-10 -translate-y-1/2")}
-          >
-            <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          {tone === "photo" && fit !== "contain" && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              <div className="absolute inset-y-0 left-0 w-[calc(var(--edge-left,0px)+6rem)] bg-gradient-to-r from-ink/45 to-transparent" />
+              <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-ink/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/50 to-transparent" />
+            </div>
+          )}
+          <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous image" className={cn(edgeControl, edgeTone[tone], "left-[var(--edge-left,0.25rem)] sm:left-[var(--edge-left,0.75rem)]")}>
+            <ChevronLeft aria-hidden="true" className={cn("size-9", shadow)} strokeWidth={1.25} />
           </button>
-          <button
-            type="button"
-            onClick={() => goTo(active + 1)}
-            aria-label="Next image"
-            className={cn(control, sideControl, "absolute top-1/2 right-3 z-10 -translate-y-1/2")}
-          >
-            <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          <button type="button" onClick={() => goTo(active + 1)} aria-label="Next image" className={cn(edgeControl, edgeTone[tone], "right-1 sm:right-3")}>
+            <ChevronRight aria-hidden="true" className={cn("size-9", shadow)} strokeWidth={1.25} />
           </button>
-          {/* No dots, no pause button (owner, 22 Dec 2026). Autoplay still stops on hover and focus,
-              and never runs under reduced motion. */}
+          <div className={cn("absolute bottom-3 left-1/2 z-10 -translate-x-1/2", shadow)}>{dots}</div>
         </>
-      )}
-
-      {count > 1 && !(mode === "scroll" && (controls === "arrows" || controls === "sides")) && (
-        <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
-          {/* One control bar: arrows or pause share the dots' pill, same height, no separate chips. */}
-          <div className="flex h-9 items-center gap-0.5 rounded-full bg-white/90 px-1 shadow-sm ring-1 ring-line backdrop-blur-sm">
-            {mode === "scroll" && (
-              <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous image" className={control}>
-                <ChevronLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              </button>
-            )}
-            {dots}
-            {mode === "scroll" && (
-              <button type="button" onClick={() => goTo(active + 1)} aria-label="Next image" className={control}>
-                <ChevronRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              </button>
-            )}
-            {(mode === "fade" || autoScroll) && !reduced && pauseButton}
-          </div>
-        </div>
       )}
     </section>
   );

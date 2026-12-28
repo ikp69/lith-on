@@ -224,7 +224,7 @@ const GROUPS: Group[] = [
         current: "/images/industries/campus-sector.webp",
         candidates: [`${V}/sectors/education-campus-bess.webp`],
         verdict: "swap",
-        note: "Applied 19 Dec, withdrawn the same day, then applied again 23 Dec (owner), labelled Illustrative scene. Swap for a large Invertis photograph if one arrives; the real ones are too small (largest 1070 × 295).",
+        note: "Applied 19 Dec, withdrawn the same day, then applied again 23 Dec (owner), without a label since 28 Dec (owner). Swap for a large Invertis photograph if one arrives; the real ones are too small (largest 1070 × 295).",
         kind: "scene",
       },
       {

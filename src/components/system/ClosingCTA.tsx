@@ -26,10 +26,10 @@ interface StatementCTAProps extends BaseCTAProps {
 interface SplitCTAProps extends BaseCTAProps {
   variant: "split";
   /**
-   * A photograph; `{ slides }` for several that cross-fade on their own (with a pause button), shown whole in a 16:9 frame;
+   * A photograph; `{ slides }` for a swipeable set, shown whole in a 16:9 frame;
    * or `{ needed, size }` to show a PhotoNeeded slot until the photograph arrives.
    */
-  image: { src: string; alt: string; illustrative?: boolean } | { slides: CarouselImage[] } | { needed: string; size?: string };
+  image: { src: string; alt: string } | { slides: CarouselImage[] } | { needed: string; size?: string };
 }
 interface InlineCTAProps extends BaseCTAProps {
   variant: "inline";
@@ -50,14 +50,14 @@ function SplitVisual({ image }: { image: SplitCTAProps["image"] }) {
     return (
       // 16:9 frame and "contain" so every slide shows whole, never cropped (owner request, 21 Dec 2026).
       <div className="relative aspect-video overflow-hidden rounded-media bg-surface">
-        <ImageCarousel mode="fade" fit="contain" label="Lith-On systems" images={image.slides} sizes="(max-width: 1024px) 100vw, 50vw" />
+        <ImageCarousel tone="photo" fit="contain" label="Lith-On systems" images={image.slides} sizes="(max-width: 1024px) 100vw, 50vw" />
       </div>
     );
   }
   if ("needed" in image) {
     return <PhotoNeeded subject={image.needed} size={image.size} ratio="4/3" />;
   }
-  return <MediaFrame src={image.src} alt={image.alt} ratio="4/3" illustrative={image.illustrative} sizes="(max-width: 1024px) 100vw, 50vw" />;
+  return <MediaFrame src={image.src} alt={image.alt} ratio="4/3" sizes="(max-width: 1024px) 100vw, 50vw" />;
 }
 
 /**
@@ -119,7 +119,8 @@ export function ClosingCTA(props: ClosingCTAProps) {
       <section data-ground-v2={props.ground} className={cn("section bg-canvas-warm", className)}>
         <div className="container-site grid grid-cols-1 items-center lg:grid-cols-12">
           <div className="relative aspect-video overflow-hidden rounded-media bg-surface lg:col-[6/13] lg:row-start-1 xl:col-[5/13]">
-            <ImageCarousel label="Lith-On systems" controls="arrows" images={props.slides} sizes="(max-width: 1024px) 100vw, 66vw" />
+            {/* The white panel covers one column of the photo from 1024px: --edge-left keeps the arrow clear of it. */}
+            <ImageCarousel label="Lith-On systems" tone="photo" className="lg:[--edge-left:8rem]" images={props.slides} sizes="(max-width: 1024px) 100vw, 66vw" />
           </div>
           <div className="relative z-10 pt-10 lg:col-[1/7] lg:row-start-1 lg:pt-0 xl:col-[1/6]">
             <Reveal>

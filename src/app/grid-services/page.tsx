@@ -93,7 +93,7 @@ export default function GridServicesPage() {
         lead="Utility-scale battery systems for frequency response, renewable firming and substation buffering, controlled over IEC 61850."
         primary={{ label: "Discuss a utility project", href: "/contact?type=assessment" }}
         secondary={{ label: "Max-20HC-5000", href: "/products/max-20hc" }}
-        image={{ src: "/images/vivek/products/max-20hc-substation.webp", alt: "A Lith-On 20-foot storage container beside a substation, with wind turbines behind", illustrative: true }}
+        image={{ src: "/images/vivek/products/max-20hc-substation.webp", alt: "A Lith-On 20-foot storage container beside a substation, with wind turbines behind" }}
         signature={<p className="text-small">Max-20HC-5000: 5,000 kWh and 2.5 MW in one 20-foot high-cube container.</p>}
       />
 

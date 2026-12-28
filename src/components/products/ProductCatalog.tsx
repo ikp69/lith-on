@@ -83,7 +83,6 @@ export function ProductCatalog() {
                   sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 90vw"
                   className="object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
-                <span className="absolute bottom-3 left-3 rounded-full bg-white px-2.5 py-1 text-[12px] text-ink-2">Illustrative render</span>
               </span>
               <span className="mt-5 block text-heading-3 text-ink group-hover:text-lithon-blue">See inside a Lith-On system</span>
               <span className="mt-1 block text-small text-ink-2">Cells, battery management, power conversion and the IceBattery® shield.</span>

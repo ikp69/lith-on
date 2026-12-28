@@ -17,8 +17,6 @@ interface MediaFrameProps {
   parallax?: boolean;
   /** M8: scale 1.03 on hover of the nearest `group` ancestor (cards, rails). */
   zoomOnHover?: boolean;
-  /** Visible label for rendered / generated environments (design.md §8, decision 11.3). */
-  illustrative?: boolean;
   caption?: ReactNode;
   rounded?: boolean;
   priority?: boolean;
@@ -38,7 +36,6 @@ export function MediaFrame({
   cutout = false,
   parallax = false,
   zoomOnHover = false,
-  illustrative = false,
   caption,
   rounded = true,
   priority = false,
@@ -75,11 +72,6 @@ export function MediaFrame({
     >
       {parallax && !cutout ? <Parallax>{img}</Parallax> : img}
       {children}
-      {illustrative && (
-        <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white backdrop-blur-sm">
-          Illustrative scene
-        </span>
-      )}
     </div>
   );
 

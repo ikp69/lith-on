@@ -91,7 +91,6 @@ function SectorCard({ sector, index }: { sector: Sector; index: number }) {
       </div>
       <div className="relative order-first aspect-[16/10] lg:order-none lg:col-span-7 lg:aspect-auto lg:h-full">
         <Image src={sector.image} alt={sector.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
-        <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-small text-ink-2">Illustrative scene</span>
       </div>
     </div>
   );

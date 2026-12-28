@@ -8,7 +8,6 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HorizontalRail, RailItem } from "@/components/system/HorizontalRail";
 import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
-import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,9 +20,9 @@ export const metadata: Metadata = pageMetadata({
 
 /**
  * /capabilities (audit §6, CAP-01–06). Plant photographs come from the December
- * 2026 factory photoshoot (scripts/factory-photos.mjs). The IceBattery
- * coating stage still shows a PhotoNeeded slot because the shoot has no picture
- * of it. Busbars are both laser-welded and fastened with nuts (owner, 26 Dec
+ * 2026 factory photoshoot (scripts/factory-photos.mjs). The shoot has no
+ * picture of the IceBattery coating being applied, so step 5 shows finished
+ * enclosures instead and its alt text says so (owner, 28 Dec 2026). Busbars are both laser-welded and fastened with nuts (owner, 26 Dec
  * 2026); the step 3 photo shows the fastening, so its alt text says so. Lab photos (CAP-04) are also still wanted.
  *
  * Editorial hero (CAP-01) → shared SitesSplit (CAP-02) → six-stage assembly
@@ -32,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
  * Source: content/capabilities.md; capacity figures, vault §1.
  */
 
-const STAGES: { title: string; text: string; photo?: { src: string; alt: string } }[] = [
+const STAGES: { title: string; text: string; photo: { src: string; alt: string } }[] = [
   {
     title: "Cell sorting and grading",
     photo: { src: "/images/factory/line/cell-resistance-test.webp", alt: "Two Lith-On technicians measuring the internal resistance of blue battery cells at a test bench" },
@@ -55,6 +54,7 @@ const STAGES: { title: string; text: string; photo?: { src: string; alt: string 
   },
   {
     title: "IceBattery® coating",
+    photo: { src: "/images/factory/factory-floor-cabinets.webp", alt: "Row of finished white Lith-On outdoor battery enclosures on the factory floor" },
     text: "The proprietary inorganic ceramic shield is applied to the enclosure for high solar reflectance and far-infrared heat radiation.",
   },
   {
@@ -121,11 +121,7 @@ export default function CapabilitiesPage() {
             {STAGES.map((s, i) => (
               <RailItem key={s.title} className="w-[min(80vw,340px)] lg:w-[360px]">
                 <article>
-                  {s.photo ? (
-                    <MediaFrame src={s.photo.src} alt={s.photo.alt} ratio="4/3" sizes="(min-width: 1024px) 360px, 80vw" />
-                  ) : (
-                    <PhotoNeeded subject={`${s.title}, on the Ghaziabad line`} size="1600 × 1200 px" ratio="4/3" />
-                  )}
+                  <MediaFrame src={s.photo.src} alt={s.photo.alt} ratio="4/3" sizes="(min-width: 1024px) 360px, 80vw" />
                   <p className="tabular mt-5 text-small text-ink-3">Step {i + 1} of 6</p>
                   <h3 className="mt-1 text-heading-3 text-ink">{s.title}</h3>
                   <p className="mt-2 text-small text-ink-2">{s.text}</p>

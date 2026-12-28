@@ -14,7 +14,6 @@ export interface HeroSector {
   /** A photograph, or `{ needed, size }` for a PhotoNeeded slot until one arrives. */
   image: string | { needed: string; size?: string };
   alt: string;
-  illustrative: boolean;
 }
 
 /**
@@ -24,7 +23,6 @@ export interface HeroSector {
  */
 export function IndustriesHero({ sectors }: { sectors: HeroSector[] }) {
   const [active, setActive] = useState(0);
-  const current = sectors[active];
 
   return (
     <section aria-labelledby="industries-title" className="relative overflow-hidden bg-canvas lg:min-h-[calc(100svh-80px)]">
@@ -53,11 +51,6 @@ export function IndustriesHero({ sectors }: { sectors: HeroSector[] }) {
           )
         )}
         <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-canvas to-transparent lg:block" />
-        {typeof current.image === "string" && (
-          <span className="absolute right-4 bottom-4 rounded-full bg-black/55 px-2.5 py-1 text-[12px] text-white/90">
-            {current.illustrative ? "Illustrative scene" : "Installed system"}
-          </span>
-        )}
       </div>
 
       {/* Copy and sector list */}

@@ -148,7 +148,7 @@ export default function TechnologyPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Technology" }]}
         title={["How a Lith-On", "battery system works"]}
         lead="A ceramic thermal shield, instant cutover, a control stack built in-house and long-life LFP cells."
-        image={{ src: "/images/vivek/banners/technology-glow-with-container.webp", alt: "A Lith-On container beside lit storage cabinets, solar panels and wind turbines at sunset", illustrative: true }}
+        image={{ src: "/images/vivek/banners/technology-glow-with-container.webp", alt: "A Lith-On container beside lit storage cabinets, solar panels and wind turbines at sunset" }}
         signature={
           <nav aria-label="On this page">
             <ol className="space-y-2 text-small">

@@ -98,9 +98,6 @@ export function HomeHero() {
                 className="object-contain object-bottom"
               />
             </Reveal>
-            <span className="absolute right-[2%] bottom-[5%] rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">
-              Illustrative scene
-            </span>
           </div>
         </div>
 

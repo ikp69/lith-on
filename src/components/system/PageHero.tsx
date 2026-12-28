@@ -43,15 +43,15 @@ interface ProductHeroProps extends BaseHeroProps {
   visual?: ReactNode;
   /** Show the product visual above the headline on mobile instead of below the text. */
   visualFirst?: boolean;
-  /** Optional environment behind the product (rendered scenes must set illustrative). */
-  scene?: { src: string; alt: string; illustrative?: boolean };
+  /** Optional environment behind the product. */
+  scene?: { src: string; alt: string };
   /** Small factual line under the actions, e.g. a key figure. */
   footnote?: ReactNode;
 }
 
 interface ImageHeroProps extends BaseHeroProps {
   variant: "image";
-  image: { src: string; alt: string; illustrative?: boolean };
+  image: { src: string; alt: string };
   /** What and where the photograph is, e.g. "Lith-On 1 MWh at a Noida commercial site". Shown small, bottom right. */
   caption?: ReactNode;
   /**
@@ -155,9 +155,6 @@ export function PageHero(props: PageHeroProps) {
           <div className="absolute inset-0">
             <Image src={props.scene.src} alt={props.scene.alt} fill priority sizes="100vw" className="object-cover opacity-90" />
             <div className="absolute inset-0 bg-gradient-to-r from-canvas-warm via-canvas-warm/85 to-canvas-warm/10 max-lg:bg-gradient-to-b max-lg:via-canvas-warm/70" />
-            {props.scene.illustrative && (
-              <span className="absolute right-4 bottom-4 z-10 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">Illustrative scene</span>
-            )}
           </div>
         )}
         <div className={cn("container-site relative grid min-h-[min(88vh,860px)] grid-cols-1 items-center gap-10 pt-10 pb-14 lg:grid-cols-12 lg:gap-6 lg:py-20", props.visualFirst && "max-lg:min-h-0 max-lg:gap-6 max-lg:pt-6")}>
@@ -189,7 +186,7 @@ export function PageHero(props: PageHeroProps) {
   if (props.variant === "image") {
     return (
       <section className={cn("relative isolate overflow-hidden bg-stage-dark", className)}>
-        <MediaFrame src={props.image.src} alt={props.image.alt} fill rounded={false} priority parallax illustrative={props.image.illustrative} className="absolute inset-0" sizes="100vw" />
+        <MediaFrame src={props.image.src} alt={props.image.alt} fill rounded={false} priority parallax className="absolute inset-0" sizes="100vw" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/5" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent" />
         <div className="container-site relative grid min-h-[min(80vh,760px)] grid-cols-1 content-end gap-10 pt-32 pb-14 lg:grid-cols-12 lg:gap-6 lg:pb-20">
@@ -209,7 +206,7 @@ export function PageHero(props: PageHeroProps) {
             </Reveal>
           )}
         </div>
-        {props.caption && !props.image.illustrative && (
+        {props.caption && (
           <p className="absolute right-4 bottom-4 z-10 max-w-[40ch] text-right text-[12px] text-on-dark-2 sm:right-6">{props.caption}</p>
         )}
       </section>

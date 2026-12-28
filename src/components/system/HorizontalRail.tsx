@@ -17,6 +17,13 @@ export type RailSeek = (progress: number, smooth?: boolean) => void;
 /** Minimum pinned tail, in px of page scroll, when `tailRatio` is set. */
 const MIN_TAIL_PX = 480;
 
+/** Pinned mode: sideways movement (px) before a press becomes a drag rather than a click. */
+const DRAG_START_PX = 6;
+/** Pinned mode: how quickly the rail catches up with a drag or sideways swipe (Lenis lerp). */
+const SIDEWAYS_LERP = 0.25;
+/** Pixels per line, for wheels that report whole lines (Firefox with a mouse). */
+const WHEEL_LINE_PX = 40;
+
 interface HorizontalRailProps {
   /** Receives a seek function so external controls (e.g. a slider) can drive the rail. */
   controlRef?: RefObject<RailSeek | null>;
@@ -59,7 +66,8 @@ interface HorizontalRailProps {
  *   with snap, plus previous/next buttons on desktop.
  * - scrollDriven on desktop: the section pins and vertical scroll moves the
  *   track. Keyboard focus on an off-screen item scrolls the page so it comes
- *   into view.
+ *   into view. Dragging the cards, or swiping sideways on a trackpad, also
+ *   moves them, left or right; both simply scroll the page within the pin.
  */
 export function HorizontalRail({
   children,
@@ -185,7 +193,87 @@ export function HorizontalRail({
     };
     track.addEventListener("focusin", onFocus);
 
+    // Sideways input: the page's scroll position drives the track one to one, so a
+    // sideways distance is added to the scroll position, kept inside the pinned range.
+    const clampToPin = (top: number) => {
+      const st = tween.scrollTrigger;
+      return st ? Math.min(st.end, Math.max(st.start, top)) : top;
+    };
+    const moveTo = (top: number) => {
+      const lenis = getLenis();
+      if (lenis) {
+        // programmatic: false records the target, so quick successive swipes add up.
+        lenis.scrollTo(top, { lerp: SIDEWAYS_LERP, force: true, programmatic: false });
+      } else {
+        window.scrollTo({ top, behavior: "auto" });
+      }
+    };
+    let press: { id: number; x: number; y: number; top: number; dragging: boolean } | null = null;
+    let suppressClick = false;
+    const onPointerDown = (e: PointerEvent) => {
+      suppressClick = false;
+      if (e.button === 0 && e.isPrimary) {
+        press = { id: e.pointerId, x: e.clientX, y: e.clientY, top: clampToPin(window.scrollY), dragging: false };
+      }
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!press || e.pointerId !== press.id) {
+        return;
+      }
+      const dx = e.clientX - press.x;
+      if (!press.dragging) {
+        if (e.buttons === 0) {
+          press = null;
+          return;
+        }
+        if (Math.abs(dx) < DRAG_START_PX || Math.abs(dx) < Math.abs(e.clientY - press.y)) {
+          return;
+        }
+        press.dragging = true;
+        viewport.setPointerCapture(e.pointerId);
+      }
+      moveTo(clampToPin(press.top - dx));
+    };
+    const onPointerEnd = () => {
+      // A drag that ends on a card must not open it.
+      suppressClick = press?.dragging ?? false;
+      press = null;
+    };
+    const onClick = (e: MouseEvent) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) {
+        return;
+      }
+      // Also stops the browser's swipe-to-go-back while over the cards.
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = e.deltaX * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_PX : 1);
+      moveTo(clampToPin(clampToPin(getLenis()?.targetScroll ?? window.scrollY) + delta));
+    };
+    // Stop the browser's own "drag this link or picture" ghost.
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+    viewport.addEventListener("pointerdown", onPointerDown);
+    viewport.addEventListener("pointermove", onPointerMove);
+    viewport.addEventListener("pointerup", onPointerEnd);
+    viewport.addEventListener("pointercancel", onPointerEnd);
+    viewport.addEventListener("click", onClick, true);
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    viewport.addEventListener("dragstart", onDragStart);
+
     return () => {
+      viewport.removeEventListener("pointerdown", onPointerDown);
+      viewport.removeEventListener("pointermove", onPointerMove);
+      viewport.removeEventListener("pointerup", onPointerEnd);
+      viewport.removeEventListener("pointercancel", onPointerEnd);
+      viewport.removeEventListener("click", onClick, true);
+      viewport.removeEventListener("wheel", onWheel);
+      viewport.removeEventListener("dragstart", onDragStart);
       track.removeEventListener("focusin", onFocus);
       tweenRef.current = null;
       tween.scrollTrigger?.kill();
@@ -273,7 +361,7 @@ export function HorizontalRail({
         className={cn(
           "-mx-4 px-4 sm:-mx-6 sm:px-6",
           bleed && "lg:mx-[calc(50%-50vw)] lg:px-[calc(50vw-50%)] lg:scroll-px-[calc(50vw-50%)]",
-          pinned ? "overflow-hidden" : "snap-x snap-mandatory overflow-x-auto scroll-px-4 sm:scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          pinned ? "cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing" : "snap-x snap-mandatory overflow-x-auto scroll-px-4 sm:scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         )}
       >
         <div ref={trackRef} className={cn("flex w-max gap-4 lg:gap-6", className)}>

@@ -168,7 +168,7 @@ export default function SolutionsPage() {
         lead="Five ways a Lith-On system cuts energy cost and keeps the power on."
         primary={{ label: "Request sizing", href: "/contact?type=assessment" }}
         secondary={{ label: "Compare with diesel", href: "#dg-vs-bess" }}
-        image={{ src: "/images/vivek/sectors/industrial-plant-bess.webp", alt: "Lith-On storage cabinets under a canopy outside a factory", illustrative: true }}
+        image={{ src: "/images/vivek/sectors/industrial-plant-bess.webp", alt: "Lith-On storage cabinets under a canopy outside a factory" }}
       />
 
       {/* SOL-02 Five solutions */}
@@ -211,7 +211,7 @@ export default function SolutionsPage() {
             {/* Fresh C&I photos (owner, 22 Dec 2026: any C&I BESS image, not only Magna-UTL). Alts from products.ts scenes.
                 16:9 frame = the photos' own shape, so nothing is cropped. */}
             <div className="relative isolate aspect-[16/9] overflow-hidden rounded-media bg-surface">
-              <ImageCarousel autoplay controls="sides" label="Lith-On C&I battery systems on site" images={DC_SLIDES} sizes="(min-width: 1024px) 60vw, 100vw" />
+              <ImageCarousel autoplay tone="photo" label="Lith-On C&I battery systems on site" images={DC_SLIDES} sizes="(min-width: 1024px) 60vw, 100vw" />
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">

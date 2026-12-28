@@ -41,7 +41,7 @@ function HeroVisual({ p }: { p: HomeProduct }) {
         fit="cutout"
         priority
         sizes="(min-width: 1024px) 55vw, 100vw"
-        imageClassName="p-[9%] pb-[14%]"
+        imageClassName="px-14 pt-[9%] pb-[max(9%,3rem)]"
         images={[{ src: p.image, alt: p.alt ?? p.name }, ...p.gallery]}
       />
     );

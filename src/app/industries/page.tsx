@@ -37,7 +37,6 @@ interface Sector extends HeroSector {
   outcomes: string[];
   product: string;
   caseLink?: { href: string; label: string };
-  caption: string;
   /** Full-width detail under the chapter (tables, models, diagrams), behind a disclosure so the chapter fits one screen (design.md §6). */
   detail?: React.ReactNode;
   /** Label for the detail disclosure. */
@@ -103,12 +102,10 @@ const SECTORS: Sector[] = [
     id: "education",
     name: "Education",
     // Owner, 23 Dec 2026: use Vivek's campus scene here (reverses the 19 Dec "no render" ruling).
-    // It is a generated scene, not Invertis, so it carries the "Illustrative scene" label. The real
+    // It is a generated scene, not Invertis (label removed sitewide, owner, 28 Dec 2026). The real
     // Invertis photos (public/images/installations/invertis-*) are too small for this frame (largest 1070 × 295).
     image: "/images/vivek/sectors/education-campus-bess.webp",
     alt: "Lith-On storage cabinets under a canopy beside a college entrance",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "Hostels, labs and computing centres need power around the clock, and diesel backup is noisy and costly to run.",
     stat: { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Saved at Invertis University", note: "1.04 MW BESS with 900 kWp of rooftop solar" },
     outcomes: [
@@ -127,8 +124,6 @@ const SECTORS: Sector[] = [
     name: "Manufacturing",
     image: "/images/vivek/sectors/industrial-plant-bess.webp",
     alt: "Lith-On storage cabinets under a canopy outside a factory",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "A short interruption can stop a production line, and motor start-ups push maximum demand charges up.",
     stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lines keep running through grid failures" },
     outcomes: ["Peak demand shaving keeps draw under the contracted limit", "Full power at ambient temperatures up to 60 °C", "In-house BMS, PCS and EMS, monitored over cloud SCADA"],
@@ -139,8 +134,6 @@ const SECTORS: Sector[] = [
     name: "Commercial buildings",
     image: "/images/vivek/sectors/commercial-office-bess.webp",
     alt: "Lith-On storage cabinets in a shelter beside an office tower",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "Lifts, pumps and common areas need backup, air-conditioning drives up demand charges, and CAQM GRAP restricts diesel generators in Delhi-NCR.",
     stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Lifts keep moving and computers stay on" },
     outcomes: ["Daytime peak shaving of air-conditioning demand charges", "Compliant with CAQM GRAP Stages I–IV", "Installed for PwC, New Delhi"],
@@ -151,8 +144,6 @@ const SECTORS: Sector[] = [
     name: "Residential societies",
     image: "/images/vivek/sectors/residential-apartments-bess.webp",
     alt: "Lith-On storage cabinets under a canopy beside apartment blocks",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge:
       "Diesel generators leave 10–30 seconds of blackout, run at 75–95 dB, and with their fuel tanks take space that could hold EV charging or parking. Fuel alone is 75–80% of what they cost to run.",
     stat: { value: 73, unit: "%", label: "Lower annual energy cost", note: "500-flat society in Gurugram: ₹6.52 Cr to ₹1.76 Cr a year" },
@@ -171,8 +162,6 @@ const SECTORS: Sector[] = [
     name: "Healthcare",
     image: "/images/vivek/sectors/hospital-bess.webp",
     alt: "Lith-On storage cabinets under a canopy outside a hospital",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "Critical equipment cannot wait 10–30 seconds for a diesel generator to start.",
     stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "A diesel generator leaves 10–30 seconds without power" },
     outcomes: ["No exhaust near wards or entrances", "A critical-backup mode reserves charge for outages", "Full power at ambient temperatures up to 60 °C"],
@@ -183,8 +172,6 @@ const SECTORS: Sector[] = [
     name: "EV charging",
     image: "/images/vivek/sectors/ev-charging-bess.webp",
     alt: "A Lith-On storage cabinet beside EV fast chargers under a canopy",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "Several fast chargers starting at once set a high maximum demand charge, often 40–60% of the bill.",
     stat: { value: 100, unit: "%", label: "Of demand charges removed", note: "Highway EV fast-charging hub, storage only" },
     outcomes: [
@@ -204,8 +191,6 @@ const SECTORS: Sector[] = [
     name: "Data centres and telecom",
     image: "/images/vivek/sectors/data-centre-bess.webp",
     alt: "Lith-On storage cabinets outside a data-centre building",
-    illustrative: true,
-    caption: "Illustrative scene",
     challenge: "Servers and network equipment must ride through outages without rebooting.",
     stat: { value: 20, prefix: "<", unit: "ms", label: "Grid-to-battery cutover", note: "Servers run without a separate double-conversion UPS" },
     outcomes: ["Wi-Fi routers and IT servers keep running", "Lith-On-50 cabinets for telecom towers", "480 V telecom battery systems and rack modules"],
@@ -243,7 +228,7 @@ export default function IndustriesPage() {
     <div className="bg-canvas">
       <MobileQuoteBar title="Not sure which system fits?" subtitle="We recommend one for your site" label="Request sizing" href="/contact?type=assessment" />
       {/* IND-01 */}
-      <IndustriesHero sectors={SECTORS.map(({ id, name, image, alt, illustrative }) => ({ id, name, image, alt, illustrative }))} />
+      <IndustriesHero sectors={SECTORS.map(({ id, name, image, alt }) => ({ id, name, image, alt }))} />
 
       {/* IND-03 Sector chapters */}
       <div className="section">
@@ -254,19 +239,12 @@ export default function IndustriesPage() {
                 <Reveal>
                   <div className="relative aspect-[16/10] overflow-hidden rounded-media bg-surface">
                     {typeof s.image === "string" ? (
-                      <>
-                        <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" quality={70} className="object-cover" />
-                        {/* design.md §8: rendered environments always carry this label, here as in the hero */}
-                        {s.illustrative && (
-                          <span className="absolute right-3 bottom-3 rounded-full bg-stage-dark/70 px-2.5 py-1 text-[12px] font-[500] text-on-dark">Illustrative scene</span>
-                        )}
-                      </>
+                      <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" quality={70} className="object-cover" />
                     ) : (
                       <PhotoNeeded fill subject={s.image.needed} size={s.image.size} />
                     )}
                   </div>
                 </Reveal>
-                <figcaption className="mt-2 text-small text-ink-3">{s.caption}</figcaption>
               </figure>
               <div className={cn("lg:col-span-5", i % 2 === 0 ? "lg:col-start-8 lg:pl-6" : "lg:order-1 lg:pr-6")}>
                 {/* Chapter counter (restored, owner decision 29 Nov 2026) */}

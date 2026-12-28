@@ -17,7 +17,7 @@ export interface StoryChapter {
   /** Optional emphasised figure / link row under the body. */
   aside?: ReactNode;
   /** A photograph for the chapter… */
-  image?: { src: string; alt: string; illustrative?: boolean };
+  image?: { src: string; alt: string };
   /**
    * …or a live visual (diagram). It is wrapped in an element with the `group`
    * class and `data-active="true|false"`, so it can animate with
@@ -201,9 +201,6 @@ export function ScrollStory({
             >
               {c.visual}
               {c.image && <Image src={c.image.src} alt={i === shown ? c.image.alt : ""} fill sizes="50vw" className="object-cover" />}
-              {c.image?.illustrative && (
-                <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">Illustrative scene</span>
-              )}
             </div>
           ))}
           <ol className="absolute top-5 right-5 flex gap-1.5" aria-hidden="true">
@@ -245,9 +242,6 @@ export function ScrollStory({
               <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-media bg-surface lg:hidden">
                 {/* Phones and tablets only (lg:hidden): full width there, never shown from 1024px. */}
                 <Image src={c.image.src} alt={c.image.alt} fill sizes="(max-width: 1023px) 100vw, 1px" className="object-cover" />
-                {c.image.illustrative && (
-                  <span className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-[500] text-white">Illustrative scene</span>
-                )}
               </div>
             )}
             {/* Chapter counter (restored, owner decision 29 Nov 2026) */}

@@ -200,7 +200,6 @@ function IndustriesPanel({ item }: { item: NavItem }) {
             className={cn("object-cover transition-opacity duration-500 motion-reduce:transition-none", shown === c.image ? "opacity-100" : "opacity-0")}
           />
         ))}
-        <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] text-ink-2">Illustrative scene</span>
       </div>
     </div>
   );

@@ -121,7 +121,7 @@ export default async function ProductDetailPage({ params }: Props) {
         fit="cutout"
         priority
         sizes="(min-width: 1024px) 55vw, 100vw"
-        imageClassName="p-[11%] pb-[15%]"
+        imageClassName="px-14 pt-[9%] pb-[max(9%,3rem)]"
         images={[product.image, ...product.gallery].map((src, i) => ({ src, alt: `${product.name}, view ${i + 1}` }))}
       />
     );
@@ -324,7 +324,6 @@ export default async function ProductDetailPage({ params }: Props) {
                 Explore the cutaway
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
               </span>
-              <span className="mt-5 block text-small text-ink-3">Illustrative render of a container system.</span>
             </span>
           </Link>
         </div>

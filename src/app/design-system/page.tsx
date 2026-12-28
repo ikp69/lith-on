@@ -43,6 +43,7 @@ import { CutoverCompare } from "@/components/technology/CutoverCompare";
 import { EmsConsole } from "@/components/technology/EmsConsole";
 import { ModeConsole } from "@/components/technology/ModeConsole";
 import { SolarCycleBento } from "@/components/system/SolarCycleBento";
+import { HOME_PRODUCTS } from "@/data/home-products";
 import { PRODUCTS_DATA } from "@/data/products";
 import { DieselCompareDemo } from "./DieselCompareDemo";
 import { GroundsPreview } from "./GroundsPreview";
@@ -54,6 +55,14 @@ import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
 
 // Preview data comes from the product record, never typed in here.
 const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "ci-261") ?? PRODUCTS_DATA[0];
+
+/** Edge-arrow carousel preview: a tall cabinet, and the widest product as the tightest fit between the arrows. */
+const TALL = HOME_PRODUCTS.find((p) => p.slug === "7-5kva-off-grid-inverter");
+const WIDE = PRODUCTS_DATA.find((p) => p.slug === "max-20hc");
+const SIDE_ARROW_SETS = [
+  { name: TALL?.name ?? "", images: TALL?.image ? [{ src: TALL.image, alt: TALL.alt ?? TALL.name }, ...(TALL.gallery ?? [])] : [] },
+  { name: WIDE?.name ?? "", images: WIDE?.image ? [WIDE.image, ...(WIDE.gallery ?? [])].map((src, i) => ({ src, alt: `${WIDE.name}, view ${i + 1}` })) : [] },
+].filter((set) => set.images.length > 1);
 
 /**
  * Internal component showcase for Phase 1 review (design.md §16).
@@ -233,7 +242,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Heroes" title="PageHero: four variants" note="Product (homepage, products), Image (solutions, industries, about), Editorial (technology, why Lith-On), Utility (contact, legal). Rendered scenes carry the 'Illustrative scene' label.">
+      <Block id="Heroes" title="PageHero: four variants" note="Product (homepage, products), Image (solutions, industries, about), Editorial (technology, why Lith-On), Utility (contact, legal).">
         <div className="space-y-10 pb-16">
           <p className="container-site text-label text-ink-3">1 · Product</p>
           <PageHero
@@ -245,7 +254,7 @@ export default function DesignSystemPage() {
             primary={{ label: "Request sizing", href: "/contact" }}
             secondary={{ label: "Explore products", href: "/products" }}
             product={{ src: "/images/products/bess-cabinet-clean.png", alt: "Lith-On C&I 261 kWh outdoor BESS cabinet" }}
-            scene={{ src: "/images/hero-sec/scene-industrial.webp", alt: "", illustrative: true }}
+            scene={{ src: "/images/hero-sec/scene-industrial.webp", alt: "" }}
             footnote="250 MWh annual capacity · 500+ MWh deployed · 25+ countries"
           />
           <p className="container-site text-label text-ink-3">2 · Image</p>
@@ -255,7 +264,7 @@ export default function DesignSystemPage() {
             title={["Storage for the sites", "that cannot go dark"]}
             lead="Hospitals, factories, campuses and high-rises across Delhi-NCR and beyond."
             primary={{ label: "Find your sector", href: "/industries" }}
-            image={{ src: "/images/industries/hospital-sector.webp", alt: "Hospital entrance with a BESS enclosure", illustrative: true }}
+            image={{ src: "/images/industries/hospital-sector.webp", alt: "Hospital entrance with a BESS enclosure" }}
           />
           <p className="container-site text-label text-ink-3">3 · Editorial</p>
           <PageHero
@@ -283,7 +292,7 @@ export default function DesignSystemPage() {
       <Block id="Media" title="MediaFrame" note="Photographs fill and crop; product cut-outs sit whole on the surface stage. Parallax is for full-bleed photography only. Hover zoom applies inside a group (cards, rails).">
         <div className="container-site grid gap-6 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <MediaFrame src="/images/industries/industrial-sector.webp" alt="Factory with BESS enclosures" ratio="16/10" parallax illustrative caption="Photograph frame with parallax (M6) and the illustrative label." />
+            <MediaFrame src="/images/industries/industrial-sector.webp" alt="Factory with BESS enclosures" ratio="16/10" parallax caption="Photograph frame with parallax (M6)." />
           </div>
           <div className="lg:col-span-5">
             <MediaFrame src="/images/products/bess-cabinet-clean.png" alt="C&I cabinet" ratio="4/5" cutout caption="Cut-out on the surface stage, never cropped." />
@@ -320,7 +329,7 @@ export default function DesignSystemPage() {
         <div className="container-site pb-16">
           <BentoGrid>
             <BentoTile cols={7} rows={2} surface="media" wide>
-              <MediaFrame src="/images/industries/commercial-sector.webp" alt="Commercial campus with BESS enclosures" fill rounded={false} illustrative />
+              <MediaFrame src="/images/industries/commercial-sector.webp" alt="Commercial campus with BESS enclosures" fill rounded={false} />
             </BentoTile>
             <BentoTile cols={5} surface="wash">
               <p className="text-label text-ink-3">IceBattery®</p>
@@ -741,7 +750,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Rails" title="HorizontalRail" note="First rail: native swipe with snap and previous/next buttons. Second rail: scroll-driven on desktop (M5), pinned while vertical scroll moves the track; native swipe on phones and with reduced motion.">
+      <Block id="Rails" title="HorizontalRail" note="First rail: native swipe with snap and previous/next buttons. Second rail: scroll-driven on desktop (M5), pinned while vertical scroll moves the track, which can also be dragged or swiped sideways (28 Dec 2026); native swipe on phones and with reduced motion.">
         <div className="container-site space-y-20 pb-20">
           <HorizontalRail label="Product families (native)">
             {PRODUCTS.map((p) => (
@@ -809,12 +818,12 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="AutoCarousel" title="ImageCarousel: autoplay with side arrows (live on /solutions, pending review)" note="Added 22 Dec 2026 for /solutions#dc-title, replacing the Magna-UTL catalogue cut-out (owner: any fresh C&amp;I BESS photo is fine). 16:9 frame, the photos' own shape, so nothing is cropped; on /solutions it takes 7 of 12 columns. Slides to the next photo every 5 s; round previous/next arrows at the left and right edges. No dots and no pause button (owner, 22 Dec 2026); it stops while hovered or focused and never moves under reduced motion. Props: autoplay, controls=&quot;sides&quot;.">
+      <Block id="AutoCarousel" title="ImageCarousel: autoplay (live on /solutions)" note="Added 22 Dec 2026 for /solutions#dc-title, replacing the Magna-UTL catalogue cut-out (owner: any fresh C&amp;I BESS photo is fine). 16:9 frame, the photos' own shape, so nothing is cropped; on /solutions it takes 7 of 12 columns. Slides to the next photo every 5 s; thin edge arrows and dots since 28 Dec 2026 (owner). No pause button (owner, 22 Dec 2026); it stops while hovered or focused and never moves under reduced motion. Props: autoplay, tone=&quot;photo&quot;.">
         <div className="container-site pb-20">
           <div className="relative isolate aspect-[16/9] max-w-3xl overflow-hidden rounded-media bg-surface">
             <ImageCarousel
               autoplay
-              controls="sides"
+              tone="photo"
               label="Lith-On C&I battery systems on site"
               sizes="(min-width: 1024px) 60vw, 100vw"
               images={[
@@ -828,14 +837,27 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
+      <Block id="ProductCarousel" title="ImageCarousel: edge arrows and dots (live)" note="Approved 28 Dec 2026 (owner) and live at the top of the home and business product pages, replacing the arrows-and-dots pill at the bottom. Thin arrows at the left and right edges and small round dots at the bottom, with no pill or circle behind them (second version, after the owner&apos;s reference); swipe on a phone or trackpad, or drag with the mouse. No autoplay. Side room keeps a wide product clear of the arrows. This is the only carousel style on the site; on photographs (tone=&quot;photo&quot;) the arrows and dots are white over a soft edge scrim, as on /solutions and in the closing sections.">
+        <div className="container-site grid gap-6 pb-20 lg:grid-cols-2">
+          {SIDE_ARROW_SETS.map((set) => (
+            <figure key={set.name}>
+              <div className="relative isolate aspect-[4/3] overflow-hidden rounded-media bg-surface">
+                <ImageCarousel fit="cutout" label={`${set.name} views`} sizes="(min-width: 1024px) 50vw, 100vw" imageClassName="px-14 pt-[9%] pb-[max(9%,3rem)]" images={set.images} />
+              </div>
+              <figcaption className="mt-3 text-small text-ink-3">{set.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </Block>
+
       <Block id="Story" title="ScrollStory" note="Desktop: media stays while chapters scroll past and crossfades per chapter (M4). Phones: stacked chapters, each with its own image.">
         <div className="container-site pb-20">
           <ScrollStory
             chapters={[
-              { id: "story-dg", title: "Replace diesel generators", body: "Zero-tailpipe operation through CAQM GRAP Stage II–IV restrictions in Delhi-NCR.", image: { src: "/images/industries/commercial-sector.webp", alt: "Commercial building with BESS enclosures", illustrative: true } },
-              { id: "story-peak", title: "Cut peak demand charges", body: "Discharge during demand spikes so the facility stays under its contracted load.", image: { src: "/images/industries/industrial-sector.webp", alt: "Factory with BESS enclosures", illustrative: true } },
-              { id: "story-ups", title: "Switch over in under 20 ms", body: "Elevators keep moving and servers keep running when the grid drops.", image: { src: "/images/industries/hospital-sector.webp", alt: "Hospital with BESS", illustrative: true } },
-              { id: "story-solar", title: "Store midday solar", body: "Shift rooftop solar surplus into expensive evening tariff hours.", image: { src: "/images/industries/campus-sector.webp", alt: "Campus with BESS", illustrative: true } },
+              { id: "story-dg", title: "Replace diesel generators", body: "Zero-tailpipe operation through CAQM GRAP Stage II–IV restrictions in Delhi-NCR.", image: { src: "/images/industries/commercial-sector.webp", alt: "Commercial building with BESS enclosures" } },
+              { id: "story-peak", title: "Cut peak demand charges", body: "Discharge during demand spikes so the facility stays under its contracted load.", image: { src: "/images/industries/industrial-sector.webp", alt: "Factory with BESS enclosures" } },
+              { id: "story-ups", title: "Switch over in under 20 ms", body: "Elevators keep moving and servers keep running when the grid drops.", image: { src: "/images/industries/hospital-sector.webp", alt: "Hospital with BESS" } },
+              { id: "story-solar", title: "Store midday solar", body: "Shift rooftop solar surplus into expensive evening tariff hours.", image: { src: "/images/industries/campus-sector.webp", alt: "Campus with BESS" } },
             ]}
           />
         </div>
@@ -935,7 +957,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Closing" title="ClosingCTA: four variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages. Image (added 21 Dec 2026, owner): a 16:9 swipeable photo set (two arrows, no dots, no autoplay) inside the page width, with the copy and red action on a white panel overlapping its left edge; stacked on phones. Live on /products.">
+      <Block id="Closing" title="ClosingCTA: four variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages. Image (added 21 Dec 2026, owner): a 16:9 swipeable photo set (edge arrows and dots, no autoplay) inside the page width, with the copy and red action on a white panel overlapping its left edge; stacked on phones. Live on /products.">
         <ClosingCTA variant="statement" title={["Size your system", "with our Noida engineers"]} lead="Share your load profile and generator hours; we return a sizing and payback model." primary={{ label: "Request sizing", href: "/contact" }} secondary={{ label: "Call +91-7000013009", href: "tel:+917000013009" }} />
         <ClosingCTA variant="split" title={["Visit the plant in Ghaziabad"]} lead="See cell grading, assembly and testing on the floor." primary={{ label: "Book a visit", href: "/contact" }} image={{ src: "/images/factory/noida-facility-bench-photo.jpg", alt: "Lith-On products on the plant test bench" }} />
         <ClosingCTA variant="image" title={["Not sure which system you need?"]} lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site." primary={{ label: "Talk to an engineer", href: "/contact" }} slides={[{ src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" }, { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" }]} />
