@@ -5,6 +5,7 @@ import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDeckBlock } from "@/data/deck-content";
+import { HomeProductPage } from "@/components/home-range/HomeProductPage";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductAssistantDrawer } from "@/components/products/ProductAssistantDrawer";
@@ -20,6 +21,7 @@ import { ImageCarousel } from "@/components/system/ImageCarousel";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { VoltyPose } from "@/components/volty/VoltyPose";
 import { type SpecGroup, SpecSheet } from "@/components/system/SpecSheet";
+import { HOME_PRODUCTS, homeProductBySlug, homeProductPath } from "@/data/home-products";
 import { hotspotsFor } from "@/data/product-hotspots";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
 import { splitCapacity } from "@/lib/capacity";
@@ -59,7 +61,7 @@ function packSteps(build: ProductDetail["packBuild"]): string[] {
 }
 
 export function generateStaticParams() {
-  return PRODUCTS_DATA.map((product) => ({ slug: product.slug }));
+  return [...PRODUCTS_DATA, ...HOME_PRODUCTS].map((product) => ({ slug: product.slug }));
 }
 
 /* Where each system fits on a campus: universities deck p.4 (src/data/deck-content: prod-where-it-fits). */
@@ -75,7 +77,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = PRODUCTS_DATA.find((p) => p.slug === slug);
   if (!product) {
-    return {};
+    const home = homeProductBySlug(slug);
+    return home
+      ? pageMetadata({
+          path: homeProductPath(home),
+          title: `${home.name}: Specs | Lith-On`,
+          description: `${home.tagline}. ${home.tags.join(", ")}. See specifications, size and features.`,
+        })
+      : {};
   }
   return pageMetadata({
     path: `/products/${product.slug}`,
@@ -135,8 +144,13 @@ function SpecGroups(product: ProductDetail): SpecGroup[] {
     .filter((g) => g.rows.length > 0);
 }
 
+/** Business systems render here; home-range products (same flat URLs, design.md §2a) render HomeProductPage. */
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
+  const home = homeProductBySlug(slug);
+  if (home) {
+    return <HomeProductPage p={home} />;
+  }
   const product = PRODUCTS_DATA.find((p) => p.slug === slug);
   if (!product) {
     notFound();

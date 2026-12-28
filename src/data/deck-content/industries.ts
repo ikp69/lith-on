@@ -38,7 +38,7 @@ export const INDUSTRIES_BLOCKS: readonly DeckBlock[] = [
       caption: "Which Lith-On system suits each part of a campus",
       columns: ["Campus zone", "What it needs", "System"],
       rows: [
-        ["Academic blocks and administration", "Daytime peak shaving of air-conditioning demand charges", "C&I 261 kWh"],
+        ["Academic blocks and administration", "Daytime peak shaving of air-conditioning demand charges", "Lith-On C&I 261 kWh"],
         ["Student hostels", "Silent backup at night, storing daytime solar", "Lith-On-50 (50 kWh)"],
         ["Research labs and data centres", "Building-scale UPS with sub-20 ms switchover for sensitive instruments", "Lith-On 1 MWh"],
         ["Campus substation and microgrid hub", "Stabilising the 33/11 kV supply, energy arbitrage, a closed-loop campus microgrid", "Max-20HC-5000 (5 MWh)"],

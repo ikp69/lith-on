@@ -1,5 +1,6 @@
 /**
- * Home & small business range, shown on /products/home.
+ * Home & small business range, shown on /products/home; each product also has its
+ * own page at /products/[slug] (owner request, 28 Dec 2026).
  *
  * Sources, in order of authority:
  *  1. Categories and models: the public price list
@@ -36,8 +37,13 @@ export interface HomeSize {
 }
 
 export interface HomeProduct {
+  /** Anchor on /products/home (#id) and key for lookups. */
   id: string;
+  /** Page address, /products/[slug]. Must not clash with a slug in src/data/products.ts. */
+  slug: string;
   name: string;
+  /** One line under the name on the product's page. Restates facts from its own record. */
+  tagline: string;
   /** Short facts shown under the name. */
   tags: string[];
   /** Path under /public, or undefined when a photo is still needed. */
@@ -47,7 +53,7 @@ export interface HomeProduct {
   imageFill?: number;
   /** Outside size; drives the to-scale product photos. */
   size?: HomeSize;
-  /** More images after `image`, stacked under it in the list view and the spec dialog (not on grid cards). */
+  /** More images after `image`, stacked under it in the list view and swiped through on its page (not on grid cards). */
   gallery?: { src: string; alt: string }[];
   variants?: HomeVariant[];
   specs: Spec[];
@@ -57,6 +63,8 @@ export interface HomeProduct {
   backup?: string;
   /** A pairing that makes a complete system. */
   pair?: string;
+  /** Ids of home products it is made to work with (from the features and `pair` lines). */
+  worksWith?: string[];
   idealFor?: string;
 }
 
@@ -113,7 +121,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "1kw-battery",
+        slug: "1kw-retrofit-battery",
         name: "1 kW retrofit battery",
+        tagline: "Direct replacement for a 12 V lead-acid inverter battery",
         tags: ["12.8 V", "100 Ah", "1,280 Wh"],
         size: { w: 360, d: 143, h: 275 },
         imageFill: 0.903,
@@ -134,7 +144,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           ["Cells", "Grade-A LiFePO4 prismatic"],
           ["Cycle life", "6,000+"],
           ["Battery life", "10+ years"],
-          ["Warranty", "5 years standard + 5 years extended"],
+          ["Warranty", "5 years standard"],
           dimensions({ w: 360, d: 143, h: 275 }),
           ["Weight", "14.75 kg"],
         ],
@@ -142,7 +152,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "2kw-battery",
+        slug: "2-5kw-retrofit-battery",
         name: "2.5 kW retrofit battery",
+        tagline: "Replaces a 24 V (2 × 12 V) lead-acid battery bank",
         tags: ["25.6 V", "100 Ah", "2,560 Wh"],
         size: { w: 383, d: 175, h: 321 },
         // Owner, 21 Dec 2026: the "2.5KW RETRO FIT" camera photos are the same shots as the 1 kW set; use them here too.
@@ -169,7 +181,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "5kw-eco",
+        slug: "5kw-eco-battery",
         name: "5 kW lithium battery ECO",
+        tagline: "Wall-mount battery that replaces 4 × 12 V 150 Ah lead-acid batteries",
+        worksWith: ["5kva-offgrid"],
         tags: ["48 V / 51.2 V", "100 Ah", "Wall mount"],
         size: { w: 390, d: 185, h: 495 },
         imageFill: 0.947,
@@ -196,7 +211,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "5kw-premium",
+        slug: "5kw-premium-battery",
         name: "5 kW lithium battery Premium",
+        tagline: "Wall-mount battery with an LCD display and 1C charge and discharge",
+        worksWith: ["5kva-offgrid"],
         tags: ["48 V / 51.2 V", "100 Ah", "LCD display"],
         size: { w: 360, d: 210, h: 670 },
         imageFill: 0.96,
@@ -229,7 +247,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "hv-battery",
+        slug: "10kw-12kw-lfp-battery",
         name: "10 kW / 12 kW LFP battery",
+        tagline: "High-voltage battery bank for the 7.5 kVA and 10 kVA off-grid inverters",
+        worksWith: ["7kva-offgrid", "10kva-offgrid"],
         tags: ["96 V / 120 V", "100 Ah", "Stackable"],
         size: { w: 730, d: 185, h: 770 },
         imageFill: 0.955,
@@ -268,7 +289,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "1kva-inbuilt",
+        slug: "1kva-inverter-with-battery",
         name: "1 kVA inverter with built-in battery",
+        tagline: "Runs fans, lights and a TV through a power cut, from one wall-mount unit",
         tags: ["1,000 VA", "12.8 V 100 Ah"],
         size: { w: 420, d: 180, h: 415 },
         imageFill: 0.931,
@@ -295,7 +318,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "2kva-inbuilt",
+        slug: "2kva-inverter-with-battery",
         name: "2 kVA inverter with built-in battery",
+        tagline: "Keeps a refrigerator, fans and lights running through a power cut",
         tags: ["2,000 VA", "25.6 V 100 Ah"],
         size: { w: 495, d: 208, h: 565 },
         imageFill: 0.951,
@@ -322,7 +347,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "3kva-inbuilt",
+        slug: "3kva-inverter-with-battery",
         name: "3 kVA inverter with built-in battery",
+        tagline: "Runs a refrigerator, four fans and a 500 W extra load through a power cut",
         tags: ["3,000 VA", "25.6 V 100 Ah"],
         size: { w: 495, d: 208, h: 565 },
         imageFill: 0.951,
@@ -358,7 +385,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "5kva-offgrid",
+        slug: "5kva-off-grid-inverter",
         name: "5 kVA off-grid inverter",
+        tagline: "Pure sine wave inverter with a built-in MPPT solar charge controller",
+        worksWith: ["5kw-premium", "5kw-eco"],
         tags: ["5,000 VA", "48 V / 51.2 V", "MPPT"],
         size: { w: 300, d: 415, h: 630 },
         imageFill: 0.955,
@@ -382,7 +412,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "7kva-offgrid",
+        slug: "7-5kva-off-grid-inverter",
         name: "7.5 kVA off-grid inverter",
+        tagline: "Pure sine wave inverter for a 96 V lithium battery bank",
+        worksWith: ["hv-battery"],
         tags: ["7,500 VA", "96 V"],
         size: { w: 300, d: 415, h: 630 },
         imageFill: 0.955,
@@ -404,7 +437,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "10kva-offgrid",
+        slug: "10kva-off-grid-inverter",
         name: "10 kVA off-grid inverter",
+        tagline: "Pure sine wave inverter for a 120 V lithium battery bank",
+        worksWith: ["hv-battery"],
         tags: ["10,000 VA", "120 V"],
         size: { w: 300, d: 415, h: 630 },
         imageFill: 0.955,
@@ -436,7 +472,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "3kw-hybrid-battery",
+        slug: "3-6kw-hybrid-inverter-with-battery",
         name: "3.6 kW hybrid inverter with battery",
+        tagline: "Solar, battery and grid in one cabinet, with a choice of two battery sizes",
         tags: ["3.6 kW", "24 V", "Grid export"],
         size: { w: 600, d: 227, h: 805 },
         imageFill: 0.96,
@@ -465,7 +503,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "5kw-hybrid-battery",
+        slug: "5-5kw-hybrid-inverter-with-battery",
         name: "5.5 kW hybrid inverter with battery",
+        tagline: "Solar, battery and grid in one cabinet, with up to 6,500 W of solar input",
         tags: ["5.5 kW", "48 V 100 Ah", "Grid export"],
         size: { w: 600, d: 227, h: 805 },
         imageFill: 0.961,
@@ -496,7 +536,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "10kw-hybrid-battery",
+        slug: "10kw-hybrid-inverter-with-battery",
         name: "10 kW hybrid inverter with battery",
+        tagline: "Solar, battery and grid in one cabinet, with up to 13,000 W of solar input",
         tags: ["10 kW", "48 V 200 Ah", "Grid export"],
         size: { w: 693, d: 200, h: 1477 },
         imageFill: 0.961,
@@ -534,7 +576,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "hybrid-ip21",
+        slug: "hybrid-solar-inverter-ip21",
         name: "Hybrid solar inverter IP21",
+        tagline: "Solar, battery and grid in one indoor inverter, in three ratings",
+        worksWith: ["2kw-battery", "5kw-eco", "5kw-premium"],
         tags: ["3.6–10 kW", "Grid export", "Indoor"],
         image: "/images/products/home/hybrid-ip21/front.webp",
         alt: "Lith-On hybrid solar inverter IP21, a white wall-mount unit with a display panel",
@@ -558,7 +603,10 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "hybrid-ip54",
+        slug: "hybrid-solar-inverter-ip54",
         name: "Hybrid solar inverter IP54",
+        tagline: "Solar, battery and grid in one inverter, for dusty and humid sites",
+        worksWith: ["2kw-battery", "5kw-eco", "5kw-premium"],
         tags: ["4.2–6.2 kW", "Grid export", "IP54"],
         size: { w: 360, d: 120, h: 490 },
         imageFill: 0.96,
@@ -594,7 +642,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
     products: [
       {
         id: "stackable-inverter",
+        slug: "stackable-inverter-system",
         name: "Stackable inverter system",
+        tagline: "An inverter that grows with your load, up to 7 battery modules",
         tags: ["10–35 kVA", "Up to 7 batteries"],
         image: "/images/products/home/stackable-inverter/front.webp",
         alt: "Lith-On stackable inverter system: an inverter unit with a display on top of three battery modules",
@@ -612,7 +662,9 @@ export const HOME_FAMILIES: HomeFamily[] = [
       },
       {
         id: "erickshaw",
+        slug: "e-rickshaw-battery",
         name: "5 kW e-rickshaw battery",
+        tagline: "LiFePO4 battery that replaces 4 × 150 Ah lead-acid batteries",
         tags: ["51.2 V", "LiFePO4", "3,500+ cycles"],
         image: "/images/products/home/erickshaw-battery.webp",
         alt: "Lith-On e-rickshaw battery pack in a grey steel case with two handles",
@@ -633,6 +685,21 @@ export const HOME_FAMILIES: HomeFamily[] = [
 export const HOME_PRODUCTS: HomeProduct[] = HOME_FAMILIES.flatMap((f) => f.products);
 
 export const homeProduct = (id: string) => HOME_PRODUCTS.find((p) => p.id === id);
+
+export const homeProductBySlug = (slug: string) => HOME_PRODUCTS.find((p) => p.slug === slug);
+
+export const homeFamilyOf = (p: HomeProduct) => HOME_FAMILIES.find((f) => f.products.includes(p));
+
+export const homeProductPath = (p: HomeProduct) => `/products/${p.slug}`;
+
+/** "1 kVA inverter…" → "1 kVA"; "10 kW / 12 kW LFP battery" → "10 kW / 12 kW" (shown as "10 / 12 kW" so it fits one line). */
+const RATING = /^(\d[\d.]* k(?:W|VA)(?: \/ \d[\d.]* kW)?)\s/;
+
+/** Headline figure (the rating in the name, otherwise the first tag) and the remaining short facts. */
+export function homeRating(p: HomeProduct): { figure: string; facts: string[] } {
+  const figure = RATING.exec(p.name)?.[1].replace(" kW / ", " / ") ?? p.tags[0];
+  return { figure, facts: p.tags.filter((t) => t !== figure) };
+}
 
 /* ---------- WhatsApp ---------- */
 

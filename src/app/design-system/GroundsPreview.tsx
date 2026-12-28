@@ -128,7 +128,7 @@ export function GroundsPreview() {
         <div className="container-site section grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Label>Option 5 · lit studio sweep behind a product cut-out</Label>
-            <h3 className="mt-3 text-heading-1 text-ink">C&amp;I 261 kWh</h3>
+            <h3 className="mt-3 text-heading-1 text-ink">Lith-On C&amp;I 261 kWh</h3>
             <p className="mt-4 text-lead text-ink-2">For product heroes, the products page and product detail pages, in place of the flat grey stage.</p>
           </div>
           <div className="relative lg:col-span-7">

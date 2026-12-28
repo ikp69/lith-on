@@ -35,7 +35,7 @@ export default function CalculatorPage() {
           <p className="text-small text-ink-2">
             Sizing backup for a home or shop?{" "}
             <Link href="/products/home#finder" className="font-[500] text-lithon-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue">
-              Add your appliances in the backup finder
+              Use the home & small business calculator
             </Link>
           </p>
         }

@@ -11,6 +11,8 @@ interface MobileQuoteBarProps {
   /** Button label. */
   label?: string;
   href: string;
+  /** Opens in a new tab, e.g. a WhatsApp link. */
+  external?: boolean;
   /**
    * id of the hero's action row: the bar appears once that row has scrolled
    * out of view. Without it, the bar appears after the first screen.
@@ -26,7 +28,7 @@ interface MobileQuoteBarProps {
  * floating WhatsApp button above it. Without JavaScript it never appears; the
  * page's own actions remain.
  */
-export function MobileQuoteBar({ title, subtitle, label = "Request a quote", href, watchId }: MobileQuoteBarProps) {
+export function MobileQuoteBar({ title, subtitle, label = "Request a quote", href, external, watchId }: MobileQuoteBarProps) {
   const [heroGone, setHeroGone] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -76,7 +78,7 @@ export function MobileQuoteBar({ title, subtitle, label = "Request a quote", hre
           <p className="truncate text-small font-[500] text-ink">{title}</p>
           {subtitle && <p className="tabular truncate text-small text-ink-3">{subtitle}</p>}
         </div>
-        <Button href={href} size="sm" className="shrink-0">
+        <Button href={href} external={external} size="sm" className="shrink-0">
           {label}
         </Button>
       </div>

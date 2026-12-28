@@ -57,7 +57,7 @@
 
 | Product Model | Rated Capacity | Power Rating | Form Factor / Enclosure | Key Target Applications |
 |---|---|---|---|---|
-| **C&I Series** | 261 kWh | 125 kW | Outdoor All-in-One Liquid/Air-Cooled IP55 Cabinet | Commercial buildings, malls, universities, industrial factories |
+| **Lith-On C&I Series** | 261 kWh | 125 kW | Outdoor All-in-One Liquid/Air-Cooled IP55 Cabinet | Commercial buildings, malls, universities, industrial factories |
 | **Lith-On-50 Compact ESS** | 50 kWh (scalable) | 48 kW | Modular Compact Industrial Cabinet (Indoor/Outdoor) | High-rise residential common areas, retail hubs, telecom towers |
 | **Lith-On 1 MWh All-in-One Container** | 1 MWh | 500 kW | Modular Weatherproof Container (1P240S LFP, IP67 compartments) | Microgrids, EV fast-charging stations, fuel retail outlets |
 | **Max-20HC-5000 Containerized ESS** | 5,000 kWh (5.0 MWh) | 1,250 kW (1.25 MW) | 20-ft High-Cube Standard ISO Shipping Container | Utility grid substation, large IPP solar farms, massive heavy industry |

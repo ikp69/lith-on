@@ -10,7 +10,7 @@ This directory contains the production-ready content architecture for the Lith-O
 |---|---|---|
 | [home.md](file:///d:/Projects/npo-jibb/lithon/content/home.md) | `/` | Hero section, Proven Metrics Bar, Value Props, Featured Product Grid, Verified Deployments, Certification Badges |
 | [about.md](file:///d:/Projects/npo-jibb/lithon/content/about.md) | `/about` | Company Story (est. 2022), Ghaziabad 20,000 sq. ft. Plant, Noida Corporate Office, IIT Leadership, Vision & Mission, 6-Step Manufacturing Process |
-| [solutions.md](file:///d:/Projects/npo-jibb/lithon/content/solutions.md) | `/solutions` | Product Catalog, Complete Technical Datasheet Table (C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh 215 kWh, Max-20HC-5000 5.0 MWh), Telecom Racks |
+| [solutions.md](file:///d:/Projects/npo-jibb/lithon/content/solutions.md) | `/solutions` | Product Catalog, Complete Technical Datasheet Table (Lith-On C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh 215 kWh, Max-20HC-5000 5.0 MWh), Telecom Racks |
 | [applications.md](file:///d:/Projects/npo-jibb/lithon/content/applications.md) | `/applications` | Priority Applications Matrix (Tier 1 ROI, Tier 2 Heavy Industry, Tier 3 Strategic), High-Rise Societies (GRAP), Hospitals, Commercial Parks, EV Hubs, Defense |
 | [case-studies.md](file:///d:/Projects/npo-jibb/lithon/content/case-studies.md) | `/case-studies` | Audited Financial Models: Invertis University (₹2.26 Cr/yr savings), 500-Flat Society (1.6-yr payback, ₹4.76 Cr/yr savings), Hyundai EV Hub, Indian Army, NTPC |
 | [technology.md](file:///d:/Projects/npo-jibb/lithon/content/technology.md) | `/technology` | IceBattery® Thermodynamic Physics (15-30°C delta, 60°C ambient), Sub-20ms UPS Switchover, LiFePO4 Chemistry, In-House BMS/PCS/EMS/SCADA Stack |

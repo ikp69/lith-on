@@ -13,6 +13,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
 import { pageMetadata } from "@/lib/seo";
@@ -83,7 +84,7 @@ export default function HomeRangePage() {
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button href="#finder" arrow>
-                  Find the right system
+                  Open the calculator
                 </Button>
                 <Button href="#range" variant="tertiary">
                   See the range
@@ -127,8 +128,8 @@ export default function HomeRangePage() {
       <section id="finder" aria-labelledby="finder-title" className="section scroll-mt-20 bg-canvas-warm">
         <div className="container-site">
           <SectionIntro
-            title={<span id="finder-title">What do you want to run in a power cut?</span>}
-            lead="Add your appliances and choose how many hours of backup you need. We will suggest a system."
+            title={<span id="finder-title">Home &amp; small business calculator</span>}
+            lead="What do you want to run in a power cut? Add your appliances and choose how many hours of backup you need. We will suggest a system."
             split
             className="mb-8 lg:mb-10"
           />
@@ -158,6 +159,22 @@ export default function HomeRangePage() {
             className="mb-8 lg:mb-10"
           />
           <PremiumTeardown />
+          <div className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-12">
+            <MediaFrame
+              src="/images/factory/line/open-pack.webp"
+              alt="Open 5 kW Premium battery showing rows of cells joined by metal busbars and sensing wires"
+              ratio="5/4"
+              sizes="(min-width: 640px) 50vw, 100vw"
+              caption="The 5 kW Premium on the assembly line, wired and ready for its cover"
+            />
+            <MediaFrame
+              src="/images/factory/line/finished-pack.webp"
+              alt="Technician's hands holding the white front cover, with its round display, on a 5 kW Premium battery"
+              ratio="5/4"
+              sizes="(min-width: 640px) 50vw, 100vw"
+              caption="The front cover and display going on"
+            />
+          </div>
         </div>
       </section>
 

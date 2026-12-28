@@ -56,7 +56,30 @@ Last updated 26 Nov 2026. Local links work while `npm run dev` is running; live 
 | Tele-Rack 100 (10 kWh) | http://localhost:3000/products/tele-rack-100 | https://www.lith-on.com/products/tele-rack-100 |
 | Resi-Shield 120 (120 kWh) | http://localhost:3000/products/resi-shield-120 | https://www.lith-on.com/products/resi-shield-120 |
 | Solar-Hybrid 500 (500 kWh) | http://localhost:3000/products/solar-hybrid-500 | https://www.lith-on.com/products/solar-hybrid-500 |
-| Home & small business range (section, no detail pages) | http://localhost:3000/products#home-small-business | https://www.lith-on.com/products#home-small-business |
+
+## Home & small business (18 detail pages)
+
+| Product | Local | Live |
+|---|---|---|
+| Home & small business range | http://localhost:3000/products/home | https://www.lith-on.com/products/home |
+| 1 kW retrofit battery | http://localhost:3000/products/1kw-retrofit-battery | https://www.lith-on.com/products/1kw-retrofit-battery |
+| 2.5 kW retrofit battery | http://localhost:3000/products/2-5kw-retrofit-battery | https://www.lith-on.com/products/2-5kw-retrofit-battery |
+| 5 kW lithium battery ECO | http://localhost:3000/products/5kw-eco-battery | https://www.lith-on.com/products/5kw-eco-battery |
+| 5 kW lithium battery Premium | http://localhost:3000/products/5kw-premium-battery | https://www.lith-on.com/products/5kw-premium-battery |
+| 10 kW / 12 kW LFP battery | http://localhost:3000/products/10kw-12kw-lfp-battery | https://www.lith-on.com/products/10kw-12kw-lfp-battery |
+| 1 kVA inverter with built-in battery | http://localhost:3000/products/1kva-inverter-with-battery | https://www.lith-on.com/products/1kva-inverter-with-battery |
+| 2 kVA inverter with built-in battery | http://localhost:3000/products/2kva-inverter-with-battery | https://www.lith-on.com/products/2kva-inverter-with-battery |
+| 3 kVA inverter with built-in battery | http://localhost:3000/products/3kva-inverter-with-battery | https://www.lith-on.com/products/3kva-inverter-with-battery |
+| 5 kVA off-grid inverter | http://localhost:3000/products/5kva-off-grid-inverter | https://www.lith-on.com/products/5kva-off-grid-inverter |
+| 7.5 kVA off-grid inverter | http://localhost:3000/products/7-5kva-off-grid-inverter | https://www.lith-on.com/products/7-5kva-off-grid-inverter |
+| 10 kVA off-grid inverter | http://localhost:3000/products/10kva-off-grid-inverter | https://www.lith-on.com/products/10kva-off-grid-inverter |
+| 3.6 kW hybrid inverter with battery | http://localhost:3000/products/3-6kw-hybrid-inverter-with-battery | https://www.lith-on.com/products/3-6kw-hybrid-inverter-with-battery |
+| 5.5 kW hybrid inverter with battery | http://localhost:3000/products/5-5kw-hybrid-inverter-with-battery | https://www.lith-on.com/products/5-5kw-hybrid-inverter-with-battery |
+| 10 kW hybrid inverter with battery | http://localhost:3000/products/10kw-hybrid-inverter-with-battery | https://www.lith-on.com/products/10kw-hybrid-inverter-with-battery |
+| Hybrid solar inverter IP21 | http://localhost:3000/products/hybrid-solar-inverter-ip21 | https://www.lith-on.com/products/hybrid-solar-inverter-ip21 |
+| Hybrid solar inverter IP54 | http://localhost:3000/products/hybrid-solar-inverter-ip54 | https://www.lith-on.com/products/hybrid-solar-inverter-ip54 |
+| Stackable inverter system | http://localhost:3000/products/stackable-inverter-system | https://www.lith-on.com/products/stackable-inverter-system |
+| 5 kW e-rickshaw battery | http://localhost:3000/products/e-rickshaw-battery | https://www.lith-on.com/products/e-rickshaw-battery |
 
 ## Case studies (3 detail pages)
 

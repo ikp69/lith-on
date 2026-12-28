@@ -33,7 +33,7 @@ Treat `memory.md` as context, not as authority to override current instructions,
    - Avoid repetitive three-card grids. Use varied layouts: asymmetric editorial compositions, split image-and-text layouts, clean tabular specification matrixes, and full-bleed photography.
    - Restrained cards: 8px to 12px radii (`rounded-xl`), delicate 1px borders (`border-gray-200`), and soft ambient shadows (`shadow-sm`). No glowing borders or heavy glassmorphism.
 5. **Authentic Imagery & Engineering Assets**:
-   - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
+   - Use genuine product and facility imagery from `data-sources/` (Lith-On C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
    - Do not use generic residential solar stock imagery to represent commercial/utility BESS.
    - Generated renders, schematics and explainer animations of BESS and Lith-On hardware are allowed. Review new visuals on `/design-system` before they go live.
    - Where no source shows Lith-On's own design, a figure may show a "typical" example (say so in its title or caption), with no assumed numbers. Simulations with assumed inputs stay on `/design-system`, marked "assumed".

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { Reveal } from "@/components/motion/Reveal";
@@ -79,7 +80,7 @@ const STANDARDS: { code: string; name: string; scope: string; applies?: string[]
     code: "IP55 / IP67",
     name: "Enclosure protection",
     scope: "Outdoor cabinets are IP55-rated against dust and water jets; Lith-On 1 MWh cell compartments are IP67-sealed. Each product page lists its own rating.",
-    applies: ["C&I", "Lith-On 1 MWh", "Max-20HC"],
+    applies: ["Lith-On C&I", "Lith-On 1 MWh", "Max-20HC"],
   },
 ];
 
@@ -184,12 +185,24 @@ export default function CertificationsPage() {
       {/* CRT-03 */}
       <section aria-labelledby="documents-title" className="section bg-canvas-warm ground-pattern pattern-plus pattern-fade">
         <div className="container-site">
-          <SectionIntro
-            title={<span id="documents-title">Testing and documentation</span>}
-            lead="What our plant laboratory verifies, and what procurement teams can request for a project."
-            split
-            className="mb-8 lg:mb-10"
-          />
+          <div className="mb-12 grid items-center gap-10 lg:mb-16 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-5">
+              <SectionIntro
+                title={<span id="documents-title">Testing and documentation</span>}
+                lead="What our plant laboratory verifies, and what procurement teams can request for a project."
+                className="mb-0 lg:mb-0"
+              />
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <MediaFrame
+                src="/images/factory/line/cell-data-operator.webp"
+                alt="Lith-On operator at a desk with cell test results on screen and an open logbook"
+                ratio="3/2"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                caption="Recording cell test results at the Ghaziabad plant"
+              />
+            </div>
+          </div>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <DocList id="testing-title" title="Tested in-house" items={TESTING} />
             <DocList id="project-docs-title" title="Available for your project" items={PROJECT_DOCS} />

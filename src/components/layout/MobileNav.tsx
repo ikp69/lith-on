@@ -46,7 +46,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
+import { HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -216,6 +216,10 @@ function GroupPanel({ item, view, onView, onNavigate }: { item: NavItem; view: P
           <TileGrid links={HOME_NAV} onNavigate={onNavigate} />
           <Link href={HOME_RANGE_HREF} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
             Home & small business range
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href={HOME_CALCULATOR.href} onClick={onNavigate} className="flex min-h-11 items-center gap-2 text-body font-[500] text-lithon-blue">
+            {HOME_CALCULATOR.label}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </>

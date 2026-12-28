@@ -9,7 +9,7 @@ import { type HousePart, LadderHouse } from "@/components/home-range/LadderHouse
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
 import { HorizontalRail, type RailSeek, RailItem } from "@/components/system/HorizontalRail";
 import { SectionIntro } from "@/components/system/SectionIntro";
-import { type HomeProduct, homeProduct, productWhatsappLink } from "@/data/home-products";
+import { type HomeProduct, homeProductPath, homeProduct, productWhatsappLink } from "@/data/home-products";
 import { cn, lowerFirst } from "@/lib/utils";
 
 /**
@@ -124,7 +124,7 @@ function StopCard({ stop, p, active }: { stop: Stop; p: HomeProduct; active: boo
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Ask on WhatsApp<span className="sr-only"> about the {p.name} (opens in a new tab)</span>
           </a>
-          <Link href={`/products/home#${p.id}`} className={cn("group inline-flex min-h-10 items-center gap-2 text-small font-[500] text-ink-2 hover:text-ink rounded-sm", focusRing)}>
+          <Link href={homeProductPath(p)} className={cn("group inline-flex min-h-10 items-center gap-2 text-small font-[500] text-ink-2 hover:text-ink rounded-sm", focusRing)}>
             Details<span className="sr-only"> of the {p.name}</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           </Link>

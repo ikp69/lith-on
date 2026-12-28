@@ -4,7 +4,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { HOME_NAV, HOME_RANGE_HREF, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
+import { HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
@@ -134,6 +134,9 @@ function ProductsPanel({ item }: { item: NavItem }) {
             >
               See the home range
               <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            </Link>
+            <Link href={HOME_CALCULATOR.href} className="inline-flex min-h-9 items-center text-small text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue">
+              {HOME_CALCULATOR.label}
             </Link>
             <Link href="/distributor" className="inline-flex min-h-9 items-center text-small text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue">
               Become a dealer

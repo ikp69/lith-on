@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BeforeAfter } from "@/components/case-studies/BeforeAfter";
+import { SiteGallery, type SiteGalleryPhotos } from "@/components/case-studies/SiteGallery";
 import { DeckFigures } from "@/components/deck/DeckFigures";
 import { DeckTable } from "@/components/deck/DeckTable";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
@@ -36,8 +37,8 @@ interface CaseDetail {
   hero: { kind: "image"; src: string; alt: string; ratio?: string } | { kind: "needed"; subject: string; size: string } | { kind: "none" };
   /** The cost model behind the figures, shown as-is with a full-size link (source is internal, never rendered). */
   slide?: { src: string; width: number; height: number; alt: string; caption: string; source?: string };
-  /** Site photographs: one landscape, then portraits. Cropped to leave out people, GPS stamps and nameplates. */
-  photos?: { src: string; alt: string; caption: string }[];
+  /** Site photographs, shown as a mosaic under the heading in place of the hero photo (owner, 28 Dec 2026). No GPS stamps or nameplates. */
+  gallery?: SiteGalleryPhotos;
   stats: StatData[];
   economics: React.ComponentProps<typeof BeforeAfter>;
   facts: { label: string; value: string }[];
@@ -58,23 +59,68 @@ const CASES: CaseDetail[] = [
       alt: "Lith-On storage cabinets under a steel shelter at Invertis University",
       ratio: "4/5",
     },
-    photos: [
-      {
-        src: "/images/installations/invertis-yard-groundwork.webp",
-        alt: "Row of Lith-On cabinets, some still in protective wrap, on a concrete plinth beside a transformer",
+    gallery: {
+      lead: {
+        src: "/images/installations/invertis-team-on-site.webp",
+        alt: "Three people standing beside a row of Lith-On storage cabinets under a steel shelter at Invertis University",
+        caption: "The team on site",
+        width: 1600,
+        height: 1200,
+      },
+      wide: {
+        src: "/images/installations/invertis-yard-installation.webp",
+        alt: "Four Lith-On storage cabinets and an AC panel on a concrete plinth",
         caption: "The storage yard during installation",
+        width: 1152,
+        height: 519,
       },
-      {
-        src: "/images/installations/invertis-ac-panel-busbars.webp",
-        alt: "Open AC distribution panel with colour-coded busbars, a circuit breaker and a contactor",
-        caption: "AC distribution panel on campus",
-      },
-      {
-        src: "/images/installations/invertis-ac-panel-cables.webp",
-        alt: "Open AC distribution panel with colour-coded cables connected to a circuit breaker",
-        caption: "Cable connections in a second panel",
-      },
-    ],
+      pair: [
+        {
+          src: "/images/installations/invertis-campus-aerial.webp",
+          alt: "Aerial view of a long four-storey campus building with solar panels along its roof, surrounded by lawns and fields",
+          caption: "Campus building",
+          width: 1600,
+          height: 931,
+        },
+        {
+          src: "/images/installations/invertis-rooftop-solar.webp",
+          alt: "Rows of solar panels raised above a flat roof, around the inner courtyard of a campus building",
+          caption: "Rooftop solar",
+          width: 1600,
+          height: 926,
+        },
+      ],
+      row: [
+        {
+          src: "/images/installations/invertis-yard-groundwork.webp",
+          alt: "Row of Lith-On cabinets, some still in protective wrap, on a concrete plinth beside a transformer",
+          caption: "Cabinets on the new plinth",
+          width: 934,
+          height: 519,
+        },
+        {
+          src: "/images/installations/invertis-cabinets-sheltered.webp",
+          alt: "Lith-On storage cabinets under a steel shelter",
+          caption: "Cabinets",
+          width: 620,
+          height: 775,
+        },
+        {
+          src: "/images/installations/invertis-ac-panel-busbars.webp",
+          alt: "Open AC distribution panel with colour-coded busbars, a circuit breaker and a contactor",
+          caption: "AC panel",
+          width: 935,
+          height: 1100,
+        },
+        {
+          src: "/images/installations/invertis-ac-panel-cables.webp",
+          alt: "Open AC distribution panel with colour-coded cables connected to a circuit breaker",
+          caption: "Cabling",
+          width: 870,
+          height: 1024,
+        },
+      ],
+    },
     stats: [
       { value: 2.26, decimals: 2, prefix: "₹", unit: "Cr a year", label: "Net annual cash savings" },
       { value: 4.14, decimals: 2, prefix: "₹", unit: "Cr", label: "Annual diesel cost before" },
@@ -217,7 +263,7 @@ export default async function CaseStudyPage({ params }: Props) {
         title={c.heading}
         lead={c.lead}
         visual={
-          c.hero.kind === "none" ? undefined : (
+          c.hero.kind === "none" || c.gallery ? undefined : (
             <figure>
               {c.hero.kind === "image" ? (
                 <div className="relative overflow-hidden rounded-media bg-surface" style={{ aspectRatio: c.hero.ratio ?? "4/3" }}>
@@ -231,6 +277,14 @@ export default async function CaseStudyPage({ params }: Props) {
           )
         }
       />
+      {/* CSD-01b: site photographs, pulled up towards the heading */}
+      {c.gallery && (
+        <section aria-label={`Photographs from ${c.short}`} className="-mt-6 pb-14 lg:-mt-14 lg:pb-20">
+          <div className="container-site">
+            <SiteGallery photos={c.gallery} />
+          </div>
+        </section>
+      )}
       <section aria-label="Key figures" className="pb-14 lg:pb-24">
         <div className="container-site">
           <p className="mb-6 text-small text-ink-3">{c.place}</p>
@@ -284,7 +338,8 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       {/* CSD-03 */}
-      <section aria-labelledby="facts-title" className="section-tight bg-canvas-warm ground-pattern pattern-grid pattern-fade">
+      {/* White when it follows the warm economics section directly, so the two do not merge */}
+      <section aria-labelledby="facts-title" className={extra || c.slide ? "section-tight bg-canvas-warm ground-pattern pattern-grid pattern-fade" : "section-tight"}>
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
           <h2 id="facts-title" className="text-heading-1 text-ink lg:col-span-4">
             The project
@@ -299,27 +354,6 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </div>
       </section>
-
-      {/* CSD-03b: site photographs */}
-      {c.photos && (
-        <section aria-labelledby="photos-title" className="section-tight">
-          <div className="container-site">
-            <h2 id="photos-title" className="mb-8 text-heading-1 text-ink">
-              On site
-            </h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-              {c.photos.map((p, i) => (
-                <figure key={p.src} className={i === 0 ? "col-span-2" : undefined}>
-                  <div className={`relative overflow-hidden rounded-media bg-surface ${i === 0 ? "aspect-[9/5] lg:aspect-auto lg:h-[340px]" : "aspect-[17/20] lg:aspect-auto lg:h-[340px]"}`}>
-                    <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} quality={80} className="object-cover" />
-                  </div>
-                  <figcaption className="mt-3 text-small text-ink-3">{p.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* CSD-04 */}
       <ClosingCTA

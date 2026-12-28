@@ -70,7 +70,7 @@ const TYPE = [
   ["display-l", "text-display-l", "Engineered in Noida", "64 / 36px · 300"],
   ["heading-1", "text-heading-1", "Four product families", "48 / 30px · 400"],
   ["heading-2", "text-heading-2", "Sub-20ms cutover", "32 / 24px · 500"],
-  ["heading-3", "text-heading-3", "C&I 261 kWh", "22 / 19px · 500"],
+  ["heading-3", "text-heading-3", "Lith-On C&I 261 kWh", "22 / 19px · 500"],
   ["lead", "text-lead", "One sentence that sets up the section and stops there.", "20 / 17px · 400"],
   ["body", "text-body", "Running text sits at 17px on desktop and 16px on phones, with a 1.65 line height and a 68-character measure for comfortable reading.", "17 / 16px · 400"],
   ["small", "text-small", "Captions and metadata", "14px · 400"],
@@ -93,7 +93,7 @@ const SWATCHES = [
 
 const PRODUCTS = [
   { name: "Lith-On-50", capacity: "50 kWh", note: "Modular compact cabinet, scalable", img: "/images/products/lithon-module-clean.png" },
-  { name: "C&I", capacity: "261 kWh", note: "125 kW outdoor all-in-one cabinet", img: "/images/products/bess-cabinet-clean.png" },
+  { name: "Lith-On C&I", capacity: "261 kWh", note: "125 kW outdoor all-in-one cabinet", img: "/images/products/bess-cabinet-clean.png" },
   { name: "Max-20HC-5000", capacity: "5,000 kWh", note: "2.5 MW in a 20-ft high-cube container", img: "/images/products/container-bess-clean.png" },
 ];
 
@@ -120,7 +120,7 @@ export default function DesignSystemPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Design system" }]}
         extra={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-x-5 gap-y-2 text-small">
-            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "WordReveal", "Volty", "Offices", "DieselCompare"].map((s) => (
+            {["GroundsV2", "Grounds", "Patterns", "Type", "Colour", "Buttons", "Intros", "Heroes", "Media", "Stats", "Bento", "Anatomy", "BMS", "IceBattery", "Cell", "Safety", "HomeBattery", "Factory", "HomeHero", "HomeLadder", "WhyTabs", "WhyBento2", "Rails", "Modes", "Stacked", "SolarCycle", "Microgrid", "Story", "Closing", "Motion", "WordReveal", "Volty", "Offices", "HomeProductDetails", "DieselCompare"].map((s) => (
               <a key={s} href={`#${s}`} className="text-lithon-blue underline-offset-4 hover:underline">
                 {s}
               </a>
@@ -244,7 +244,7 @@ export default function DesignSystemPage() {
             lead="Industrial battery energy storage, engineered and manufactured in Ghaziabad."
             primary={{ label: "Request sizing", href: "/contact" }}
             secondary={{ label: "Explore products", href: "/products" }}
-            product={{ src: "/images/products/bess-cabinet-clean.png", alt: "C&I 261 kWh outdoor BESS cabinet" }}
+            product={{ src: "/images/products/bess-cabinet-clean.png", alt: "Lith-On C&I 261 kWh outdoor BESS cabinet" }}
             scene={{ src: "/images/hero-sec/scene-industrial.webp", alt: "", illustrative: true }}
             footnote="250 MWh annual capacity · 500+ MWh deployed · 25+ countries"
           />
@@ -264,10 +264,10 @@ export default function DesignSystemPage() {
             title={["Engineered in-house,", "from cell to cloud"]}
             lead="Four technologies that let Lith-On systems run hotter, switch faster and last longer."
             index={[
-              { label: "IceBattery® ceramic shield", href: "#Story" },
-              { label: "Sub-20ms cutover", href: "#Story" },
-              { label: "In-house BMS, PCS and EMS", href: "#Story" },
-              { label: "Tier-1 LiFePO4 cells", href: "#Story" },
+              { label: "IceBattery® ceramic shield", href: "#IceBattery" },
+              { label: "Sub-20ms cutover", href: "#Cutover" },
+              { label: "In-house BMS, PCS and EMS", href: "#BMS" },
+              { label: "Tier-1 LiFePO4 cells", href: "#Cell" },
             ]}
           />
           <p className="container-site text-label text-ink-3">4 · Utility</p>
@@ -818,9 +818,9 @@ export default function DesignSystemPage() {
               label="Lith-On C&I battery systems on site"
               sizes="(min-width: 1024px) 60vw, 100vw"
               images={[
-                { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
+                { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "Lith-On C&I 261 kWh outdoor cabinet beside a plant building" },
                 { src: "/images/vivek/products/magna-ci-260-factory-floor.webp", alt: "Magna C&I cabinet with control display on a factory floor" },
-                { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+                { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "Lith-On C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
                 { src: "/images/vivek/products/lithon-50-factory-floor.webp", alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
               ]}
             />
@@ -845,8 +845,8 @@ export default function DesignSystemPage() {
         <div className="container-site pb-20">
           <HotspotFigure
             cutout
-            image={{ src: MAGNA.image ?? "", alt: "C&I 261 kWh outdoor cabinet, front and right side", width: 709, height: 1044 }}
-            caption="C&I 261 kWh (LO-MC-260)"
+            image={{ src: MAGNA.image ?? "", alt: "Lith-On C&I 261 kWh outdoor cabinet, front and right side", width: 709, height: 1044 }}
+            caption="Lith-On C&I 261 kWh (LO-MC-260)"
             points={[
               { id: "cooling", x: 10, y: 29, title: "Cooling", text: MAGNA.coolingMethod },
               { id: "enclosure", x: 19, y: 46, title: "Enclosure", text: MAGNA.enclosureRating },
@@ -900,6 +900,14 @@ export default function DesignSystemPage() {
               { title: "Mechanical", rows: [["Enclosure", MAGNA.enclosureRating], ["Dimensions", MAGNA.dimensions]] },
             ]}
           />
+        </div>
+      </Block>
+
+      <Block id="HomeProductDetails" title="Home product pages: highlights and specifications (live)" note="Live on /products/[slug] for the home range since 28 Dec 2026 (owner approval), replacing the plain lists. Highlights on a blue tile with icons, partner products shown as photos, versions side by side, and the front photo with its real width and height drawn on it. Facts from src/data/home-products.ts.">
+        <div className="container-site pb-20">
+          <Button href="/design-system/product-details" variant="secondary">
+            Open the preview
+          </Button>
         </div>
       </Block>
 

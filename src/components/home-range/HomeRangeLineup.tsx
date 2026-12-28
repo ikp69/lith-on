@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
-import { HOME_PRODUCTS, HOME_SCALE_MM, homeProduct } from "@/data/home-products";
+import { HOME_PRODUCTS, HOME_SCALE_MM, homeProduct, homeProductPath } from "@/data/home-products";
 
 /**
  * /products/home hero lineup, built like the BESS catalogue lineup
@@ -32,8 +33,8 @@ export function HomeRangeLineup() {
             return (
               <li key={item.id} className="h-64 min-w-0 flex-1 sm:h-auto">
                 <Reveal delay={0.15 + i * 0.09} distance={32} className="h-full">
-                  <a
-                    href={`#${item.id}`}
+                  <Link
+                    href={p ? homeProductPath(p) : `#${item.id}`}
                     className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
                   >
                     {/* Image area: every product stands on the same floor line */}
@@ -56,7 +57,7 @@ export function HomeRangeLineup() {
                         {item.meta}
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </Reveal>
               </li>
             );

@@ -40,7 +40,7 @@ Unlike domestic assemblers who rely on generic third-party parts, Lith-On manufa
 
 ## Featured Product Series
 
-### C&I Series (Commercial & Industrial)
+### Lith-On C&I Series (Commercial & Industrial)
 - **Capacity**: 261 kWh | **Power Rating**: 125 kW
 - **Enclosure**: All-in-one IP55 outdoor liquid/air-cooled cabinet
 - **Applications**: Factories, commercial office parks, hospitals, shopping malls, educational universities

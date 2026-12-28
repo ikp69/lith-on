@@ -20,7 +20,7 @@ Every coding agent working on the UI **must read `design.md`** before implementi
   - Open editorial layouts: image-led heroes, split asymmetric compositions, clean specification tables, and selective overlapping panels.
   - Avoid repetitive three-card grids. Avoid enclosing every paragraph inside a boxed card.
 - **Asset Authenticity**:
-  - Use genuine product and facility imagery from `data-sources/` (C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
+  - Use genuine product and facility imagery from `data-sources/` (Lith-On C&I 261 kWh, Lith-On 1 MWh, Lith-On-50, Max-20HC-5000, Ghaziabad 20,000 sq. ft. plant).
   - Do NOT substitute generic residential rooftop solar imagery when discussing commercial or utility BESS.
   - Generated renders, schematics and explainer animations of BESS and Lith-On hardware (exploded views, teardowns, cutaways, isometric figures) are allowed.
   - "Typical" figures (decided 12 Dec 2026): where no source describes Lith-On's own design, a figure may show a typical example built from general industry layouts (for example a typical home battery or a typical BESS container). It must say "typical" in its title or caption and must not present itself as a specific Lith-On product, site or system. It carries no assumed numbers: every figure, dimension or rating shown still comes from a cited source. Simulations built on assumed inputs (for example a production line with assumed cycle times) stay on `/design-system`, marked "assumed", until real inputs replace them.

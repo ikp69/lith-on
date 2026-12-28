@@ -50,14 +50,14 @@ const PRODUCTS: RailProduct[] = [
   },
   {
     slug: "ci-261",
-    name: "C&I",
+    name: "Lith-On C&I",
     kwh: 261,
     capacity: "261",
     capacityUnit: "kWh",
     axisLabel: "261",
     power: "125 kW",
     format: "Outdoor all-in-one IP55 cabinet",
-    image: { src: "/images/vivek/products/lt215-front-square-trim.webp", width: 841, height: 1420, alt: "C&I all-in-one energy storage cabinet with ventilation grille" },
+    image: { src: "/images/vivek/products/lt215-front-square-trim.webp", width: 841, height: 1420, alt: "Lith-On C&I all-in-one energy storage cabinet with ventilation grille" },
   },
   {
     slug: "lithon-1mwh",
@@ -147,7 +147,7 @@ function ProductItem({ product, active }: { product: RailProduct; active: boolea
         </dl>
         <div className="mt-auto pt-5 pl-4 sm:pl-5">
           <Button href={`/products/${product.slug}`} variant="tertiary">
-            View {product.name.split(" ")[0]}
+            View {product.name}
           </Button>
         </div>
       </div>

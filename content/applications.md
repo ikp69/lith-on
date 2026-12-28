@@ -39,7 +39,7 @@ Lith-On Battery Energy Storage Systems (BESS) are engineered to resolve acute po
 
 ### 2. Commercial Buildings, Malls & Tech Parks
 - **The Challenge**: Commercial facilities under Time-of-Day (ToD) electricity tariffs face exorbitant peak-hour energy rates and heavy Maximum Demand Charges when cooling systems, chillers, and tenant appliances surge simultaneously.
-- **The Lith-On Solution**: C&I 261 kWh systems configured for autonomous peak shaving and tariff arbitrage.
+- **The Lith-On Solution**: Lith-On C&I 261 kWh systems configured for autonomous peak shaving and tariff arbitrage.
 - **Key Outcomes**:
   - Charges during low-cost off-peak grid hours and discharges during peak tariff windows.
   - Automatically clips demand spikes, keeping maximum registered kVA safely below contracted billing thresholds.

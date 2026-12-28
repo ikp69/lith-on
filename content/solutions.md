@@ -1,6 +1,6 @@
 ---
 title: "BESS & Lithium Battery Solutions | Lith-On Product Catalog"
-description: "Explore Lith-On's comprehensive line of Battery Energy Storage Systems: C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh Container, and Max-20HC 5.0 MWh utility storage."
+description: "Explore Lith-On's comprehensive line of Battery Energy Storage Systems: Lith-On C&I 261 kWh, Lith-On-50 50 kWh, Lith-On 1 MWh Container, and Max-20HC 5.0 MWh utility storage."
 slug: "solutions"
 ---
 
@@ -12,7 +12,7 @@ Lith-On designs, manufactures, and integrates energy storage solutions across fo
 
 ## Technical Specifications Matrix
 
-| Technical Parameter | C&I Series | Lith-On-50 Compact ESS | Lith-On 1 MWh All-in-One Container | Max-20HC-5000 Utility |
+| Technical Parameter | Lith-On C&I Series | Lith-On-50 Compact ESS | Lith-On 1 MWh All-in-One Container | Max-20HC-5000 Utility |
 |---|---|---|---|---|
 | **Nominal Energy Capacity** | 261 kWh | 50 kWh (scalable) | 1 MWh | 5,000 kWh (5.0 MWh) |
 | **Rated Output Power** | 125 kW | 48 kW | 500 kW | 1,250 kW (1.25 MW) |
@@ -31,7 +31,7 @@ Lith-On designs, manufactures, and integrates energy storage solutions across fo
 
 ## Product Deep Dives
 
-### 1. C&I Series (261 kWh / 125 kW)
+### 1. Lith-On C&I Series (261 kWh / 125 kW)
 Designed for commercial real estate, manufacturing plants, educational campuses, and retail malls.
 - **Form Factor**: Outdoor all-in-one IP55 enclosure with a compact footprint requiring 50% less space than an equivalent diesel generator set.
 - **Smart Peak Shaving**: Automatically caps maximum demand spikes, preventing costly utility penalties.

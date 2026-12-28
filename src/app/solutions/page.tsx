@@ -25,10 +25,11 @@ export const metadata: Metadata = pageMetadata({
 
 const V = "/images/vivek/products";
 const DC_SLIDES: CarouselImage[] = [
-  { src: `${V}/lt215-outdoor-plant.webp`, alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
+  { src: `${V}/lt215-outdoor-plant.webp`, alt: "Lith-On C&I 261 kWh outdoor cabinet beside a plant building" },
   { src: `${V}/magna-ci-260-factory-floor.webp`, alt: "Magna C&I cabinet with control display on a factory floor" },
-  { src: `${V}/lt215-indoor-plant.webp`, alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+  { src: `${V}/lt215-indoor-plant.webp`, alt: "Lith-On C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
   { src: `${V}/lithon-50-factory-floor.webp`, alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
+  { src: "/images/products/rack/rack-modules.webp", alt: "Two Tele-Rack 100 modules mounted in an open rack cabinet" },
 ];
 
 /**

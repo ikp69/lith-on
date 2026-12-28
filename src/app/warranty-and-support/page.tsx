@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CountUp } from "@/components/motion/CountUp";
 import { Button } from "@/components/system/Button";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionNav } from "@/components/system/SectionNav";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -169,14 +170,22 @@ export default function WarrantyAndSupportPage() {
 
       {/* WAR-04: no response-time commitment on this page (owner decision 29 Nov 2026) */}
       <section id="parts" aria-labelledby="parts-title" className="section-tight scroll-mt-32 bg-canvas-warm ground-pattern pattern-cells pattern-fade">
-        <div className="container-site">
-          <SectionIntro
-            title={<span id="parts-title">Diagnostics and spare parts</span>}
-            lead="Remote diagnostics run 24/7. Replacement modules, BMS boards and contactors ship directly from our Ghaziabad plant."
-            split
-          />
-          <div className="mt-2 space-y-6">
-            <StatBand stats={SERVICE_STATS} leadFirst={false} className="md:grid-cols-2 xl:max-w-3xl" />
+        <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-7">
+            <SectionIntro
+              title={<span id="parts-title">Diagnostics and spare parts</span>}
+              lead="Remote diagnostics run 24/7. Replacement modules, BMS boards and contactors ship directly from our Ghaziabad plant."
+            />
+            <StatBand stats={SERVICE_STATS} leadFirst={false} className="md:grid-cols-2" />
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <MediaFrame
+              src="/images/factory/line/bms-board-check.webp"
+              alt="Lith-On technician checking a battery management board above an open battery pack"
+              ratio="4/5"
+              sizes="(min-width: 1024px) 30vw, 100vw"
+              caption="Checking a BMS board at the Ghaziabad plant"
+            />
           </div>
         </div>
       </section>

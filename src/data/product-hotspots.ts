@@ -40,7 +40,7 @@ export const PRODUCT_HOTSPOTS: Record<string, ProductHotspots> = {
     src: "/images/products/catalogue/lt215.webp",
     width: 947,
     height: 1600,
-    alt: "C&I 261 kWh outdoor cabinet, front and left side",
+    alt: "Lith-On C&I 261 kWh outdoor cabinet, front and left side",
     markers: [
       { id: "cooling", x: 64, y: 74, title: "Cooling", field: "coolingMethod" },
       { id: "enclosure", x: 35, y: 43, title: "Enclosure", field: "enclosureRating" },

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blog";
+import { HOME_PRODUCTS, homeProductPath } from "@/data/home-products";
 import { PRODUCTS_DATA } from "@/data/products";
 import { SITE_URL } from "@/lib/site";
 
@@ -42,6 +43,6 @@ const STATIC_PATHS = [
  * changeFrequency.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [...STATIC_PATHS, ...PRODUCTS_DATA.map((p) => `/products/${p.slug}`)];
+  const paths = [...STATIC_PATHS, ...PRODUCTS_DATA.map((p) => `/products/${p.slug}`), ...HOME_PRODUCTS.map(homeProductPath)];
   return [...paths.map((path) => ({ url: `${SITE_URL}${path}` })), ...BLOG_POSTS.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.published }))];
 }

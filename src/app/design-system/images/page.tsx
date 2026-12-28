@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 /**
  * Internal: the new image set in data-sources/lith-on-vivek (copied to
  * public/images/vivek) beside the image each one would replace on the live site,
- * for the owner to approve slot by slot. Nothing here is on a live page yet.
+ * for the owner to approve slot by slot. The "shoot" group holds the factory
+ * photoshoot pictures approved on 28 Dec 2026.
  * Not linked from the site, not indexed.
  */
 export const metadata: Metadata = {
@@ -43,6 +44,80 @@ type Group = { id: string; title: string; intro: string; slots: Slot[] };
 
 const GROUPS: Group[] = [
   {
+    id: "shoot",
+    title: "Factory photoshoot: more photos (28 Dec 2026)",
+    intro:
+      "Pictures from the factory photoshoot, approved by the owner and live since 28 Dec 2026. “Before” shows what each slot had.",
+    slots: [
+      {
+        id: "shoot-tele-rack",
+        title: "Tele-Rack 100: first product photo",
+        where: "/products/tele-rack-100, its catalogue cards, and the telecom section on /solutions",
+        current: null,
+        currentNote: "Photo needed",
+        candidates: ["/images/products/rack/tele-rack-module.webp", "/images/products/rack/tele-rack-cabinet.webp", "/images/products/rack/rack-modules.webp"],
+        verdict: "fills",
+        note: "Owner confirmed these are the Tele-Rack 100. Two cut-outs for the product page and catalogue, and one photo in its rack.",
+        kind: "cutout",
+      },
+      {
+        id: "shoot-home-inside",
+        title: "Home battery: open pack and finished pack",
+        where: "New slot on /products/home, under “What is inside a home battery”",
+        current: null,
+        currentNote: "No photo today, only the interactive teardown",
+        candidates: ["/images/factory/line/open-pack.webp", "/images/factory/line/finished-pack.webp"],
+        verdict: "fills",
+        note: "Real photos of the 5 kW Premium below the teardown figure. The round display matches its studio photo.",
+        kind: "cutout",
+      },
+      {
+        id: "shoot-warranty",
+        title: "Diagnostics and spare parts",
+        where: "New slot on /warranty-and-support#parts",
+        current: null,
+        currentNote: "No photo today",
+        candidates: ["/images/factory/line/bms-board-check.webp"],
+        verdict: "fills",
+        note: "A technician checking a BMS board, beside the text saying BMS boards ship from the Ghaziabad plant.",
+        kind: "cutout",
+      },
+      {
+        id: "shoot-certifications",
+        title: "Tested in-house",
+        where: "New slot on /certifications, in “Testing and documentation”",
+        current: null,
+        currentNote: "No photo today",
+        candidates: ["/images/factory/line/cell-data-operator.webp"],
+        verdict: "fills",
+        note: "An operator recording cell test data.",
+        kind: "scene",
+      },
+      {
+        id: "shoot-distributor",
+        title: "Supply from the Ghaziabad plant",
+        where: "New slot on /distributor, in “Why partner with Lith-On”",
+        current: null,
+        currentNote: "No photo today",
+        candidates: ["/images/factory/line/closing-pack.webp"],
+        verdict: "fills",
+        note: "A technician fitting the cover on a finished battery. Cropped to leave out the station sign, which is misspelled (“Enclosuer”).",
+        kind: "scene",
+      },
+      {
+        id: "shoot-double-door",
+        title: "Double-door cabinet",
+        where: "/services, in “Field service”; as a cut-out, the product image of Solar-Hybrid 500",
+        current: null,
+        currentNote: "No photo today",
+        candidates: ["/images/factory/line/double-door-cabinet.webp", "/images/products/ci-double-door-cabinet.webp"],
+        verdict: "fills",
+        note: "Owner: this is a C&I product. Solar-Hybrid 500 was the C&I product without an image.",
+        kind: "cutout",
+      },
+    ],
+  },
+  {
     id: "cutouts",
     title: "Product cut-outs",
     intro:
@@ -61,7 +136,7 @@ const GROUPS: Group[] = [
       },
       {
         id: "lt215",
-        title: "C&I 261 kWh (file name lt215)",
+        title: "Lith-On C&I 261 kWh (file name lt215)",
         where: "Same places as above, plus /products/ci-261 and the mode diagram on /technology (ModeDiagram.tsx)",
         current: "/images/products/catalogue/lt215.webp",
         candidates: [`${V}/products/lt215-front-square.webp`, `${V}/products/lt215-angle-square.webp`],
@@ -399,7 +474,7 @@ function SlotRow({ slot }: { slot: Slot }) {
         {slot.candidates.map((c, i) => (
           <div key={c}>
             <p className="mb-2 text-label text-lithon-blue">{slot.candidates.length > 1 ? `New, option ${i + 1}` : "New"}</p>
-            <Frame src={c} kind={slot.kind} caption={c.replace(`${V}/`, "lith-on-vivek/")} />
+            <Frame src={c} kind={slot.kind} caption={c.replace(`${V}/`, "lith-on-vivek/").replace("/images/", "")} />
           </div>
         ))}
       </div>
@@ -420,10 +495,10 @@ export default function ImageSwapReviewPage() {
         </p>
         <h1 className="mt-3 text-heading-1 font-light text-ink">Image swap review</h1>
         <p className="mt-4 text-body text-ink-2 measure">
-          The 31 images in <code>data-sources/lith-on-vivek</code>, each beside the image it would replace on the live site.
-          Owner decisions applied 19 Dec 2026: every slot was taken except the Invertis campus section, the home-range hero (unchanged) and the two
+          The factory photoshoot pictures added 28 Dec 2026, then the 31 images in <code>data-sources/lith-on-vivek</code>, each beside the image it would replace on the live site.
+          Owner decisions on the 31 images, applied 19 Dec 2026: every slot was taken except the Invertis campus section, the home-range hero (unchanged) and the two
           &ldquo;Keep current&rdquo; slots. Where several options were chosen they show as a swipeable gallery; the closing
-          section on /products cross-fades its three images. This page stays as the before-and-after record.
+          section on /products cross-fades its three images. Those groups stay as the before-and-after record.
         </p>
         <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           {(Object.keys(VERDICT) as Verdict[]).map((k) => (

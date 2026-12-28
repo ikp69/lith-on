@@ -1,13 +1,14 @@
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { StackedPlates } from "@/components/home-range/StackedPlates";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { HOME_SCALE_MM, type HomeProduct, productWhatsappLink } from "@/data/home-products";
+import { HOME_SCALE_MM, type HomeProduct, homeProductPath, productWhatsappLink } from "@/data/home-products";
 import { cn, lowerFirst } from "@/lib/utils";
 
 /**
- * Building blocks for home-range products, shared by the list view, the grid
- * cards and the specification dialog (HomeRangeBrowser). No prices (owner,
+ * Building blocks for home-range products, used by the list view
+ * (HomeRangeBrowser). No prices (owner,
  * 7 Dec 2026); the action is WhatsApp, pre-filled with the model.
  */
 
@@ -158,7 +159,9 @@ export function ProductListEntry({ p }: { p: HomeProduct }) {
           so a tall open panel can always be read to its end. */}
       <div className="min-w-0 sm:sticky sm:top-60 sm:self-start sm:has-[details[open]]:static lg:top-44">
         <h3 id={`${p.id}-name`} className="text-heading-3 text-ink">
-          {p.name}
+          <Link href={homeProductPath(p)} className={cn("rounded-sm hover:text-lithon-blue", focusRing)}>
+            {p.name}
+          </Link>
         </h3>
         <p className="tabular mt-1 text-small text-ink-3">{p.tags.join(" · ")}</p>
         {p.variants && (
@@ -177,7 +180,13 @@ export function ProductListEntry({ p }: { p: HomeProduct }) {
             <ProductSpecs p={p} />
           </div>
         </details>
-        <WhatsAppProductLink p={p} className="mt-3" />
+        <div className="mt-3 flex flex-wrap items-center gap-x-6">
+          <Link href={homeProductPath(p)} className={cn("group inline-flex min-h-11 items-center gap-2 text-small font-[500] text-lithon-blue", focusRing)}>
+            View product<span className="sr-only">: {p.name}</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
+          <WhatsAppProductLink p={p} />
+        </div>
       </div>
     </article>
   );

@@ -142,15 +142,15 @@ export const PRODUCTS_DATA: ProductDetail[] = [
   {
     id: "ci-261",
     slug: "ci-261",
-    name: "C&I 261 kWh",
+    name: "Lith-On C&I 261 kWh",
     modelCode: "LO-MC-260",
     tagline: "All-in-One Outdoor BESS Cabinet with Integrated Bi-directional PCS",
     category: "Commercial",
     image: "/images/vivek/products/lt215-front-square-trim.webp",
     gallery: ["/images/vivek/products/lt215-angle-square-trim.webp"],
     scenes: [
-      { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "C&I 261 kWh outdoor cabinet beside a plant building" },
-      { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+      { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "Lith-On C&I 261 kWh outdoor cabinet beside a plant building" },
+      { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "Lith-On C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
     ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "261 kWh",
@@ -198,7 +198,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     ],
     documents: [
       {
-        title: "C&I 261 kWh Technical Datasheet",
+        title: "Lith-On C&I 261 kWh Technical Datasheet",
         type: "datasheet",
         format: "PDF",
         downloadUrl: "/contact?doc=ci-261-datasheet"
@@ -210,11 +210,11 @@ export const PRODUCTS_DATA: ProductDetail[] = [
         downloadUrl: "/contact?doc=ci-261-manual"
       }
     ],
-    overview: "The C&I 261 kWh is Lith-On's flagship commercial energy storage solution, purpose-built for Indian facilities facing steep maximum demand surcharges, sudden grid voltage sags, and mandatory CAQM GRAP winter diesel generator bans. Integrating high-voltage Tier-1 LiFePO4 cells, a bi-directional PCS inverter, and autonomous EMS firmware inside a single weatherproof IP55 cabinet, it eliminates the need for expensive dedicated inverter rooms.",
+    overview: "The Lith-On C&I 261 kWh is Lith-On's flagship commercial energy storage solution, purpose-built for Indian facilities facing steep maximum demand surcharges, sudden grid voltage sags, and mandatory CAQM GRAP winter diesel generator bans. Integrating high-voltage Tier-1 LiFePO4 cells, a bi-directional PCS inverter, and autonomous EMS firmware inside a single weatherproof IP55 cabinet, it eliminates the need for expensive dedicated inverter rooms.",
     faqs: [
       {
-        question: "Can the C&I 261 kWh completely replace our commercial facility's diesel generator?",
-        answer: "Yes. For essential base loads such as high-rise elevators, emergency fire booster pumps, data server rooms, and staircase lighting, the C&I provides seamless sub-20ms power switchover, eliminating the 15–30 second blackout delay inherent in mechanical diesel generators."
+        question: "Can the Lith-On C&I 261 kWh completely replace our commercial facility's diesel generator?",
+        answer: "Yes. For essential base loads such as high-rise elevators, emergency fire booster pumps, data server rooms, and staircase lighting, the Lith-On C&I provides seamless sub-20ms power switchover, eliminating the 15–30 second blackout delay inherent in mechanical diesel generators."
       },
       {
         question: "How does the IceBattery® coating benefit this cabinet in extreme North Indian heat?",
@@ -603,7 +603,10 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-TR-100",
     tagline: "48V Telecom & Edge Computing Rack-Mount Lithium Module",
     category: "Modular",
-    image: null,
+    // Owner, 28 Dec 2026: the rack modules in the factory photoshoot are the Tele-Rack 100
+    image: "/images/products/rack/tele-rack-module.webp",
+    gallery: ["/images/products/rack/tele-rack-cabinet.webp"],
+    scenes: [{ src: "/images/products/rack/rack-modules.webp", alt: "Two Tele-Rack 100 modules mounted in an open rack cabinet" }],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "10 kWh (51.2V / 200Ah)",
     packBuild: { volts: 51.2, ah: 200 },
@@ -744,7 +747,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     modelCode: "LO-SH-500",
     tagline: "Integrated Solar PV + BESS Hybrid System for C&I Self-Consumption",
     category: "Commercial",
-    image: null,
+    // Owner, 28 Dec 2026: the double-door cabinet is a C&I product; use it where a C&I image is missing
+    image: "/images/products/ci-double-door-cabinet.webp",
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "500 kWh",
     powerRating: "250 kW PCS + 300 kWp Solar Inverter",

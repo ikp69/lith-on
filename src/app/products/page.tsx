@@ -6,6 +6,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { HOME_PRODUCTS } from "@/data/home-products";
+import { HOME_CALCULATOR } from "@/data/navigation";
 import { PRODUCTS_DATA } from "@/data/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -59,6 +60,7 @@ const DOORS = [
 const MORE = [
   { label: "Datasheets and downloads", href: "/resources" },
   { label: "Savings calculator", href: "/calculator" },
+  HOME_CALCULATOR,
   { label: "Warranty and support", href: "/warranty-and-support" },
   { label: "Become a dealer", href: "/distributor" },
 ];

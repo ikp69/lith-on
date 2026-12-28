@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
-import { HOME_NAV, HOME_RANGE_HREF } from "@/data/navigation";
+import { HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF } from "@/data/navigation";
 
 /**
  * Home-range row under the business product rail on the homepage, so the
@@ -25,6 +25,13 @@ export function HomeRangeStrip() {
             className="group/ov mt-5 inline-flex min-h-10 items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
           >
             See the home range
+            <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+          </Link>
+          <Link
+            href={HOME_CALCULATOR.href}
+            className="group/ov flex min-h-10 w-fit items-center gap-2 text-body font-[500] text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
+          >
+            {HOME_CALCULATOR.label}
             <ArrowRight className="h-4 w-4 transition-transform group-hover/ov:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           </Link>
         </div>

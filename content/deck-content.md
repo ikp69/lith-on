@@ -374,7 +374,7 @@ _Which Lith-On system suits each part of a campus_
 
 | Campus zone | What it needs | System |
 |---|---|---|
-| Academic blocks and administration | Daytime peak shaving of air-conditioning demand charges | C&I 261 kWh |
+| Academic blocks and administration | Daytime peak shaving of air-conditioning demand charges | Lith-On C&I 261 kWh |
 | Student hostels | Silent backup at night, storing daytime solar | Lith-On-50 (50 kWh) |
 | Research labs and data centres | Building-scale UPS with sub-20 ms switchover for sensitive instruments | Lith-On 1 MWh |
 | Campus substation and microgrid hub | Stabilising the 33/11 kV supply, energy arbitrage, a closed-loop campus microgrid | Max-20HC-5000 (5 MWh) |
@@ -677,7 +677,7 @@ LiFePO4 batteries designed for electric rickshaws.
 - **Component:** Product detail page
 - **Source:** BESS presentation for universities p.4
 
-- **C&I 261 kWh:** Academic and office blocks: daytime peak shaving of air-conditioning demand charges. → `/products/ci-261`
+- **Lith-On C&I 261 kWh:** Academic and office blocks: daytime peak shaving of air-conditioning demand charges. → `/products/ci-261`
 - **Lith-On-50:** Hostels and residential blocks: silent night-time backup, storing daytime solar. → `/products/lithon-50`
 - **Lith-On 1 MWh:** Labs and data centres: building-scale UPS with sub-20 ms switchover for sensitive equipment. → `/products/lithon-1mwh`
 - **Max-20HC-5000:** Campus or site substations: stabilising the 33/11 kV supply, energy arbitrage and microgrid control. → `/products/max-20hc`

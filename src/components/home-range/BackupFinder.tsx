@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { PhotoNeeded } from "@/components/system/PhotoNeeded";
-import { APPLIANCES, HOME_SYSTEMS, type HomeSystem, homeProduct, LOAD_PRESETS, type Load, whatsappLink } from "@/data/home-products";
+import { APPLIANCES, HOME_SYSTEMS, type HomeSystem, homeProduct, homeProductPath, LOAD_PRESETS, type Load, whatsappLink } from "@/data/home-products";
 import { cn } from "@/lib/utils";
 
 /**
@@ -37,6 +37,10 @@ const peakWatts = (load: Load) => {
 const fits = (s: HomeSystem, w: number, peak: number) => w > 0 && s.watts >= w * 1.1 && s.watts * 1.5 >= peak;
 const backupHours = (s: HomeSystem, w: number) => (w > 0 ? (s.wh * 0.95 * 0.9) / w : 0);
 const nameOf = (s: HomeSystem) => homeProduct(s.productId)?.name ?? s.productId;
+const pathOf = (s: HomeSystem) => {
+  const p = homeProduct(s.productId);
+  return p ? homeProductPath(p) : "/products/home";
+};
 
 function recommend(w: number, peak: number, target: number) {
   const fit = HOME_SYSTEMS.filter((s) => fits(s, w, peak)).sort((a, b) => a.watts - b.watts || a.wh - b.wh);
@@ -93,7 +97,7 @@ export function BackupFinder() {
   const recName = rec ? nameOf(rec) : "";
   const recProduct = rec ? homeProduct(rec.productId) : undefined;
   const message = rec
-    ? `Hello Lith-On, your backup finder suggested the ${recName}${rec.note ? ` (${rec.note.toLowerCase()})` : ""} for my ${fmtW(w)} load with ${hours} hours of backup. Please share details and the nearest dealer.`
+    ? `Hello Lith-On, your home calculator suggested the ${recName}${rec.note ? ` (${rec.note.toLowerCase()})` : ""} for my ${fmtW(w)} load with ${hours} hours of backup. Please share details and the nearest dealer.`
     : "";
 
   return (
@@ -240,13 +244,13 @@ export function BackupFinder() {
                   short={!meetsTarget}
                   note={meetsTarget ? `Meets your ${hours} h target.` : `Short of your ${hours} h target. This is the longest backup in the home range for this load; hybrids accept extra batteries.`}
                 />
-                <a
-                  href={`#${rec.productId}`}
+                <Link
+                  href={pathOf(rec)}
                   className={cn("mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ink px-5 text-body font-[600] text-ink transition-colors hover:bg-surface", focusRing)}
                 >
                   View product
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </Link>
                 <a
                   href={whatsappLink(message)}
                   target="_blank"
@@ -261,7 +265,7 @@ export function BackupFinder() {
                     <ul className="mt-1">
                       {alts.map((a) => (
                         <li key={`${a.productId}-${a.wh}`}>
-                          <a href={`#${a.productId}`} className={cn("group flex min-h-[56px] items-center justify-between gap-4 border-t border-line py-2.5", focusRing)}>
+                          <Link href={pathOf(a)} className={cn("group flex min-h-[56px] items-center justify-between gap-4 border-t border-line py-2.5", focusRing)}>
                             <span className="min-w-0 text-body text-ink group-hover:text-lithon-blue">
                               {nameOf(a)}
                               {(a.note ?? homeProduct(a.productId)?.tags[0]) && <span className="block text-small text-ink-3">{a.note ?? homeProduct(a.productId)?.tags[0]}</span>}
@@ -270,7 +274,7 @@ export function BackupFinder() {
                               {hm(backupHours(a, w))}
                               <ChevronRight className="h-4 w-4 text-lithon-blue" aria-hidden="true" />
                             </span>
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>

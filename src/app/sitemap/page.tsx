@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/system/PageHero";
 import { BLOG_POSTS } from "@/data/blog";
-import { HOME_NAV, HOME_RANGE_HREF } from "@/data/navigation";
+import { HOME_FAMILIES, homeProductPath } from "@/data/home-products";
+import { CASE_STUDY_LINKS, HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF } from "@/data/navigation";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,8 +17,7 @@ export const metadata: Metadata = pageMetadata({
 /**
  * /sitemap: the human-readable index of the site, grouped by topic. Product
  * and article lists come from src/data so they stay current; the case studies
- * are listed here by hand, so keep them in step with
- * src/app/case-studies/[slug]/page.tsx (as src/app/sitemap.ts does).
+ * come from CASE_STUDY_LINKS in src/data/navigation.ts.
  * /design-system is left out on purpose (not indexed, see robots.ts).
  */
 
@@ -39,12 +39,6 @@ interface Group {
 }
 
 const CATEGORY_ORDER: ProductDetail["category"][] = ["Modular", "Commercial", "Industrial", "Utility"];
-
-const CASE_STUDIES: SiteLink[] = [
-  { label: "Invertis University campus microgrid", href: "/case-studies/invertis-university" },
-  { label: "500-flat housing society", href: "/case-studies/residential-society-500" },
-  { label: "Highway EV fast-charging hub", href: "/case-studies/ev-charging-hub" },
-];
 
 const productLists: LinkList[] = CATEGORY_ORDER.map((category) => ({
   title: `${category} systems`,
@@ -70,6 +64,7 @@ const GROUPS: Group[] = [
         title: "For homes & shops",
         links: HOME_NAV.map((h) => ({ label: h.label, href: h.href })),
       },
+      ...HOME_FAMILIES.map((f) => ({ title: f.title, links: f.products.map((p) => ({ label: p.name, href: homeProductPath(p) })) })),
     ],
   },
   {
@@ -92,7 +87,7 @@ const GROUPS: Group[] = [
     id: "case-studies",
     title: "Case studies",
     description: "Installed Lith-On systems and the results they deliver.",
-    lists: [{ links: [{ label: "All case studies", href: "/case-studies" }, ...CASE_STUDIES] }],
+    lists: [{ links: [{ label: "All case studies", href: "/case-studies" }, ...CASE_STUDY_LINKS] }],
   },
   {
     id: "technology",
@@ -118,6 +113,7 @@ const GROUPS: Group[] = [
         links: [
           { label: "Datasheets and downloads", href: "/resources" },
           { label: "Savings calculator", href: "/calculator" },
+          HOME_CALCULATOR,
           { label: "FAQs", href: "/faqs" },
         ],
       },

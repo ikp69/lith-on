@@ -39,7 +39,7 @@ import { AUDIENCE_TABS, type Audience, AudienceTabs, audiencePanelId, audienceTa
 
 export const FAMILY = [
   { src: "/images/vivek/products/lithon-50-angle-left-square-trim.webp", w: 1078, h: 1443, name: "Lith-On-50", cap: "50 kWh", height: "clamp(130px, min(13vw, 17.5svh), 190px)" },
-  { src: "/images/vivek/products/lt215-front-square-trim.webp", w: 841, h: 1420, name: "C&I", cap: "261 kWh", height: "clamp(145px, min(15vw, 20.2svh), 218px)" },
+  { src: "/images/vivek/products/lt215-front-square-trim.webp", w: 841, h: 1420, name: "Lith-On C&I", cap: "261 kWh", height: "clamp(145px, min(15vw, 20.2svh), 218px)" },
   { src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", w: 1046, h: 1402, name: "Lith-On 1 MWh", cap: "1 MWh", height: "clamp(160px, min(17vw, 23svh), 245px)" },
   { src: "/images/vivek/products/max-20hc-front-wide-trim.webp", w: 1631, h: 861, name: "Max-20HC-5000", cap: "5.0 MWh", height: "clamp(92px, min(9.5vw, 12.8svh), 138px)" },
 ];

@@ -9,7 +9,7 @@ export interface SpecGroup {
 
 export interface SpecModel {
   slug: string;
-  /** Short label for the switcher, e.g. "C&I 261 kWh". */
+  /** Short label for the switcher, e.g. "Lith-On C&I 261 kWh". */
   name: string;
 }
 

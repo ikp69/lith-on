@@ -10,7 +10,7 @@ import { PRODUCTS_DATA } from "@/data/products";
 export interface DocumentRef {
   /** Stable id, e.g. "ci-261-datasheet" (the `?doc=` value on /contact). */
   id: string;
-  /** Shown in the dialog, e.g. "C&I 261 kWh Technical Datasheet". */
+  /** Shown in the dialog, e.g. "Lith-On C&I 261 kWh Technical Datasheet". */
   title: string;
   /** Unique, product-qualified name used in the lead email and validated by the API. */
   label: string;

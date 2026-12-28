@@ -3,6 +3,7 @@ import Image from "next/image";
 import { DeliverySteps } from "@/components/services/DeliverySteps";
 import { Button } from "@/components/system/Button";
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { PageHero } from "@/components/system/PageHero";
 import { SectionNav } from "@/components/system/SectionNav";
 import { SectionIntro } from "@/components/system/SectionIntro";
@@ -146,9 +147,20 @@ export default function ServicesPage() {
       {/* SRV-04: field service without response-time commitments (owner decision 29 Nov 2026, docs/REDESIGN_PLAN.md decision 4) */}
       <section id="coverage" aria-labelledby="coverage-title" className="section-tight scroll-mt-32 bg-canvas-warm ground-pattern pattern-dots pattern-fade">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-6">
-          <h2 id="coverage-title" className="text-heading-1 text-ink lg:col-span-5">
-            Field service
-          </h2>
+          <div className="lg:col-span-4">
+            <h2 id="coverage-title" className="text-heading-1 text-ink">
+              Field service
+            </h2>
+            <div className="mt-8">
+              <MediaFrame
+                src="/images/factory/line/double-door-cabinet.webp"
+                alt="Lith-On double-door C&I storage cabinet standing indoors, seen from the front corner"
+                ratio="4/5"
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                caption="A Lith-On C&I storage cabinet"
+              />
+            </div>
+          </div>
           <dl className="border-t border-line lg:col-span-6 lg:col-start-7">
             {FIELD_SERVICE.map((f) => (
               <div key={f.title} className="border-b border-line py-5">

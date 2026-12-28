@@ -2,18 +2,21 @@ import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/data/demo-content";
-import { MORE_PRODUCTS } from "@/data/navigation";
+import { BUSINESS_SYSTEMS, HOME_CALCULATOR, HOME_PRODUCT_GROUPS, HOME_RANGE_HREF } from "@/data/navigation";
 import { OFFICES } from "@/data/offices";
 import { AskAI } from "./AskAI";
 import { FraudAdvisory } from "./FraudAdvisory";
 
 /**
- * G4 Footer (audit §4). Compact, three bands on one white canvas:
+ * G4 Footer (audit §4). Compact ruled bands on one white canvas:
  * 1. Identity + direct contact beside a four-column directory. Columns are
- *    balanced (6/6/6/7 links) and the identity block stretches to the same
+ *    balanced (5/6/5/7 links) and the identity block stretches to the same
  *    height, contact pinned to the bottom, so the band reads as one block.
- * 2. Offices and certifications, then the legal row with the fraud warning.
- * 3. The cityscape illustration as the page's ground line; its white sky
+ * 2. Every product by name, once: the business systems on the left, the home
+ *    range by family on the right, on the same rails as the directory above
+ *    (28 Dec 2026).
+ * 3. Offices, then the legal row with the fraud warning.
+ * 4. The cityscape illustration as the page's ground line; its white sky
  *    blends into the canvas, so the content reads as standing above it.
  * Contact details and certifications from LITHON_DATA_VAULT.md §1 and §5.
  */
@@ -22,36 +25,33 @@ const COLUMNS = [
   {
     title: "Products",
     links: [
-      { label: "Lith-On-50", href: "/products/lithon-50" },
-      { label: "C&I", href: "/products/ci-261" },
-      { label: "Lith-On 1 MWh", href: "/products/lithon-1mwh" },
-      { label: "Max-20HC-5000", href: "/products/max-20hc" },
-      { label: "Battery storage systems", href: "/products/battery-energy-storage-systems" },
-      { label: "Home & small business", href: "/products/home" },
       { label: "All products", href: "/products" },
+      { label: "Business battery storage", href: "/products/battery-energy-storage-systems" },
+      { label: "Home & small business", href: "/products/home" },
       { label: "Savings calculator", href: "/calculator" },
+      HOME_CALCULATOR,
+      { label: "Datasheets and downloads", href: "/resources" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "Solutions", href: "/solutions" },
+      { label: "All solutions", href: "/solutions" },
       { label: "Industries", href: "/industries" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "Services and commissioning", href: "/services" },
       { label: "Grid services", href: "/grid-services" },
       { label: "Financing", href: "/financing" },
-      { label: "Case studies", href: "/case-studies" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Technology", href: "/technology" },
-      { label: "Datasheets and downloads", href: "/resources" },
-      { label: "Insights", href: "/blog" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Warranty and support", href: "/warranty-and-support" },
       { label: "Certifications", href: "/certifications" },
+      { label: "Warranty and support", href: "/warranty-and-support" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Insights", href: "/blog" },
     ],
   },
   {
@@ -68,6 +68,23 @@ const COLUMNS = [
   },
 ];
 
+/** The product band. The two buyer groups stay apart (design.md §2a). */
+const BUSINESS_TITLE = "Business systems";
+const BUSINESS_RANGE_HREF = "/products/battery-energy-storage-systems";
+const HOME_TITLE = "Home & small business";
+
+/** Desktop: the six home families in four columns, the short ones stacked in pairs. */
+const [batteries, builtIn, offGrid, hybridBattery, hybrid, moreHome] = HOME_PRODUCT_GROUPS;
+const HOME_COLUMNS = [[batteries], [builtIn, moreHome], [offGrid], [hybridBattery, hybrid]];
+
+/** Phones and tablets: one accordion per group, the two product ranges right after Products. */
+const [productsColumn, ...otherColumns] = COLUMNS;
+const ACCORDIONS: { title: string; sections: { title?: string; links: { label: string; href: string }[] }[] }[] = [
+  { title: productsColumn.title, sections: [{ links: productsColumn.links }] },
+  { title: BUSINESS_TITLE, sections: [{ links: [{ label: "All business systems", href: BUSINESS_RANGE_HREF }, ...BUSINESS_SYSTEMS] }] },
+  { title: HOME_TITLE, sections: [{ links: [{ label: "Full home range", href: HOME_RANGE_HREF }, HOME_CALCULATOR] }, ...HOME_PRODUCT_GROUPS] },
+  ...otherColumns.map((c) => ({ title: c.title, sections: [{ links: c.links }] })),
+];
 
 /** Full-width horizontal rule under each band. */
 const band = "border-line border-b";
@@ -149,25 +166,32 @@ export function Footer() {
           </div>
 
           {/* Phones and tablets: the directory as accordions (one group open at a time to scan, 44px rows).
-              Desktop keeps the link columns and the "More systems" band below. */}
+              Desktop keeps the link columns and the product band below. */}
           <nav aria-label="Footer" className="lg:hidden">
             <ul>
-              {[...COLUMNS, { title: "More systems", links: MORE_PRODUCTS }].map((c) => (
+              {ACCORDIONS.map((c) => (
                 <li key={c.title} className="border-line border-b last:border-b-0">
                   <details className="group/acc">
                     <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-body font-[500] text-ink sm:px-6 [&::-webkit-details-marker]:hidden ${focusCls}`}>
                       {c.title}
                       <ChevronDown className="h-5 w-5 text-ink-3 transition-transform duration-200 group-open/acc:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
                     </summary>
-                    <ul className="px-5 pb-3 sm:px-6">
-                      {c.links.map((l) => (
-                        <li key={l.href}>
-                          <Link href={l.href} className={`inline-flex min-h-11 items-center text-body text-ink-2 transition-colors hover:text-ink ${focusCls}`}>
-                            {l.label}
-                          </Link>
-                        </li>
+                    <div className="px-5 pb-3 sm:px-6">
+                      {c.sections.map((s) => (
+                        <div key={s.title ?? c.title}>
+                          {s.title ? <h3 className="pt-3 text-label text-ink-3">{s.title}</h3> : null}
+                          <ul className={s.title ? "grid grid-cols-2 gap-x-6" : undefined}>
+                            {s.links.map((l) => (
+                              <li key={l.href}>
+                                <Link href={l.href} className={`inline-flex min-h-11 items-center text-body text-ink-2 transition-colors hover:text-ink ${focusCls}`}>
+                                  {l.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </details>
                 </li>
               ))}
@@ -193,25 +217,68 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Every other product (owner, 20 Nov 2026: show all products everywhere) */}
+      {/* Band 2: every product by name (owner, 20 Nov and 28 Dec 2026) */}
       <div className={`${band} hidden lg:block`}>
-        <nav aria-label="More products" className={frame}>
-          <div className="p-5 sm:p-6 lg:px-8">
-          <h3 className="text-label text-ink-3">More systems</h3>
-          <ul className="mt-1 flex flex-wrap gap-x-5">
-            {MORE_PRODUCTS.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href} className={linkCls}>
-                  {p.label}
+        <nav aria-label="Products by name" className={`${frame} grid grid-cols-12`}>
+          <div className="col-span-4 border-line border-r py-6 pr-6 pl-8">
+            <div className="flex items-baseline justify-between gap-6">
+              <h3 className="text-small font-[500] text-ink">{BUSINESS_TITLE}</h3>
+              <Link href={BUSINESS_RANGE_HREF} className={`text-small text-lithon-blue hover:underline ${focusCls}`}>
+                All {BUSINESS_SYSTEMS.length} systems
+              </Link>
+            </div>
+            <ul className="mt-3 columns-2 gap-x-6">
+              {BUSINESS_SYSTEMS.map((l) => (
+                <li key={l.href} className="break-inside-avoid">
+                  <Link href={l.href} className={linkCls}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-8 py-6">
+            <div className="flex items-baseline justify-between gap-6 px-6">
+              <h3 className="text-small font-[500] text-ink">{HOME_TITLE}</h3>
+              <span className="flex items-baseline gap-6">
+                <Link href={HOME_CALCULATOR.href} className={`text-small text-lithon-blue hover:underline ${focusCls}`}>
+                  {HOME_CALCULATOR.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
+                <Link href={HOME_RANGE_HREF} className={`text-small text-lithon-blue hover:underline ${focusCls}`}>
+                  Full home range
+                </Link>
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-4">
+              {HOME_COLUMNS.map((groups) => (
+                <div key={groups[0].href} className="space-y-4 px-6">
+                  {groups.map((g) => (
+                    <div key={g.href}>
+                      <h4 className="text-label text-ink-3">
+                        <Link href={g.href} className={`transition-colors hover:text-ink ${focusCls}`}>
+                          {g.title}
+                        </Link>
+                      </h4>
+                      <ul className="mt-1">
+                        {g.links.map((l) => (
+                          <li key={l.href}>
+                            <Link href={l.href} className={linkCls}>
+                              {l.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </nav>
       </div>
 
-      {/* Band 2: offices and manufacturing unit */}
+      {/* Band 3: offices and manufacturing unit */}
       <div className={band}>
         <dl className={`${frame} grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-12`}>
           {OFFICES.map((o, i) => (
@@ -260,7 +327,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Band 3: cityscape ground line, drifting right to left forever
+      {/* Band 4: cityscape ground line, drifting right to left forever
           (approved exception in design.md §13, 29 Nov 2026).
           The panorama's ends don't match, so every second copy is mirrored:
           A | mirror(A) | A | mirror(A) joins seamlessly, and the track loops

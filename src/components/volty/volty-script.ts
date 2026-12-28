@@ -6,6 +6,8 @@
  * team can actually do. Order matters: the first matching prefix wins.
  */
 
+import { HOME_PRODUCT_GROUPS, HOME_RANGE_HREF } from "@/data/navigation";
+
 export type VoltyAction = {
   label: string;
   href: string;
@@ -25,6 +27,17 @@ const PRODUCTS: VoltyAction = { label: "See the product range", href: "/products
 const DATASHEETS: VoltyAction = { label: "Browse datasheets", href: "/resources" };
 const CALCULATOR: VoltyAction = { label: "Try the sizing calculator", href: "/calculator" };
 const CASES: VoltyAction = { label: "See deployments", href: "/case-studies" };
+
+/** /products/home and the home product pages: no sizing form or datasheets there (design.md §2a). */
+const HOME_RANGE_TIP: VoltyTip = {
+  id: "home-range",
+  message: "Not sure what will run your home or shop? Add your appliances and I will point you to a system.",
+  actions: [
+    { label: "Open the home calculator", href: "/products/home#finder" },
+    { label: "Call +91 70000 13009", href: "tel:+917000013009", external: true },
+  ],
+};
+const HOME_PATHS = new Set([HOME_RANGE_HREF, ...HOME_PRODUCT_GROUPS.flatMap((g) => g.links.map((l) => l.href))]);
 
 type Rule = { prefix: string; tip: VoltyTip };
 
@@ -172,6 +185,9 @@ const DEFAULT_TIP: VoltyTip = {
 export function tipForPath(pathname: string): VoltyTip {
   if (pathname === "/") {
     return HOME_TIP;
+  }
+  if (HOME_PATHS.has(pathname)) {
+    return HOME_RANGE_TIP;
   }
   return RULES.find((rule) => pathname.startsWith(rule.prefix))?.tip ?? DEFAULT_TIP;
 }

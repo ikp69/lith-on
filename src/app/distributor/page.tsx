@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DistributorForm } from "@/components/distributor/DistributorForm";
 import { ClientNames } from "@/components/home-range/ClientNames";
 import { Reveal } from "@/components/motion/Reveal";
+import { MediaFrame } from "@/components/system/MediaFrame";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_FAMILIES } from "@/data/home-products";
 import { pageMetadata } from "@/lib/seo";
@@ -80,7 +81,7 @@ const WHY = [
 
 const BUSINESS = [
   { label: "Lith-On-50", meta: "50 kWh", href: "/products/lithon-50" },
-  { label: "C&I", meta: "261 kWh", href: "/products/ci-261" },
+  { label: "Lith-On C&I", meta: "261 kWh", href: "/products/ci-261" },
   { label: "Lith-On 1 MWh", meta: "1 MWh", href: "/products/lithon-1mwh" },
   { label: "Max-20HC-5000", meta: "5 MWh", href: "/products/max-20hc" },
 ];
@@ -225,14 +226,25 @@ export default function DistributorPage() {
       <section aria-labelledby="why-title" className="section">
         <div className="container-site">
           <SectionIntro title={<span id="why-title">Why partner with Lith-On</span>} className="mb-8 lg:mb-10" />
-          <ul className="grid gap-x-6 md:grid-cols-2">
-            {WHY.map((b) => (
-              <li key={b.title} className="border-t border-line py-7">
-                <h3 className="text-heading-3 text-ink">{b.title}</h3>
-                <p className="mt-2 text-body text-ink-2">{b.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-6">
+              <MediaFrame
+                src="/images/factory/line/closing-pack.webp"
+                alt="Lith-On technician fitting the white front cover on a home battery"
+                ratio="4/3"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                caption="Fitting the cover on a home battery at the Ghaziabad plant"
+              />
+            </div>
+            <ul className="border-b border-line lg:col-span-5 lg:col-start-8">
+              {WHY.map((b) => (
+                <li key={b.title} className="border-t border-line py-5">
+                  <h3 className="text-heading-3 text-ink">{b.title}</h3>
+                  <p className="mt-2 text-body text-ink-2">{b.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
  */
 const LINEUP = [
   { slug: "lithon-50", name: "Lith-On-50", capacity: "50 kWh", src: "/images/vivek/products/lithon-50-angle-left-square-trim.webp", w: 1078, h: 1443, height: "62%", grow: "flex-1" },
-  { slug: "ci-261", name: "C&I", capacity: "261 kWh", src: "/images/vivek/products/lt215-front-square-trim.webp", w: 841, h: 1420, height: "86%", grow: "flex-1" },
+  { slug: "ci-261", name: "Lith-On C&I", capacity: "261 kWh", src: "/images/vivek/products/lt215-front-square-trim.webp", w: 841, h: 1420, height: "86%", grow: "flex-1" },
   { slug: "lithon-1mwh", name: "Lith-On 1 MWh", capacity: "1 MWh", src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp", w: 1046, h: 1402, height: "84%", grow: "flex-1" },
   { slug: "max-20hc", name: "Max-20HC-5000", capacity: "5 MWh", src: "/images/vivek/products/max-20hc-front-wide-trim.webp", w: 1631, h: 861, height: "74%", grow: "flex-[2.2]" },
 ];

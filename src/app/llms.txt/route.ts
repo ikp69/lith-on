@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "@/data/blog";
+import { HOME_PRODUCTS, homeProductPath } from "@/data/home-products";
 import { CORPORATE_OFFICE, MANUFACTURING_UNIT, oneLine } from "@/data/offices";
 import { PRODUCTS_DATA } from "@/data/products";
 import { SITE_URL } from "@/lib/site";
@@ -28,6 +29,7 @@ export function GET() {
     "",
     "## Homes and shops",
     link("Home and small business range", "/products/home", "lithium batteries, inverters with built-in batteries and hybrid inverters"),
+    ...HOME_PRODUCTS.map((p) => link(p.name, homeProductPath(p), `${p.tags.join(", ")}. ${p.tagline}`)),
     "",
     "## Learn",
     link("Technology", "/technology", "how a Lith-On system works: cells, BMS, cutover, cooling"),
@@ -48,6 +50,7 @@ export function GET() {
     link("Certifications and standards", "/certifications", "what each standard covers"),
     link("Financing", "/financing", "rent, EMI or purchase"),
     link("Savings calculator", "/calculator", "diesel compared with battery storage"),
+    link("Home and small business calculator", "/products/home#finder", "add appliances and hours of backup to find a home system"),
     link("Warranty and support", "/warranty-and-support", "terms and registration"),
     link("Contact", "/contact", "sizing, dealer enquiries and support"),
     "",
