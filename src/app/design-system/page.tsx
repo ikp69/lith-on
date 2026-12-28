@@ -889,7 +889,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="Specs" title="SpecSheet" note="Grouped specification table from 768px, stacked definition lists on phones, and a sticky model switcher of plain links. Live on every product page.">
+      <Block id="Specs" title="SpecSheet" note="Grouped specification table from 768px, stacked definition lists on phones, and a sticky model switcher of plain links. No longer on the product pages (28 Dec 2026): they use the ledger in ProductDetails below.">
         <div className="container-site pb-20">
           <SpecSheet
             headingId="ds-specs"
@@ -903,7 +903,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="HomeProductDetails" title="Home product pages: highlights and specifications (live)" note="Live on /products/[slug] for the home range since 28 Dec 2026 (owner approval), replacing the plain lists. Highlights on a blue tile with icons, partner products shown as photos, versions side by side, and the front photo with its real width and height drawn on it. Facts from src/data/home-products.ts.">
+      <Block id="HomeProductDetails" title="Product pages: highlights and specifications (live)" note="Live on /products/[slug] since 28 Dec 2026, for the home range (owner approval) and then the business range (owner request), replacing the plain lists. Highlights on a blue tile with icons, partner products shown as photos, versions side by side, and the front photo with its real width and height drawn on it. Facts from src/data/home-products.ts and src/data/products.ts.">
         <div className="container-site pb-20">
           <Button href="/design-system/product-details" variant="secondary">
             Open the preview
@@ -911,7 +911,7 @@ export default function DesignSystemPage() {
         </div>
       </Block>
 
-      <Block id="DieselCompare" title="One product against one diesel generator" note="Live on the catalogue and product pages since 26 Dec 2026. Tick one product to compare it with a typical diesel generator of similar size. Tick two or three and only the Lith-On products are compared. Owner decisions, 26 Dec 2026: round up to standard generator sizes, Magna switchover under 20 ms, generator noise 75–95 dB, and lift and pump starting confirmed.">
+      <Block id="DieselCompare" title="One product against one diesel generator" note="Live on the catalogue and product pages since 26 Dec 2026. Tick one product to compare it with a typical diesel generator of similar size. Tick two or three and only the Lith-On products are compared. The Max-20HC-5000 is compared with five 625 kVA generators running together (owner request, 28 Dec 2026). Owner decisions, 26 Dec 2026: round up to standard generator sizes, Magna switchover under 20 ms, generator noise 75–95 dB, and lift and pump starting confirmed.">
         <DieselCompareDemo />
       </Block>
 

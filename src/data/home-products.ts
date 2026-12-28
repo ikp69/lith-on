@@ -55,6 +55,8 @@ export interface HomeProduct {
   size?: HomeSize;
   /** More images after `image`, stacked under it in the list view and swiped through on its page (not on grid cards). */
   gallery?: { src: string; alt: string }[];
+  /** Rendered scenes of the product in a home, shown as "In place" on its page. Never caption as a named site. */
+  scenes?: { src: string; alt: string; caption: string }[];
   variants?: HomeVariant[];
   specs: Spec[];
   features: string[];
@@ -84,6 +86,24 @@ export interface HomeFamily {
 export const HOME_SCALE_MM = 1477;
 
 const dimensions = (s: HomeSize, label = "Dimensions"): Spec => [label, `W${s.w} × D${s.d} × H${s.h} mm`];
+
+/**
+ * Home scenes (owner, 28 Dec 2026). The off-grid inverter is matched to the 5 kVA model because
+ * it is wired to a 5 kW Premium battery (48 V); the label strip on it was garbled in the supplied
+ * render and was replaced with the one from the 5 kVA studio photo (owner request, 28 Dec 2026).
+ */
+const SCENES = {
+  "1kva-inbuilt-hallway": { src: "/images/products/home/scenes/1kva-inbuilt-hallway.webp", alt: "Lith-On 1 kVA inverter with built-in battery on a hallway wall, with a living room behind", caption: "Wall-mounted in a hallway" },
+  "1kva-inbuilt-dining": { src: "/images/products/home/scenes/1kva-inbuilt-dining.webp", alt: "Lith-On 1 kVA inverter with built-in battery on a wall beside a dining area", caption: "Wall-mounted beside a dining area" },
+  "5kva-offgrid-in-store-room": { src: "/images/products/home/scenes/5kva-offgrid-in-store-room.webp", alt: "Lith-On 5 kVA off-grid inverter connected to a 5 kW Premium battery in a store room", caption: "5 kVA off-grid inverter (left) with the 5 kW Premium battery, in a store room" },
+  "5kva-offgrid-on-balcony": { src: "/images/products/home/scenes/5kva-offgrid-on-balcony.webp", alt: "Lith-On 5 kVA off-grid inverter and 5 kW Premium battery on a utility balcony beside a kitchen", caption: "5 kVA off-grid inverter (left) with the 5 kW Premium battery, on a utility balcony" },
+  "hybrid-battery-store-room": { src: "/images/products/home/scenes/hybrid-battery-store-room.webp", alt: "Black Lith-On hybrid inverter with built-in battery on a store room wall", caption: "Wall-mounted in a store room" },
+  "hybrid-battery-laundry": { src: "/images/products/home/scenes/hybrid-battery-laundry.webp", alt: "Black Lith-On hybrid inverter with built-in battery on a laundry room wall", caption: "Wall-mounted in a laundry room" },
+  "hybrid-ip21-living-room": { src: "/images/products/home/scenes/hybrid-ip21-living-room.webp", alt: "Lith-On IP21 hybrid solar inverter on a wall above a 5 kW Premium battery, beside a living room", caption: "IP21 hybrid inverter (top) with the 5 kW Premium battery, beside a living room" },
+  "hybrid-ip21-dining": { src: "/images/products/home/scenes/hybrid-ip21-dining.webp", alt: "Lith-On IP21 hybrid solar inverter connected to a 5 kW Premium battery, beside a dining area", caption: "IP21 hybrid inverter (top) with the 5 kW Premium battery, beside a dining area" },
+  "hybrid-ip54-utility-room": { src: "/images/products/home/scenes/hybrid-ip54-utility-room.webp", alt: "Lith-On IP54 hybrid solar inverter on a wall above a 5 kW Premium battery in a utility room", caption: "IP54 hybrid inverter (top) with the 5 kW Premium battery, in a utility room" },
+  "hybrid-ip54-store-room": { src: "/images/products/home/scenes/hybrid-ip54-store-room.webp", alt: "Lith-On IP54 hybrid solar inverter connected to a 5 kW Premium battery in a store room", caption: "IP54 hybrid inverter (top) with the 5 kW Premium battery, in a store room" },
+} as const;
 
 const BATTERY_FEATURES = [
   "Grade-A LiFePO4 cells",
@@ -224,6 +244,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           { src: "/images/products/home/5kw-premium/three-quarter-right.webp", alt: "Lith-On 5 kW Premium battery from the front right, showing the battery switch and handle" },
           { src: "/images/products/home/5kw-premium/back.webp", alt: "Back of the Lith-On 5 kW Premium battery with its wall-mount rails" },
         ],
+        scenes: [SCENES["hybrid-ip21-dining"], SCENES["hybrid-ip54-store-room"], SCENES["5kva-offgrid-in-store-room"]],
         variants: [
           { label: "48 V 100 Ah", specs: [["Nominal voltage", "48 V"], ["Energy", "4,800 Wh"], ["Charge voltage (max)", "54.7 V ±0.1 V"]] },
           { label: "51.2 V 100 Ah", specs: [["Nominal voltage", "51.2 V"], ["Energy", "5,120 Wh"], ["Charge voltage (max)", "58.4 V ±0.1 V"]] },
@@ -301,6 +322,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           { src: "/images/products/home/1kva-inbuilt/three-quarter-left.webp", alt: "Side of the Lith-On 1 kVA inverter with the solar input, DC breaker and cooling grille" },
           { src: "/images/products/home/1kva-inbuilt/back.webp", alt: "Back of the Lith-On 1 kVA inverter with its wall-mount rails" },
         ],
+        scenes: [SCENES["1kva-inbuilt-hallway"], SCENES["1kva-inbuilt-dining"]],
         specs: [
           ["Rating", "1,000 VA"],
           ["Built-in battery", "12.8 V 100 Ah LiFePO4"],
@@ -398,6 +420,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           { src: "/images/products/home/5kva-offgrid/three-quarter.webp", alt: "Lith-On 5 kVA off-grid inverter from the front left" },
           { src: "/images/products/home/5kva-offgrid/back.webp", alt: "Back of the Lith-On off-grid inverter with three cooling fans, battery cables and isolator" },
         ],
+        scenes: [SCENES["5kva-offgrid-in-store-room"], SCENES["5kva-offgrid-on-balcony"]],
         specs: [
           ["Rating", "5,000 VA"],
           ["Battery voltage", "48 V / 51.2 V"],
@@ -483,6 +506,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         gallery: [
           { src: "/images/products/home/3-5kw-hybrid-battery/three-quarter.webp", alt: "Lith-On hybrid inverter with built-in battery from the front left, showing a side handle" },
         ],
+        scenes: [SCENES["hybrid-battery-store-room"], SCENES["hybrid-battery-laundry"]],
         variants: [
           { label: "25.6 V 100 Ah", specs: [["Built-in battery", "25.6 V 100 Ah LiFePO4 (2.56 kWh)"]] },
           { label: "25.6 V 200 Ah", specs: [["Built-in battery", "25.6 V 200 Ah LiFePO4 (5.12 kWh)"]] },
@@ -514,6 +538,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         gallery: [
           { src: "/images/products/home/3-5kw-hybrid-battery/front.webp", alt: "Lith-On hybrid inverter with built-in battery from the front" },
         ],
+        scenes: [SCENES["hybrid-battery-laundry"], SCENES["hybrid-battery-store-room"]],
         specs: [
           ["Rated power", "5.5 kW"],
           ["Built-in battery", "48 V 100 Ah LiFePO4"],
@@ -586,6 +611,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
         gallery: [
           { src: "/images/products/home/hybrid-ip21/back.webp", alt: "Underside of the Lith-On IP21 hybrid inverter with its AC, PV and battery terminals" },
         ],
+        scenes: [SCENES["hybrid-ip21-living-room"], SCENES["hybrid-ip21-dining"]],
         variants: [
           { label: "NE3624HF · 3.6 kW", specs: [["Model", "NE3624HF"], ["Rating", "3.6 kW"], ["Battery voltage", "24 V"]] },
           { label: "NE6248HFP · 6.2 kW", specs: [["Model", "NE6248HFP"], ["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },
@@ -616,6 +642,7 @@ export const HOME_FAMILIES: HomeFamily[] = [
           { src: "/images/products/home/hybrid-ip54/three-quarter-left.webp", alt: "Lith-On IP54 hybrid inverter from the front left, showing its black cooling side" },
           { src: "/images/products/home/hybrid-ip54/three-quarter-right.webp", alt: "Lith-On IP54 hybrid inverter from the front right" },
         ],
+        scenes: [SCENES["hybrid-ip54-utility-room"], SCENES["hybrid-ip54-store-room"]],
         variants: [
           { label: "4.2 kW · 24 V", specs: [["Rating", "4.2 kW"], ["Battery voltage", "24 V"]] },
           { label: "6.2 kW · 48 V", specs: [["Rating", "6.2 kW"], ["Battery voltage", "48 V"]] },

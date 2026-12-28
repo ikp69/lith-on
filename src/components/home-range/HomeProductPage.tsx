@@ -7,6 +7,7 @@ import { PremiumTeardown } from "@/components/home-range/PremiumTeardown";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
+import { ProductScenes } from "@/components/products/ProductDetailParts";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { HomeProductJsonLd } from "@/components/seo/HomeProductJsonLd";
 import { Button } from "@/components/system/Button";
@@ -151,6 +152,8 @@ export function HomeProductPage({ p }: { p: HomeProduct }) {
       </section>
 
       <HomeProductHighlights p={p} />
+
+      <ProductScenes scenes={p.scenes} />
 
       {/* The exploded view shows the 5 kW Premium only (CLAIMS_REVIEW.md item 26) */}
       {p.id === "5kw-premium" && (

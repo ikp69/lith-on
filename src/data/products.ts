@@ -28,8 +28,8 @@ export interface ProductDetail {
   image: string | null;
   /** Extra cut-outs of the same product, shown with `image` as a swipeable gallery on its page (image first). */
   gallery?: string[];
-  /** Rendered scenes of the product in place, shown as a swipeable gallery lower on its page. Never caption as a named site. */
-  scenes?: { src: string; alt: string }[];
+  /** Rendered scenes of the product in place, shown as "In place" on its page. Never caption as a named site. */
+  scenes?: { src: string; alt: string; caption: string }[];
   diagramImage?: string;
   capacity: string;
   powerRating: string;
@@ -76,8 +76,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     image: "/images/vivek/products/lithon-50-angle-left-square-trim.webp",
     gallery: ["/images/vivek/products/lithon-50-angle-right-square-trim.webp"],
     scenes: [
-      { src: "/images/vivek/products/lithon-50-factory-floor.webp", alt: "Lith-On-50 cabinet on a factory floor beside electrical panels" },
-      { src: "/images/vivek/products/lithon-50-factory-floor-2.webp", alt: "Lith-On-50 cabinet in a factory hall, seen from the front" },
+      { src: "/images/vivek/products/lithon-50-factory-floor.webp", alt: "Lith-On-50 cabinet on a factory floor beside electrical panels", caption: "On a factory floor, beside electrical panels" },
+      { src: "/images/vivek/products/lithon-50-factory-floor-2.webp", alt: "Lith-On-50 cabinet in a factory hall, seen from the front", caption: "In a factory hall, seen from the front" },
     ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "50 kWh",
@@ -149,8 +149,8 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     image: "/images/vivek/products/lt215-front-square-trim.webp",
     gallery: ["/images/vivek/products/lt215-angle-square-trim.webp"],
     scenes: [
-      { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "Lith-On C&I 261 kWh outdoor cabinet beside a plant building" },
-      { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "Lith-On C&I 261 kWh cabinet inside a plant hall, with more cabinets behind" },
+      { src: "/images/vivek/products/lt215-outdoor-plant.webp", alt: "Lith-On C&I 261 kWh outdoor cabinet beside a plant building", caption: "Outdoors, beside a plant building" },
+      { src: "/images/vivek/products/lt215-indoor-plant.webp", alt: "Lith-On C&I 261 kWh cabinet inside a plant hall, with more cabinets behind", caption: "Inside a plant hall, with more cabinets behind" },
     ],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "261 kWh",
@@ -387,7 +387,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     tagline: "AC outdoor liquid-cooled battery system",
     category: "Commercial",
     image: "/images/vivek/products/magna-ci-260-angle-square-trim.webp",
-    scenes: [{ src: "/images/vivek/products/magna-ci-260-factory-floor.webp", alt: "Magna C&I cabinet with control display on a factory floor" }],
+    scenes: [{ src: "/images/vivek/products/magna-ci-260-factory-floor.webp", alt: "Magna C&I cabinet with control display on a factory floor", caption: "On a factory floor, with its control display" }],
     capacity: "215 kWh @ 0.5C",
     packBuild: { series: 240, ah: 280 },
     powerRating: "100 kW",
@@ -606,7 +606,7 @@ export const PRODUCTS_DATA: ProductDetail[] = [
     // Owner, 28 Dec 2026: the rack modules in the factory photoshoot are the Tele-Rack 100
     image: "/images/products/rack/tele-rack-module.webp",
     gallery: ["/images/products/rack/tele-rack-cabinet.webp"],
-    scenes: [{ src: "/images/products/rack/rack-modules.webp", alt: "Two Tele-Rack 100 modules mounted in an open rack cabinet" }],
+    scenes: [{ src: "/images/products/rack/rack-modules.webp", alt: "Two Tele-Rack 100 modules mounted in an open rack cabinet", caption: "Two modules in an open rack cabinet" }],
     diagramImage: "/images/deck/container-cutaway.webp",
     capacity: "10 kWh (51.2V / 200Ah)",
     packBuild: { volts: 51.2, ah: 200 },

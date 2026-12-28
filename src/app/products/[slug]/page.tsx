@@ -9,7 +9,9 @@ import { HomeProductPage } from "@/components/home-range/HomeProductPage";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductAssistantDrawer } from "@/components/products/ProductAssistantDrawer";
+import { BusinessProductHighlights, BusinessProductSpecs } from "@/components/products/BusinessProductDetails";
 import { DieselComparison } from "@/components/products/DieselComparison";
+import { ProductScenes } from "@/components/products/ProductDetailParts";
 import { MobileQuoteBar } from "@/components/products/MobileQuoteBar";
 import { ProductCard } from "@/components/products/ProductCard";
 import { DocumentRequest } from "@/components/resources/DocumentRequest";
@@ -20,7 +22,6 @@ import { HotspotFigure } from "@/components/system/HotspotFigure";
 import { ImageCarousel } from "@/components/system/ImageCarousel";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { VoltyPose } from "@/components/volty/VoltyPose";
-import { type SpecGroup, SpecSheet } from "@/components/system/SpecSheet";
 import { HOME_PRODUCTS, homeProductBySlug, homeProductPath } from "@/data/home-products";
 import { hotspotsFor } from "@/data/product-hotspots";
 import { PRODUCTS_DATA, type ProductDetail } from "@/data/products";
@@ -33,10 +34,6 @@ import { pageMetadata } from "@/lib/seo";
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-/** Values that mean "not published": rows with these are hidden from the datasheet. */
-const UNPUBLISHED = ["Contact us for details", "—", ""];
-const known = (v: string) => !UNPUBLISHED.includes(v.trim());
 
 const LFP_CELL_VOLTS = 3.2;
 const num = (n: number, digits = 1) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: digits }).format(n);
@@ -93,57 +90,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function SpecGroups(product: ProductDetail): SpecGroup[] {
-  const all: SpecGroup[] = [
-    {
-      title: "Electrical",
-      rows: [
-        ["Capacity", product.capacity],
-        ["Power", product.powerRating],
-        ["AC voltage", product.acVoltage],
-        ["DC voltage / configuration", product.dcVoltage],
-        ["Efficiency", product.efficiency],
-        ["Grid-to-battery cutover", product.switchoverTime],
-      ],
-    },
-    {
-      title: "Battery",
-      rows: [
-        ["Chemistry", product.chemistry],
-        ["Cycle life", product.cycleLife],
-        ["Scalability", product.scalability],
-      ],
-    },
-    {
-      title: "Thermal",
-      rows: [
-        ["Cooling", product.coolingMethod],
-        ["Thermal protection", product.thermalTech],
-        ["Operating temperature", product.operatingTemp],
-      ],
-    },
-    {
-      title: "Mechanical",
-      rows: [
-        ["Enclosure", product.enclosureRating],
-        ["Format", product.formFactor],
-        ["Dimensions", product.dimensions],
-        ["Weight", product.weight],
-      ],
-    },
-    {
-      title: "Standards and warranty",
-      rows: [
-        ["Standards", product.certifications.join(", ")],
-        ["Warranty", product.warranty],
-      ],
-    },
-  ];
-  return all
-    .map((g) => ({ ...g, rows: g.rows.filter(([, v]) => known(v)) }))
-    .filter((g) => g.rows.length > 0);
-}
-
 /** Business systems render here; home-range products (same flat URLs, design.md §2a) render HomeProductPage. */
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
@@ -158,9 +104,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const { main, note } = splitCapacity(product.capacity);
   const build = packSteps(product.packBuild);
-  const groups = SpecGroups(product);
   const fit = WHERE_IT_FITS.get(product.slug);
-  const hiddenRows = [product.acVoltage, product.efficiency, product.switchoverTime, product.cycleLife, product.thermalTech].some((v) => !known(v));
   const datasheet = datasheetFor(product.slug);
   const datasheetAction = datasheet ? (
     <DocumentRequest doc={datasheet}>{datasheet.file ? "Download the datasheet" : "Get the datasheet"}</DocumentRequest>
@@ -297,59 +241,9 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Highlights and applications */}
-      <section aria-labelledby="pdp-highlights" className="section-tight bg-canvas-warm">
-        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <h2 id="pdp-highlights" className="text-heading-2 text-ink">
-              Highlights
-            </h2>
-            <p className="mt-4 max-w-2xl text-body text-ink-2">{product.overview}</p>
-            <ul className="mt-8 border-t border-line">
-              {product.keyFeatures.map((f) => (
-                <li key={f} className="border-b border-line py-4 text-body text-ink">
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <h2 className="text-heading-3 text-ink">Used for</h2>
-            <ul className="mt-4 space-y-2 text-body text-ink-2">
-              {product.applications.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-            <p className="mt-6 text-small text-ink-3">{product.typicalUser}</p>
-            {fit && (
-              <div className="mt-8 border-t border-line pt-6">
-                <h3 className="text-heading-3 text-ink">Where it fits on a campus</h3>
-                <p className="mt-2 text-body text-ink-2">{fit}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <BusinessProductHighlights product={product} fit={fit} />
 
-      {/* In place: rendered scenes of the product (owner approval, 19 Dec 2026). Never captioned as a named site. */}
-      {product.scenes && product.scenes.length > 0 && (
-        <section aria-labelledby="pdp-in-place" className="section-tight">
-          <div className="container-site">
-            <h2 id="pdp-in-place" className="mb-8 text-heading-2 text-ink">
-              In place
-            </h2>
-            <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-media bg-surface">
-                {product.scenes.length > 1 ? (
-                  <ImageCarousel label={`${product.name} in place`} images={product.scenes} sizes="(min-width: 1280px) 1200px, 100vw" />
-                ) : (
-                  <Image src={product.scenes[0].src} alt={product.scenes[0].alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
-                )}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
+      <ProductScenes scenes={product.scenes} />
 
       {/* PDP Closer look: the real photo annotated (Phase 1 signature). Only products whose markers were placed on their own photo. */}
       {hotspots && (
@@ -399,24 +293,9 @@ export default async function ProductDetailPage({ params }: Props) {
       )}
 
       {/* PDP-05 Datasheet */}
-      <section id="specifications" aria-labelledby="pdp-specs" className="section-tight scroll-mt-24 bg-surface ground-pattern pattern-grid pattern-fade">
-        <div className="container-site">
-          <SpecSheet
-            headingId="pdp-specs"
-            heading="Specifications"
-            productName={product.name}
-            groups={groups}
-            models={PRODUCTS_DATA.map((p) => ({ slug: p.slug, name: p.name }))}
-            currentSlug={product.slug}
-            action={
-              datasheetAction
-            }
-            footnote={hiddenRows ? "Other specifications are available on request." : undefined}
-          />
-        </div>
-      </section>
+      <BusinessProductSpecs product={product} action={datasheetAction} />
 
-      {/* One typical diesel generator of similar size (owner approval, 26 Dec 2026). Nothing shows where there is no fair match. */}
+      {/* One typical diesel generator of similar size (owner approval, 26 Dec 2026). The Max-20HC-5000 is compared with five running together (owner request, 28 Dec 2026). Nothing shows where there is no fair match. */}
       <DieselComparison product={product} />
 
       {/* PDP-04 Cutaway link: the whole container on a light stage, one link */}

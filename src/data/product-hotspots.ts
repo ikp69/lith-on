@@ -48,25 +48,28 @@ export const PRODUCT_HOTSPOTS: Record<string, ProductHotspots> = {
     ],
   },
   "lithon-1mwh": {
-    src: "/images/products/catalogue/magna-ci-260.webp",
-    width: 709,
-    height: 1044,
+    // 28 Dec 2026 (owner): sharper photo of the same cabinet, as in the page's hero.
+    src: "/images/vivek/products/magna-ci-260-angle-square-trim.webp",
+    width: 1046,
+    height: 1402,
     alt: "Lith-On 1 MWh industrial cabinet, front and right side",
     markers: [
-      { id: "cooling", x: 10, y: 29, title: "Cooling", field: "coolingMethod" },
-      { id: "enclosure", x: 19, y: 46, title: "Enclosure", field: "enclosureRating" },
-      { id: "thermal", x: 89, y: 42, title: "Thermal shield", field: "thermalTech" },
+      { id: "cooling", x: 13, y: 28, title: "Cooling", field: "coolingMethod" },
+      { id: "enclosure", x: 44, y: 70, title: "Enclosure", field: "enclosureRating" },
+      { id: "thermal", x: 82, y: 80.5, title: "Thermal shield", field: "thermalTech" },
     ],
   },
+  // 28 Dec 2026 (owner): sharper photo, from the gallery at the top of the page. The roof is
+  // not visible in it, so the thermal shield marker sits on the coated end wall.
   "max-20hc": {
-    src: "/images/products/catalogue/max-20hc-5000.webp",
-    width: 1048,
-    height: 672,
-    alt: "Max-20HC-5000 20-foot high-cube container, side doors and end panel",
+    src: "/images/vivek/products/max-20hc-angle-wide-trim.webp",
+    width: 1606,
+    height: 903,
+    alt: "Max-20HC-5000 20-foot high-cube container, end wall and side doors",
     markers: [
-      { id: "thermal", x: 45, y: 12, title: "Thermal shield", field: "thermalTech" },
-      { id: "enclosure", x: 63, y: 40, title: "Enclosure", field: "enclosureRating" },
-      { id: "cooling", x: 84, y: 45, title: "Cooling", field: "coolingMethod" },
+      { id: "thermal", x: 19, y: 35, title: "Thermal shield", field: "thermalTech" },
+      { id: "enclosure", x: 65, y: 42, title: "Enclosure", field: "enclosureRating" },
+      { id: "cooling", x: 89.2, y: 36, title: "Cooling", field: "coolingMethod" },
     ],
   },
 };

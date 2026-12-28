@@ -2,6 +2,8 @@ import { ArrowRight, BatteryCharging, Droplets, Fan, Gauge, Layers, Lightbulb, t
 import Image from "next/image";
 import Link from "next/link";
 import { focusRing } from "@/components/home-range/HomeProductParts";
+import { ModelSwitcher } from "@/components/products/ModelSwitcher";
+import { DimensionFigure, type FrontPhoto, HighlightsTile, SpecLedger } from "@/components/products/ProductDetailParts";
 import { Button } from "@/components/system/Button";
 import type { SpecGroup } from "@/components/system/SpecSheet";
 import { type HomeProduct, homeFamilyOf, homeProduct, homeProductPath } from "@/data/home-products";
@@ -40,24 +42,6 @@ const POWER_ICONS: Record<string, LucideIcon> = {
   "Wi-Fi router": Router,
   Refrigerator,
 };
-
-function Features({ items, wide }: { items: string[]; wide: boolean }) {
-  return (
-    <ul className={cn("mt-8 grid gap-x-10 gap-y-6", wide && "lg:grid-cols-2")}>
-      {items.map((f) => {
-        const Icon = featureIcon(f);
-        return (
-          <li key={f} className="flex items-start gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface">
-              <Icon className="h-5 w-5 text-ink" strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <span className="pt-1.5 text-body text-ink">{f}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 /** The last cell stretches to the end of its row, so the grid never ends in an empty cell (2 across on phones, 3 from 640px). */
 const LAST_CELL = ["sm:last:col-span-1", "sm:last:col-span-3", "sm:last:col-span-2"];
@@ -152,15 +136,7 @@ export function HomeProductHighlights({ p }: { p: HomeProduct }) {
     <section aria-labelledby="pdp-highlights" className="section-tight bg-canvas-warm">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className={cn("tile-blue relative overflow-hidden rounded-media p-6 lg:p-10", hasSide ? "lg:col-span-5" : "lg:col-span-12")}>
-            <div className="tile-rings pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="relative">
-              <h2 id="pdp-highlights" className="text-heading-2 text-ink">
-                Highlights
-              </h2>
-              <Features items={features} wide={!hasSide} />
-            </div>
-          </div>
+          <HighlightsTile items={features} icon={featureIcon} wide={!hasSide} className={hasSide ? "lg:col-span-5" : "lg:col-span-12"} />
           {hasSide && (
             <div className="space-y-8 self-center lg:col-span-7">
               {p.powers && <Powers p={p} />}
@@ -186,17 +162,10 @@ export function HomeProductHighlights({ p }: { p: HomeProduct }) {
 /* ---------- Specifications ---------- */
 
 /**
- * Where the product's body sits in its front photo, as shares of the photo, so
- * the dimension lines meet its edges (side rails, switches and shadows are
- * outside). Measured from the files, 28 Dec 2026. A photo that is not listed is
- * shown without dimension lines: the 10 kW hybrid is left out because its photo
- * is much wider than its recorded 693 × 1,477 mm.
+ * Straight-on front photos, measured from the files (28 Dec 2026). A photo that is
+ * not listed is shown without dimension lines: the 10 kW hybrid is left out because
+ * its photo is much wider than its recorded 693 × 1,477 mm.
  */
-interface FrontPhoto {
-  px: [width: number, height: number];
-  x: [left: number, right: number];
-  y: [top: number, bottom: number];
-}
 const DIR = "/images/products/home";
 const OFFGRID: FrontPhoto = { px: [662, 1270], x: [0.06, 0.915], y: [0.028, 0.96] };
 const FRONT_PHOTOS: Record<string, FrontPhoto> = {
@@ -212,9 +181,6 @@ const FRONT_PHOTOS: Record<string, FrontPhoto> = {
   [`${DIR}/3-5kw-hybrid-battery/front.webp`]: { px: [1012, 1272], x: [0.04, 0.96], y: [0.028, 0.965] },
   [`${DIR}/hybrid-ip54/front.webp`]: { px: [1081, 1264], x: [0.087, 0.894], y: [0.028, 0.97] },
 };
-
-const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
-const mm = (n: number) => `${n.toLocaleString("en-IN")} mm`;
 
 /** The front photo with its real width and height drawn on it, like an engineering drawing. */
 function DimensionDrawing({ p }: { p: HomeProduct }) {
@@ -234,37 +200,7 @@ function DimensionDrawing({ p }: { p: HomeProduct }) {
     );
   }
 
-  const [w, h] = photo.px;
-  const [left, right] = photo.x;
-  const [top, bottom] = photo.y;
-  return (
-    <figure className="rounded-media border border-line bg-canvas p-6">
-      <div className="flex justify-center pt-10 pr-20 pl-4">
-        {/* Sized by height for tall products and by width for wide ones, so neither overflows. */}
-        <div className="relative w-full" style={{ aspectRatio: `${w} / ${h}`, maxWidth: `${Math.round((400 * w) / h)}px` }}>
-          <Image src={front.src} alt={front.alt ?? p.name} fill sizes="(min-width: 1024px) 440px, 90vw" className="object-contain" />
-          <div className="absolute -top-6 h-3 border-x border-lithon-blue" style={{ left: pct(left), right: pct(1 - right) }}>
-            <span className="absolute inset-x-0 top-1/2 h-px bg-lithon-blue" aria-hidden="true" />
-            <span className="tabular absolute bottom-full left-1/2 -translate-x-1/2 text-small font-[500] whitespace-nowrap text-lithon-blue">
-              <span className="sr-only">Width </span>
-              {mm(p.size.w)}
-            </span>
-          </div>
-          <div className="absolute left-full ml-3 w-3 border-y border-lithon-blue" style={{ top: pct(top), bottom: pct(1 - bottom) }}>
-            <span className="absolute inset-y-0 left-1/2 w-px bg-lithon-blue" aria-hidden="true" />
-            <span className="tabular absolute top-1/2 left-full ml-2 -translate-y-1/2 text-small font-[500] whitespace-nowrap text-lithon-blue">
-              <span className="sr-only">Height </span>
-              {mm(p.size.h)}
-            </span>
-          </div>
-        </div>
-      </div>
-      <figcaption className="tabular mt-6 flex flex-wrap justify-between gap-x-6 border-t border-line pt-4 text-small text-ink-2">
-        <span>Depth {mm(p.size.d)}</span>
-        {weight && <span>Weight {weight}</span>}
-      </figcaption>
-    </figure>
-  );
+  return <DimensionFigure src={front.src} alt={front.alt ?? p.name} photo={photo} size={p.size} weight={weight} />;
 }
 
 /** A short measured value ("4.2 kW", "9,600 Wh") is set large; model codes and long values stay at body size. */
@@ -324,21 +260,7 @@ export function HomeProductSpecs({ p, groups, footnote, modelHref = (x) => `${ho
             Specifications
           </h2>
           {siblings.length > 1 && (
-            <nav aria-label="Specifications for another model" className="min-w-0">
-              <ul className="flex flex-wrap gap-2 lg:justify-end">
-                {siblings.map((x) => (
-                  <li key={x.id}>
-                    <Link
-                      href={modelHref(x)}
-                      aria-current={x === p ? "page" : undefined}
-                      className={cn("inline-flex min-h-11 items-center rounded-full border px-4 text-small transition-colors motion-reduce:transition-none", focusRing, x === p ? "border-lithon-blue bg-lithon-blue text-on-dark" : "border-line-strong text-ink-2 hover:border-ink hover:text-ink")}
-                    >
-                      {x.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <ModelSwitcher className="lg:[&_ul]:justify-end" models={siblings.map((x) => ({ name: x.name, href: modelHref(x), current: x === p }))} />
           )}
         </div>
 
@@ -348,19 +270,7 @@ export function HomeProductSpecs({ p, groups, footnote, modelHref = (x) => `${ho
           </div>
           <div className="lg:col-span-7">
             <Versions p={p} />
-            {groups.map((g) => (
-              <section key={g.title} aria-label={g.title} className="grid gap-x-6 border-t border-line-strong py-3 sm:grid-cols-[11rem_1fr]">
-                <h3 className="py-2 text-body font-[500] text-lithon-blue">{g.title}</h3>
-                <dl>
-                  {g.rows.map(([label, value]) => (
-                    <div key={label} className="grid grid-cols-2 gap-x-4 border-b border-line py-2 text-body last:border-b-0">
-                      <dt className="text-ink-2">{label}</dt>
-                      <dd className="tabular font-[500] text-ink">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            ))}
+            <SpecLedger groups={groups} />
             <p className="border-t border-line-strong pt-5 text-small text-ink-3">{footnote}</p>
           </div>
         </div>

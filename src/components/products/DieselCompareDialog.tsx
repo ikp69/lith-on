@@ -15,9 +15,9 @@ export function DieselCompareDialog({ product, equivalent }: { product: ProductD
       <Content className="modal-pop fixed top-1/2 left-1/2 z-[90] flex max-h-[calc(100dvh-32px)] w-[calc(100vw-32px)] max-w-[1080px] flex-col overflow-hidden rounded-media bg-canvas shadow-dialog">
         <div className="flex items-start justify-between gap-6 border-b border-line px-5 py-5 sm:px-8">
           <div>
-            <Title className="text-heading-2 text-ink">Compare with a diesel generator</Title>
+            <Title className="text-heading-2 text-ink">Compare with {equivalent.sets > 1 ? "diesel generators" : "a diesel generator"}</Title>
             <Description className="mt-1 text-small text-ink-3">
-              {product.name} beside a typical generator of similar power.
+              {product.name} beside {equivalent.sets > 1 ? `${equivalent.sets} typical generators` : "a typical generator"} of similar power.
             </Description>
           </div>
           <Close className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-lithon-blue" aria-label="Close comparison">
