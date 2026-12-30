@@ -23,6 +23,7 @@ import {
 } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { readVisitor, saveVisitor } from "@/lib/visitor";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * CON-01 contact intake (audit §6.13). Left: the page intro, three intents as
@@ -38,8 +39,6 @@ import { readVisitor, saveVisitor } from "@/lib/visitor";
  * this component out of the server render, so there is no hydration mismatch.
  */
 
-const PHONE = "+91 70000 13009";
-const PHONE_HREF = "tel:+917000013009";
 
 const INTENT_ROWS: { id: Intent; title: string; text: string }[] = [
   { id: "assessment", title: "Size a system for my site", text: "Tell us about your site and our engineers will recommend a system." },
@@ -294,8 +293,8 @@ export function ContactIntake({ intro, contacts }: { intro: ReactNode; contacts:
               {intent === "support" && current.urgency === URGENT && (
                 <p className="mt-3 text-body text-ink-2">
                   If the system is offline, please also call{" "}
-                  <a href={PHONE_HREF} className="font-[500] text-lithon-blue underline underline-offset-2">
-                    {PHONE}
+                  <a href={TOLL_FREE_HREF} className="font-[500] text-lithon-blue underline underline-offset-2">
+                    {TOLL_FREE}
                   </a>
                   .
                 </p>
@@ -345,8 +344,8 @@ export function ContactIntake({ intro, contacts }: { intro: ReactNode; contacts:
               {intent === "support" && current.urgency === URGENT && (
                 <p className="mt-6 border-l-2 border-lithon-red-ink pl-4 text-small text-ink-2">
                   If the system is offline, call us as well on{" "}
-                  <a href={PHONE_HREF} className="font-[500] text-lithon-blue underline underline-offset-2">
-                    {PHONE}
+                  <a href={TOLL_FREE_HREF} className="font-[500] text-lithon-blue underline underline-offset-2">
+                    {TOLL_FREE}
                   </a>
                   . Remote diagnostics run 24/7.
                 </p>

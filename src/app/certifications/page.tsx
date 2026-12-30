@@ -9,6 +9,7 @@ import { CertificationBadges } from "@/components/certifications/CertificationBa
 import { CERTIFICATE_HOLDER } from "@/data/certificates";
 import { MANUFACTURING_UNIT, oneLine } from "@/data/offices";
 import { pageMetadata } from "@/lib/seo";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/certifications",
@@ -223,7 +224,7 @@ export default function CertificationsPage() {
         title={["Need compliance documents for a tender?"]}
         lead="Tell us the project and the standards you need evidence for."
         primary={{ label: "Request documents", href: "/contact?type=assessment" }}
-        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+        secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }}
       />
     </div>
   );

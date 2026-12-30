@@ -47,7 +47,7 @@ Every commercial and industrial Lith-On BESS connects to our centralized cloud t
 ## Factory Engineering Support & Service Level Commitments
 
 ### Noida Support Operations Center
-- **Direct Technical Support Line**: `+91-7000013009` | `+91-7000017005`
+- **Direct Technical Support Line**: `1800-202-3343` (toll free) | `+91-9217367944`
 - **Dedicated Engineering Email**: `tech@lith-onbharat.com`
 - **Operating Hours**: 24/7 Emergency Remote Diagnostic Operations; Standard Support Monday–Saturday 9:00 AM – 7:00 PM IST.
 

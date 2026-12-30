@@ -37,7 +37,7 @@ All verified facts extracted from authentic project presentations and data files
 - Technology: LFP chemistry (8,000+ cycles C&I / 6,000+ residential at 88-90% DoD, 10-year warranty, >98% efficiency), IceBattery® ceramic coating (reduces internal temp by 15-30°C, operates up to 60°C ambient), Sub-20ms UPS switchover, In-House BMS/EMS/PCS/SCADA stack.
 - Certification Trifecta: IEC 61508 + IEC 61850 + BIS.
 - Verified Deployments: Indian Army (Srinagar & J&K), NTPC (Lucknow, Shravasti, J&K), RVUNL (Jodhpur), PwC (New Delhi), Invertis University (1 MWh BESS + 900 kW Solar), Fuel retail networks (Lucknow, Ghaziabad, Patna).
-- Official Contacts: Phones: +91-7000013009, +91-7000017005; Email: tech@lith-onbharat.com; Web: www.lith-on.com.
+- Official Contacts: Phones: 1800-202-3343 (toll free, main), +91-9217367944 (customer support, WhatsApp), +91-7000013009 and +91-7000017005 (co-founder, /contact only); Email: tech@lith-onbharat.com, info@neocloenergy.com; Web: www.lith-on.com.
 - Authoritative Design Direction (v2.0): Light-first, premium, minimal, editorial, architectural, and technology-focused. Documented authoritatively in `design.md`.
   - Brand Accent Colours: Lith-On Red (`#F74530`) and Lith-On Blue (`#0B3388`).
   - Background Canvas: Pure white (`#FFFFFF`) and warm off-white (`#FAFAF8`). Light neutral grey (`#F3F4F6`) for technical panels.

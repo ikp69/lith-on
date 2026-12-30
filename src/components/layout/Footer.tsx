@@ -6,6 +6,7 @@ import { BUSINESS_SYSTEMS, HOME_CALCULATOR, HOME_PRODUCT_GROUPS, HOME_RANGE_HREF
 import { OFFICES } from "@/data/offices";
 import { AskAI } from "./AskAI";
 import { FraudAdvisory } from "./FraudAdvisory";
+import { SUPPORT_PHONE, SUPPORT_PHONE_HREF, TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * G4 Footer (audit §4). Compact ruled bands on one white canvas:
@@ -132,19 +133,28 @@ export function Footer() {
               <p className="text-small text-ink-3">Talk to an engineer</p>
               <ul className="mt-1 flex flex-wrap gap-x-5 sm:flex-col sm:gap-x-0">
                 <li>
-                  <a href="tel:+917000013009" className={contactCls}>
-                    +91 70000 13009
+                  <a href={TOLL_FREE_HREF} className={contactCls}>
+                    {TOLL_FREE}
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+917000017005" className={contactCls}>
-                    +91 70000 17005
+                  <a href={SUPPORT_PHONE_HREF} className={contactCls}>
+                    {SUPPORT_PHONE}
                   </a>
                 </li>
               </ul>
-              <a href="mailto:tech@lith-onbharat.com" className={`inline-flex min-h-11 items-center lg:min-h-8 text-body text-lithon-blue hover:underline ${focusCls}`}>
-                tech@lith-onbharat.com
-              </a>
+              <ul className="flex flex-col">
+                <li>
+                  <a href="mailto:tech@lith-onbharat.com" className={`inline-flex min-h-11 items-center lg:min-h-8 text-body text-lithon-blue hover:underline ${focusCls}`}>
+                    tech@lith-onbharat.com
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:info@neocloenergy.com" className={`inline-flex min-h-11 items-center lg:min-h-8 text-body text-lithon-blue hover:underline ${focusCls}`}>
+                    info@neocloenergy.com
+                  </a>
+                </li>
+              </ul>
             </div>
 
             {/* Social: sits beside the contact block, bottom-aligned with the email line. */}

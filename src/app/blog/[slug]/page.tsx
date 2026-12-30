@@ -8,6 +8,7 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { BLOG_POSTS, type BlogSection, getPost, LATEST_POSTS, publishedLabel } from "@/data/blog";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -157,7 +158,7 @@ export default async function BlogPostPage({ params }: Props) {
         title={["Get a model for your site"]}
         lead="Share your diesel, demand or solar figures and we will estimate savings and payback."
         primary={{ label: "Request a model", href: "/contact?type=assessment" }}
-        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+        secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }}
       />
     </div>
   );

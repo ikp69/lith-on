@@ -165,7 +165,7 @@ Last updated 26 Nov 2026. Local links work while `npm run dev` is running; live 
 
 ## External links used on the site
 
-- Phone: +91 70000 13009, +91 70000 17005
-- Email: tech@lith-onbharat.com (engineering, support, careers), contact@lith-onbharat.com (privacy and legal)
+- Phone: 1800-202-3343 (toll free, sitewide), +91 92173 67944 (customer support, WhatsApp), +91 70000 13009 and +91 70000 17005 (co-founder, /contact only)
+- Email: tech@lith-onbharat.com (engineering, support, careers), contact@lith-onbharat.com (privacy and legal), info@neocloenergy.com (general)
 - WhatsApp: the floating button
 - Lith-On's existing lease calculator (reference for the financing estimator): https://lith-onbharat.com/calc

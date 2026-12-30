@@ -52,6 +52,7 @@ import { PatternGrounds } from "./PatternGrounds";
 import { StackedCardsDemo } from "./StackedCardsDemo";
 import { VoltyRoamDemo } from "./VoltyRoamDemo";
 import { ScrollWordReveal } from "@/components/motion/ScrollWordReveal";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 // Preview data comes from the product record, never typed in here.
 const MAGNA = PRODUCTS_DATA.find((p) => p.slug === "ci-261") ?? PRODUCTS_DATA[0];
@@ -958,7 +959,7 @@ export default function DesignSystemPage() {
       </Block>
 
       <Block id="Closing" title="ClosingCTA: four variants" note="Light, editorial endings. Never a dark or blue band. Rotate across pages. Image (added 21 Dec 2026, owner): a 16:9 swipeable photo set (edge arrows and dots, no autoplay) inside the page width, with the copy and red action on a white panel overlapping its left edge; stacked on phones. Live on /products.">
-        <ClosingCTA variant="statement" title={["Size your system", "with our Noida engineers"]} lead="Share your load profile and generator hours; we return a sizing and payback model." primary={{ label: "Request sizing", href: "/contact" }} secondary={{ label: "Call +91-7000013009", href: "tel:+917000013009" }} />
+        <ClosingCTA variant="statement" title={["Size your system", "with our Noida engineers"]} lead="Share your load profile and generator hours; we return a sizing and payback model." primary={{ label: "Request sizing", href: "/contact" }} secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }} />
         <ClosingCTA variant="split" title={["Visit the plant in Ghaziabad"]} lead="See cell grading, assembly and testing on the floor." primary={{ label: "Book a visit", href: "/contact" }} image={{ src: "/images/factory/noida-facility-bench-photo.jpg", alt: "Lith-On products on the plant test bench" }} />
         <ClosingCTA variant="image" title={["Not sure which system you need?"]} lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site." primary={{ label: "Talk to an engineer", href: "/contact" }} slides={[{ src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" }, { src: "/images/vivek/products/max-20hc-solar-wind-sunset.webp", alt: "A Lith-On 20-foot storage container among solar panels and wind turbines at sunset" }]} />
         <ClosingCTA variant="inline" title={["Need a custom pack or skid?"]} lead="Our engineers design for your site." primary={{ label: "Talk to an engineer", href: "/contact" }} />

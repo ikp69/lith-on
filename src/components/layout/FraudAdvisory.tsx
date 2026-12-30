@@ -2,6 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { AlertTriangle, X } from "lucide-react";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * Recruitment and payment fraud warning (AGENTS.md: keep prominent).
@@ -47,7 +48,7 @@ export function FraudAdvisory() {
                   stage of recruitment.
                 </li>
                 <li>
-                  <strong className="font-[600] text-ink">Official domains.</strong> All genuine communications come only from @lith-onbharat.com or @lith-on.com.
+                  <strong className="font-[600] text-ink">Official domains.</strong> All genuine communications come only from @lith-onbharat.com, @lith-on.com or @neocloenergy.com.
                 </li>
                 <li>
                   <strong className="font-[600] text-ink">Report it.</strong> Forward fraudulent messages to{" "}
@@ -55,8 +56,8 @@ export function FraudAdvisory() {
                     tech@lith-onbharat.com
                   </a>{" "}
                   or call us on{" "}
-                  <a href="tel:+917000013009" className="font-[500] text-lithon-blue underline underline-offset-2">
-                    +91 70000 13009
+                  <a href={TOLL_FREE_HREF} className="font-[500] text-lithon-blue underline underline-offset-2">
+                    {TOLL_FREE}
                   </a>
                   .
                 </li>

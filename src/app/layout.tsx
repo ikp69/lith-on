@@ -11,6 +11,7 @@ import { CORPORATE_OFFICE, MANUFACTURING_UNIT, REGISTERED_OFFICE } from "@/data/
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, SITE_NAME, WEBSITE_ID, ogImageFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { SUPPORT_PHONE_SCHEMA, TOLL_FREE_SCHEMA } from "@/lib/phone";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -57,21 +58,22 @@ export default function RootLayout({
         logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo/icon-512.png`, width: 512, height: 512 },
         image: `${SITE_URL}${ogImageFor("/")}`,
         email: "tech@lith-onbharat.com",
-        telephone: "+91-7000013009",
+        telephone: TOLL_FREE_SCHEMA,
         knowsAbout: ["Battery energy storage systems", "Lithium iron phosphate batteries", "Battery management systems", "Diesel generator replacement", "Peak shaving", "Microgrids"],
         /* No sameAs: the only confirmed profile is a sister company's page (see src/data/demo-content.ts). */
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+91-7000013009",
+            telephone: TOLL_FREE_SCHEMA,
             contactType: "technical support",
+            contactOption: "TollFree",
             areaServed: "IN",
             availableLanguage: ["English", "Hindi"],
           },
           {
             "@type": "ContactPoint",
-            telephone: "+91-7000017005",
-            contactType: "sales",
+            telephone: SUPPORT_PHONE_SCHEMA,
+            contactType: "customer support",
             areaServed: "IN",
             availableLanguage: ["English", "Hindi"],
           },
@@ -94,7 +96,7 @@ export default function RootLayout({
         url: `${SITE_URL}/contact`,
         parentOrganization: { "@id": ORGANIZATION_ID },
         image: `${SITE_URL}${ogImageFor("/contact")}`,
-        telephone: "+91-7000013009",
+        telephone: TOLL_FREE_SCHEMA,
         email: "tech@lith-onbharat.com",
         address: {
           "@type": "PostalAddress",
@@ -113,7 +115,7 @@ export default function RootLayout({
         url: `${SITE_URL}/capabilities`,
         parentOrganization: { "@id": ORGANIZATION_ID },
         image: `${SITE_URL}${ogImageFor("/capabilities")}`,
-        telephone: "+91-7000013009",
+        telephone: TOLL_FREE_SCHEMA,
         email: "tech@lith-onbharat.com",
         address: {
           "@type": "PostalAddress",

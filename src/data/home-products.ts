@@ -1,3 +1,4 @@
+import { WHATSAPP_NUMBER } from "@/lib/phone";
 /**
  * Home & small business range, shown on /products/home; each product also has its
  * own page at /products/[slug] (owner request, 28 Dec 2026).
@@ -814,8 +815,6 @@ export function homeRating(p: HomeProduct): { figure: string; facts: string[] } 
 }
 
 /* ---------- WhatsApp ---------- */
-
-export const WHATSAPP_NUMBER = "917000013009";
 
 export const whatsappLink = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 

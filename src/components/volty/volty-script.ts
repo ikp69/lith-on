@@ -7,6 +7,7 @@
  */
 
 import { HOME_PRODUCT_GROUPS, HOME_RANGE_HREF } from "@/data/navigation";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export type VoltyAction = {
   label: string;
@@ -34,7 +35,7 @@ const HOME_RANGE_TIP: VoltyTip = {
   message: "Not sure what will run your home or shop? Add your appliances and I will point you to a system.",
   actions: [
     { label: "Open the home calculator", href: "/products/home#finder" },
-    { label: "Call +91 70000 13009", href: "tel:+917000013009", external: true },
+    { label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF, external: true },
   ],
 };
 const HOME_PATHS = new Set([HOME_RANGE_HREF, ...HOME_PRODUCT_GROUPS.flatMap((g) => g.links.map((l) => l.href))]);
@@ -47,7 +48,7 @@ const RULES: Rule[] = [
     tip: {
       id: "careers",
       message:
-        "Heads up: Lith-On never asks for money at any stage of recruitment. Genuine emails come only from @lith-onbharat.com or @lith-on.com.",
+        "Heads up: Lith-On never asks for money at any stage of recruitment. Genuine emails come only from @lith-onbharat.com, @lith-on.com or @neocloenergy.com.",
       actions: [{ label: "Report a suspicious message", href: "mailto:tech@lith-onbharat.com", external: true }],
     },
   },
@@ -111,8 +112,8 @@ const RULES: Rule[] = [
     prefix: "/warranty-and-support",
     tip: {
       id: "support",
-      message: "Need help with an installed system? Our technical support line is +91 70000 13009.",
-      actions: [{ label: "Call technical support", href: "tel:+917000013009", external: true }, SIZING],
+      message: `Need help with an installed system? Our technical support line is ${TOLL_FREE}.`,
+      actions: [{ label: "Call technical support", href: TOLL_FREE_HREF, external: true }, SIZING],
     },
   },
   {

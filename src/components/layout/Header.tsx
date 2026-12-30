@@ -9,6 +9,7 @@ import { Button } from '@/components/system/Button';
 import { MAIN_NAVIGATION, type NavItem } from '@/data/navigation';
 import { MegaPanelContent } from './MegaMenu';
 import { MobileNav } from './MobileNav';
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 const TOP_NAV: NavItem[] = MAIN_NAVIGATION;
 
@@ -219,13 +220,13 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-4 shrink-0">
             {/* Direct line for B2B buyers (design.md §9), xl+ so the nav keeps room at 1024px */}
             <a
-              href="tel:+917000013009"
+              href={TOLL_FREE_HREF}
               className="hidden xl:flex flex-col items-end leading-tight rounded-control px-1 transition-colors hover:text-lithon-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
             >
               <span className="text-[12px] text-ink-3">Talk to an engineer</span>
               <span className="tabular flex items-center gap-1.5 text-small font-[500] text-ink">
                 <Phone className="h-3.5 w-3.5 text-lithon-blue" aria-hidden="true" />
-                +91 70000 13009
+                {TOLL_FREE}
               </span>
             </a>
             <Button href="/contact" size="sm" arrow>
@@ -236,8 +237,8 @@ export function Header() {
           {/* Mobile: call + menu sheet (G3) */}
           <div className="flex items-center gap-2 lg:hidden">
             <a
-              href="tel:+917000013009"
-              aria-label="Call Lith-On, +91 70000 13009"
+              href={TOLL_FREE_HREF}
+              aria-label={`Call Lith-On, ${TOLL_FREE}`}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-lithon-blue transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />

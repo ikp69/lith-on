@@ -48,6 +48,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF, MAIN_NAVIGATION, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { TOLL_FREE_HREF, WHATSAPP_NUMBER } from "@/lib/phone";
 
 /**
  * G3 mobile navigation (audit §4). A full-screen sheet (Radix Dialog: focus
@@ -56,7 +57,7 @@ import { cn } from "@/lib/utils";
  * Sheet slides in over 400 ms; rows stagger 40 ms (CSS in globals.css).
  */
 
-const WHATSAPP = `https://wa.me/917000013009?text=${encodeURIComponent(
+const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hello Lith-On Bharat Energy team, I would like to inquire about your BESS and lithium battery systems for my facility."
 )}`;
 
@@ -332,6 +333,10 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
               <a href="mailto:tech@lith-onbharat.com" className="inline-flex min-h-11 items-center text-lithon-blue">
                 tech@lith-onbharat.com
               </a>
+              <br />
+              <a href="mailto:info@neocloenergy.com" className="inline-flex min-h-11 items-center text-lithon-blue">
+                info@neocloenergy.com
+              </a>
               <p>A-162, Arihant Business Centre, Sector 136, Noida</p>
             </div>
           </nav>
@@ -347,7 +352,7 @@ export function MobileNav({ open, onOpenChange, pathname }: { open: boolean; onO
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <div className="mt-3 grid grid-cols-2 gap-3">
-              <a href="tel:+917000013009" className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-line text-small font-[500] text-ink hover:bg-surface">
+              <a href={TOLL_FREE_HREF} className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-line text-small font-[500] text-ink hover:bg-surface">
                 <Phone className="h-4 w-4 text-lithon-blue" aria-hidden="true" />
                 Call
               </a>

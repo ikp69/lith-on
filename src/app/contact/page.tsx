@@ -8,6 +8,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { CO_FOUNDER_PHONES, SUPPORT_PHONE, SUPPORT_PHONE_HREF, TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -62,13 +63,22 @@ const contacts = (
     <div>
       <dt className="text-small text-ink-3">Phone</dt>
       <dd className="mt-1 text-body text-ink">
-        <a href="tel:+917000013009" className={link}>
-          +91 70000 13009
-        </a>
+        <a href={TOLL_FREE_HREF} className={link}>
+          {TOLL_FREE}
+        </a>{" "}
+        <span className="text-small text-ink-3">toll free</span>
         <br />
-        <a href="tel:+917000017005" className={link}>
-          +91 70000 17005
-        </a>
+        <a href={SUPPORT_PHONE_HREF} className={link}>
+          {SUPPORT_PHONE}
+        </a>{" "}
+        <span className="text-small text-ink-3">support</span>
+        {CO_FOUNDER_PHONES.map((p) => (
+          <span key={p.href} className="block">
+            <a href={p.href} className={link}>
+              {p.label}
+            </a>
+          </span>
+        ))}
       </dd>
     </div>
     <div>
@@ -76,6 +86,10 @@ const contacts = (
       <dd className="mt-1 text-body text-ink">
         <a href="mailto:tech@lith-onbharat.com" className={link}>
           tech@lith-onbharat.com
+        </a>
+        <br />
+        <a href="mailto:info@neocloenergy.com" className={link}>
+          info@neocloenergy.com
         </a>
       </dd>
     </div>
@@ -135,7 +149,7 @@ export default function ContactPage() {
                 <strong className="font-[600] text-ink">We never charge fees.</strong> Lith-On never asks for money, deposits or training charges at any stage of recruitment.
               </li>
               <li>
-                <strong className="font-[600] text-ink">Check the sender.</strong> Official messages come only from @lith-onbharat.com or @lith-on.com addresses.
+                <strong className="font-[600] text-ink">Check the sender.</strong> Official messages come only from @lith-onbharat.com, @lith-on.com or @neocloenergy.com addresses.
               </li>
               <li>
                 <strong className="font-[600] text-ink">Report it.</strong> Send suspicious offers to{" "}
@@ -143,8 +157,8 @@ export default function ContactPage() {
                   tech@lith-onbharat.com
                 </a>{" "}
                 or call{" "}
-                <a href="tel:+917000013009" className={link}>
-                  +91 70000 13009
+                <a href={TOLL_FREE_HREF} className={link}>
+                  {TOLL_FREE}
                 </a>
                 .
               </li>

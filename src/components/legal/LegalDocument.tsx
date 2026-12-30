@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageHero } from "@/components/system/PageHero";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * LEG-01 (audit §6): legal pages keep their wording; this is the typography
@@ -66,7 +67,7 @@ export function LegalAddress({ email }: { email: string }) {
       <br />
       Email: <a href={`mailto:${email}`}>{email}</a>
       <br />
-      Phone: <a href="tel:+917000013009">+91-7000013009</a>
+      Phone: <a href={TOLL_FREE_HREF}>{TOLL_FREE}</a>
     </address>
   );
 }

@@ -19,6 +19,7 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { VoltyPose } from "@/components/volty/VoltyPose";
 import { HOME_PRODUCTS, type HomeProduct, homeFamilyOf, homeRating, productWhatsappLink } from "@/data/home-products";
 import { HOME_SPEC_FOOTNOTE, homeSharedSpecGroups } from "@/lib/home-spec-groups";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * One home-range product, at /products/[slug] (owner request, 28 Dec 2026). Same
@@ -27,7 +28,7 @@ import { HOME_SPEC_FOOTNOTE, homeSharedSpecGroups } from "@/lib/home-spec-groups
  * products as related items. Data: src/data/home-products.ts.
  */
 
-const PHONE = { label: "Call +91 70000 13009", href: "tel:+917000013009" };
+const PHONE = { label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF };
 
 const spec = (p: HomeProduct, label: string) => p.specs.find(([l]) => l === label)?.[1];
 

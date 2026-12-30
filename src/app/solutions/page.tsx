@@ -15,6 +15,7 @@ import { SolarCycleBento } from "@/components/system/SolarCycleBento";
 import { Stat } from "@/components/system/Stat";
 import { DG_VS_BESS } from "@/data/comparisons";
 import { pageMetadata } from "@/lib/seo";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/solutions",
@@ -250,7 +251,7 @@ export default function SolutionsPage() {
         links={[
           { label: "Browse storage systems", href: "/products/battery-energy-storage-systems", description: "From 10 kWh modules to 10 MWh containers" },
           { label: "See case studies", href: "/case-studies", description: "Documented results from installed systems" },
-          { label: "Call +91 70000 13009", href: "tel:+917000013009", description: "Sector 136, Noida" },
+          { label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF, description: "Toll free" },
         ]}
       />
     </div>

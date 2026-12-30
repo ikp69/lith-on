@@ -1,10 +1,10 @@
 import type { ChangeEvent, ReactNode } from "react";
 import type { FieldDef } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { TOLL_FREE } from "@/lib/phone";
 
 /** Shared form field and error copy for the Contact intake and the distributor form. */
 
-const PHONE = "+91 70000 13009";
 const EMAIL = "tech@lith-onbharat.com";
 
 const control =
@@ -67,8 +67,8 @@ export function errorMessage(code: string): string {
     return "Some details need attention. Please check the highlighted fields.";
   }
   if (code === "rate_limited") {
-    return `Too many messages from this connection. Please wait a few minutes, or call us on ${PHONE}.`;
+    return `Too many messages from this connection. Please wait a few minutes, or call us on ${TOLL_FREE}.`;
   }
-  return `We couldn't send your message just now. Please call ${PHONE} or email ${EMAIL}.`;
+  return `We couldn't send your message just now. Please call ${TOLL_FREE} or email ${EMAIL}.`;
 }
 

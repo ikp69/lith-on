@@ -23,8 +23,8 @@ Get in touch with our energy storage specialists for custom system sizing, comme
 
 ### Corporate Office
 - **Address**: A-162, Arihant Business Centre, 7th Floor, Sector 136, Noida - 201304, Uttar Pradesh, India
-- **Direct Telephone**: `+91-7000013009` | `+91-7000017005`
-- **Official Email**: `tech@lith-onbharat.com`
+- **Direct Telephone**: `1800-202-3343` (toll free) | `+91-9217367944` (customer support, WhatsApp) | `+91-7000013009` | `+91-7000017005`
+- **Official Email**: `tech@lith-onbharat.com` | `info@neocloenergy.com`
 - **Website**: `www.lith-on.com`
 
 ---
@@ -61,5 +61,5 @@ It has been brought to our attention that unauthorized individuals and agencies 
 
 **Please Note**:
 - Lith-On Bharat Energy **NEVER requests any monetary fees, recruitment deposits, or training charges** at any stage of the recruitment process.
-- All official communications originate strictly from authorized company domains (`@lith-onbharat.com` or `@lith-on.com`).
-- If you receive a suspicious job offer or financial demand, please report it immediately to `tech@lith-onbharat.com` or contact our corporate office at `+91-7000013009`.
+- All official communications originate strictly from authorized company domains (`@lith-onbharat.com`, `@lith-on.com` or `@neocloenergy.com`).
+- If you receive a suspicious job offer or financial demand, please report it immediately to `tech@lith-onbharat.com` or contact our corporate office at `1800-202-3343`.

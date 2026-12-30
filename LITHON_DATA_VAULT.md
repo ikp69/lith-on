@@ -19,8 +19,8 @@
   - **500+ MWh** deployed globally.
   - Export footprint spanning **25+ countries** across Asia, the Middle East, Africa, and North America.
 - **Official Contact Channels**:
-  - Primary Telephones: `+91-7000013009`, `+91-7000017005`
-  - Official Corporate Email: `tech@lith-onbharat.com`
+  - Toll-free (main public number, owner, 30 Dec 2026): `1800-202-3343`; customer support engineer and WhatsApp: `+91-9217367944`. `+91-7000013009` and `+91-7000017005` are co-founder lines: show them on `/contact` only.
+  - Official Corporate Email: `tech@lith-onbharat.com`; also `info@neocloenergy.com` (owner, 30 Dec 2026)
   - Official Web Domain: `www.lith-on.com`
 - **Leadership & Engineering Wisdom**:
   - IIT alumni leadership combined with seasoned energy storage veterans bringing **40+ cumulative years** of Indian grid engineering experience.

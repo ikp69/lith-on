@@ -1,6 +1,7 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/system/Button";
 import { whatsappLink } from "@/data/home-products";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * HOME-07b Support band. Inspired by microtek.in's "Unmatched Customer
@@ -58,9 +59,9 @@ export function HomeSupport() {
             Chat on WhatsApp
             <span className="sr-only"> (opens in a new tab)</span>
           </Button>
-          <Button href="tel:+917000013009" variant="secondary">
+          <Button href={TOLL_FREE_HREF} variant="secondary">
             <Phone className="mr-2 inline h-4 w-4 align-[-2px] text-lithon-blue" aria-hidden="true" />
-            <span className="tabular">Call +91 70000 13009</span>
+            <span className="tabular">Call {TOLL_FREE}</span>
           </Button>
           <Button href="/warranty-and-support" variant="tertiary">
             Warranty and support

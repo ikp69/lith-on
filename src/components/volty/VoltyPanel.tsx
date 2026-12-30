@@ -8,6 +8,7 @@ import { WHATSAPP_URL } from "@/components/ui/WhatsAppButton";
 import { prefersReducedMotion } from "@/components/motion/motion-env";
 import { VoltyPanelArrival } from "./VoltyPanelArrival";
 import type { VoltyTip } from "./volty-script";
+import { TOLL_FREE_HREF } from "@/lib/phone";
 
 type Props = {
   tip: VoltyTip;
@@ -99,7 +100,7 @@ export function VoltyPanel({ tip, arrive = false, quiet, onToggleQuiet, muted, o
               WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a
-              href="tel:+917000013009"
+              href={TOLL_FREE_HREF}
               className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line text-small font-[500] text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />

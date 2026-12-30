@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Button } from "@/components/system/Button";
 import { PRODUCTS_DATA } from "@/data/products";
 import { cn } from "@/lib/utils";
+import { TOLL_FREE, TOLL_FREE_HREF, WHATSAPP_NUMBER } from "@/lib/phone";
 
 /**
  * PDP-07 sizing assistant: a side sheet that suggests a starting product from
@@ -104,7 +105,7 @@ export function ProductAssistantDrawer({ preselectedProduct, triggerLabel = "Siz
   const slug = recommend(facility, scale);
   const product = PRODUCTS_DATA.find((p) => p.slug === slug);
   const facilityLabel = FACILITIES.find((f) => f.id === facility)?.label ?? "";
-  const whatsapp = `https://wa.me/917000013009?text=${encodeURIComponent(
+  const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hello Lith-On, I used the sizing assistant for a ${facilityLabel.toLowerCase()} and it suggested the ${product?.name ?? "a battery system"}. Please send a quote.`
   )}`;
 
@@ -196,8 +197,8 @@ export function ProductAssistantDrawer({ preselectedProduct, triggerLabel = "Siz
                 WhatsApp
               </a>{" "}
               or call{" "}
-              <a href="tel:+917000013009" className="font-[500] text-lithon-blue underline-offset-4 hover:underline">
-                +91 70000 13009
+              <a href={TOLL_FREE_HREF} className="font-[500] text-lithon-blue underline-offset-4 hover:underline">
+                {TOLL_FREE}
               </a>
               .
             </p>

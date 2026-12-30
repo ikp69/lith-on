@@ -1,4 +1,5 @@
 import { ClosingCTA } from "@/components/system/ClosingCTA";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * HOME-08 Closing (audit §5). One statement, the single red primary action and
@@ -16,7 +17,7 @@ export function HomeClosing() {
       links={[
         { label: "Compare storage systems", href: "/products/battery-energy-storage-systems", description: "Specifications for each product family" },
         { label: "Become a distributor", href: "/contact?type=distributor", description: "Partner enquiries" },
-        { label: "Call +91 70000 13009", href: "tel:+917000013009", description: "Sector 136, Noida" },
+        { label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF, description: "Toll free" },
       ]}
     />
   );

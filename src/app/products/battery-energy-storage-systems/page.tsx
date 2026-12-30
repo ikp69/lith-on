@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/site";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/products/battery-energy-storage-systems",
@@ -122,7 +123,7 @@ export default function BessCataloguePage() {
         title={["Need a custom pack or configuration?"]}
         lead="Our Noida engineers size systems and battery packs to your load profile, from a single cabinet to a multi-container site."
         primary={{ label: "Talk to an engineer", href: "/contact?type=assessment" }}
-        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+        secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }}
         image={{
           slides: [
             { src: "/images/deck/container-field.webp", alt: "Three white Lith-On containerised storage units on a grass field under a blue sky" },

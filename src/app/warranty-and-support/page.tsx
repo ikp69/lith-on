@@ -15,6 +15,7 @@ import { whatsappLink } from "@/data/home-products";
 import { SERVICE_STATS } from "@/data/demo-content";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { pageMetadata } from "@/lib/seo";
+import { SUPPORT_PHONE, SUPPORT_PHONE_HREF, TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/warranty-and-support",
@@ -269,13 +270,13 @@ export default function WarrantyAndSupportPage() {
               <div className="border-t border-line pt-4">
                 <dt className="text-small text-ink-3">Technical support line</dt>
                 <dd className="mt-1 text-heading-3 text-ink">
-                  <a href="tel:+917000013009" className={link}>
-                    +91 70000 13009
+                  <a href={TOLL_FREE_HREF} className={link}>
+                    {TOLL_FREE}
                   </a>
                 </dd>
                 <dd className="mt-1 text-body text-ink">
-                  <a href="tel:+917000017005" className={link}>
-                    +91 70000 17005
+                  <a href={SUPPORT_PHONE_HREF} className={link}>
+                    {SUPPORT_PHONE}
                   </a>
                 </dd>
               </div>

@@ -5,6 +5,7 @@ import { ClosingCTA } from "@/components/system/ClosingCTA";
 import { ALL_FAQS } from "@/data/faqs";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/faqs",
@@ -30,7 +31,7 @@ export default function FAQsPage() {
         title={["Question not listed here?"]}
         lead="Our Noida engineering team will answer it directly."
         primary={{ label: "Ask an engineer", href: "/contact" }}
-        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+        secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }}
       />
     </div>
   );

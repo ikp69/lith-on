@@ -50,7 +50,7 @@ All 12 primary routes are pre-rendered statically:
 - `/sustainability` — Scope 1 & 2 emissions reduction, 2,800+ MT CO2 offset, circular hydrometallurgical recycling.
 - `/warranty-and-support` — 10-year / 8,000-cycle (C&I) or 6,000-cycle (residential) warranty terms, 24/7 cloud SCADA monitoring, Noida rapid dispatch SLAs.
 - `/faqs` — Searchable, categorized technical accordion covering chemistry, safety, economics, and delivery.
-- `/contact` — Technical sizing RFQ inquiry form, Ghaziabad and Noida office addresses, official phone (`+91-7000013009`), recruitment fraud warning.
+- `/contact` — Technical sizing RFQ inquiry form, Ghaziabad and Noida office addresses, official phone (`1800-202-3343`), recruitment fraud warning.
 - Dynamic SEO: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
 
 ---

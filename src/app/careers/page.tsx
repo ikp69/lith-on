@@ -5,6 +5,7 @@ import { PageHero } from "@/components/system/PageHero";
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { OPEN_ROLES } from "@/data/demo-content";
 import { pageMetadata } from "@/lib/seo";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/careers",
@@ -89,14 +90,14 @@ export default function CareersPage() {
                 Lith-On never charges for recruitment
               </h2>
               <p className="mt-2 text-body text-ink-2 measure">
-                We never ask for money, application fees, deposits or training charges at any stage of hiring. Genuine messages come only from @lith-onbharat.com or
-                @lith-on.com addresses. If someone claiming to represent Lith-On asks you for payment, report it to{" "}
+                We never ask for money, application fees, deposits or training charges at any stage of hiring. Genuine messages come only from @lith-onbharat.com, @lith-on.com or
+                @neocloenergy.com addresses. If someone claiming to represent Lith-On asks you for payment, report it to{" "}
                 <a href="mailto:tech@lith-onbharat.com" className={link}>
                   tech@lith-onbharat.com
                 </a>{" "}
                 or call{" "}
-                <a href="tel:+917000013009" className={link}>
-                  +91 70000 13009
+                <a href={TOLL_FREE_HREF} className={link}>
+                  {TOLL_FREE}
                 </a>
                 .
               </p>

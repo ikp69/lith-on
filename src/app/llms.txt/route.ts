@@ -3,6 +3,7 @@ import { HOME_PRODUCTS, homeProductPath } from "@/data/home-products";
 import { CORPORATE_OFFICE, MANUFACTURING_UNIT, oneLine } from "@/data/offices";
 import { PRODUCTS_DATA } from "@/data/products";
 import { SITE_URL } from "@/lib/site";
+import { TOLL_FREE } from "@/lib/phone";
 
 export const dynamic = "force-static";
 
@@ -21,7 +22,7 @@ export function GET() {
     "- Grid-to-battery switchover: under 20 ms",
     "- IceBattery®: a 300–400 µm ceramic coating that keeps cabinets cooler in high ambient heat",
     "- Warranty: 10 years on storage systems, 5 years on the home range",
-    "- Phone: +91 70000 13009. Email: tech@lith-onbharat.com",
+    `- Phone: ${TOLL_FREE} (toll free in India). Email: tech@lith-onbharat.com, info@neocloenergy.com`,
     "",
     "## Business and utility storage",
     link("All storage systems", "/products/battery-energy-storage-systems", "catalogue and comparison table"),

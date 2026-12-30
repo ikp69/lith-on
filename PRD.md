@@ -30,7 +30,7 @@ The approved route structure comprises 12 primary pages plus core SEO routes:
 9. **Sustainability (`/sustainability`)**: Scope 1 & 2 carbon abatement, 2,800+ MT CO2 offset, CAQM GRAP diesel compliance, hydrometallurgical recycling.
 10. **Warranty & Support (`/warranty-and-support`)**: 10-year warranty, 8,000+ (C&I) / 6,000+ (residential) cycles guarantee, 24/7 cloud SCADA telemetry.
 11. **FAQs (`/faqs`)**: Categorized technical accordion covering chemistry, thermal safety, economics, and delivery.
-12. **Contact & Sizing RFQ (`/contact`)**: Interactive sizing RFQ form, Ghaziabad manufacturing unit and registered office, Noida corporate office, direct dial (`+91-7000013009`), recruitment fraud warning.
+12. **Contact & Sizing RFQ (`/contact`)**: Interactive sizing RFQ form, Ghaziabad manufacturing unit and registered office, Noida corporate office, direct dial (`1800-202-3343`), recruitment fraud warning.
 13. **SEO Endpoints**: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
 
 ## 5. Visual & UX Requirements (New Visual Direction)

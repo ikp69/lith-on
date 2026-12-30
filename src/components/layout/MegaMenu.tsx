@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { HOME_CALCULATOR, HOME_NAV, HOME_RANGE_HREF, MORE_PRODUCTS, type NavChild, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 /**
  * G2 mega-menu panels (audit §4). Full-width, light, one composition per
@@ -52,9 +53,9 @@ function SideColumn({ item }: { item: NavItem }) {
           ))}
         </ul>
       )}
-      <a href="tel:+917000013009" className="mt-auto inline-flex items-center gap-2 pt-6 text-small text-ink-2 hover:text-lithon-blue">
+      <a href={TOLL_FREE_HREF} className="mt-auto inline-flex items-center gap-2 pt-6 text-small text-ink-2 hover:text-lithon-blue">
         <Phone className="h-3.5 w-3.5 text-lithon-blue" aria-hidden="true" />
-        Call <span className="tabular whitespace-nowrap">+91 70000 13009</span>
+        Call <span className="tabular whitespace-nowrap">{TOLL_FREE}</span>
       </a>
     </div>
   );
@@ -159,9 +160,9 @@ function ProductsPanel({ item }: { item: NavItem }) {
             {m.label}
           </Link>
         ))}
-        <a href="tel:+917000013009" className="ml-auto inline-flex items-center gap-2 text-small text-ink-2 hover:text-lithon-blue">
+        <a href={TOLL_FREE_HREF} className="ml-auto inline-flex items-center gap-2 text-small text-ink-2 hover:text-lithon-blue">
           <Phone className="h-3.5 w-3.5 text-lithon-blue" aria-hidden="true" />
-          Call <span className="tabular whitespace-nowrap">+91 70000 13009</span>
+          Call <span className="tabular whitespace-nowrap">{TOLL_FREE}</span>
         </a>
       </div>
     </div>

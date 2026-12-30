@@ -18,6 +18,7 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_WHATSAPP_MESSAGE, whatsappLink } from "@/data/home-products";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/products/home",
@@ -201,8 +202,8 @@ export default function HomeRangePage() {
               <h3 className="text-heading-3 text-ink">Talk to us</h3>
               <p className="mt-2 text-body text-ink-2">
                 Call{" "}
-                <a href="tel:+917000013009" className={link}>
-                  +91 70000 13009
+                <a href={TOLL_FREE_HREF} className={link}>
+                  {TOLL_FREE}
                 </a>{" "}
                 or{" "}
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
@@ -239,7 +240,7 @@ export default function HomeRangePage() {
         title={["Not sure which system you need?"]}
         lead="Tell us what you want to run and for how long. We will suggest a model and a dealer near you."
         primary={{ label: "Ask on WhatsApp", href: whatsapp, external: true }}
-        secondary={{ label: "Call +91 70000 13009", href: "tel:+917000013009" }}
+        secondary={{ label: `Call ${TOLL_FREE}`, href: TOLL_FREE_HREF }}
       />
     </div>
   );

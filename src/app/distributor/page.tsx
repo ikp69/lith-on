@@ -9,6 +9,7 @@ import { SectionIntro } from "@/components/system/SectionIntro";
 import { HOME_FAMILIES } from "@/data/home-products";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
+import { TOLL_FREE, TOLL_FREE_HREF } from "@/lib/phone";
 
 export const metadata: Metadata = pageMetadata({
   path: "/distributor",
@@ -130,8 +131,8 @@ export default function DistributorPage() {
             </ul>
             <p className="mt-6 text-small text-ink-3">
               Prefer to talk first? Call{" "}
-              <a href="tel:+917000013009" className={link}>
-                +91 70000 13009
+              <a href={TOLL_FREE_HREF} className={link}>
+                {TOLL_FREE}
               </a>{" "}
               or email{" "}
               <a href="mailto:tech@lith-onbharat.com" className={link}>
