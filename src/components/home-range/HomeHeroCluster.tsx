@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  */
 const ITEMS = [
   // Back row first: later items paint in front.
-  { id: "10kw-hybrid-battery", src: "/images/products/home/hy-l.webp", w: 393, h: 720, x: 46, height: 86, bottom: 8, label: "10 kW hybrid + battery", meta: "Grid export" },
-  { id: "3kw-hybrid-battery", src: "/images/products/home/hy-s1.webp", w: 479, h: 720, x: 64, height: 64, bottom: 9, label: "3.6 kW hybrid + battery", meta: "Grid export" },
+  { id: "10kw-hybrid-battery", src: "/images/products/home/hy-l-v2.webp", w: 393, h: 720, x: 46, height: 86, bottom: 8, label: "10 kW hybrid + battery", meta: "Grid export" },
+  { id: "3kw-hybrid-battery", src: "/images/products/home/hy-s1-v2.webp", w: 479, h: 720, x: 64, height: 64, bottom: 9, label: "3.6 kW hybrid + battery", meta: "Grid export" },
   { id: "5kw-premium", src: "/images/products/home/bat-prem.webp", w: 413, h: 720, x: 33, height: 60, bottom: 5, label: "5 kW Premium battery", meta: "48 V / 51.2 V" },
   { id: "3kva-inbuilt", src: "/images/products/home/ib-3.webp", w: 619, h: 720, x: 53, height: 47, bottom: 3, label: "3 kVA inverter + battery", meta: "Wall mount" },
 ];

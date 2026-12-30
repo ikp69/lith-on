@@ -21,11 +21,11 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /**
  * Phones and tablets: a section's topics as cards in a native swipe rail, the
- * next card peeking in at the right edge ("Four problems", "Engineering").
+ * next card peeking in at the right edge ("Five problems", "Engineering").
  * The chip row above follows the swipe and jumps to a card on tap. It stays
  * pinned under the header while the section is in view, edge to edge on the
  * section's background, with a soft fade under it.
- * Every card is in the HTML, so all four stories stay readable without JS.
+ * Every card is in the HTML, so all the stories stay readable without JS.
  */
 /** `wide`: cards nearly the full screen width (big figures), the next one still peeking in. */
 export function SwipeCards({ cards, label, wide = false }: { cards: SwipeCard[]; label: string; wide?: boolean }) {

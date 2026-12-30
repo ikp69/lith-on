@@ -2,7 +2,7 @@
 
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/animations/gsap-register";
 import { isCoarsePointer, prefersReducedMotion } from "./motion-env";
 
@@ -34,7 +34,8 @@ export function SmoothScroll() {
       lerp: 0.14,
       wheelMultiplier: 1,
       smoothWheel: true,
-      anchors: { offset: -96 },
+      // Lenis already subtracts each target's scroll-margin-top, so every anchor target needs a scroll-mt-* class.
+      anchors: true,
       stopInertiaOnNavigate: true,
       autoRaf: false,
       // Let scrollable widgets (menus, drawers, tables) scroll themselves
@@ -83,6 +84,17 @@ export function SmoothScroll() {
       window.clearTimeout(id);
     };
   }, []);
+
+  // Drop any scroll still gliding from the old page as the new one appears. Otherwise the
+  // next frame moves the new page to the old position, away from a #section it just opened at.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger, not a value read inside
+  useLayoutEffect(() => {
+    const lenis = lenisRef.current;
+    if (lenis && !lenis.isStopped) {
+      lenis.stop();
+      lenis.start();
+    }
+  }, [pathname]);
 
   // Route changes: Next.js resets scroll natively; keep Lenis in step and re-measure triggers.
   // Skipped on first load, so a reload keeps its position and scrolling

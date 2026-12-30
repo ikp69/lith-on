@@ -50,6 +50,8 @@ const reducedServerSnapshot = () => true;
 
 /** Mouse drag: how far (px) counts as a swipe to the next slide; less springs back. */
 const DRAG_THRESHOLD = 40;
+/** How long (ms) the track must rest on the copy of the first slide before it jumps to the real one. */
+const REST_MS = 120;
 
 /** Bare chevron near the frame's edge: a 44px target with nothing drawn behind it. */
 const edgeControl =
@@ -66,6 +68,8 @@ const dotTone = {
 /**
  * Several images in one frame (design-system: #ProductCarousel): thin arrows near the edges, small
  * dots at the bottom, swipe on touch and trackpad, drag with a mouse.
+ * It loops (owner, 30 Dec 2026): a copy of the first slide sits after the last one, so moving on from the
+ * last slide keeps going the same way; once at rest on the copy, the track jumps unseen to the real first slide.
  */
 export function ImageCarousel({
   images,
@@ -84,6 +88,7 @@ export function ImageCarousel({
   const reduced = useSyncExternalStore(subscribeReduced, reducedSnapshot, reducedServerSnapshot);
   const trackRef = useRef<HTMLDivElement>(null);
   const count = images.length;
+  const draggingRef = useRef(false);
 
   // The slide nearest the track's centre is the active one.
   useEffect(() => {
@@ -91,20 +96,42 @@ export function ImageCarousel({
     if (!track) {
       return;
     }
+    let rest = 0;
+    const onRest = () => {
+      if (!draggingRef.current && count > 1 && track.scrollLeft >= count * track.clientWidth - 2) {
+        track.scrollTo({ left: 0, behavior: "instant" });
+      }
+    };
     const onScroll = () => {
       const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
-      setActive(Math.min(Math.max(i, 0), count - 1));
+      setActive(Math.max(i, 0) % count);
+      window.clearTimeout(rest);
+      rest = window.setTimeout(onRest, REST_MS);
     };
     track.addEventListener("scroll", onScroll, { passive: true });
-    return () => track.removeEventListener("scroll", onScroll);
+    return () => {
+      window.clearTimeout(rest);
+      track.removeEventListener("scroll", onScroll);
+    };
   }, [count]);
 
   const goTo = useCallback(
     (i: number) => {
-      const next = (i + count) % count;
       const track = trackRef.current;
-      track?.scrollTo({ left: next * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
-      setActive(next);
+      if (!track) {
+        return;
+      }
+      const width = track.clientWidth;
+      if (i < 0) {
+        // Back from the first slide: start on its copy after the last one, so the track still moves one slide back.
+        track.scrollTo({ left: count * width, behavior: "instant" });
+      } else if (i < count && track.scrollLeft > (count - 0.5) * width) {
+        // Arriving on the copy: continue from the real first slide.
+        track.scrollTo({ left: 0, behavior: "instant" });
+      }
+      // i === count is the copy of the first slide.
+      track.scrollTo({ left: (i < 0 ? count - 1 : i) * width, behavior: reduced ? "instant" : "smooth" });
+      setActive((i + count) % count);
     },
     [count, reduced]
   );
@@ -139,6 +166,10 @@ export function ImageCarousel({
         return;
       }
       window.clearTimeout(settleTimer);
+      draggingRef.current = true;
+      if (track.scrollLeft >= count * track.clientWidth - 2) {
+        track.scrollTo({ left: 0, behavior: "instant" });
+      }
       start = { x: e.clientX, left: track.scrollLeft, index: Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)) };
       track.style.scrollSnapType = "none";
       track.setPointerCapture(e.pointerId);
@@ -154,8 +185,9 @@ export function ImageCarousel({
       }
       const moved = e.type === "pointerup" ? start.x - e.clientX : 0;
       const step = Math.abs(moved) > DRAG_THRESHOLD ? Math.sign(moved) : 0;
-      const target = Math.min(Math.max(start.index + step, 0), count - 1);
+      const target = Math.min(Math.max(start.index + step, 0), count);
       start = null;
+      draggingRef.current = false;
       track.scrollTo({ left: target * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
       // "scrollend" restores snapping; the timer covers a drag that ends exactly on a slide.
       settleTimer = window.setTimeout(restoreSnap, 1000);
@@ -170,6 +202,7 @@ export function ImageCarousel({
     track.addEventListener("dragstart", onDragStart);
     return () => {
       start = null;
+      draggingRef.current = false;
       restoreSnap();
       track.removeEventListener("pointerdown", onDown);
       track.removeEventListener("pointermove", onMove);
@@ -180,6 +213,10 @@ export function ImageCarousel({
     };
   }, [canDrag, count, reduced]);
 
+  const imageClass = cn(
+    { cutout: "object-contain mix-blend-multiply", cover: "object-cover", contain: "object-contain" }[fit],
+    imageClassName
+  );
   const img = (im: CarouselImage, i: number) => (
     <Image
       src={im.src}
@@ -187,10 +224,7 @@ export function ImageCarousel({
       fill
       priority={priority && i === 0}
       sizes={sizes}
-      className={cn(
-        { cutout: "object-contain mix-blend-multiply", cover: "object-cover", contain: "object-contain" }[fit],
-        imageClassName
-      )}
+      className={imageClass}
     />
   );
 
@@ -251,6 +285,19 @@ export function ImageCarousel({
             {img(im, i)}
           </figure>
         ))}
+        {count > 1 && (
+          <div aria-hidden="true" className="relative h-full w-full shrink-0 snap-center">
+            <Image
+              src={images[0].src}
+              alt=""
+              fill
+              // Ready before it can be reached; until then it costs nothing.
+              loading={hovered || active > 0 ? "eager" : "lazy"}
+              sizes={sizes}
+              className={imageClass}
+            />
+          </div>
+        )}
       </div>
 
       {count > 1 && (

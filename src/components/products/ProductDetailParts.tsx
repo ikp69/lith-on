@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
+import { PhotoReveal } from "@/components/motion/PhotoReveal";
+import { Lightbox, LightboxTrigger } from "@/components/system/Lightbox";
 import type { SpecGroup } from "@/components/system/SpecSheet";
 import { cn } from "@/lib/utils";
 
@@ -37,20 +38,35 @@ export function HighlightsTile({ items, icon, wide = false, className }: { items
 
 /* ---------- In place ---------- */
 
-interface ProductScene {
+export interface ProductScene {
   src: string;
   alt: string;
   caption: string;
+  /** The two lines shown on the photo on hover. */
+  title: string;
+  detail: string;
 }
 
-function SceneFigure({ scene, sizes }: { scene: ProductScene; sizes: string }) {
+/** The home scenes' own shape (1660 × 986), so the frame shows the whole picture. */
+export const HOME_SCENE_FRAME = "aspect-[830/493]";
+
+/** `index` is the scene's place in the surrounding Lightbox. `frame` is the pictures' own shape, so nothing is cropped. */
+export function SceneFigure({ scene, sizes, index, order = 0, frame = HOME_SCENE_FRAME }: { scene: ProductScene; sizes: string; index: number; order?: number; frame?: string }) {
   return (
-    <figure>
-      <div className="relative aspect-[5/3] overflow-hidden rounded-media bg-surface">
-        <Image src={scene.src} alt={scene.alt} fill sizes={sizes} className="object-cover" />
+    <PhotoReveal order={order}>
+      <div className={cn("group/photo relative overflow-hidden rounded-media bg-surface", frame)}>
+        <div data-photo-zoom="" className="absolute inset-0">
+          <Image src={scene.src} alt={scene.alt} fill sizes={sizes} className="photo-hover-zoom object-cover" />
+        </div>
+        {/* Mouse and keyboard only; the caption below says the same on every device. */}
+        <div aria-hidden="true" className="photo-hover-text pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/35 via-45% to-transparent p-4 pr-6 text-white">
+          <p className="text-body font-[500]">{scene.title}</p>
+          <p className="text-small">{scene.detail}</p>
+        </div>
+        <LightboxTrigger index={index} name={scene.caption} corner="top" />
       </div>
       <figcaption className="mt-3 text-small text-ink-2">{scene.caption}</figcaption>
-    </figure>
+    </PhotoReveal>
   );
 }
 
@@ -59,7 +75,7 @@ function SceneFigure({ scene, sizes }: { scene: ProductScene; sizes: string }) {
  * visible at once (owner request, 28 Dec 2026): two or three side by side, one beside the
  * heading, stacked on phones. Never captioned as a named site.
  */
-export function ProductScenes({ scenes }: { scenes?: readonly ProductScene[] }) {
+export function ProductScenes({ scenes, frame }: { scenes?: readonly ProductScene[]; frame?: string }) {
   if (!scenes?.length) {
     return null;
   }
@@ -70,13 +86,15 @@ export function ProductScenes({ scenes }: { scenes?: readonly ProductScene[] }) 
         <h2 id="pdp-in-place" className={cn("mb-8 text-heading-2 text-ink", single && "lg:col-span-4 lg:mb-0")}>
           In place
         </h2>
-        <Reveal className={cn(single && "lg:col-span-7 lg:col-start-6")}>
-          <div className={cn("grid gap-x-6 gap-y-8", scenes.length === 2 && "sm:grid-cols-2", scenes.length > 2 && "sm:grid-cols-3")}>
-            {scenes.map((scene) => (
-              <SceneFigure key={scene.src} scene={scene} sizes={single ? "(min-width: 1024px) 680px, 100vw" : `(min-width: 640px) ${Math.round(100 / scenes.length)}vw, 100vw`} />
-            ))}
-          </div>
-        </Reveal>
+        <div className={cn(single && "lg:col-span-7 lg:col-start-6")}>
+          <Lightbox items={scenes} label="In place">
+            <div className={cn("grid gap-x-6 gap-y-8", scenes.length === 2 && "sm:grid-cols-2", scenes.length > 2 && "sm:grid-cols-3")}>
+              {scenes.map((scene, i) => (
+                <SceneFigure key={scene.src} scene={scene} index={i} order={i} frame={frame} sizes={single ? "(min-width: 1024px) 680px, 100vw" : `(min-width: 640px) ${Math.round(100 / scenes.length)}vw, 100vw`} />
+              ))}
+            </div>
+          </Lightbox>
+        </div>
       </div>
     </section>
   );

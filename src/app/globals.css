@@ -30,6 +30,14 @@
     --pattern-opacity-dark: 0.14;
   }
 
+  /* Tailwind v4 leaves buttons on the arrow cursor: show the hand on every control that can be
+     pressed (owner, 30 Dec 2026). cursor-* utilities still win, e.g. cursor-grab. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
   /* Default focus ring for anything without its own: Lith-On Blue on light
      surfaces, white inside blue CTA bands (both well over 3:1). */
   :focus-visible {
@@ -527,6 +535,30 @@ html.lenis body {
 .js-motion [data-line-reveal]:not([data-revealed]) [data-line-inner] {
   transform: translateY(105%);
   animation: motion-failsafe 0.01s linear 3s forwards;
+}
+/* M11 Photo reveal (PhotoReveal.tsx): fade in while the picture settles to its normal size. Same safety as M1. */
+.js-motion [data-photo-reveal] { transition: opacity 800ms var(--ease-out-expo) var(--photo-delay, 0s); }
+.js-motion [data-photo-zoom] { transition: transform 1200ms var(--ease-out-expo) var(--photo-delay, 0s); }
+.js-motion [data-photo-reveal]:not([data-revealed]) { opacity: 0; }
+.js-motion [data-photo-reveal]:not([data-revealed]) [data-photo-zoom] { transform: scale(1.16); }
+.js-motion [data-photo-reveal]:not([data-revealed], [data-armed]),
+.js-motion [data-photo-reveal]:not([data-revealed], [data-armed]) [data-photo-zoom] { animation: motion-failsafe 0.01s linear 3s forwards; }
+/* Photo hover (owner request, 30 Dec 2026): inside a .group/photo frame the picture zooms and two lines of text rise. */
+.photo-hover-zoom { transition: scale 900ms var(--ease-out-expo), filter 900ms var(--ease-out-expo); }
+.photo-hover-text { opacity: 0; transition: opacity 400ms var(--ease-out-expo); }
+.photo-hover-text > p { translate: 0 14px; transition: translate 600ms var(--ease-out-expo); }
+.photo-hover-text > p + p { transition-delay: 60ms; }
+.group\/photo:has(:focus-visible) .photo-hover-text { opacity: 1; }
+.group\/photo:has(:focus-visible) .photo-hover-text > p { translate: 0 0; }
+.group\/photo:has(:focus-visible) .photo-hover-zoom { scale: var(--hover-zoom, 1.08); }
+@media (hover: hover) {
+  .group\/photo:hover .photo-hover-text { opacity: 1; }
+  .group\/photo:hover .photo-hover-text > p { translate: 0 0; }
+  .group\/photo:hover .photo-hover-zoom { scale: var(--hover-zoom, 1.08); filter: saturate(1.08) contrast(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group\/photo .photo-hover-zoom { scale: none !important; transition: none; }
+  .group\/photo .photo-hover-text, .group\/photo .photo-hover-text > p { translate: 0 0; transition: none; }
 }
 @keyframes motion-failsafe {
   to {

@@ -9,7 +9,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 const BRAND_SUFFIX = / \| Lith-On( Bharat Energy)?$/;
 const DEFAULT_OG = "home";
 /** Raise this when the cards are regenerated: /images is cached for a year. */
-const OG_VERSION = 1;
+const OG_VERSION = 2;
 
 /** "/" → "home", "/products/ci-261" → "products-ci-261" (also used by scripts/og-images.mjs). */
 const ogSlug = (path: string) => path.slice(1).replaceAll("/", "-") || DEFAULT_OG;

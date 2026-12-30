@@ -33,7 +33,7 @@ Defined in `src/components/motion/motion-env.ts` (JS) and `src/app/globals.css` 
 | `STAGGER.lines` / `STAGGER.items` | 0.06s / 0.09s |
 | Reveal distance | 24px (items), 40px (heroes) |
 
-## 4. The ten patterns
+## 4. The eleven patterns
 
 | # | Pattern | Component | Desktop | Phone | Reduced motion |
 |---|---|---|---|---|---|
@@ -47,6 +47,7 @@ Defined in `src/components/motion/motion-env.ts` (JS) and `src/app/globals.css` 
 | M8 | Hover | CSS in `Button`, `MediaFrame zoomOnHover` | Image scale 1.03 in a clipped frame; arrow nudge 4px; underline grow | Not applicable (tap) | No transitions |
 | M9 | Page transition | `src/app/template.tsx` | Old page fades out 160ms; new page fades + rises 12px over 300ms; header anchored | Same | Instant |
 | M10 | Scroll word reveal | `components/motion/ScrollWordReveal` | Words brighten from 15% to full opacity in reading order, scrubbed from "top 85%" to "bottom 60%" of the statement (scrub 0.4); scrolling back dims them. One statement per page | Same (native scroll) | Fully lit, no motion |
+| M11 | Photo reveal | `components/motion/PhotoReveal` | Fade + picture settles from scale 1.16 to 1 in its frame, once, at 20% visible, 90ms stagger | Same | Instant |
 
 ## 5. How entrance motion stays safe
 
@@ -76,7 +77,7 @@ Verified in the browser (see §8).
 - Use `ScrollWordReveal` (M10) for at most one statement per page, never on a hero headline or body copy. Added 23 Dec 2026 (owner).
 - Use `CountUp` only in stat bands; never on figures the visitor needs to read immediately above the fold.
 - Never animate `width`, `height`, `top`, `left` or `transition: all`. Transform and opacity only.
-- Nothing loops or pulses unless the visitor is interacting with it.
+- Nothing loops or pulses unless the visitor is interacting with it, except the approved exceptions listed in design.md §13 (Budget). These include the five engineering figures on the homepage and `/technology` (owner, 30 Dec 2026), which loop while on screen, are not paused by hover, and do not loop under reduced motion.
 - Every new animated component must work with reduced motion and with JavaScript disabled, and pass the checks in §8.
 
 ## 8. Test results (Phase 1)

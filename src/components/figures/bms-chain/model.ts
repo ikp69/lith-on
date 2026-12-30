@@ -42,7 +42,7 @@ export const FAULT_STEPS = [
   { at: 3.9, readout: "EMS raises a SCADA cloud alarm", spoken: "The EMS passes the alarm up to Lith-On's cloud SCADA, where engineers see it." },
 ] as const;
 
-export const FAULT_LENGTH = 7;
+export const FAULT_LENGTH = 5.8;
 export const WATCH_LENGTH = 6.5;
 
 export const SPOKEN_WATCH = `Normal: ${BMUS} module boards (BMUs) report every cell's voltage and temperature to ${BCUS} rack controllers (BCUs), which report to one container controller (BAU) that talks to the EMS, PCS, HVAC and fire system. The EMS reports up to Lith-On's cloud SCADA.`;

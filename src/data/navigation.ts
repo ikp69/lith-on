@@ -54,7 +54,7 @@ export const HOME_CALCULATOR: NavChild = { label: "Home & small business calcula
 
 export const HOME_NAV: NavChild[] = [
   { label: "Lithium batteries", href: "/products/home#batteries", meta: "1–12 kW", image: "/images/products/home/1kw-battery/front.webp" },
-  { label: "Inverter with built-in battery", href: "/products/home#built-in", meta: "1–3 kVA", image: "/images/products/home/2kva-3kva-inbuilt/front.webp" },
+  { label: "Inverter with built-in battery", href: "/products/home#built-in", meta: "1–3 kVA", image: "/images/products/home/2kva-3kva-inbuilt/front-v2.webp" },
   { label: "Hybrid solar inverters", href: "/products/home#hybrid-battery", meta: "3.6–10 kW", image: "/images/products/home/10kw-hybrid-battery/front.webp" },
   { label: "Off-grid inverters", href: "/products/home#off-grid", meta: "5–10 kVA", image: "/images/products/home/5kva-offgrid/front.webp" },
 ];

@@ -51,8 +51,8 @@ const DOORS = [
     // Heights follow the home-range lineup rule (HomeRangeLineup): 0.5 + 0.4 × real height / 1,477 mm, so order is kept; not to scale.
     images: [
       { src: "/images/products/home/1kw-battery/front.webp", w: 1252, h: 837, height: "63%", grow: "flex-1", name: "1 kW retrofit battery", meta: "H 275 mm · 12.8 V" },
-      { src: "/images/products/home/2kva-3kva-inbuilt/front.webp", w: 1194, h: 1264, height: "68%", grow: "flex-1", name: "2 kVA inverter + battery", meta: "H 565 mm · Wall mount" },
-      { src: "/images/products/home/5kw-premium/front.webp", w: 793, h: 1268, height: "71%", grow: "flex-1", name: "5 kW Premium battery", meta: "H 670 mm · 48 V / 51.2 V" },
+      { src: "/images/products/home/2kva-3kva-inbuilt/front-v2.webp", w: 1194, h: 1264, height: "68%", grow: "flex-1", name: "2 kVA inverter + battery", meta: "H 565 mm · Wall mount" },
+      { src: "/images/products/home/5kw-premium/front-v2.webp", w: 793, h: 1268, height: "71%", grow: "flex-1", name: "5 kW Premium battery", meta: "H 670 mm · 48 V / 51.2 V" },
     ],
   },
 ];

@@ -243,7 +243,8 @@ export default async function ProductDetailPage({ params }: Props) {
 
       <BusinessProductHighlights product={product} fit={fit} />
 
-      <ProductScenes scenes={product.scenes} />
+      {/* These pictures are 16:9; the frame matches so they show whole. */}
+      <ProductScenes scenes={product.scenes} frame="aspect-video" />
 
       {/* PDP Closer look: the real photo annotated (Phase 1 signature). Only products whose markers were placed on their own photo. */}
       {hotspots && (

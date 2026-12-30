@@ -9,8 +9,8 @@ import { FRAMES, HEIGHT, MODULE_OUT, OUT, RACK_D, WIDTH, shift, type Box } from 
 /** Stages per second while the figure moves between levels. */
 const SPEED = 0.85;
 /** Seconds the idle tour rests on each level. */
-const DWELL = 2.6;
-/** Seconds after the last touch before the tour takes over again. */
+const DWELL = 0.8;
+/** Seconds after a level button is used before the tour takes over again. Hovering never pauses it. */
 const IDLE = 6;
 /** The module is drawn in front of the rack once its back clears the rack front. */
 const MODULE_CLEAR = RACK_D - 2;
@@ -80,8 +80,9 @@ export function ContainerLive({ label }: { label: string }) {
   const kick = useLoop((dt, calm) => {
     const m = motion.current;
     if (m.tour && !calm) {
-      m.clock += dt;
-      if (m.clock > DWELL && m.at === m.target) {
+      // Count the rest only once the parts have arrived.
+      if (m.at === m.target) m.clock += dt;
+      if (m.clock > DWELL) {
         m.clock = 0;
         m.target = (m.target + 1) % LEVELS.length;
         setChosen(LEVELS[m.target]);
@@ -148,7 +149,7 @@ export function ContainerLive({ label }: { label: string }) {
   };
 
   return (
-    <div ref={anchor} className="bx-stage" onPointerEnter={hold} onPointerMove={hold}>
+    <div ref={anchor} className="bx-stage">
       <svg
         ref={svg}
         className="iso-svg"

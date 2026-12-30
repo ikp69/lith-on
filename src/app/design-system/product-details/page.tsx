@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeProductHighlights, HomeProductSpecs } from "@/components/home-range/HomeProductDetails";
+import { ProductConnections } from "@/components/home-range/ProductConnections";
+import { ProductScenes } from "@/components/products/ProductDetailParts";
 import { BusinessProductHighlights, BusinessProductSpecs } from "@/components/products/BusinessProductDetails";
 import { HOME_PRODUCTS, homeProductBySlug, homeProductPath } from "@/data/home-products";
 import { PRODUCTS_DATA } from "@/data/products";
@@ -45,6 +47,7 @@ export default async function ProductDetailsPreviewPage({ searchParams }: { sear
       ) : (
         <>
           <HomeProductHighlights p={p} />
+          {p.diagram ? <ProductConnections diagram={p.diagram} scenes={p.scenes} /> : <ProductScenes scenes={p.scenes} />}
           <HomeProductSpecs p={p} groups={homeSharedSpecGroups(p)} footnote={HOME_SPEC_FOOTNOTE} modelHref={(x) => `${previewHref(x.slug)}#specifications`} />
         </>
       )}

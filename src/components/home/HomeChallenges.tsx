@@ -5,7 +5,7 @@ import { ScrollStory, type StoryChapter } from "@/components/system/ScrollStory"
 import { SectionIntro } from "@/components/system/SectionIntro";
 import { Stat, type StatData } from "@/components/system/Stat";
 import { type SwipeCard, SwipeCards } from "./SwipeCards";
-import { DieselVisual, OutageVisual, PeakVisual, SolarVisual } from "./ChallengeVisuals";
+import { DieselVisual, MicrogridVisual, OutageVisual, PeakVisual, SolarVisual } from "./ChallengeVisuals";
 
 /**
  * HOME-03 Challenges (audit §5). The homepage's first sophisticated scroll
@@ -36,7 +36,7 @@ interface Problem {
   href: string;
   cta: string;
   /**
-   * Phone swipe cards: the same facts in near-equal lengths, so the four cards
+   * Phone swipe cards: the same facts in near-equal lengths, so the five cards
    * come out the same height (title on one line, body about 105 characters).
    */
   card: { title: string; body: string; note: string };
@@ -103,6 +103,22 @@ const PROBLEMS: Problem[] = [
       note: "1.04 MW BESS with 900 kWp of rooftop solar",
     },
   },
+  {
+    id: "challenge-microgrid",
+    chip: "Microgrids",
+    title: "Power sites beyond the grid",
+    body: "A microgrid combines solar, batteries and generators, and runs alone or alongside the grid. On remote sites it cuts the diesel you truck in.",
+    Visual: MicrogridVisual,
+    // src/data/project-references.ts, army-kg-top.
+    stat: { value: 204.8, decimals: 1, unit: "kWh", label: "Installed for the Indian Army", note: "256 V / 800 Ah battery bank at KG Top, Jammu & Kashmir" },
+    href: "/solutions#microgrids",
+    cta: "Microgrids",
+    card: {
+      title: "Power sites beyond the grid",
+      body: "A microgrid combines solar, batteries and generators. It runs with or without the grid and cuts trucked-in diesel.",
+      note: "256 V / 800 Ah battery bank at KG Top, Jammu & Kashmir",
+    },
+  },
 ];
 
 /** Desktop: the scroll story. */
@@ -124,7 +140,7 @@ const CARDS: SwipeCard[] = PROBLEMS.map((p) => ({
   chip: p.chip,
   title: p.card.title,
   media: (
-    // One frame size for all four charts, so the cards line up.
+    // One frame size for all five charts, so the cards line up.
     <div className="aspect-[6/5] min-h-60 border-line border-b">
       <ActiveOnView className="relative h-full" amount={0.5} replay>
         <p.Visual compact />
@@ -151,7 +167,7 @@ export function HomeChallenges() {
   return (
     <section aria-labelledby="home-challenges-title" data-ground-v2="steel" className="section bg-canvas-warm">
       <div className="container-site lg:hidden">
-        <SectionIntro title="Four problems storage solves on site" lead={INTRO_LEAD} className="mb-6" />
+        <SectionIntro title="Five problems storage solves on site" lead={INTRO_LEAD} className="mb-6" />
         <SwipeCards label="Problems storage solves" cards={CARDS} />
       </div>
       <div className="container-site hidden lg:block">
@@ -161,7 +177,7 @@ export function HomeChallenges() {
           introBg="bg-canvas-warm"
           intro={
             <SectionIntro
-              title={<span id="home-challenges-title">Four problems storage solves on site</span>}
+              title={<span id="home-challenges-title">Five problems storage solves on site</span>}
               lead={INTRO_LEAD}
               split
               className="lg:mb-8"

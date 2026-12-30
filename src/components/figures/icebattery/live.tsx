@@ -8,7 +8,7 @@ import { HEIGHT, WIDTH } from "./view";
 
 /** Seconds the idle tour rests on each state. */
 const DWELL = 4.5;
-/** Seconds after the last touch before the tour takes over again. */
+/** Seconds after a level button is used before the tour takes over again. Hovering never pauses it. */
 const IDLE = 6;
 
 export function ShieldLive({ label }: { label: string }) {
@@ -59,7 +59,7 @@ export function ShieldLive({ label }: { label: string }) {
   };
 
   return (
-    <div ref={anchor} className="bx-stage ib-stage" data-mode={mode} data-running={inView ? "" : undefined} onPointerEnter={hold}>
+    <div ref={anchor} className="bx-stage ib-stage" data-mode={mode} data-running={inView ? "" : undefined}>
       <svg ref={svg} className="iso-svg" data-ready={ready ? "" : undefined} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} focusable="false">
         <g data-slot="ground" />
         <g data-slot="shell-back" />

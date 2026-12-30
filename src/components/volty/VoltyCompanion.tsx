@@ -61,9 +61,10 @@ export function VoltyCompanion() {
   const isClient = useIsClient();
   const isPhone = usePhone();
   const isHome = pathname === "/";
-  // Homepage on phones: he rests small in the corner and asks "business or home?".
-  const peek = isHome && isPhone;
-  const tip = peek ? HOME_CHOICE_TIP : tipForPath(pathname);
+  // Phones and tablets, every page (owner, 30 Dec 2026): he rests small in the corner, at one size per screen.
+  const peek = isPhone;
+  // The phone homepage's tip asks "business or home?".
+  const tip = isHome && isPhone ? HOME_CHOICE_TIP : tipForPath(pathname);
   const [say, setSay] = useState<{ path: string; tip: VoltyTip } | null>(null);
   const [open, setOpen] = useState(false);
   const [chatting, setChatting] = useState(false);
@@ -157,7 +158,7 @@ export function VoltyCompanion() {
           waitForHero={waitForHero}
           // Owner, 8 Dec 2026: no wandering along the bottom edge; he stands at the bottom right.
           autoRoam={false}
-          // He hops onto page poses and back (design.md §18 hand-off). Phones' homepage: no drag or sky landing, but he still hops to poses.
+          // He hops onto page poses and back (design.md §18 hand-off). Phones and tablets: no drag or sky landing, but he still hops to poses.
           stationary={peek}
           peek={peek}
           say={say?.path === pathname ? say.tip : null}

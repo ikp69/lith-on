@@ -170,11 +170,11 @@ const DIR = "/images/products/home";
 const OFFGRID: FrontPhoto = { px: [662, 1270], x: [0.06, 0.915], y: [0.028, 0.96] };
 const FRONT_PHOTOS: Record<string, FrontPhoto> = {
   [`${DIR}/1kw-battery/front.webp`]: { px: [1252, 837], x: [0.093, 0.91], y: [0.032, 0.964] },
-  [`${DIR}/5kw-eco/front.webp`]: { px: [1280, 958], x: [0.22, 0.787], y: [0.05, 0.95] },
-  [`${DIR}/5kw-premium/front.webp`]: { px: [793, 1268], x: [0.084, 0.884], y: [0.028, 0.965] },
-  [`${DIR}/hv-battery/front.webp`]: { px: [1272, 1228], x: [0.127, 0.967], y: [0.045, 0.965] },
-  [`${DIR}/1kva-inbuilt/front.webp`]: { px: [1268, 1253], x: [0.04, 0.965], y: [0.035, 0.965] },
-  [`${DIR}/2kva-3kva-inbuilt/front.webp`]: { px: [1194, 1264], x: [0.052, 0.948], y: [0.03, 0.965] },
+  [`${DIR}/5kw-eco/front-v2.webp`]: { px: [1280, 958], x: [0.22, 0.787], y: [0.05, 0.95] },
+  [`${DIR}/5kw-premium/front-v2.webp`]: { px: [793, 1268], x: [0.084, 0.884], y: [0.028, 0.965] },
+  [`${DIR}/hv-battery/front-v2.webp`]: { px: [1272, 1228], x: [0.127, 0.967], y: [0.045, 0.965] },
+  [`${DIR}/1kva-inbuilt/front-v2.webp`]: { px: [1268, 1253], x: [0.04, 0.965], y: [0.035, 0.965] },
+  [`${DIR}/2kva-3kva-inbuilt/front-v2.webp`]: { px: [1194, 1264], x: [0.052, 0.948], y: [0.03, 0.965] },
   [`${DIR}/5kva-offgrid/front.webp`]: OFFGRID,
   [`${DIR}/7kva-offgrid/front.webp`]: OFFGRID,
   [`${DIR}/10kva-offgrid/front.webp`]: OFFGRID,

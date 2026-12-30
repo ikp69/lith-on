@@ -18,7 +18,7 @@ import { preloadChat } from "./volty-chat";
 import { isSafari, LAND_HANDOFF } from "./volty-media";
 import { onPageVoltiesChange, pageVoltyElement, pickPageVolty, showPageVolty } from "./volty-stage";
 import { hasPowered, markPowered } from "./volty-storage";
-import type { VoltyTip } from "./volty-script";
+import { HOME_CHOICE_TIP, type VoltyTip } from "./volty-script";
 
 /** A place on the page VOLTY can fly to and point at. */
 export type RoamSpot = {
@@ -60,7 +60,7 @@ type Props = {
    */
   stayPut?: boolean;
   /**
-   * Homepage on phones: he rests small and upright, tucked into
+   * Phones and tablets, every page (owner, 30 Dec 2026): he rests small and upright, tucked into
    * the bottom-right corner. A tap opens the chat straight away; he grows to his
    * usual size only to say a tip, and shrinks back after a few idle seconds.
    * Use with `stationary`; unlike plain stationary, he still hops onto page poses and back.
@@ -108,8 +108,15 @@ const HOP_HOME_MAX_ARC = 140;
 /** The pointing hand sits about 30% down from the top of the pose. */
 const HAND_FROM_TOP = 0.3;
 const HEADER_CLEARANCE = 96;
-/** Space kept clear at the right edge for his home spot (owner, 16 Dec 2026: no WhatsApp button there any more, so he stands closer to the corner). */
+/** Space kept clear at the right edge while he wanders or points (demos only). */
 const DOCK_CLEARANCE = 40;
+/**
+ * His home spot: the gap from the right edge to his canvas (owner, 30 Dec 2026: tight to the corner).
+ * Negative because the canvas has empty margins; his body stands about 25px from the edge.
+ */
+const HOME_INSET = -12;
+/** How often his corner spot is checked against the bottom bar (it can change while he is mid-hop). */
+const SPOT_MS = 500;
 const EDGE = 16;
 const BUBBLE_W = 300;
 /** Space between the bubble and his head, room for the tail. */
@@ -125,8 +132,8 @@ const LABEL = "VOLTY, Lith-On's energy guide. Chat with Lith-On";
 const PEEK_GROWN_MS = 5000;
 /** Peek: his resting size in the corner. */
 const PEEK_SCALE = 0.62;
-/** Peek: how far right the small figure sits from his usual spot, so it stands 12px from the corner. */
-const peekShiftFor = (boxW: number) => DOCK_CLEARANCE + boxW / 2 - 12 - (boxW * PEEK_SCALE) / 2;
+/** Peek: how far right the small figure sits from his usual spot, so its canvas touches the right edge. */
+const peekShiftFor = (boxW: number) => HOME_INSET + boxW / 2 - (boxW * PEEK_SCALE) / 2;
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
 const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
@@ -165,7 +172,7 @@ function groundY() {
 }
 
 function homePoint(boxW: number): Point {
-  return { x: window.innerWidth - DOCK_CLEARANCE - boxW / 2, y: groundY() };
+  return { x: document.documentElement.clientWidth - HOME_INSET - boxW / 2, y: groundY() };
 }
 
 /** Where he stands to point at a target: beside it, hand level with its middle. */
@@ -256,6 +263,8 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
    */
   const [away, setAway] = useState(true);
   const hereRef = useRef(false);
+  /** The visitor dropped him somewhere: leave him there until he next returns to his corner. */
+  const droppedRef = useRef(false);
   /** Mid-flight to the panel or to a page pose; the stage is settled again when it ends. */
   const busyRef = useRef(false);
   const panelOpenRef = useRef(false);
@@ -462,6 +471,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     gsap.set(bodyRef.current, { rotation: 0, scaleX: 1, scaleY: 1, opacity: 1 });
     gsap.set(shadowRef.current, { opacity: 1, scale: 1 });
     const rest = stayPut ? restRef.current : null;
+    droppedRef.current = rest !== null;
     place(
       rest
         ? { x: clamp(rest.x, boxW / 2, window.innerWidth - boxW / 2), y: clamp(rest.y, h * 0.9, window.innerHeight - 8) }
@@ -693,6 +703,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       clearTimer(poseTimer);
       tlRef.current?.kill();
       busyRef.current = true;
+      droppedRef.current = false;
       pageRef.current = null;
       hereRef.current = true;
       setAway(false);
@@ -783,6 +794,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       clearTimer(poseTimer);
       tlRef.current?.kill();
       busyRef.current = true;
+      droppedRef.current = false;
       hereRef.current = true;
       setAway(false);
       setBubble(null);
@@ -884,7 +896,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     const target = pickPageVolty(pageRef.current);
     const blocked = panelOpenRef.current || heroWaitRef.current;
     // Stationary or stayPut: no hop onto a page pose or slide off it; he just steps aside while it shows.
-    // Peek (homepage on phones) is stationary but still hops onto poses and back (owner, 17 Dec 2026).
+    // Peek (phones and tablets) is stationary but still hops onto poses and back (owner, 17 Dec 2026).
     const holdStill = (stationaryRef.current && !peekRef.current) || stayPutRef.current;
     if (target !== pageRef.current && holdStill) {
       pageRef.current = target;
@@ -1037,22 +1049,33 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     return () => window.clearTimeout(t);
   }, [peek, grown, bubble]);
 
-  // Peek: follow a mobile bottom bar (html[data-quote-bar]) up and down.
+  /**
+   * Standing in his corner, on every page (owner, 30 Dec 2026): he follows a bottom bar
+   * (html[data-quote-bar]) up and down, and otherwise stays put and visible while the page scrolls.
+   * Not while he is held, mid-hop, wandering, or standing where the visitor dropped him.
+   */
   useEffect(() => {
-    if (!peek) {
+    if (autoRoam) {
       return;
     }
-    const mo = new MutationObserver(() => {
-      if (!hereRef.current || busyRef.current) {
+    const check = () => {
+      if (document.hidden || !rootRef.current || !hereRef.current || busyRef.current || drag.current || droppedRef.current) {
         return;
       }
-      const y = groundY();
-      posRef.current = { ...posRef.current, y };
-      gsap.to(rootRef.current, { y, duration: prefersReducedMotion() ? 0 : 0.25, ease: "power2.out" });
-    });
+      const home = homePoint(boxW);
+      if (Math.hypot(home.x - posRef.current.x, home.y - posRef.current.y) > 1) {
+        posRef.current = home;
+        gsap.to(rootRef.current, { ...home, duration: prefersReducedMotion() ? 0 : 0.25, ease: "power2.out", overwrite: "auto" });
+      }
+    };
+    const mo = new MutationObserver(check);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-quote-bar"] });
-    return () => mo.disconnect();
-  }, [peek]);
+    const timer = window.setInterval(check, SPOT_MS);
+    return () => {
+      mo.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [autoRoam, boxW]);
 
   // Landing clip → stance loop (a 300 ms crossfade; the landing ends in the old fist-raise pose).
   useEffect(() => {
@@ -1157,13 +1180,18 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
         setH(height);
         return;
       }
+      if (!(autoRoam || droppedRef.current || busyRef.current)) {
+        place(homePoint(boxW));
+        setBubble(null);
+        return;
+      }
       const { x, y } = posRef.current;
       place({ x: clamp(x, boxW / 2, window.innerWidth - boxW / 2), y: clamp(y, h, groundY()) });
       setBubble(null);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [h, boxW, place]);
+  }, [h, boxW, place, autoRoam]);
 
   useEffect(() => {
     if (autoRoam) {
@@ -1229,6 +1257,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     e.currentTarget.releasePointerCapture(e.pointerId);
     suppressClick.current = true;
     restRef.current = { ...posRef.current };
+    droppedRef.current = true;
     if (!reduced) {
       gsap
         .timeline()
@@ -1259,7 +1288,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
     flyToPanel();
   };
 
-  // Pivot at his feet: shrink and slide right, so his small figure stands 12px from the corner.
+  // Pivot at his feet: shrink and slide right, so his small figure stands tight in the corner.
   const peekStyle: CSSProperties = {
     transform: peeking ? `translate(${peekOff}px, 0) scale(${PEEK_SCALE})` : "none",
     transformOrigin: "0 0",
@@ -1309,7 +1338,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
               drag.current = null;
               settleRef.current();
             }}
-            className={`pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue ${stationary ? "cursor-pointer" : "cursor-grab touch-none active:cursor-grabbing"} ${peeking ? "before:absolute before:-inset-8 before:content-['']" : ""}`}
+            className={`pointer-events-auto absolute inset-x-[18%] top-[8%] bottom-0 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lithon-blue ${stationary ? "cursor-pointer" : "cursor-grab touch-none active:cursor-grabbing"}`}
             {...holdProps}
           />
           {!reduced &&
@@ -1389,7 +1418,7 @@ export function VoltyRoamer({ spots = NO_SPOTS, autoRoam = true, stationary = fa
       <div aria-live="polite">
         {bubble && (
           <div className="fixed z-40" style={bubble.style} {...holdProps}>
-            <VoltyBubble key={bubble.tip.id} tip={bubble.tip} tail={bubble.tail} onDismiss={toIdle} onOpenPanel={flyToPanel} compact={peek} />
+            <VoltyBubble key={bubble.tip.id} tip={bubble.tip} tail={bubble.tail} onDismiss={toIdle} onOpenPanel={flyToPanel} compact={bubble.tip.id === HOME_CHOICE_TIP.id} />
           </div>
         )}
       </div>

@@ -94,7 +94,7 @@ export default function DistributorPage() {
     <div className="bg-canvas">
       <BreadcrumbJsonLd items={[{ label: "Home", href: "/" }, { label: "Become a dealer or distributor" }]} />
       {/* DIS-01 + DIS-03 */}
-      <section id="apply" aria-labelledby="dist-title" className="border-b border-line bg-canvas-warm">
+      <section id="apply" aria-labelledby="dist-title" className="scroll-mt-24 border-b border-line bg-canvas-warm">
         <div className="container-site grid gap-12 pt-10 pb-16 lg:grid-cols-12 lg:gap-6 lg:pt-16 lg:pb-24">
           <div className="lg:col-span-5">
             <nav aria-label="Breadcrumb" className="mb-6">

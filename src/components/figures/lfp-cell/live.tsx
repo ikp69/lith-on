@@ -9,7 +9,7 @@ import { HEIGHT, ION_LANES, WIDTH, WIRE_LOW, WIRE_TOP, flat, ionPath } from "./v
 
 /** Seconds an ion takes to cross from one electrode to the other. */
 const CROSSING = 1.8;
-/** Seconds after the last touch before the tour takes over again. */
+/** Seconds after a level button is used before the tour takes over again. Hovering never pauses it. */
 const IDLE = 6;
 const ELECTRONS = 5;
 /** Seconds an electron takes to go round the outside circuit. */
@@ -129,7 +129,7 @@ export function CellLive({ label }: { label: string }) {
   };
 
   return (
-    <div ref={anchor} className="bx-stage" onPointerEnter={hold} onPointerMove={hold}>
+    <div ref={anchor} className="bx-stage">
       <svg ref={svg} className="iso-svg" data-ready={ready ? "" : undefined} data-mode="charge" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} focusable="false">
         <g data-slot="ground" />
         <g data-slot="stack" />

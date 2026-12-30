@@ -7,7 +7,7 @@ import { useDrawing } from "../use-drawing";
 import { CUT_AT, CUTOVER, GRID_LENGTH, GRID_READOUT, MODE_LABEL, MODES, OUTAGE_LENGTH, OUTAGE_STEPS, SPOKEN_GRID, SWEEP, outageStepAt, type Mode } from "./model";
 import { BAND, BAND_TAG, BAR_LIFT, CABLES, CUT_INDEX, CUT_LINE, HEIGHT, ROUTES, TRACE_POINTS, WIDTH, flat, shift, type Cable } from "./view";
 
-/** Seconds after the last touch before the tour takes over again. */
+/** Seconds after a level button is used before the tour takes over again. Hovering never pauses it. */
 const IDLE = 6;
 /** Seconds the contactor bar takes to lift. */
 const BAR_TIME = 0.25;
@@ -183,7 +183,7 @@ export function CutoverLive({ label }: { label: string }) {
   };
 
   return (
-    <div ref={anchor} className="bx-stage" onPointerEnter={hold} onPointerMove={hold}>
+    <div ref={anchor} className="bx-stage">
       <svg ref={svg} className="iso-svg" data-ready={ready ? "" : undefined} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} focusable="false">
         <g data-slot="ground" />
         <g data-slot="board" />

@@ -11,8 +11,8 @@ import { HOME_PRODUCTS, HOME_SCALE_MM, homeProduct, homeProductPath } from "@/da
  * (owner, 19 Dec 2026); each caption gives the real height.
  */
 const ITEMS = [
-  { id: "3kva-inbuilt", src: "/images/products/home/2kva-3kva-inbuilt/three-quarter-left.webp", w: 1272, h: 1172, label: "3 kVA inverter + battery", meta: "Wall mount" },
-  { id: "5kw-premium", src: "/images/products/home/5kw-premium/front.webp", w: 793, h: 1268, label: "5 kW Premium battery", meta: "48 V / 51.2 V" },
+  { id: "3kva-inbuilt", src: "/images/products/home/2kva-3kva-inbuilt/three-quarter-left-v2.webp", w: 1272, h: 1172, label: "3 kVA inverter + battery", meta: "Wall mount" },
+  { id: "5kw-premium", src: "/images/products/home/5kw-premium/front-v2.webp", w: 793, h: 1268, label: "5 kW Premium battery", meta: "48 V / 51.2 V" },
   { id: "3kw-hybrid-battery", src: "/images/products/home/3-5kw-hybrid-battery/front.webp", w: 1012, h: 1272, label: "3.6 kW hybrid + battery", meta: "Grid export" },
   { id: "10kw-hybrid-battery", src: "/images/products/home/10kw-hybrid-battery/front.webp", w: 849, h: 1266, label: "10 kW hybrid + battery", meta: "Grid export" },
 ];

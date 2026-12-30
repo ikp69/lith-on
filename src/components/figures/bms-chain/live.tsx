@@ -7,7 +7,7 @@ import { useDrawing } from "../use-drawing";
 import { EMS_OUT, FAULT_LENGTH, FAULT_STEPS, HOT_MODULE, MODE_LABEL, MODES, PCS_OUT, SPOKEN_WATCH, WATCH_LENGTH, WATCH_READOUT, faultStepAt, type Mode } from "./model";
 import { ANTENNA_TIP, BAR_LIFT, HEIGHT, OUTPUT_COUNT, ROUTES, WIDTH, flat, shift } from "./view";
 
-/** Seconds after the last touch before the tour takes over again. */
+/** Seconds after a level button is used before the tour takes over again. Hovering never pauses it. */
 const IDLE = 6;
 /** Seconds the contactor bar takes to lift. */
 const BAR_TIME = 0.35;
@@ -209,7 +209,7 @@ export function ChainLive({ label }: { label: string }) {
   };
 
   return (
-    <div ref={anchor} className="bx-stage" onPointerEnter={hold} onPointerMove={hold}>
+    <div ref={anchor} className="bx-stage">
       <svg ref={svg} className="iso-svg" data-ready={ready ? "" : undefined} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} focusable="false">
         <g data-slot="ground" />
         <g data-slot="rack" />
